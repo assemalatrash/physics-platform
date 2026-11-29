@@ -22,7 +22,12 @@
       --red: #dc2626;
       --red-bg: #fef2f2;
       --red-border: #fecaca;
+      --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
+      --purple-border: #ddd6fe;
       --radius: 14px;
+      /* === EDITABLE LAYOUT WIDTH (Desktop vs Mobile) === */
+      --page-max-width: 1340px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -34,7 +39,7 @@
 
     .math-line {
       display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-      font-size: 1.06rem; font-weight: 700; line-height: 1.8; margin: 6px 0;
+      font-size: 1.05rem; font-weight: 700; line-height: 1.8; margin: 6px 0;
     }
     .math-token { display: inline-block; }
     .frac {
@@ -51,9 +56,10 @@
       width: 100%; box-sizing: border-box; padding: 6px 10px 0; white-space: nowrap;
     }
 
+    /* Compact Single-Line Top Header */
     .slim-header {
       position: sticky; top: 0; z-index: 40; background: #ffffff;
-      border-bottom: 1px solid var(--border); padding: 6px 12px; min-height: 44px;
+      border-bottom: 1px solid var(--border); padding: 6px 14px; min-height: 46px;
       display: flex; align-items: center; justify-content: space-between;
       gap: 8px; flex-wrap: nowrap; overflow-x: auto;
     }
@@ -67,6 +73,13 @@
       background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0;
     }
     .status-chip.review { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .cs-open-btn {
+      display: none;
+      min-height: 32px; padding: 4px 11px; border-radius: 8px;
+      border: 1.5px solid #818cf8; background: #eef2ff; color: #3730a3;
+      font-size: 0.79rem; font-weight: 800; cursor: pointer;
+    }
+    .cs-open-btn:hover { background: #e0e7ff; }
     .stu-chip {
       font-size: 0.8rem; font-weight: 700; color: var(--text);
       background: #f1f5f9; padding: 4px 10px; border-radius: 999px;
@@ -79,15 +92,16 @@
     }
     .edit-btn:hover { background: #f1f5f9; }
 
+    /* Non-Sticky Collapsible Identity Drawer */
     .id-drawer {
       background: #ffffff; border-bottom: 1.5px solid #cbd5e1;
       padding: 14px 16px; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
     }
     .id-drawer.collapsed { display: none; }
-    .id-drawer-inner { max-width: 920px; margin: 0 auto; }
+    .id-drawer-inner { max-width: var(--page-max-width); margin: 0 auto; }
     .id-drawer h2 { font-size: 0.98rem; font-weight: 800; margin-bottom: 10px; color: #1e3a8a; }
     .id-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 10px; margin-bottom: 12px;
     }
     .field-lbl {
@@ -104,7 +118,14 @@
     }
     .id-err { color: var(--red); font-size: 0.85rem; font-weight: 700; margin-top: 8px; display: none; }
 
-    main { max-width: 920px; margin: 0 auto; padding: 16px 14px 48px; }
+    /* === EDITABLE MAIN CONTAINER WIDTH === */
+    main {
+      width: 100%;
+      max-width: var(--page-max-width);
+      margin: 0 auto;
+      padding: 14px 16px 48px;
+    }
+
     .banner { padding: 10px 14px; border-radius: 10px; font-size: 0.88rem; font-weight: 700; margin-bottom: 14px; }
     .banner-info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
     .banner-review { background: #fffbeb; color: #92400e; border: 1.5px solid #fde68a; }
@@ -130,9 +151,77 @@
     .btn-outline:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 0.84rem; }
 
+    /* === EDITABLE BITE-SIZED IDEA CARDS (No Long Paragraphs) === */
+    .idea-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+    .idea-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+    .idea-card.tone-green { background: #f0fdf4; border-color: #bbf7d0; border-left-color: var(--green); }
+    .idea-card.tone-amber { background: #fffbeb; border-color: #fde68a; border-left-color: #d97706; }
+    .idea-card.tone-purple { background: #f5f3ff; border-color: #ddd6fe; border-left-color: var(--purple); }
+    .idea-card.tone-red { background: #fef2f2; border-color: #fecaca; border-left-color: var(--red); }
+    .idea-card-head {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.82rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.02em; color: #1e3a8a; margin-bottom: 4px;
+    }
+    .idea-card.tone-green .idea-card-head { color: #065f46; }
+    .idea-card.tone-amber .idea-card-head { color: #92400e; }
+    .idea-card.tone-purple .idea-card-head { color: #5b21b6; }
+    .idea-card.tone-red .idea-card-head { color: #991b1b; }
+    .idea-card-body { font-size: 0.93rem; color: #1e293b; line-height: 1.45; }
+
+    /* === EDITABLE CHEAT SHEET MODAL (Available in Lesson, HW & Quiz) === */
+    .cs-backdrop {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(15, 23, 42, 0.52);
+      display: none; align-items: center; justify-content: center;
+      padding: 14px;
+    }
+    .cs-backdrop.open { display: flex; }
+    .cs-modal {
+      background: #ffffff; width: 100%; max-width: 820px; max-height: 88vh;
+      border-radius: 16px; border: 1.5px solid #cbd5e1;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .cs-head {
+      background: #1e3a8a; color: #ffffff; padding: 12px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .cs-head h3 { font-size: 1.05rem; font-weight: 800; }
+    .cs-close {
+      min-width: 36px; min-height: 36px; border-radius: 8px; border: none;
+      background: rgba(255,255,255,0.18); color: #ffffff; font-size: 1rem;
+      font-weight: 800; cursor: pointer;
+    }
+    .cs-close:hover { background: rgba(255,255,255,0.3); }
+    .cs-body {
+      padding: 16px; overflow-y: auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;
+    }
+    .cs-box {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px 14px;
+    }
+    .cs-box h4 {
+      font-size: 0.84rem; font-weight: 800; text-transform: uppercase;
+      color: #1e3a8a; margin-bottom: 8px; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px;
+    }
+    .cs-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; }
+    .cs-list li { padding: 4px 6px; background: #ffffff; border-radius: 7px; border: 1px solid #e2e8f0; }
+
     .svg-box {
       background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px; margin: 12px 0; text-align: center; overflow-x: auto;
+      padding: 10px; margin: 10px 0; text-align: center; overflow-x: auto;
     }
     .svg-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
 
@@ -228,23 +317,42 @@
     .loader-box { text-align: center; padding: 48px 20px; color: var(--muted); font-weight: 700; }
 
     .slide-card { position: relative; min-height: 360px; }
-    .slide-meta-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .slide-meta-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
     .slide-badge { background: #e0f2fe; color: #0369a1; font-size: 0.78rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
-    .slide-title { font-size: clamp(1.2rem, 2.8vw, 1.55rem); font-weight: 800; margin-bottom: 10px; }
-    .formula-box { background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 14px 16px; margin: 12px 0; }
-    .pacing-cue { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 8px 12px; border-radius: 10px; font-size: 0.88rem; font-weight: 700; margin: 10px 0; }
-    .sim-box { background: #f0fdf4; border: 1.5px solid #bbf7d0; border-radius: 12px; padding: 14px; margin: 14px 0; }
+    .slide-title { font-size: clamp(1.25rem, 2.5vw, 1.6rem); font-weight: 800; margin-bottom: 12px; }
+
+    /* === EDITABLE DESKTOP 2-COLUMN SLIDE LAYOUT === */
+    .slide-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (min-width: 960px) {
+      .slide-grid.has-two-cols {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+      .slide-col-side {
+        position: sticky;
+        top: 62px;
+      }
+    }
+
+    .formula-box { background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 12px 15px; margin: 10px 0; }
+    .pacing-cue { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 8px 12px; border-radius: 10px; font-size: 0.86rem; font-weight: 700; margin: 8px 0; }
+    .sim-box { background: #f0fdf4; border: 1.5px solid #bbf7d0; border-radius: 12px; padding: 14px; margin: 10px 0; }
     .sim-box h4 { color: #065f46; font-size: 1rem; margin-bottom: 6px; }
-    .sim-slider-row { margin: 10px 0; }
+    .sim-slider-row { margin: 8px 0; }
     .sim-slider-row label { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.88rem; margin-bottom: 4px; }
     .sim-slider-row input[type=range] { width: 100%; accent-color: #059669; height: 28px; }
-    .sim-outputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 10px; }
+    .sim-outputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; margin-top: 8px; }
     .sim-out-card { background: #ffffff; border: 1px solid #a7f3d0; border-radius: 10px; padding: 10px; text-align: center; }
     .sim-out-val { font-size: 1.25rem; font-weight: 900; color: #065f46; }
     .sim-out-lbl { font-size: 0.78rem; color: #475569; font-weight: 700; }
     .sim-bar-track { height: 8px; background: #e2e8f0; border-radius: 999px; margin-top: 6px; overflow: hidden; }
     .sim-bar-fill { height: 100%; background: #10b981; transition: width 0.12s ease; }
-    .cp-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 14px; margin-top: 14px; }
+
+    .cp-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 15px; }
     .cp-title { font-size: 0.84rem; font-weight: 800; color: #1d4ed8; text-transform: uppercase; margin-bottom: 6px; }
     .lock-overlay { background: #f8fafc; border: 2px dashed #94a3b8; border-radius: 14px; padding: 48px 20px; text-align: center; }
     .lock-overlay h3 { font-size: 1.2rem; margin-bottom: 8px; color: #334155; }
@@ -270,12 +378,24 @@
     <div class="slim-left">
       <span class="code-pill" id="labCodePill">LESSON</span>
       <span class="status-chip" id="sessionChip">🟢 LIVE • S1</span>
+      <button class="cs-open-btn" id="csOpenBtn" onclick="toggleCheatSheet(true)">📋 Cheat Sheet</button>
     </div>
     <div class="slim-right">
       <span class="stu-chip" id="studentChip">👤 Not Signed In</span>
       <button class="edit-btn" id="editIdBtn">✏️ Edit</button>
     </div>
   </header>
+
+  <!-- Concise & Comprehensive Cheat Sheet Modal -->
+  <div class="cs-backdrop" id="csBackdrop" onclick="if(event.target===this) toggleCheatSheet(false)">
+    <div class="cs-modal">
+      <div class="cs-head">
+        <h3 id="csModalTitle">📋 Physics Cheat Sheet</h3>
+        <button class="cs-close" onclick="toggleCheatSheet(false)" aria-label="Close">✕</button>
+      </div>
+      <div class="cs-body" id="csModalBody"></div>
+    </div>
+  </div>
 
   <section class="id-drawer" id="idDrawer">
     <div class="id-drawer-inner">
@@ -331,6 +451,55 @@
       return "sub_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
     }
 
+    // === CHEAT SHEET MODAL CONTROLLER (Works in Lesson, HW & Quiz) ===
+    function initCheatSheet(cs) {
+      const btn = document.getElementById("csOpenBtn");
+      const titleEl = document.getElementById("csModalTitle");
+      const bodyEl = document.getElementById("csModalBody");
+      if (!cs || !btn || !bodyEl) return;
+
+      btn.style.display = "inline-flex";
+      titleEl.textContent = "📋 " + (cs.title || "Quick Physics Cheat Sheet");
+
+      let html = "";
+      if (Array.isArray(cs.formulas) && cs.formulas.length) {
+        html += '<div class="cs-box"><h4>📐 Key Formulas</h4><ul class="cs-list">' +
+          cs.formulas.map(function(f) {
+            return '<li><strong>' + (f.name ? (f.name + ': ') : '') + '</strong>' + (f.html || f) + '</li>';
+          }).join("") + '</ul></div>';
+      }
+      if (Array.isArray(cs.constants) && cs.constants.length) {
+        html += '<div class="cs-box"><h4>⚡ Key Values &amp; Constants</h4><ul class="cs-list">' +
+          cs.constants.map(function(c) { return '<li>' + c + '</li>'; }).join("") + '</ul></div>';
+      }
+      if (Array.isArray(cs.units) && cs.units.length) {
+        html += '<div class="cs-box"><h4>📏 SI Units Quick Map</h4><ul class="cs-list">' +
+          cs.units.map(function(u) { return '<li>' + u + '</li>'; }).join("") + '</ul></div>';
+      }
+      if (Array.isArray(cs.tips) && cs.tips.length) {
+        html += '<div class="cs-box"><h4>💡 Smart Strategy Tips</h4><ul class="cs-list">' +
+          cs.tips.map(function(t) { return '<li>' + t + '</li>'; }).join("") + '</ul></div>';
+      }
+      bodyEl.innerHTML = html;
+    }
+
+    function toggleCheatSheet(open) {
+      const bd = document.getElementById("csBackdrop");
+      if (!bd) return;
+      bd.classList.toggle("open", open);
+    }
+
+    function renderIdeaCardsHtml(cards) {
+      if (!Array.isArray(cards) || !cards.length) return "";
+      return '<div class="idea-grid">' + cards.map(function(c) {
+        const tone = c.tone ? (" tone-" + c.tone) : "";
+        return '<div class="idea-card' + tone + '">' +
+          '<div class="idea-card-head"><span>' + (c.icon || "📌") + '</span><span>' + (c.label || "Key Idea") + '</span></div>' +
+          '<div class="idea-card-body">' + (c.text || "") + '</div>' +
+          '</div>';
+      }).join("") + '</div>';
+    }
+
     async function loadJsonPayload(stageDefault) {
       const params = new URLSearchParams(window.location.search);
       const id = (params.get("id") || "").trim();
@@ -353,6 +522,7 @@
             LAB_CODE = (json.meta && json.meta.labCode) ? json.meta.labCode : id;
             document.title = ((json.meta && json.meta.topic) || LAB_CODE) + " — " + TEACHER_NAME;
             document.getElementById("labCodePill").textContent = LAB_CODE;
+            if (json.cheatSheet) initCheatSheet(json.cheatSheet);
             return json;
           }
         } catch (e) {}
@@ -941,7 +1111,7 @@
       if (sessionMode === "REVIEW") {
         bannerHtml = '<div class="banner banner-review">📖 Review Mode — All Slides Open for Study | Live Submissions Closed</div>';
       } else if (currentSlideIdx === 0) {
-        bannerHtml = '<div class="banner banner-info">Interactive Lesson Mode — Follow along with Teacher ' + escapeHtml(TEACHER_NAME) + ' and submit each live checkpoint.</div>';
+        bannerHtml = '<div class="banner banner-info">Interactive Lesson Mode — Follow along with Teacher ' + escapeHtml(TEACHER_NAME) + ' and submit each live checkpoint. Tip: Tap <strong>📋 Cheat Sheet</strong> anytime for formulas &amp; units!</div>';
       }
 
       let bodyHtml = "";
@@ -1063,18 +1233,40 @@
             '</div>';
         }
 
+        // Desktop 2-Column Smart Allocation:
+        // Left column = Bite-sized Idea Cards + Formula + SVG/Sim
+        // Right column = Live Checkpoint (OR SVG/Sim if no checkpoint)
+        const cardsHtml = renderIdeaCardsHtml(s.ideaCards);
+        const rawBodyHtml = s.bodyHtml ? ('<div style="font-size:0.96rem; margin-bottom:8px;">' + s.bodyHtml + '</div>') : "";
+        const formulaHtml = s.formulaBoxHtml ? ('<div class="formula-box">' + s.formulaBoxHtml + '</div>') : "";
+        const svgHtml = s.svg ? ('<div class="svg-box">' + s.svg + '</div>') : "";
+
+        let leftCol = "";
+        let rightCol = "";
+        if (cpHtml) {
+          leftCol = cardsHtml + rawBodyHtml + formulaHtml + svgHtml + simHtml;
+          rightCol = cpHtml;
+        } else if (svgHtml || simHtml) {
+          leftCol = cardsHtml + rawBodyHtml + formulaHtml;
+          rightCol = svgHtml + simHtml;
+        } else {
+          leftCol = cardsHtml + rawBodyHtml + formulaHtml;
+          rightCol = "";
+        }
+
+        const twoColClass = (leftCol && rightCol) ? " has-two-cols" : "";
+
         bodyHtml =
           '<article class="card slide-card">' +
           '<div class="slide-meta-row">' +
           '<span class="slide-badge">' + (s.badge || ("Slide " + slideNum)) + '</span>' +
-          '<span style="font-size:0.8rem; color:#64748b; font-weight:700;">' + ((LAB_DATA.meta && LAB_DATA.meta.topic) || "") + '</span>' +
+          '<span style="font-size:0.82rem; color:#64748b; font-weight:700;">' + ((LAB_DATA.meta && LAB_DATA.meta.topic) || "") + '</span>' +
           '</div>' +
           '<h2 class="slide-title">' + (s.title || "") + '</h2>' +
-          (s.bodyHtml ? ('<div style="font-size:0.98rem;">' + s.bodyHtml + '</div>') : "") +
-          (s.formulaBoxHtml ? ('<div class="formula-box">' + s.formulaBoxHtml + '</div>') : "") +
-          (s.svg ? ('<div class="svg-box">' + s.svg + '</div>') : "") +
-          simHtml +
-          cpHtml +
+          '<div class="slide-grid' + twoColClass + '">' +
+          '<div class="slide-col-main">' + leftCol + '</div>' +
+          (rightCol ? ('<div class="slide-col-side">' + rightCol + '</div>') : "") +
+          '</div>' +
           '</article>';
       }
 
