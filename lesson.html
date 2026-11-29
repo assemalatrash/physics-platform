@@ -5,76 +5,242 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Interactive Physics Lesson — Assem Alatrash</title>
   <style>
+
     :root {
-      --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; --text: #0f172a;
-      --muted: #475569; --primary: #1d4ed8; --primary-hover: #1e40af;
-      --green: #059669; --green-bg: #ecfdf5; --green-border: #a7f3d0;
-      --amber: #b45309; --amber-bg: #fffbeb; --amber-border: #fde68a;
-      --red: #dc2626; --red-bg: #fef2f2; --red-border: #fecaca;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
       --radius: 14px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.55; min-height: 100vh; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    /* Strict Superscript & Subscript Rules */
     sup { font-size: 0.72em; vertical-align: super; line-height: 0; margin-left: 1px; }
     sub { font-size: 0.72em; vertical-align: sub; line-height: 0; margin-left: 1px; }
-    .math-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-      font-size: 1.06rem; font-weight: 700; line-height: 1.8; margin: 6px 0; }
-    .math-token { display: inline-block; }
-    .frac { display: inline-flex; flex-direction: column; align-items: stretch;
-      vertical-align: middle; text-align: center; margin: 0 6px; }
-    .frac-num { display: flex; justify-content: center; align-items: center; gap: 6px;
-      width: 100%; padding: 0 10px 5px; border-bottom: 2.5px solid #0f172a; }
-    .frac-den { display: flex; justify-content: center; align-items: center; gap: 6px;
-      width: 100%; padding: 6px 10px 0; white-space: nowrap; }
 
-    .slim-header { position: sticky; top: 0; z-index: 40; background: #ffffff;
-      border-bottom: 1px solid var(--border); padding: 6px 12px; min-height: 44px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      flex-wrap: nowrap; overflow-x: auto; }
-    .slim-left, .slim-right { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
-    .code-pill { background: #1d4ed8; color: #ffffff; font-weight: 800; font-size: 0.78rem;
-      padding: 4px 9px; border-radius: 7px; letter-spacing: 0.02em; }
-    .status-chip { font-size: 0.76rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-      background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
-    .status-chip.review { background: #fffbeb; color: #92400e; border-color: #fde68a; }
-    .stu-chip { font-size: 0.8rem; font-weight: 700; color: var(--text);
-      background: #f1f5f9; padding: 4px 10px; border-radius: 999px;
-      max-width: 210px; overflow: hidden; text-overflow: ellipsis; }
-    .edit-btn { min-height: 32px; padding: 4px 10px; border-radius: 8px;
-      border: 1px solid #cbd5e1; background: #ffffff; color: var(--text);
-      font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    /* Strict Full-Width Fraction CSS Rules */
+    .math-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 1.06rem;
+      font-weight: 700;
+      line-height: 1.8;
+      margin: 6px 0;
+    }
+    .math-token { display: inline-block; }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: stretch;
+      vertical-align: middle;
+      text-align: center;
+      margin: 0 6px;
+    }
+    .frac-num {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0 10px 5px;
+      border-bottom: 2.5px solid #0f172a;
+    }
+    .frac-den {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 6px 10px 0;
+      white-space: nowrap;
+    }
+
+    /* Compact Single-Line Sticky Header (<= 46px) */
+    .slim-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 6px 12px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+    .slim-left, .slim-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .code-pill {
+      background: #1d4ed8;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 4px 9px;
+      border-radius: 7px;
+      letter-spacing: 0.02em;
+    }
+    .status-chip {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+    .status-chip.review {
+      background: #fffbeb;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+    .stu-chip {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      background: #f1f5f9;
+      padding: 4px 10px;
+      border-radius: 999px;
+      max-width: 210px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .edit-btn {
+      min-height: 32px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
     .edit-btn:hover { background: #f1f5f9; }
 
-    .id-drawer { background: #ffffff; border-bottom: 1.5px solid #cbd5e1;
-      padding: 14px 16px; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06); }
+    /* Non-Sticky Collapsible Identity Drawer */
+    .id-drawer {
+      background: #ffffff;
+      border-bottom: 1.5px solid #cbd5e1;
+      padding: 14px 16px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
     .id-drawer.collapsed { display: none; }
-    .id-drawer-inner { max-width: 920px; margin: 0 auto; }
-    .id-drawer h2 { font-size: 0.98rem; font-weight: 800; margin-bottom: 10px; color: #1e3a8a; }
-    .id-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 10px; margin-bottom: 12px; }
-    .field-lbl { display: block; font-size: 0.78rem; font-weight: 700;
-      color: var(--muted); margin-bottom: 4px; text-transform: uppercase; }
-    .id-drawer select, .id-drawer input { width: 100%; min-height: 44px; padding: 8px 11px;
-      border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 0.95rem;
-      background: #ffffff; color: var(--text); }
-    .id-drawer select:focus, .id-drawer input:focus { outline: none;
-      border-color: var(--primary); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12); }
-    .id-err { color: var(--red); font-size: 0.85rem; font-weight: 700;
-      margin-top: 8px; display: none; }
+    .id-drawer-inner {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .id-drawer h2 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #1e3a8a;
+    }
+    .id-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .field-lbl {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+    .id-drawer select, .id-drawer input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 11px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #ffffff;
+      color: var(--text);
+    }
+    .id-drawer select:focus, .id-drawer input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    .id-err {
+      color: var(--red);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 8px;
+      display: none;
+    }
 
-    main { max-width: 920px; margin: 0 auto; padding: 16px 14px 48px; }
-    .banner { padding: 10px 14px; border-radius: 10px; font-size: 0.88rem;
-      font-weight: 700; margin-bottom: 14px; }
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+    .banner {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
     .banner-info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
     .banner-review { background: #fffbeb; color: #92400e; border: 1.5px solid #fde68a; }
-    .card { background: var(--card); border: 1.5px solid var(--border);
-      border-radius: var(--radius); padding: 18px; margin-bottom: 16px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      min-height: 44px; padding: 10px 18px; border-radius: 10px;
-      border: 1.5px solid transparent; font-weight: 700; font-size: 0.94rem;
-      cursor: pointer; transition: all 0.15s ease; text-decoration: none; }
+    .banner-warn { background: #fef2f2; color: #991b1b; border: 1.5px solid #fecaca; }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
     .btn-primary { background: var(--primary); color: #ffffff; }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -83,106 +249,364 @@
     .btn-outline { background: #ffffff; color: var(--text); border-color: #cbd5e1; }
     .btn-outline:hover { background: #f1f5f9; }
     .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 0.84rem; }
-    .svg-box { background: #f8fafc; border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px; margin: 12px 0;
-      text-align: center; overflow-x: auto; }
-    .svg-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
 
+    .svg-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 12px 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .svg-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Choice buttons (MCQ / TF) */
     .opt-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-    .opt-btn { display: flex; align-items: center; gap: 10px; width: 100%;
-      min-height: 46px; padding: 10px 14px; border-radius: 10px;
-      border: 1.5px solid #cbd5e1; background: #ffffff; color: var(--text);
-      font-size: 0.95rem; font-weight: 600; text-align: left;
-      cursor: pointer; transition: all 0.12s ease; }
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
     .opt-btn:hover { border-color: var(--primary); background: #f8fafc; }
     .opt-btn.selected { border-color: var(--primary); background: #eff6ff; color: #1e3a8a; }
     .opt-btn.correct { border-color: var(--green); background: var(--green-bg); color: #065f46; }
     .opt-btn.wrong { border-color: var(--red); background: var(--red-bg); color: #991b1b; }
-    .opt-letter { width: 26px; height: 26px; flex: 0 0 26px; border-radius: 50%;
-      background: #e2e8f0; display: inline-flex; align-items: center;
-      justify-content: center; font-weight: 800; font-size: 0.82rem; }
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      flex: 0 0 26px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
     .opt-btn.selected .opt-letter { background: var(--primary); color: #ffffff; }
 
-    .num-input { width: 94px; min-height: 42px; padding: 6px 8px;
-      border: 1.5px solid #94a3b8; border-radius: 8px; font-size: 1rem;
-      font-weight: 700; text-align: center; background: #ffffff; color: var(--text); }
+    /* 3-Line Problem Solving Controls */
+    .step-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin: 10px 0;
+    }
+    .step-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #6d28d9;
+      background: #ede9fe;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      letter-spacing: 0.03em;
+    }
+    .drop-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 68px;
+      min-height: 40px;
+      padding: 4px 10px;
+      border: 2px dashed #7c3aed;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #4c1d95;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .drop-slot.filled { border-style: solid; background: #f5f3ff; }
+    .drop-slot.active-target { box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25); }
+    .drop-slot.ok { border-color: var(--green); background: var(--green-bg); color: #065f46; }
+    .drop-slot.bad { border-color: var(--red); background: var(--red-bg); color: #991b1b; }
+
+    .tile-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 10px;
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+    }
+    .tile-chip {
+      min-height: 40px;
+      min-width: 48px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1.5px solid #94a3b8;
+      background: #f8fafc;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: grab;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tile-chip.selected-tile {
+      border-color: #7c3aed;
+      background: #ede9fe;
+      color: #4c1d95;
+      box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.22);
+    }
+
+    .num-input {
+      width: 94px;
+      min-height: 42px;
+      padding: 6px 8px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+      background: #ffffff;
+      color: var(--text);
+    }
     .num-input:focus { outline: none; border-color: var(--primary); }
     .num-input.ok { border-color: var(--green); background: var(--green-bg); }
     .num-input.bad { border-color: var(--red); background: var(--red-bg); }
 
-    .fb-box { margin-top: 10px; padding: 10px 12px; border-radius: 10px;
-      font-size: 0.9rem; font-weight: 600; display: none; }
+    .unit-select {
+      min-height: 42px;
+      padding: 6px 10px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      background: #ffffff;
+      color: var(--text);
+    }
+    .unit-select.ok { border-color: var(--green); background: var(--green-bg); }
+    .unit-select.bad { border-color: var(--red); background: var(--red-bg); }
+
+    .fb-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+    }
     .fb-ok { background: var(--green-bg); color: #065f46; border: 1px solid var(--green-border); }
     .fb-try { background: var(--amber-bg); color: #92400e; border: 1px solid var(--amber-border); }
     .fb-bad { background: var(--red-bg); color: #991b1b; border: 1px solid var(--red-border); }
 
-    .summary-card { background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%);
-      border: 2px solid #93c5fd; border-radius: 16px; padding: 20px; margin-top: 20px; }
-    .score-big { font-size: 1.65rem; font-weight: 900; color: #1e3a8a; margin: 6px 0; }
-    .cert-meta { font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.84rem; background: #ffffff; border: 1px solid #cbd5e1;
-      padding: 8px 12px; border-radius: 8px; margin: 10px 0; }
-    .loader-box { text-align: center; padding: 48px 20px;
-      color: var(--muted); font-weight: 700; }
+    .hint-box {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 0.88rem;
+      display: none;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.92rem;
+    }
+    .data-table th, .data-table td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .data-table th { background: #f1f5f9; font-weight: 800; }
+
+    .summary-card {
+      background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+    .score-big {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #1e3a8a;
+      margin: 6px 0;
+    }
+    .cert-meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+    .loader-box {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+      font-weight: 700;
+    }
 
     .slide-card { position: relative; min-height: 360px; }
-    .slide-meta-row { display: flex; justify-content: space-between;
-      align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-    .slide-badge { background: #e0f2fe; color: #0369a1; font-size: 0.78rem;
-      font-weight: 800; padding: 4px 10px; border-radius: 999px; }
-    .slide-title { font-size: clamp(1.2rem, 2.8vw, 1.55rem); font-weight: 800; margin-bottom: 10px; }
-    .formula-box { background: #eff6ff; border: 1.5px solid #bfdbfe;
-      border-radius: 12px; padding: 14px 16px; margin: 12px 0; }
-    .pacing-cue { background: #fffbeb; border: 1px solid #fde68a;
-      color: #92400e; padding: 8px 12px; border-radius: 10px;
-      font-size: 0.88rem; font-weight: 700; margin: 10px 0; }
-    .sim-box { background: #f0fdf4; border: 1.5px solid #bbf7d0;
-      border-radius: 12px; padding: 14px; margin: 14px 0; }
+    .slide-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .slide-badge {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .slide-title {
+      font-size: clamp(1.2rem, 2.8vw, 1.55rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .formula-box {
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 12px 0;
+    }
+    .pacing-cue {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin: 10px 0;
+    }
+    .sim-box {
+      background: #f0fdf4;
+      border: 1.5px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 14px 0;
+    }
     .sim-box h4 { color: #065f46; font-size: 1rem; margin-bottom: 6px; }
     .sim-slider-row { margin: 10px 0; }
-    .sim-slider-row label { display: flex; justify-content: space-between;
-      font-weight: 700; font-size: 0.88rem; margin-bottom: 4px; }
+    .sim-slider-row label { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.88rem; margin-bottom: 4px; }
     .sim-slider-row input[type=range] { width: 100%; accent-color: #059669; height: 28px; }
-    .sim-outputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 10px; margin-top: 10px; }
-    .sim-out-card { background: #ffffff; border: 1px solid #a7f3d0;
-      border-radius: 10px; padding: 10px; text-align: center; }
+    .sim-outputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .sim-out-card {
+      background: #ffffff;
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
     .sim-out-val { font-size: 1.25rem; font-weight: 900; color: #065f46; }
     .sim-out-lbl { font-size: 0.78rem; color: #475569; font-weight: 700; }
-    .sim-bar-track { height: 8px; background: #e2e8f0; border-radius: 999px;
-      margin-top: 6px; overflow: hidden; }
+    .sim-bar-track { height: 8px; background: #e2e8f0; border-radius: 999px; margin-top: 6px; overflow: hidden; }
     .sim-bar-fill { height: 100%; background: #10b981; transition: width 0.12s ease; }
 
-    .cp-box { background: #f8fafc; border: 1.5px solid #cbd5e1;
-      border-radius: 12px; padding: 14px; margin-top: 14px; }
-    .cp-title { font-size: 0.84rem; font-weight: 800; color: #1d4ed8;
-      text-transform: uppercase; margin-bottom: 6px; }
+    .cp-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+    .cp-title { font-size: 0.84rem; font-weight: 800; color: #1d4ed8; text-transform: uppercase; margin-bottom: 6px; }
 
-    .lock-overlay { background: #f8fafc; border: 2px dashed #94a3b8;
-      border-radius: 14px; padding: 48px 20px; text-align: center; }
+    .lock-overlay {
+      background: #f8fafc;
+      border: 2px dashed #94a3b8;
+      border-radius: 14px;
+      padding: 48px 20px;
+      text-align: center;
+    }
     .lock-overlay h3 { font-size: 1.2rem; margin-bottom: 8px; color: #334155; }
     .lock-overlay p { color: var(--muted); font-size: 0.94rem; }
 
-    .nav-shell { background: #ffffff; border: 1.5px solid var(--border);
-      border-radius: 14px; padding: 12px; margin-top: 14px; }
-    .pill-strip { display: flex; flex-wrap: nowrap; overflow-x: auto;
-      gap: 8px; padding: 4px 2px 10px; justify-content: safe center;
-      scrollbar-width: thin; }
-    .slide-pill { width: 34px; height: 34px; min-width: 34px; flex: 0 0 34px;
-      border-radius: 50%; border: 1.5px solid #cbd5e1; background: #f8fafc;
-      color: #334155; font-size: 0.8rem; font-weight: 800;
-      display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer; }
+    /* Crisp Fixed-Size Bottom Slide Navigation */
+    .nav-shell {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 14px;
+    }
+    .pill-strip {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 8px;
+      padding: 4px 2px 10px;
+      justify-content: safe center;
+      scrollbar-width: thin;
+    }
+    .slide-pill {
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      flex: 0 0 34px;
+      border-radius: 50%;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
     .slide-pill.current { background: #1d4ed8; color: #ffffff; border-color: #1d4ed8; }
     .slide-pill.done { background: #dcfce7; color: #166534; border-color: #22c55e; }
-    .slide-pill.current.done { background: #1d4ed8; color: #ffffff;
-      border-color: #22c55e; box-shadow: 0 0 0 2px #86efac; }
+    .slide-pill.current.done { background: #1d4ed8; color: #ffffff; border-color: #22c55e; box-shadow: 0 0 0 2px #86efac; }
     .slide-pill.locked { background: #f1f5f9; color: #94a3b8; border-color: #e2e8f0; }
 
-    .nav-arrows { display: flex; justify-content: space-between;
-      align-items: center; gap: 10px; }
-    .slide-counter { font-size: 0.9rem; font-weight: 800; color: #334155;
-      background: #f1f5f9; padding: 6px 14px; border-radius: 999px; }
+    .nav-arrows {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .slide-counter {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #334155;
+      background: #f1f5f9;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
   </style>
 </head>
 <body>
@@ -226,7 +650,6 @@
   <main id="appRoot">
     <div class="loader-box">⏳ Loading interactive physics lesson...</div>
   </main>
-
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycby9mpCOTNpfOyrEfCMK82lNDtK-Vg9hjys14r4po6O7Qy7IWfB7BraprK5pCIGHIKxV3g/exec";
     const TEACHER_NAME = "Assem Alatrash";
@@ -238,14 +661,42 @@
     let identity = { className: "", studentName: "", studentId: "", isNew: false };
     let serverVerificationCode = "";
     let serverAttemptNumber = 0;
+    let selectedTileValue = null;
+    let selectedTileEl = null;
 
     function cleanStudentId(val) {
       return String(val || "").trim().toUpperCase().replace(/\s+/g, "");
     }
+
+    // Same rule as the server: letters (any language), spaces, dot, apostrophe, hyphen.
+    const NAME_RE = /^[\p{L}\p{M}][\p{L}\p{M} .'\-]{1,59}$/u;
+
+    // Deterministic submission id: same student + same answers => same id, so a
+    // double-click or a network retry can never be counted as a second attempt.
+    function hashSig(str) {
+      let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+    }
+    function stableSig(obj) {
+      return Object.keys(obj || {}).sort().map(function (k) { return k + "=" + String(obj[k]); }).join("&");
+    }
+    function makeSubmissionId(stage, sig) {
+      return stage + "-" + hashSig(identity.studentId + "|" + LAB_CODE + "|" + sig);
+    }
+
     function escapeHtml(str) {
-      return String(str === null || str === undefined ? "" : str)
-        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     async function loadJsonPayload(stageDefault) {
@@ -255,7 +706,7 @@
         document.getElementById("appRoot").innerHTML =
           '<div class="card" style="text-align:center; padding:32px;">' +
           '<h2>Missing Content ID</h2>' +
-          '<p style="color:#475569; margin-top:8px;">Open this page with a valid activity ID, e.g.:</p>' +
+          '<p style="color:#475569; margin-top:8px;">Open this page with a valid activity ID in the URL, for example:</p>' +
           '<code style="display:inline-block; margin-top:10px; padding:8px 14px; background:#f1f5f9; border-radius:8px;">?id=Q2-G9-L2-' + escapeHtml(stageDefault) + '</code>' +
           '</div>';
         return null;
@@ -277,7 +728,7 @@
       document.getElementById("appRoot").innerHTML =
         '<div class="card" style="text-align:center; padding:32px;">' +
         '<h2>Content File Not Found</h2>' +
-        '<p style="color:#475569; margin-top:8px;">Could not load <strong>data/' + escapeHtml(id) + '.json</strong>.</p>' +
+        '<p style="color:#475569; margin-top:8px;">Could not load <strong>data/' + escapeHtml(id) + '.json</strong>. Make sure the JSON file is valid and uploaded to the <code>data/</code> folder on GitHub.</p>' +
         '</div>';
       return null;
     }
@@ -285,20 +736,22 @@
     function initIdentityUI(onSavedCallback) {
       const clsSel = document.getElementById("idClass");
       clsSel.innerHTML = '<option value="">-- Select Class --</option>' +
-        CLASSES.map(function (c) { return '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>'; }).join("");
+        CLASSES.map(function(c) { return '<option value="' + c + '">' + c + '</option>'; }).join("");
 
       try {
         const saved = JSON.parse(localStorage.getItem(ID_STORE_KEY) || "null");
-        if (saved && saved.className && saved.studentName && saved.studentId) identity = saved;
+        if (saved && saved.className && saved.studentName && saved.studentId) {
+          identity = saved;
+        }
       } catch (e) {}
 
-      clsSel.addEventListener("change", function () { fetchRosterForDrawer(clsSel.value, ""); });
-      document.getElementById("idNameSelect").addEventListener("change", function (e) {
+      clsSel.addEventListener("change", function() { fetchRosterForDrawer(clsSel.value, ""); });
+      document.getElementById("idNameSelect").addEventListener("change", function(e) {
         const isNew = e.target.value === "__NEW__";
         document.getElementById("newNameWrap").style.display = isNew ? "block" : "none";
       });
-      document.getElementById("saveIdBtn").addEventListener("click", function () { saveIdentity(onSavedCallback); });
-      document.getElementById("editIdBtn").addEventListener("click", function () { toggleDrawer(true); });
+      document.getElementById("saveIdBtn").addEventListener("click", function() { saveIdentity(onSavedCallback); });
+      document.getElementById("editIdBtn").addEventListener("click", function() { toggleDrawer(true); });
 
       if (identity.className && identity.studentName && identity.studentId) {
         clsSel.value = identity.className;
@@ -328,7 +781,7 @@
         const data = await res.json();
         const list = (data && data.ok && Array.isArray(data.students)) ? data.students : [];
         sel.innerHTML = '<option value="">-- Select Your Name --</option>'
-          + list.map(function (n) { return '<option value="' + escapeHtml(n) + '">' + escapeHtml(n) + '</option>'; }).join("")
+          + list.map(function(n) { return '<option value="' + escapeHtml(n) + '">' + escapeHtml(n) + '</option>'; }).join("")
           + '<option value="__NEW__">+ New Student (Not Listed)</option>';
         sel.disabled = false;
         if (preselectName) {
@@ -351,14 +804,19 @@
     }
 
     function toggleDrawer(open) {
-      document.getElementById("idDrawer").classList.toggle("collapsed", !open);
+      const drawer = document.getElementById("idDrawer");
+      drawer.classList.toggle("collapsed", !open);
     }
+
     function updateSlimIdentityChip() {
       const chip = document.getElementById("studentChip");
-      chip.textContent = (identity.studentName && identity.className)
-        ? "👤 " + identity.studentName + " • " + identity.className
-        : "👤 Not Signed In";
+      if (identity.studentName && identity.className) {
+        chip.textContent = "👤 " + identity.studentName + " • " + identity.className;
+      } else {
+        chip.textContent = "👤 Not Signed In";
+      }
     }
+
     function saveIdentity(onSavedCallback) {
       const err = document.getElementById("idErr");
       err.style.display = "none";
@@ -369,8 +827,14 @@
       const sid = cleanStudentId(document.getElementById("idStudentId").value);
       document.getElementById("idStudentId").value = sid;
 
+      if (isNew && !NAME_RE.test(name)) {
+        err.textContent = "Please type your full name using letters only (no numbers or symbols).";
+        err.style.display = "block";
+        return;
+      }
+
       if (!cls || !name || !sid || sid.length < 4) {
-        err.textContent = "Please select Class, Name, and enter your valid Classera Student ID.";
+        err.textContent = "Please select your Class, Name, and enter your valid Classera Student ID.";
         err.style.display = "block";
         return;
       }
@@ -380,6 +844,7 @@
       toggleDrawer(false);
       if (onSavedCallback) onSavedCallback(false);
     }
+
     function ensureIdentity() {
       if (identity.className && identity.studentName && identity.studentId) return true;
       toggleDrawer(true);
@@ -403,18 +868,22 @@
           const data = await res.json();
           if (data && data.ok) return data;
           const errMsg = (data && data.error) ? String(data.error) : "Submission rejected";
-          if (errMsg.indexOf("IDENTITY_MISMATCH") !== -1 ||
-              errMsg.indexOf("NAME_ID_MISMATCH") !== -1 ||
-              errMsg.indexOf("SESSION_CLOSED_REVIEW") !== -1 ||
-              errMsg.indexOf("MAX_ATTEMPTS_REACHED") !== -1 ||
-              errMsg.indexOf("INVALID_NAME") !== -1) {
+          if (
+            errMsg.indexOf("IDENTITY_MISMATCH") !== -1 ||
+            errMsg.indexOf("NAME_ID_MISMATCH") !== -1 ||
+            errMsg.indexOf("SESSION_CLOSED_REVIEW") !== -1 ||
+            errMsg.indexOf("MAX_ATTEMPTS_REACHED") !== -1 ||
+            errMsg.indexOf("INVALID_") !== -1
+          ) {
             return data;
           }
           lastErr = errMsg;
-        } catch (e) { lastErr = e.message || "Connection error"; }
+        } catch (e) {
+          lastErr = e.message || "Connection error";
+        }
         if (attempt < tries) {
           const jitter = 800 + Math.floor(Math.random() * 1700);
-          await new Promise(function (r) { setTimeout(r, jitter); });
+          await new Promise(function(r) { setTimeout(r, jitter); });
         }
       }
       return { ok: false, error: lastErr };
@@ -427,7 +896,7 @@
       const num = Number(cleaned);
       if (!Number.isFinite(num)) return false;
       const list = Array.isArray(accepted) ? accepted : [accepted];
-      return list.some(function (target) {
+      return list.some(function(target) {
         const t = Number(target);
         if (!Number.isFinite(t)) return false;
         if (t === 0) return Math.abs(num) <= 0.01;
@@ -435,42 +904,147 @@
       });
     }
 
+    function normTile(s) {
+      return String(s || "").replace(/\s+/g, "").toLowerCase();
+    }
+
+    function renderMathTokens(tokens, problemKey, savedState, onChangeFnName) {
+      if (!Array.isArray(tokens)) return "";
+      return tokens.map(function(tok) {
+        if (tok.t === "text") {
+          return '<span class="math-token">' + tok.v + '</span>';
+        }
+        if (tok.t === "frac") {
+          return '<span class="frac"><span class="frac-num">' +
+            renderMathTokens(tok.num, problemKey, savedState, onChangeFnName) +
+            '</span><span class="frac-den">' +
+            renderMathTokens(tok.den, problemKey, savedState, onChangeFnName) +
+            '</span></span>';
+        }
+        if (tok.t === "slot") {
+          const key = problemKey + "__slot__" + tok.id;
+          const val = (savedState && savedState[key]) ? savedState[key] : "";
+          return '<span class="drop-slot ' + (val ? "filled" : "") + '" data-key="' + key +
+            '" onclick="handleSlotClick(this, \'' + key + '\', ' + onChangeFnName + ')"' +
+            ' ondragover="event.preventDefault()"' +
+            ' ondrop="handleSlotDrop(event, this, \'' + key + '\', ' + onChangeFnName + ')">' +
+            (val || "?") + '</span>';
+        }
+        if (tok.t === "input") {
+          const key = problemKey + "__num__" + tok.id;
+          const val = (savedState && savedState[key] !== undefined) ? savedState[key] : "";
+          const supHtml = tok.sup ? ("<sup>" + tok.sup + "</sup>") : "";
+          return '<span class="math-token"><input type="text" inputmode="decimal" class="num-input" data-key="' +
+            key + '" value="' + escapeHtml(val) + '" placeholder="?" oninput="' +
+            onChangeFnName + '(\'' + key + '\', this.value)" />' + supHtml + '</span>';
+        }
+        return "";
+      }).join("");
+    }
+
+    function selectTile(el, encodedVal) {
+      const val = decodeURIComponent(encodedVal);
+      if (selectedTileEl) selectedTileEl.classList.remove("selected-tile");
+      if (selectedTileEl === el) {
+        selectedTileEl = null;
+        selectedTileValue = null;
+        document.querySelectorAll(".drop-slot").forEach(function(s) { s.classList.remove("active-target"); });
+        return;
+      }
+      selectedTileEl = el;
+      selectedTileValue = val;
+      el.classList.add("selected-tile");
+      document.querySelectorAll(".drop-slot").forEach(function(s) { s.classList.add("active-target"); });
+    }
+
+    function handleTileDragStart(ev, encodedVal) {
+      ev.dataTransfer.setData("text/plain", decodeURIComponent(encodedVal));
+    }
+
+    function handleSlotDrop(ev, slotEl, key, saveFn) {
+      ev.preventDefault();
+      const val = ev.dataTransfer.getData("text/plain");
+      if (!val) return;
+      slotEl.innerHTML = val;
+      slotEl.classList.add("filled");
+      if (saveFn) saveFn(key, val);
+    }
+
+    function handleSlotClick(slotEl, key, saveFn) {
+      if (selectedTileValue !== null) {
+        slotEl.innerHTML = selectedTileValue;
+        slotEl.classList.add("filled");
+        if (saveFn) saveFn(key, selectedTileValue);
+        if (selectedTileEl) selectedTileEl.classList.remove("selected-tile");
+        selectedTileEl = null;
+        selectedTileValue = null;
+        document.querySelectorAll(".drop-slot").forEach(function(s) { s.classList.remove("active-target"); });
+      } else if (slotEl.classList.contains("filled")) {
+        slotEl.innerHTML = "?";
+        slotEl.classList.remove("filled");
+        if (saveFn) saveFn(key, "");
+      }
+    }
+
     function downloadCertificatePNG(stageTitle, scoreText, breakdownText, tierText) {
       const canvas = document.createElement("canvas");
-      canvas.width = 960; canvas.height = 600;
+      canvas.width = 960;
+      canvas.height = 600;
       const ctx = canvas.getContext("2d");
 
-      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, 960, 600);
-      ctx.strokeStyle = "#1e3a8a"; ctx.lineWidth = 10; ctx.strokeRect(20, 20, 920, 560);
-      ctx.strokeStyle = "#93c5fd"; ctx.lineWidth = 2; ctx.strokeRect(34, 34, 892, 532);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, 960, 600);
+      ctx.strokeStyle = "#1e3a8a";
+      ctx.lineWidth = 10;
+      ctx.strokeRect(20, 20, 920, 560);
+      ctx.strokeStyle = "#93c5fd";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(34, 34, 892, 532);
 
-      ctx.fillStyle = "#1e3a8a"; ctx.fillRect(35, 35, 890, 96);
-      ctx.fillStyle = "#ffffff"; ctx.font = "bold 30px Segoe UI, Arial, sans-serif"; ctx.textAlign = "center";
+      ctx.fillStyle = "#1e3a8a";
+      ctx.fillRect(35, 35, 890, 96);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 30px Segoe UI, Arial, sans-serif";
+      ctx.textAlign = "center";
       ctx.fillText("PHYSICS INTERACTIVE PLATFORM — OFFICIAL CERTIFICATE", 480, 78);
-      ctx.font = "600 18px Segoe UI, Arial, sans-serif"; ctx.fillStyle = "#dbeafe";
+      ctx.font = "600 18px Segoe UI, Arial, sans-serif";
+      ctx.fillStyle = "#dbeafe";
       ctx.fillText("Teacher " + TEACHER_NAME + "  •  " + stageTitle, 480, 110);
 
-      ctx.fillStyle = "#0f172a"; ctx.font = "bold 34px Segoe UI, Arial, sans-serif";
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 34px Segoe UI, Arial, sans-serif";
       ctx.fillText(identity.studentName || "Student", 480, 195);
-      ctx.fillStyle = "#475569"; ctx.font = "600 20px Segoe UI, Arial, sans-serif";
+
+      ctx.fillStyle = "#475569";
+      ctx.font = "600 20px Segoe UI, Arial, sans-serif";
       ctx.fillText("Class: " + identity.className + "   |   Student ID: " + identity.studentId + "   |   Lab: " + LAB_CODE, 480, 232);
 
       const topic = (LAB_DATA && LAB_DATA.meta && LAB_DATA.meta.topic) ? LAB_DATA.meta.topic : LAB_CODE;
-      ctx.fillStyle = "#1d4ed8"; ctx.font = "bold 22px Segoe UI, Arial, sans-serif";
+      ctx.fillStyle = "#1d4ed8";
+      ctx.font = "bold 22px Segoe UI, Arial, sans-serif";
       ctx.fillText(topic, 480, 275);
 
-      ctx.fillStyle = "#f0fdf4"; ctx.strokeStyle = "#10b981"; ctx.lineWidth = 2.5;
-      ctx.fillRect(110, 300, 740, 115); ctx.strokeRect(110, 300, 740, 115);
-      ctx.fillStyle = "#065f46"; ctx.font = "bold 30px Segoe UI, Arial, sans-serif";
+      ctx.fillStyle = "#f0fdf4";
+      ctx.strokeStyle = "#10b981";
+      ctx.lineWidth = 2.5;
+      ctx.fillRect(110, 300, 740, 115);
+      ctx.strokeRect(110, 300, 740, 115);
+
+      ctx.fillStyle = "#065f46";
+      ctx.font = "bold 30px Segoe UI, Arial, sans-serif";
       ctx.fillText(scoreText, 480, 348);
-      ctx.font = "600 17px Segoe UI, Arial, sans-serif"; ctx.fillStyle = "#047857";
+      ctx.font = "600 17px Segoe UI, Arial, sans-serif";
+      ctx.fillStyle = "#047857";
       ctx.fillText(tierText + "  •  " + String(breakdownText || "").slice(0, 72), 480, 388);
 
       const vCode = serverVerificationCode || "PENDING-SERVER-SYNC";
-      ctx.fillStyle = "#0f172a"; ctx.font = "bold 18px Consolas, monospace";
+      const dateStr = new Date().toLocaleString();
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 18px Consolas, monospace";
       ctx.fillText("Server Verification Code: " + vCode, 480, 468);
-      ctx.fillStyle = "#64748b"; ctx.font = "500 15px Segoe UI, Arial, sans-serif";
-      ctx.fillText("Recorded: " + new Date().toLocaleString() + "  •  Parents can verify on the Parent Portal", 480, 505);
+      ctx.fillStyle = "#64748b";
+      ctx.font = "500 15px Segoe UI, Arial, sans-serif";
+      ctx.fillText("Recorded: " + dateStr + "  •  Parents can verify live scores on the official Parent Portal", 480, 505);
       ctx.fillText("Academic Year 2026–2027", 480, 535);
 
       const link = document.createElement("a");
@@ -479,63 +1053,54 @@
       link.click();
     }
 
-    // ---------- Lesson state ----------
     let currentSlideIdx = 0;
     let sessionMode = "LIVE";
     let maxOpenSlide = 1;
     let pollTimeout = null;
-    let cpState = {};   // checkpoint answers
-    let simState = {};  // simulation slider values
-    let lastSummary = null;
+    let cpState = {};
 
-    function stateStoreKey() { return "phys_lesson_v2_" + LAB_CODE; }
+    function stateStoreKey() { return "phys_lesson_" + LAB_CODE; }
+
     function loadLessonProgress() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(stateStoreKey()) || "{}");
-        cpState = raw.cp || {};
-        simState = raw.sim || {};
-      } catch (e) { cpState = {}; simState = {}; }
-    }
-    function saveLessonProgress() {
-      try { localStorage.setItem(stateStoreKey(), JSON.stringify({ cp: cpState, sim: simState })); } catch (e) {}
+      try { cpState = JSON.parse(localStorage.getItem(stateStoreKey()) || "{}"); } catch (e) { cpState = {}; }
     }
 
-    // ---------- Polling (re-render only when state changes) ----------
+    function saveLessonProgress() {
+      try { localStorage.setItem(stateStoreKey(), JSON.stringify(cpState)); } catch (e) {}
+    }
+
     async function pollSessionOnce() {
       if (!LAB_CODE || !identity.className) return;
-      const prevMode = sessionMode;
-      const prevMax = maxOpenSlide;
       try {
         const res = await fetch(API_URL + "?action=getSession&labCode=" + encodeURIComponent(LAB_CODE) + "&className=" + encodeURIComponent(identity.className));
         const data = await res.json();
         if (data && data.ok) {
           sessionMode = (data.mode || "LIVE").toUpperCase();
           maxOpenSlide = Number(data.maxSlide) || 1;
-          const chip = document.getElementById("sessionChip");
-          if (chip) chip.title = "";
           updateSessionBadge();
-          if (prevMode !== sessionMode || prevMax !== maxOpenSlide) {
-            renderCurrentSlide();
-          }
+          renderCurrentSlide();
         }
-      } catch (e) {
-        const chip = document.getElementById("sessionChip");
-        if (chip) chip.title = "⚠️ Connection issue — retrying automatically";
-      }
+      } catch (e) {}
     }
+
     function scheduleNextPoll() {
       if (pollTimeout) clearTimeout(pollTimeout);
       if (document.hidden) return;
       const delay = 10000 + Math.floor(Math.random() * 3000);
-      pollTimeout = setTimeout(async function () {
+      pollTimeout = setTimeout(async function() {
         if (!document.hidden) await pollSessionOnce();
         scheduleNextPoll();
       }, delay);
     }
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) { if (pollTimeout) clearTimeout(pollTimeout); }
-      else { pollSessionOnce().then(scheduleNextPoll); }
+
+    document.addEventListener("visibilitychange", function() {
+      if (document.hidden) {
+        if (pollTimeout) clearTimeout(pollTimeout);
+      } else {
+        pollSessionOnce().then(scheduleNextPoll);
+      }
     });
+
     function updateSessionBadge() {
       const chip = document.getElementById("sessionChip");
       if (sessionMode === "REVIEW") {
@@ -547,26 +1112,21 @@
       }
     }
 
-    // ---------- Simulation ----------
     function evalSafeExpr(expr, vars) {
       let s = String(expr || "0");
-      Object.keys(vars).sort(function (a, b) { return b.length - a.length; }).forEach(function (k) {
+      Object.keys(vars).sort(function(a, b) { return b.length - a.length; }).forEach(function(k) {
         const re = new RegExp("\\b" + k + "\\b", "g");
         s = s.replace(re, "(" + Number(vars[k]) + ")");
       });
-      if (!/^[0-9+\-*/().,\sA-Za-z]+$/.test(s)) return 0;
+      if (!/^[0-9+\-*/().,\sMathsqrtpowabs]+$/.test(s)) return 0;
       try { return Number(Function('"use strict"; return (' + s + ');')()); } catch (e) { return 0; }
     }
-    function onSimSlider(slideIdx, sliderId, val) {
-      simState[slideIdx + "_" + sliderId] = val;
-      saveLessonProgress();
-      updateSimulation(slideIdx);
-    }
+
     function updateSimulation(slideIdx) {
       const slide = LAB_DATA.slides[slideIdx];
       if (!slide || !slide.simulation) return;
       const vars = {};
-      slide.simulation.sliders.forEach(function (sl) {
+      slide.simulation.sliders.forEach(function(sl) {
         const el = document.getElementById("sim_" + slideIdx + "_" + sl.id);
         if (el) {
           vars[sl.id] = Number(el.value);
@@ -574,7 +1134,7 @@
           if (lbl) lbl.textContent = el.value + " " + (sl.unit || "");
         }
       });
-      slide.simulation.outputs.forEach(function (out, oi) {
+      slide.simulation.outputs.forEach(function(out, oi) {
         const val = evalSafeExpr(out.expr, vars);
         const dec = out.decimals !== undefined ? out.decimals : 1;
         const valEl = document.getElementById("simout_" + slideIdx + "_" + oi);
@@ -587,14 +1147,20 @@
       });
     }
 
-    function totalSlidesCount() { return (LAB_DATA && LAB_DATA.slides ? LAB_DATA.slides.length : 0) + 1; }
-    function isSlideLocked(idx) { return sessionMode === "REVIEW" ? false : ((idx + 1) > maxOpenSlide); }
+    function totalSlidesCount() {
+      return (LAB_DATA && LAB_DATA.slides ? LAB_DATA.slides.length : 0) + 1;
+    }
+
+    function isSlideLocked(idx) {
+      if (sessionMode === "REVIEW") return false;
+      return (idx + 1) > maxOpenSlide;
+    }
 
     function computeLessonStats() {
       const slides = LAB_DATA.slides || [];
       let totalCp = 0, answered = 0, correct = 0;
       const parts = [];
-      slides.forEach(function (s, i) {
+      slides.forEach(function(s, i) {
         if (!s.checkpoint) return;
         totalCp++;
         const st = cpState[String(i + 1)];
@@ -619,15 +1185,6 @@
       renderCurrentSlide();
     }
 
-    // NEW: save numeric draft on every keystroke
-    function saveNumericDraft(slideNum, val) {
-      const st = cpState[String(slideNum)] || {};
-      if (st.submitted && sessionMode === "LIVE") return;
-      cpState[String(slideNum)] = Object.assign({}, st, { answer: val });
-      saveLessonProgress();
-      // Deliberately no re-render, to preserve focus
-    }
-
     async function submitCheckpoint(slideIdx) {
       if (!ensureIdentity()) return;
       const slideNum = slideIdx + 1;
@@ -637,8 +1194,7 @@
 
       if (cp.type === "numeric") {
         const inp = document.getElementById("cpNum_" + slideNum);
-        if (inp) userAns = inp.value.trim();
-        if (!userAns) userAns = (cpState[String(slideNum)] || {}).answer || "";
+        userAns = inp ? inp.value.trim() : "";
       }
       if (userAns === undefined || userAns === null || userAns === "") {
         alert("Please enter or select an answer first.");
@@ -646,13 +1202,18 @@
       }
 
       let isCorrect = false;
-      if (cp.type === "mcq") isCorrect = Number(userAns) === Number(cp.answer);
-      else if (cp.type === "tf") isCorrect = String(userAns) === String(cp.answer);
-      else if (cp.type === "numeric") isCorrect = isNumMatch(userAns, cp.answer, cp.tolerance || 0.02);
+      if (cp.type === "mcq") {
+        isCorrect = Number(userAns) === Number(cp.answer);
+      } else if (cp.type === "tf") {
+        isCorrect = String(userAns) === String(cp.answer);
+      } else if (cp.type === "numeric") {
+        isCorrect = isNumMatch(userAns, cp.answer, cp.tolerance || 0.02);
+      }
 
       cpState[String(slideNum)] = { answer: userAns, submitted: true, correct: isCorrect, synced: false };
       saveLessonProgress();
       renderCurrentSlide();
+
       if (sessionMode === "REVIEW") return;
 
       const statusEl = document.getElementById("cpSync_" + slideNum);
@@ -676,7 +1237,7 @@
       } else {
         const msg = (res && res.error) ? res.error : "Network error";
         if (statusEl) statusEl.textContent = "⚠️ " + msg;
-        if (msg.indexOf("IDENTITY_MISMATCH") !== -1 || msg.indexOf("NAME_ID_MISMATCH") !== -1 || msg.indexOf("INVALID_NAME") !== -1) {
+        if (msg.indexOf("IDENTITY_MISMATCH") !== -1 || msg.indexOf("NAME_ID_MISMATCH") !== -1) {
           alert("Identity Error: " + msg);
           toggleDrawer(true);
         }
@@ -685,24 +1246,22 @@
 
     async function finishLessonSubmission() {
       if (!ensureIdentity()) return;
-      await pollSessionOnce();
-      if (sessionMode === "REVIEW") {
-        const stEl = document.getElementById("finalSubmitStatus");
-        if (stEl) stEl.textContent = "📖 Review Mode: Final submissions are closed by teacher.";
-        return;
-      }
       const stats = computeLessonStats();
+      if (sessionMode !== "REVIEW" && stats.answered < stats.totalCp &&
+          !confirm("You answered " + stats.answered + " of " + stats.totalCp + " live checkpoints.\n\nRecord your participation now anyway?")) return;
       const scoreText = "Participation: " + stats.partPct + "% | Accuracy: " + stats.accPct + "%";
       const breakdown = "Participation: " + stats.answered + "/" + stats.totalCp + " (" + stats.partPct + "%) | Accuracy: " + stats.correct + "/" + stats.totalCp + " (" + stats.accPct + "%) | " + stats.detail;
-      const tier = (stats.partPct >= 90 && stats.accPct >= 80) ? "Star Participant"
+      const tier = stats.partPct >= 90 && stats.accPct >= 80 ? "Star Participant"
         : stats.partPct >= 75 ? "Active Participant" : "Developing Participation";
 
       const stEl = document.getElementById("finalSubmitStatus");
-      if (stEl) stEl.textContent = "⏳ Recording official lesson participation...";
-
+      if (sessionMode === "REVIEW") {
+        stEl.textContent = "📖 Review Mode: Final submissions are closed by teacher.";
+        return;
+      }
+      stEl.textContent = "⏳ Recording official lesson participation...";
       const res = await postWithRetry({
         action: "submitResult",
-        submissionId: lastSummary && lastSummary.submissionId ? lastSummary.submissionId : generateSubmissionId(),
         studentId: identity.studentId,
         studentName: identity.studentName,
         className: identity.className,
@@ -710,34 +1269,21 @@
         stage: "LESSON",
         totalScore: scoreText,
         breakdown: breakdown,
-        tier: tier
+        tier: tier,
+        submissionId: makeSubmissionId("LESSON", Object.keys(cpState).sort().map(function (k) { return k + ":" + cpState[k].answer + ":" + cpState[k].correct; }).join("|"))
       });
 
       if (res && res.ok) {
         serverVerificationCode = res.verificationCode || "";
         serverAttemptNumber = res.attemptNumber || 1;
-        if (stEl) stEl.textContent = "✅ Official participation recorded! Verification Code: " + serverVerificationCode;
+        stEl.textContent = "✅ Official participation recorded! Server Verification Code: " + serverVerificationCode;
         const certBtn = document.getElementById("certBtn");
         if (certBtn) certBtn.disabled = false;
         const vBox = document.getElementById("verifyCodeBox");
         if (vBox) vBox.textContent = "Server Verification Code: " + serverVerificationCode;
-        const retryBtn = document.getElementById("retryBtn");
-        if (retryBtn) retryBtn.disabled = true;
-        const finishBtn = document.getElementById("finishBtn");
-        if (finishBtn) finishBtn.disabled = true;
-        lastSummary = { scoreText: scoreText, breakdown: breakdown, tier: tier, submissionId: lastSummary ? lastSummary.submissionId : null };
       } else {
-        if (stEl) stEl.textContent = "❌ Could not record: " + ((res && res.error) || "Network error") + ". Please tap Retry.";
+        stEl.textContent = "❌ Could not record: " + ((res && res.error) || "Network error") + ". Please tap Retry.";
       }
-    }
-
-    function generateSubmissionId() {
-      if (window.crypto && typeof window.crypto.randomUUID === "function") return window.crypto.randomUUID();
-      return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
-        const r = Math.random() * 16 | 0;
-        const v = c === "x" ? r : (r & 0x3 | 0x8);
-        return v.toString(16);
-      });
     }
 
     function renderCurrentSlide() {
@@ -755,28 +1301,29 @@
 
       let bodyHtml = "";
       if (locked) {
-        bodyHtml = '<div class="lock-overlay">' +
+        bodyHtml =
+          '<div class="lock-overlay">' +
           '<h3>🔒 Slide ' + (currentSlideIdx + 1) + ' is Locked</h3>' +
           '<p>Waiting for Teacher ' + escapeHtml(TEACHER_NAME) + ' to unlock Slide ' + (currentSlideIdx + 1) + '...</p>' +
           '<p style="font-size:0.82rem; margin-top:8px;">This screen unlocks automatically once the teacher advances.</p>' +
           '</div>';
       } else if (isSummary) {
         const stats = computeLessonStats();
-        const tier = (stats.partPct >= 90 && stats.accPct >= 80) ? "Star Participant"
+        const tier = stats.partPct >= 90 && stats.accPct >= 80 ? "Star Participant"
           : stats.partPct >= 75 ? "Active Participant" : "Developing Participation";
         const scoreText = "Participation: " + stats.partPct + "% | Accuracy: " + stats.accPct + "%";
         const breakdown = "Participation: " + stats.answered + "/" + stats.totalCp + " (" + stats.partPct + "%) | Accuracy: " + stats.correct + "/" + stats.totalCp + " (" + stats.accPct + "%)";
-
-        bodyHtml = '<div class="card summary-card" style="margin-top:0;">' +
+        bodyHtml =
+          '<div class="card summary-card" style="margin-top:0;">' +
           '<span class="slide-badge">Lesson Complete</span>' +
           '<h2 class="slide-title" style="margin-top:8px;">🎉 Lesson Participation Summary</h2>' +
           '<div class="score-big">' + escapeHtml(scoreText) + '</div>' +
           '<p style="font-weight:700; color:#334155;">' + escapeHtml(breakdown) + '</p>' +
           '<p style="font-size:0.9rem; color:#475569; margin-top:6px;">Parents see both your <strong>Participation</strong> and <strong>Accuracy</strong> live on the Parent Portal.</p>' +
-          '<div class="cert-meta" id="verifyCodeBox">Server Verification Code: ' + (serverVerificationCode ? escapeHtml(serverVerificationCode) : "Click Finish to generate") + '</div>' +
+          '<div class="cert-meta" id="verifyCodeBox">Server Verification Code: ' + (serverVerificationCode || "Click Finish to generate") + '</div>' +
           '<div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">' +
-          '<button class="btn btn-primary" id="finishBtn" onclick="finishLessonSubmission()" ' + (sessionMode === "REVIEW" ? "disabled" : "") + '>✅ Finish Lesson &amp; Record Participation</button>' +
-          '<button class="btn btn-outline" id="retryBtn" onclick="finishLessonSubmission()" ' + (sessionMode === "REVIEW" || serverVerificationCode ? "disabled" : "") + '>🚀 Retry Submit</button>' +
+          '<button class="btn btn-primary" onclick="finishLessonSubmission()" ' + (sessionMode === "REVIEW" ? "disabled" : "") + '>✅ Finish Lesson &amp; Record Participation</button>' +
+          '<button class="btn btn-outline" onclick="finishLessonSubmission()" ' + (sessionMode === "REVIEW" ? "disabled" : "") + '>🚀 Retry Submit</button>' +
           '<button class="btn btn-green" id="certBtn" onclick="downloadCertificatePNG(\'Interactive Lesson\', \'' + escapeHtml(scoreText) + '\', \'' + escapeHtml(breakdown) + '\', \'' + escapeHtml(tier) + '\')" ' + (serverVerificationCode ? "" : "disabled") + '>🏅 Download Certificate (PNG)</button>' +
           '</div>' +
           '<div id="finalSubmitStatus" style="margin-top:12px; font-weight:700; color:#1e40af;"></div>' +
@@ -789,22 +1336,21 @@
         let simHtml = "";
         if (s.simulation) {
           const sim = s.simulation;
-          simHtml = '<div class="sim-box">' +
-            '<h4>🧪 ' + escapeHtml(sim.title || "Interactive Explorer") + '</h4>' +
-            '<p style="font-size:0.88rem; color:#334155; margin-bottom:8px;">' + escapeHtml(sim.description || "") + '</p>' +
-            sim.sliders.map(function (sl) {
-              const key = currentSlideIdx + "_" + sl.id;
-              const cur = (simState[key] !== undefined) ? simState[key] : sl.value;
+          simHtml =
+            '<div class="sim-box">' +
+            '<h4>🧪 ' + (sim.title || "Interactive Explorer") + '</h4>' +
+            '<p style="font-size:0.88rem; color:#334155; margin-bottom:8px;">' + (sim.description || "") + '</p>' +
+            sim.sliders.map(function(sl) {
               return '<div class="sim-slider-row">' +
-                '<label><span>' + escapeHtml(sl.label) + '</span><span id="simval_' + currentSlideIdx + '_' + escapeHtml(sl.id) + '">' + escapeHtml(String(cur)) + ' ' + escapeHtml(sl.unit || "") + '</span></label>' +
-                '<input type="range" id="sim_' + currentSlideIdx + '_' + escapeHtml(sl.id) + '" min="' + sl.min + '" max="' + sl.max + '" step="' + sl.step + '" value="' + escapeHtml(String(cur)) + '" oninput="onSimSlider(' + currentSlideIdx + ', \'' + escapeHtml(sl.id) + '\', this.value)" />' +
+                '<label><span>' + sl.label + '</span><span id="simval_' + currentSlideIdx + '_' + sl.id + '">' + sl.value + ' ' + (sl.unit || "") + '</span></label>' +
+                '<input type="range" id="sim_' + currentSlideIdx + '_' + sl.id + '" min="' + sl.min + '" max="' + sl.max + '" step="' + sl.step + '" value="' + sl.value + '" oninput="updateSimulation(' + currentSlideIdx + ')" />' +
                 '</div>';
             }).join("") +
             '<div class="sim-outputs">' +
-            sim.outputs.map(function (out, oi) {
+            sim.outputs.map(function(out, oi) {
               return '<div class="sim-out-card">' +
                 '<div class="sim-out-val" id="simout_' + currentSlideIdx + '_' + oi + '">—</div>' +
-                '<div class="sim-out-lbl">' + escapeHtml(out.label) + '</div>' +
+                '<div class="sim-out-lbl">' + out.label + '</div>' +
                 (out.maxBar ? ('<div class="sim-bar-track"><div class="sim-bar-fill" id="simbar_' + currentSlideIdx + '_' + oi + '" style="width:0%"></div></div>') : "") +
                 '</div>';
             }).join("") +
@@ -817,41 +1363,47 @@
           let inputHtml = "";
           if (cp.type === "mcq") {
             const letters = ["A", "B", "C", "D", "E"];
-            inputHtml = '<div class="opt-list">' + cp.options.map(function (opt, oi) {
+            inputHtml = '<div class="opt-list">' + cp.options.map(function(opt, oi) {
               let cls = "opt-btn";
               if (st.submitted) {
                 if (oi === Number(cp.answer)) cls += " correct";
                 else if (Number(st.answer) === oi) cls += " wrong";
-              } else if (Number(st.answer) === oi) cls += " selected";
+              } else if (Number(st.answer) === oi) {
+                cls += " selected";
+              }
               return '<button class="' + cls + '" onclick="selectLessonOption(' + slideNum + ', ' + oi + ')"><span class="opt-letter">' + (letters[oi] || (oi + 1)) + '</span><span>' + opt + '</span></button>';
             }).join("") + '</div>';
           } else if (cp.type === "tf") {
-            inputHtml = '<div class="opt-list">' + [["true", "True"], ["false", "False"]].map(function (pair) {
+            inputHtml = '<div class="opt-list">' + [["true", "True"], ["false", "False"]].map(function(pair) {
               const val = pair[0], lbl = pair[1];
               let cls = "opt-btn";
               if (st.submitted) {
                 if (String(cp.answer) === val) cls += " correct";
                 else if (String(st.answer) === val) cls += " wrong";
-              } else if (String(st.answer) === val) cls += " selected";
+              } else if (String(st.answer) === val) {
+                cls += " selected";
+              }
               return '<button class="' + cls + '" onclick="selectLessonOption(' + slideNum + ', \'' + val + '\')"><span class="opt-letter">' + lbl[0] + '</span><span>' + lbl + '</span></button>';
             }).join("") + '</div>';
           } else if (cp.type === "numeric") {
             const nCls = st.submitted ? (st.correct ? "num-input ok" : "num-input bad") : "num-input";
-            inputHtml = '<div class="math-line" style="margin-top:10px;">' +
+            inputHtml =
+              '<div class="math-line" style="margin-top:10px;">' +
               '<span class="math-token">' + (cp.prefix || "Answer =") + '</span>' +
-              '<input type="text" inputmode="decimal" id="cpNum_' + slideNum + '" class="' + nCls + '" value="' + escapeHtml(st.answer || "") + '" placeholder="?" ' + (st.submitted && sessionMode === "LIVE" ? "readonly" : "") + ' oninput="saveNumericDraft(' + slideNum + ', this.value)" />' +
+              '<input type="text" inputmode="decimal" id="cpNum_' + slideNum + '" class="' + nCls + '" value="' + escapeHtml(st.answer || "") + '" placeholder="?" ' + (st.submitted && sessionMode === "LIVE" ? "readonly" : "") + ' />' +
               '<span class="math-token">' + (cp.unit || "") + '</span>' +
               '</div>';
           }
 
           const fbClass = st.correct ? "fb-box fb-ok" : "fb-box fb-try";
           const fbMsg = st.correct
-            ? ("✅ Spot on! " + escapeHtml(cp.explanation || ""))
-            : ("💡 Great try! Mistakes are how physicists learn—let's review together. " + escapeHtml(cp.explanation || ""));
+            ? ("✅ Spot on! " + (cp.explanation || ""))
+            : ("💡 Great try! Mistakes are how physicists learn—let's review together. " + (cp.explanation || ""));
 
-          cpHtml = '<div class="cp-box">' +
+          cpHtml =
+            '<div class="cp-box">' +
             '<div class="cp-title">⚡ Live Checkpoint — Slide ' + slideNum + '</div>' +
-            (s.pacingCue ? ('<div class="pacing-cue">⏱️ ' + escapeHtml(s.pacingCue) + '</div>') : "") +
+            (s.pacingCue ? ('<div class="pacing-cue">⏱️ ' + s.pacingCue + '</div>') : "") +
             '<div style="font-weight:700; font-size:1rem;">' + cp.prompt + '</div>' +
             inputHtml +
             '<div style="margin-top:12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">' +
@@ -865,20 +1417,22 @@
             '</div>';
         }
 
-        bodyHtml = '<article class="card slide-card">' +
+        bodyHtml =
+          '<article class="card slide-card">' +
           '<div class="slide-meta-row">' +
-          '<span class="slide-badge">' + escapeHtml(s.badge || ("Slide " + slideNum)) + '</span>' +
-          '<span style="font-size:0.8rem; color:#64748b; font-weight:700;">' + escapeHtml((LAB_DATA.meta && LAB_DATA.meta.topic) || "") + '</span>' +
+          '<span class="slide-badge">' + (s.badge || ("Slide " + slideNum)) + '</span>' +
+          '<span style="font-size:0.8rem; color:#64748b; font-weight:700;">' + ((LAB_DATA.meta && LAB_DATA.meta.topic) || "") + '</span>' +
           '</div>' +
-          '<h2 class="slide-title">' + escapeHtml(s.title || "") + '</h2>' +
+          '<h2 class="slide-title">' + (s.title || "") + '</h2>' +
           (s.bodyHtml ? ('<div style="font-size:0.98rem;">' + s.bodyHtml + '</div>') : "") +
           (s.formulaBoxHtml ? ('<div class="formula-box">' + s.formulaBoxHtml + '</div>') : "") +
           (s.svg ? ('<div class="svg-box">' + s.svg + '</div>') : "") +
-          simHtml + cpHtml +
+          simHtml +
+          cpHtml +
           '</article>';
       }
 
-      const pillsHtml = Array.from({ length: total }, function (_, i) {
+      const pillsHtml = Array.from({ length: total }, function(_, i) {
         const isLock = isSlideLocked(i);
         const st = cpState[String(i + 1)];
         const isDone = st && st.submitted;
@@ -890,7 +1444,8 @@
         return '<button class="' + cls + '" title="Slide ' + (i + 1) + '" onclick="goSlide(' + i + ')">' + label + '</button>';
       }).join("");
 
-      const navHtml = '<nav class="nav-shell">' +
+      const navHtml =
+        '<nav class="nav-shell">' +
         '<div class="pill-strip">' + pillsHtml + '</div>' +
         '<div class="nav-arrows">' +
         '<button class="btn btn-outline" onclick="goSlide(' + (currentSlideIdx - 1) + ')" ' + (currentSlideIdx === 0 ? "disabled" : "") + '>← Previous</button>' +
@@ -915,18 +1470,13 @@
     (async function boot() {
       const data = await loadJsonPayload("LESSON");
       if (!data) return;
-      if (!Array.isArray(data.slides)) {
-        document.getElementById("appRoot").innerHTML =
-          '<div class="card" style="text-align:center; padding:32px;">' +
-          '<h2>Invalid Content Format</h2>' +
-          '<p style="color:#475569; margin-top:8px;">This page expects a lesson file with a "slides" array.</p>' +
-          '</div>';
-        return;
-      }
       loadLessonProgress();
-      initIdentityUI(function () { pollSessionOnce().then(scheduleNextPoll); });
+      initIdentityUI(function() {
+        pollSessionOnce().then(scheduleNextPoll);
+      });
       renderCurrentSlide();
     })();
+
   </script>
 </body>
 </html>

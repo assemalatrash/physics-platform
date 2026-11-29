@@ -5,76 +5,242 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Guided Physics Homework — Assem Alatrash</title>
   <style>
+
     :root {
-      --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; --text: #0f172a;
-      --muted: #475569; --primary: #1d4ed8; --primary-hover: #1e40af;
-      --green: #059669; --green-bg: #ecfdf5; --green-border: #a7f3d0;
-      --amber: #b45309; --amber-bg: #fffbeb; --amber-border: #fde68a;
-      --red: #dc2626; --red-bg: #fef2f2; --red-border: #fecaca;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
       --radius: 14px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.55; min-height: 100vh; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    /* Strict Superscript & Subscript Rules */
     sup { font-size: 0.72em; vertical-align: super; line-height: 0; margin-left: 1px; }
     sub { font-size: 0.72em; vertical-align: sub; line-height: 0; margin-left: 1px; }
-    .math-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-      font-size: 1.06rem; font-weight: 700; line-height: 1.8; margin: 6px 0; }
-    .math-token { display: inline-block; }
-    .frac { display: inline-flex; flex-direction: column; align-items: stretch;
-      vertical-align: middle; text-align: center; margin: 0 6px; }
-    .frac-num { display: flex; justify-content: center; align-items: center; gap: 6px;
-      width: 100%; padding: 0 10px 5px; border-bottom: 2.5px solid #0f172a; }
-    .frac-den { display: flex; justify-content: center; align-items: center; gap: 6px;
-      width: 100%; padding: 6px 10px 0; white-space: nowrap; }
 
-    .slim-header { position: sticky; top: 0; z-index: 40; background: #ffffff;
-      border-bottom: 1px solid var(--border); padding: 6px 12px; min-height: 44px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      flex-wrap: nowrap; overflow-x: auto; }
-    .slim-left, .slim-right { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
-    .code-pill { background: #1d4ed8; color: #ffffff; font-weight: 800; font-size: 0.78rem;
-      padding: 4px 9px; border-radius: 7px; letter-spacing: 0.02em; }
-    .status-chip { font-size: 0.76rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-      background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
-    .status-chip.review { background: #fffbeb; color: #92400e; border-color: #fde68a; }
-    .stu-chip { font-size: 0.8rem; font-weight: 700; color: var(--text);
-      background: #f1f5f9; padding: 4px 10px; border-radius: 999px;
-      max-width: 210px; overflow: hidden; text-overflow: ellipsis; }
-    .edit-btn { min-height: 32px; padding: 4px 10px; border-radius: 8px;
-      border: 1px solid #cbd5e1; background: #ffffff; color: var(--text);
-      font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    /* Strict Full-Width Fraction CSS Rules */
+    .math-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 1.06rem;
+      font-weight: 700;
+      line-height: 1.8;
+      margin: 6px 0;
+    }
+    .math-token { display: inline-block; }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: stretch;
+      vertical-align: middle;
+      text-align: center;
+      margin: 0 6px;
+    }
+    .frac-num {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0 10px 5px;
+      border-bottom: 2.5px solid #0f172a;
+    }
+    .frac-den {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 6px 10px 0;
+      white-space: nowrap;
+    }
+
+    /* Compact Single-Line Sticky Header (<= 46px) */
+    .slim-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 6px 12px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+    .slim-left, .slim-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .code-pill {
+      background: #1d4ed8;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 4px 9px;
+      border-radius: 7px;
+      letter-spacing: 0.02em;
+    }
+    .status-chip {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+    .status-chip.review {
+      background: #fffbeb;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+    .stu-chip {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      background: #f1f5f9;
+      padding: 4px 10px;
+      border-radius: 999px;
+      max-width: 210px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .edit-btn {
+      min-height: 32px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
     .edit-btn:hover { background: #f1f5f9; }
 
-    .id-drawer { background: #ffffff; border-bottom: 1.5px solid #cbd5e1;
-      padding: 14px 16px; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06); }
+    /* Non-Sticky Collapsible Identity Drawer */
+    .id-drawer {
+      background: #ffffff;
+      border-bottom: 1.5px solid #cbd5e1;
+      padding: 14px 16px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
     .id-drawer.collapsed { display: none; }
-    .id-drawer-inner { max-width: 920px; margin: 0 auto; }
-    .id-drawer h2 { font-size: 0.98rem; font-weight: 800; margin-bottom: 10px; color: #1e3a8a; }
-    .id-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 10px; margin-bottom: 12px; }
-    .field-lbl { display: block; font-size: 0.78rem; font-weight: 700;
-      color: var(--muted); margin-bottom: 4px; text-transform: uppercase; }
-    .id-drawer select, .id-drawer input { width: 100%; min-height: 44px; padding: 8px 11px;
-      border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 0.95rem;
-      background: #ffffff; color: var(--text); }
-    .id-drawer select:focus, .id-drawer input:focus { outline: none;
-      border-color: var(--primary); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12); }
-    .id-err { color: var(--red); font-size: 0.85rem; font-weight: 700;
-      margin-top: 8px; display: none; }
+    .id-drawer-inner {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .id-drawer h2 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #1e3a8a;
+    }
+    .id-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .field-lbl {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+    .id-drawer select, .id-drawer input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 11px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #ffffff;
+      color: var(--text);
+    }
+    .id-drawer select:focus, .id-drawer input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    .id-err {
+      color: var(--red);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 8px;
+      display: none;
+    }
 
-    main { max-width: 920px; margin: 0 auto; padding: 16px 14px 48px; }
-    .banner { padding: 10px 14px; border-radius: 10px; font-size: 0.88rem;
-      font-weight: 700; margin-bottom: 14px; }
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+    .banner {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
     .banner-info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
     .banner-review { background: #fffbeb; color: #92400e; border: 1.5px solid #fde68a; }
-    .card { background: var(--card); border: 1.5px solid var(--border);
-      border-radius: var(--radius); padding: 18px; margin-bottom: 16px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      min-height: 44px; padding: 10px 18px; border-radius: 10px;
-      border: 1.5px solid transparent; font-weight: 700; font-size: 0.94rem;
-      cursor: pointer; transition: all 0.15s ease; text-decoration: none; }
+    .banner-warn { background: #fef2f2; color: #991b1b; border: 1.5px solid #fecaca; }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
     .btn-primary { background: var(--primary); color: #ffffff; }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -82,98 +248,260 @@
     .btn-green:hover { background: #047857; }
     .btn-outline { background: #ffffff; color: var(--text); border-color: #cbd5e1; }
     .btn-outline:hover { background: #f1f5f9; }
-    .btn-outline:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 0.84rem; }
-    .svg-box { background: #f8fafc; border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px; margin: 12px 0;
-      text-align: center; overflow-x: auto; }
-    .svg-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
 
+    .svg-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 12px 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .svg-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Choice buttons (MCQ / TF) */
     .opt-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-    .opt-btn { display: flex; align-items: center; gap: 10px; width: 100%;
-      min-height: 46px; padding: 10px 14px; border-radius: 10px;
-      border: 1.5px solid #cbd5e1; background: #ffffff; color: var(--text);
-      font-size: 0.95rem; font-weight: 600; text-align: left;
-      cursor: pointer; transition: all 0.12s ease; }
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
     .opt-btn:hover { border-color: var(--primary); background: #f8fafc; }
     .opt-btn.selected { border-color: var(--primary); background: #eff6ff; color: #1e3a8a; }
     .opt-btn.correct { border-color: var(--green); background: var(--green-bg); color: #065f46; }
     .opt-btn.wrong { border-color: var(--red); background: var(--red-bg); color: #991b1b; }
-    .opt-letter { width: 26px; height: 26px; flex: 0 0 26px; border-radius: 50%;
-      background: #e2e8f0; display: inline-flex; align-items: center;
-      justify-content: center; font-weight: 800; font-size: 0.82rem; }
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      flex: 0 0 26px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
     .opt-btn.selected .opt-letter { background: var(--primary); color: #ffffff; }
 
-    .step-box { background: #f8fafc; border: 1px solid var(--border);
-      border-radius: 10px; padding: 12px; margin: 10px 0; }
-    .step-tag { display: inline-block; font-size: 0.74rem; font-weight: 800;
-      color: #6d28d9; background: #ede9fe; padding: 2px 8px;
-      border-radius: 6px; margin-bottom: 8px; letter-spacing: 0.03em; }
-    .drop-slot { display: inline-flex; align-items: center; justify-content: center;
-      min-width: 68px; min-height: 40px; padding: 4px 10px;
-      border: 2px dashed #7c3aed; border-radius: 8px; background: #ffffff;
-      color: #4c1d95; font-weight: 800; cursor: pointer; transition: all 0.12s ease; }
+    /* 3-Line Problem Solving Controls */
+    .step-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin: 10px 0;
+    }
+    .step-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #6d28d9;
+      background: #ede9fe;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      letter-spacing: 0.03em;
+    }
+    .drop-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 68px;
+      min-height: 40px;
+      padding: 4px 10px;
+      border: 2px dashed #7c3aed;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #4c1d95;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
     .drop-slot.filled { border-style: solid; background: #f5f3ff; }
     .drop-slot.active-target { box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25); }
     .drop-slot.ok { border-color: var(--green); background: var(--green-bg); color: #065f46; }
     .drop-slot.bad { border-color: var(--red); background: var(--red-bg); color: #991b1b; }
 
-    .tile-bank { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;
-      padding: 10px; background: #ffffff; border: 1px dashed #cbd5e1;
-      border-radius: 10px; }
-    .tile-chip { min-height: 40px; min-width: 48px; padding: 6px 14px;
-      border-radius: 8px; border: 1.5px solid #94a3b8; background: #f8fafc;
-      color: var(--text); font-weight: 800; font-size: 0.98rem;
-      cursor: grab; user-select: none; display: inline-flex;
-      align-items: center; justify-content: center; }
-    .tile-chip.selected-tile { border-color: #7c3aed; background: #ede9fe;
-      color: #4c1d95; box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.22); }
+    .tile-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 10px;
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+    }
+    .tile-chip {
+      min-height: 40px;
+      min-width: 48px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1.5px solid #94a3b8;
+      background: #f8fafc;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: grab;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tile-chip.selected-tile {
+      border-color: #7c3aed;
+      background: #ede9fe;
+      color: #4c1d95;
+      box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.22);
+    }
 
-    .num-input { width: 94px; min-height: 42px; padding: 6px 8px;
-      border: 1.5px solid #94a3b8; border-radius: 8px; font-size: 1rem;
-      font-weight: 700; text-align: center; background: #ffffff; color: var(--text); }
+    .num-input {
+      width: 94px;
+      min-height: 42px;
+      padding: 6px 8px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+      background: #ffffff;
+      color: var(--text);
+    }
     .num-input:focus { outline: none; border-color: var(--primary); }
     .num-input.ok { border-color: var(--green); background: var(--green-bg); }
     .num-input.bad { border-color: var(--red); background: var(--red-bg); }
 
-    .unit-select { min-height: 42px; padding: 6px 10px;
-      border: 1.5px solid #94a3b8; border-radius: 8px; font-size: 0.95rem;
-      font-weight: 700; background: #ffffff; color: var(--text); }
+    .unit-select {
+      min-height: 42px;
+      padding: 6px 10px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      background: #ffffff;
+      color: var(--text);
+    }
     .unit-select.ok { border-color: var(--green); background: var(--green-bg); }
     .unit-select.bad { border-color: var(--red); background: var(--red-bg); }
 
-    .fb-box { margin-top: 10px; padding: 10px 12px; border-radius: 10px;
-      font-size: 0.9rem; font-weight: 600; display: none; }
+    .fb-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+    }
     .fb-ok { background: var(--green-bg); color: #065f46; border: 1px solid var(--green-border); }
     .fb-try { background: var(--amber-bg); color: #92400e; border: 1px solid var(--amber-border); }
     .fb-bad { background: var(--red-bg); color: #991b1b; border: 1px solid var(--red-border); }
 
-    .hint-box { margin-top: 8px; padding: 9px 12px; border-radius: 8px;
-      background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
-      font-size: 0.88rem; display: none; }
-    .data-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.92rem; }
-    .data-table th, .data-table td { border: 1px solid #cbd5e1;
-      padding: 8px 10px; text-align: center; }
+    .hint-box {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 0.88rem;
+      display: none;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.92rem;
+    }
+    .data-table th, .data-table td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: center;
+    }
     .data-table th { background: #f1f5f9; font-weight: 800; }
 
-    .summary-card { background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%);
-      border: 2px solid #93c5fd; border-radius: 16px; padding: 20px; margin-top: 20px; }
-    .score-big { font-size: 1.65rem; font-weight: 900; color: #1e3a8a; margin: 6px 0; }
-    .cert-meta { font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.84rem; background: #ffffff; border: 1px solid #cbd5e1;
-      padding: 8px 12px; border-radius: 8px; margin: 10px 0; }
-    .loader-box { text-align: center; padding: 48px 20px; color: var(--muted); font-weight: 700; }
+    .summary-card {
+      background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+    .score-big {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #1e3a8a;
+      margin: 6px 0;
+    }
+    .cert-meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+    .loader-box {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+      font-weight: 700;
+    }
 
-    .part-header { display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 8px; margin: 22px 0 10px;
-      padding-bottom: 6px; border-bottom: 2px solid #cbd5e1; }
+    .part-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #cbd5e1;
+    }
     .part-header h2 { font-size: 1.15rem; color: #1e3a8a; }
-    .pts-badge { background: #e2e8f0; color: #1e293b; font-size: 0.78rem;
-      font-weight: 800; padding: 3px 10px; border-radius: 999px; }
-    .q-top { display: flex; justify-content: space-between; align-items: center;
-      gap: 8px; margin-bottom: 8px; }
-    .q-num { background: #ede9fe; color: #5b21b6; font-size: 0.78rem;
-      font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+    .pts-badge {
+      background: #e2e8f0;
+      color: #1e293b;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .q-num {
+      background: #ede9fe;
+      color: #5b21b6;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
   </style>
 </head>
 <body>
@@ -219,6 +547,7 @@
   </main>
 
   <script>
+
     const API_URL = "https://script.google.com/macros/s/AKfycby9mpCOTNpfOyrEfCMK82lNDtK-Vg9hjys14r4po6O7Qy7IWfB7BraprK5pCIGHIKxV3g/exec";
     const TEACHER_NAME = "Assem Alatrash";
     const CLASSES = ["G9A", "G9B", "G10A", "G10B", "G11A", "G11B", "G12 Advanced Physics"];
@@ -235,25 +564,51 @@
     function cleanStudentId(val) {
       return String(val || "").trim().toUpperCase().replace(/\s+/g, "");
     }
+
+    // Same rule as the server: letters (any language), spaces, dot, apostrophe, hyphen.
+    const NAME_RE = /^[\p{L}\p{M}][\p{L}\p{M} .'\-]{1,59}$/u;
+
+    // Deterministic submission id: same student + same answers => same id, so a
+    // double-click or a network retry can never be counted as a second attempt.
+    function hashSig(str) {
+      let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+    }
+    function stableSig(obj) {
+      return Object.keys(obj || {}).sort().map(function (k) { return k + "=" + String(obj[k]); }).join("&");
+    }
+    function makeSubmissionId(stage, sig) {
+      return stage + "-" + hashSig(identity.studentId + "|" + LAB_CODE + "|" + sig);
+    }
+
     function escapeHtml(str) {
-      return String(str === null || str === undefined ? "" : str)
-        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     async function loadJsonPayload(stageDefault) {
       const params = new URLSearchParams(window.location.search);
       const id = (params.get("id") || "").trim();
       if (!id) {
-        document.getElementById("appRoot").innerHTML =
-          '<div class="card" style="text-align:center; padding:32px;">' +
-          '<h2>Missing Content ID</h2>' +
-          '<p style="color:#475569; margin-top:8px;">Open this page with a valid activity ID, e.g.:</p>' +
-          '<code style="display:inline-block; margin-top:10px; padding:8px 14px; background:#f1f5f9; border-radius:8px;">?id=Q2-G9-L2-' + escapeHtml(stageDefault) + '</code>' +
-          '</div>';
+        document.getElementById("appRoot").innerHTML = `
+          <div class="card" style="text-align:center; padding:32px;">
+            <h2>Missing Content ID</h2>
+            <p style="color:#475569; margin-top:8px;">Open this page with a valid lesson/activity ID in the URL, for example:</p>
+            <code style="display:inline-block; margin-top:10px; padding:8px 14px; background:#f1f5f9; border-radius:8px;">?id=Q2-G9-L2-${stageDefault}</code>
+          </div>`;
         return null;
       }
-      const candidates = ["data/" + id + ".json", id + ".json"];
+      const candidates = [`data/${id}.json`, `${id}.json`];
       for (const url of candidates) {
         try {
           const res = await fetch(url + "?v=" + Date.now());
@@ -261,37 +616,39 @@
             const json = await res.json();
             LAB_DATA = json;
             LAB_CODE = (json.meta && json.meta.labCode) ? json.meta.labCode : id;
-            document.title = ((json.meta && json.meta.topic) || LAB_CODE) + " — " + TEACHER_NAME;
+            document.title = `${(json.meta && json.meta.topic) || LAB_CODE} — ${TEACHER_NAME}`;
             document.getElementById("labCodePill").textContent = LAB_CODE;
             return json;
           }
         } catch (e) {}
       }
-      document.getElementById("appRoot").innerHTML =
-        '<div class="card" style="text-align:center; padding:32px;">' +
-        '<h2>Content File Not Found</h2>' +
-        '<p style="color:#475569; margin-top:8px;">Could not load <strong>data/' + escapeHtml(id) + '.json</strong>.</p>' +
-        '</div>';
+      document.getElementById("appRoot").innerHTML = `
+        <div class="card" style="text-align:center; padding:32px;">
+          <h2>Content File Not Found</h2>
+          <p style="color:#475569; margin-top:8px;">Could not load <strong>data/${escapeHtml(id)}.json</strong>. Make sure the JSON file is uploaded to the <code>data/</code> folder on GitHub.</p>
+        </div>`;
       return null;
     }
 
     function initIdentityUI(onSavedCallback) {
       const clsSel = document.getElementById("idClass");
       clsSel.innerHTML = '<option value="">-- Select Class --</option>' +
-        CLASSES.map(function (c) { return '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>'; }).join("");
+        CLASSES.map(c => `<option value="${c}">${c}</option>`).join("");
 
       try {
         const saved = JSON.parse(localStorage.getItem(ID_STORE_KEY) || "null");
-        if (saved && saved.className && saved.studentName && saved.studentId) identity = saved;
+        if (saved && saved.className && saved.studentName && saved.studentId) {
+          identity = saved;
+        }
       } catch (e) {}
 
-      clsSel.addEventListener("change", function () { fetchRosterForDrawer(clsSel.value, ""); });
-      document.getElementById("idNameSelect").addEventListener("change", function (e) {
+      clsSel.addEventListener("change", () => fetchRosterForDrawer(clsSel.value, ""));
+      document.getElementById("idNameSelect").addEventListener("change", (e) => {
         const isNew = e.target.value === "__NEW__";
         document.getElementById("newNameWrap").style.display = isNew ? "block" : "none";
       });
-      document.getElementById("saveIdBtn").addEventListener("click", function () { saveIdentity(onSavedCallback); });
-      document.getElementById("editIdBtn").addEventListener("click", function () { toggleDrawer(true); });
+      document.getElementById("saveIdBtn").addEventListener("click", () => saveIdentity(onSavedCallback));
+      document.getElementById("editIdBtn").addEventListener("click", () => toggleDrawer(true));
 
       if (identity.className && identity.studentName && identity.studentId) {
         clsSel.value = identity.className;
@@ -321,11 +678,11 @@
         const data = await res.json();
         const list = (data && data.ok && Array.isArray(data.students)) ? data.students : [];
         sel.innerHTML = '<option value="">-- Select Your Name --</option>'
-          + list.map(function (n) { return '<option value="' + escapeHtml(n) + '">' + escapeHtml(n) + '</option>'; }).join("")
+          + list.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("")
           + '<option value="__NEW__">+ New Student (Not Listed)</option>';
         sel.disabled = false;
         if (preselectName) {
-          if (list.indexOf(preselectName) !== -1) {
+          if (list.includes(preselectName)) {
             sel.value = preselectName;
             newWrap.style.display = "none";
           } else {
@@ -344,14 +701,19 @@
     }
 
     function toggleDrawer(open) {
-      document.getElementById("idDrawer").classList.toggle("collapsed", !open);
+      const drawer = document.getElementById("idDrawer");
+      drawer.classList.toggle("collapsed", !open);
     }
+
     function updateSlimIdentityChip() {
       const chip = document.getElementById("studentChip");
-      chip.textContent = (identity.studentName && identity.className)
-        ? "👤 " + identity.studentName + " • " + identity.className
-        : "👤 Not Signed In";
+      if (identity.studentName && identity.className) {
+        chip.textContent = `👤 ${identity.studentName} • ${identity.className}`;
+      } else {
+        chip.textContent = "👤 Not Signed In";
+      }
     }
+
     function saveIdentity(onSavedCallback) {
       const err = document.getElementById("idErr");
       err.style.display = "none";
@@ -362,17 +724,24 @@
       const sid = cleanStudentId(document.getElementById("idStudentId").value);
       document.getElementById("idStudentId").value = sid;
 
-      if (!cls || !name || !sid || sid.length < 4) {
-        err.textContent = "Please select Class, Name, and enter your valid Classera Student ID.";
+      if (isNew && !NAME_RE.test(name)) {
+        err.textContent = "Please type your full name using letters only (no numbers or symbols).";
         err.style.display = "block";
         return;
       }
-      identity = { className: cls, studentName: name, studentId: sid, isNew: isNew };
+
+      if (!cls || !name || !sid || sid.length < 4) {
+        err.textContent = "Please select your Class, Name, and enter your valid Classera Student ID.";
+        err.style.display = "block";
+        return;
+      }
+      identity = { className: cls, studentName: name, studentId: sid, isNew };
       try { localStorage.setItem(ID_STORE_KEY, JSON.stringify(identity)); } catch (e) {}
       updateSlimIdentityChip();
       toggleDrawer(false);
       if (onSavedCallback) onSavedCallback(false);
     }
+
     function ensureIdentity() {
       if (identity.className && identity.studentName && identity.studentId) return true;
       toggleDrawer(true);
@@ -383,10 +752,9 @@
       return false;
     }
 
-    async function postWithRetry(payload, maxRetries) {
-      const tries = maxRetries || 3;
+    async function postWithRetry(payload, maxRetries = 3) {
       let lastErr = "Network error";
-      for (let attempt = 1; attempt <= tries; attempt++) {
+      for (let attempt = 1; attempt <= maxRetries; attempt++) {
         try {
           const res = await fetch(API_URL, {
             method: "POST",
@@ -396,66 +764,65 @@
           const data = await res.json();
           if (data && data.ok) return data;
           const errMsg = (data && data.error) ? String(data.error) : "Submission rejected";
-          if (errMsg.indexOf("IDENTITY_MISMATCH") !== -1 ||
-              errMsg.indexOf("NAME_ID_MISMATCH") !== -1 ||
-              errMsg.indexOf("SESSION_CLOSED_REVIEW") !== -1 ||
-              errMsg.indexOf("MAX_ATTEMPTS_REACHED") !== -1 ||
-              errMsg.indexOf("INVALID_NAME") !== -1) {
+          // Do not retry permanent validation/policy errors
+          if (
+            errMsg.includes("IDENTITY_MISMATCH") ||
+            errMsg.includes("NAME_ID_MISMATCH") ||
+            errMsg.includes("SESSION_CLOSED_REVIEW") ||
+            errMsg.includes("MAX_ATTEMPTS_REACHED") ||
+            errMsg.includes("INVALID_")
+          ) {
             return data;
           }
           lastErr = errMsg;
-        } catch (e) { lastErr = e.message || "Connection error"; }
-        if (attempt < tries) {
+        } catch (e) {
+          lastErr = e.message || "Connection error";
+        }
+        if (attempt < maxRetries) {
           const jitter = 800 + Math.floor(Math.random() * 1700);
-          await new Promise(function (r) { setTimeout(r, jitter); });
+          await new Promise(r => setTimeout(r, jitter));
         }
       }
       return { ok: false, error: lastErr };
     }
 
-    function isNumMatch(rawVal, accepted, tol) {
-      const tolerance = tol !== undefined ? tol : 0.02;
+    function isNumMatch(rawVal, accepted, tol = 0.02) {
       const cleaned = String(rawVal === null || rawVal === undefined ? "" : rawVal).trim().replace(/,/g, "");
       if (cleaned === "") return false;
       const num = Number(cleaned);
       if (!Number.isFinite(num)) return false;
       const list = Array.isArray(accepted) ? accepted : [accepted];
-      return list.some(function (target) {
+      return list.some(target => {
         const t = Number(target);
         if (!Number.isFinite(t)) return false;
         if (t === 0) return Math.abs(num) <= 0.01;
-        return Math.abs(num - t) <= Math.abs(t) * tolerance + 1e-9;
+        return Math.abs(num - t) <= Math.abs(t) * tol + 1e-9;
       });
     }
-    function normTile(s) { return String(s || "").replace(/\s+/g, "").toLowerCase(); }
+
+    function normTile(s) {
+      return String(s || "").replace(/\s+/g, "").toLowerCase();
+    }
 
     function renderMathTokens(tokens, problemKey, savedState, onChangeFnName) {
       if (!Array.isArray(tokens)) return "";
-      return tokens.map(function (tok) {
-        if (tok.t === "text") return '<span class="math-token">' + tok.v + '</span>';
+      return tokens.map(tok => {
+        if (tok.t === "text") {
+          return `<span class="math-token">${tok.v}</span>`;
+        }
         if (tok.t === "frac") {
-          return '<span class="frac"><span class="frac-num">' +
-            renderMathTokens(tok.num, problemKey, savedState, onChangeFnName) +
-            '</span><span class="frac-den">' +
-            renderMathTokens(tok.den, problemKey, savedState, onChangeFnName) +
-            '</span></span>';
+          return `<span class="frac"><span class="frac-num">${renderMathTokens(tok.num, problemKey, savedState, onChangeFnName)}</span><span class="frac-den">${renderMathTokens(tok.den, problemKey, savedState, onChangeFnName)}</span></span>`;
         }
         if (tok.t === "slot") {
-          const key = problemKey + "__slot__" + tok.id;
+          const key = `${problemKey}__slot__${tok.id}`;
           const val = (savedState && savedState[key]) ? savedState[key] : "";
-          return '<span class="drop-slot ' + (val ? "filled" : "") + '" data-key="' + key +
-            '" onclick="handleSlotClick(this, \'' + key + '\', ' + onChangeFnName + ')"' +
-            ' ondragover="event.preventDefault()"' +
-            ' ondrop="handleSlotDrop(event, this, \'' + key + '\', ' + onChangeFnName + ')">' +
-            (val || "?") + '</span>';
+          return `<span class="drop-slot ${val ? 'filled' : ''}" data-key="${key}" onclick="handleSlotClick(this, '${key}', ${onChangeFnName})" ondragover="event.preventDefault()" ondrop="handleSlotDrop(event, this, '${key}', ${onChangeFnName})">${val || "?"}</span>`;
         }
         if (tok.t === "input") {
-          const key = problemKey + "__num__" + tok.id;
+          const key = `${problemKey}__num__${tok.id}`;
           const val = (savedState && savedState[key] !== undefined) ? savedState[key] : "";
-          const supHtml = tok.sup ? ("<sup>" + tok.sup + "</sup>") : "";
-          return '<span class="math-token"><input type="text" inputmode="decimal" class="num-input" data-key="' +
-            key + '" value="' + escapeHtml(val) + '" placeholder="?" oninput="' +
-            onChangeFnName + '(\'' + key + '\', this.value)" />' + supHtml + '</span>';
+          const supHtml = tok.sup ? `<sup>${tok.sup}</sup>` : "";
+          return `<span class="math-token"><input type="text" inputmode="decimal" class="num-input" data-key="${key}" value="${escapeHtml(val)}" placeholder="?" oninput="${onChangeFnName}('${key}', this.value)" />${supHtml}</span>`;
         }
         return "";
       }).join("");
@@ -465,17 +832,21 @@
       const val = decodeURIComponent(encodedVal);
       if (selectedTileEl) selectedTileEl.classList.remove("selected-tile");
       if (selectedTileEl === el) {
-        selectedTileEl = null; selectedTileValue = null;
-        document.querySelectorAll(".drop-slot").forEach(function (s) { s.classList.remove("active-target"); });
+        selectedTileEl = null;
+        selectedTileValue = null;
+        document.querySelectorAll(".drop-slot").forEach(s => s.classList.remove("active-target"));
         return;
       }
-      selectedTileEl = el; selectedTileValue = val;
+      selectedTileEl = el;
+      selectedTileValue = val;
       el.classList.add("selected-tile");
-      document.querySelectorAll(".drop-slot").forEach(function (s) { s.classList.add("active-target"); });
+      document.querySelectorAll(".drop-slot").forEach(s => s.classList.add("active-target"));
     }
+
     function handleTileDragStart(ev, encodedVal) {
       ev.dataTransfer.setData("text/plain", decodeURIComponent(encodedVal));
     }
+
     function handleSlotDrop(ev, slotEl, key, saveFn) {
       ev.preventDefault();
       const val = ev.dataTransfer.getData("text/plain");
@@ -484,63 +855,96 @@
       slotEl.classList.add("filled");
       if (saveFn) saveFn(key, val);
     }
+
     function handleSlotClick(slotEl, key, saveFn) {
       if (selectedTileValue !== null) {
         slotEl.innerHTML = selectedTileValue;
         slotEl.classList.add("filled");
         if (saveFn) saveFn(key, selectedTileValue);
         if (selectedTileEl) selectedTileEl.classList.remove("selected-tile");
-        selectedTileEl = null; selectedTileValue = null;
-        document.querySelectorAll(".drop-slot").forEach(function (s) { s.classList.remove("active-target"); });
+        selectedTileEl = null;
+        selectedTileValue = null;
+        document.querySelectorAll(".drop-slot").forEach(s => s.classList.remove("active-target"));
       } else if (slotEl.classList.contains("filled")) {
-        slotEl.innerHTML = "?"; slotEl.classList.remove("filled");
+        slotEl.innerHTML = "?";
+        slotEl.classList.remove("filled");
         if (saveFn) saveFn(key, "");
       }
     }
 
     function downloadCertificatePNG(stageTitle, scoreText, breakdownText, tierText) {
       const canvas = document.createElement("canvas");
-      canvas.width = 960; canvas.height = 600;
+      canvas.width = 960;
+      canvas.height = 600;
       const ctx = canvas.getContext("2d");
 
-      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, 960, 600);
-      ctx.strokeStyle = "#1e3a8a"; ctx.lineWidth = 10; ctx.strokeRect(20, 20, 920, 560);
-      ctx.strokeStyle = "#93c5fd"; ctx.lineWidth = 2; ctx.strokeRect(34, 34, 892, 532);
+      // Background
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, 960, 600);
+      ctx.strokeStyle = "#1e3a8a";
+      ctx.lineWidth = 10;
+      ctx.strokeRect(20, 20, 920, 560);
+      ctx.strokeStyle = "#93c5fd";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(34, 34, 892, 532);
 
-      ctx.fillStyle = "#1e3a8a"; ctx.fillRect(35, 35, 890, 96);
-      ctx.fillStyle = "#ffffff"; ctx.font = "bold 30px Segoe UI, Arial, sans-serif"; ctx.textAlign = "center";
+      // Header Banner
+      ctx.fillStyle = "#1e3a8a";
+      ctx.fillRect(35, 35, 890, 96);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 30px Segoe UI, Arial, sans-serif";
+      ctx.textAlign = "center";
       ctx.fillText("PHYSICS INTERACTIVE PLATFORM — OFFICIAL CERTIFICATE", 480, 78);
-      ctx.font = "600 18px Segoe UI, Arial, sans-serif"; ctx.fillStyle = "#dbeafe";
-      ctx.fillText("Teacher " + TEACHER_NAME + "  •  " + stageTitle, 480, 110);
+      ctx.font = "600 18px Segoe UI, Arial, sans-serif";
+      ctx.fillStyle = "#dbeafe";
+      ctx.fillText(`Teacher ${TEACHER_NAME}  •  ${stageTitle}`, 480, 110);
 
-      ctx.fillStyle = "#0f172a"; ctx.font = "bold 34px Segoe UI, Arial, sans-serif";
+      // Student Details
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 34px Segoe UI, Arial, sans-serif";
       ctx.fillText(identity.studentName || "Student", 480, 195);
-      ctx.fillStyle = "#475569"; ctx.font = "600 20px Segoe UI, Arial, sans-serif";
-      ctx.fillText("Class: " + identity.className + "   |   Student ID: " + identity.studentId + "   |   Lab: " + LAB_CODE, 480, 232);
 
+      ctx.fillStyle = "#475569";
+      ctx.font = "600 20px Segoe UI, Arial, sans-serif";
+      ctx.fillText(`Class: ${identity.className}   |   Student ID: ${identity.studentId}   |   Lab: ${LAB_CODE}`, 480, 232);
+
+      // Topic
       const topic = (LAB_DATA && LAB_DATA.meta && LAB_DATA.meta.topic) ? LAB_DATA.meta.topic : LAB_CODE;
-      ctx.fillStyle = "#1d4ed8"; ctx.font = "bold 22px Segoe UI, Arial, sans-serif";
+      ctx.fillStyle = "#1d4ed8";
+      ctx.font = "bold 22px Segoe UI, Arial, sans-serif";
       ctx.fillText(topic, 480, 275);
 
-      ctx.fillStyle = "#f0fdf4"; ctx.strokeStyle = "#10b981"; ctx.lineWidth = 2.5;
-      ctx.fillRect(110, 300, 740, 115); ctx.strokeRect(110, 300, 740, 115);
-      ctx.fillStyle = "#065f46"; ctx.font = "bold 30px Segoe UI, Arial, sans-serif";
-      ctx.fillText(scoreText, 480, 348);
-      ctx.font = "600 17px Segoe UI, Arial, sans-serif"; ctx.fillStyle = "#047857";
-      ctx.fillText(tierText + "  •  " + String(breakdownText || "").slice(0, 72), 480, 388);
+      // Score Box
+      ctx.fillStyle = "#f0fdf4";
+      ctx.strokeStyle = "#10b981";
+      ctx.lineWidth = 2.5;
+      ctx.fillRect(110, 300, 740, 115);
+      ctx.strokeRect(110, 300, 740, 115);
 
+      ctx.fillStyle = "#065f46";
+      ctx.font = "bold 30px Segoe UI, Arial, sans-serif";
+      ctx.fillText(scoreText, 480, 348);
+      ctx.font = "600 17px Segoe UI, Arial, sans-serif";
+      ctx.fillStyle = "#047857";
+      ctx.fillText(`${tierText}  •  ${breakdownText.slice(0, 72)}`, 480, 388);
+
+      // Verification Footer
       const vCode = serverVerificationCode || "PENDING-SERVER-SYNC";
-      ctx.fillStyle = "#0f172a"; ctx.font = "bold 18px Consolas, monospace";
-      ctx.fillText("Server Verification Code: " + vCode, 480, 468);
-      ctx.fillStyle = "#64748b"; ctx.font = "500 15px Segoe UI, Arial, sans-serif";
-      ctx.fillText("Recorded: " + new Date().toLocaleString() + "  •  Parents can verify on the Parent Portal", 480, 505);
+      const dateStr = new Date().toLocaleString();
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 18px Consolas, monospace";
+      ctx.fillText(`Server Verification Code: ${vCode}`, 480, 468);
+      ctx.fillStyle = "#64748b";
+      ctx.font = "500 15px Segoe UI, Arial, sans-serif";
+      ctx.fillText(`Recorded: ${dateStr}  •  Parents can verify live scores on the official Parent Portal`, 480, 505);
       ctx.fillText("Academic Year 2026–2027", 480, 535);
 
       const link = document.createElement("a");
-      link.download = LAB_CODE + "_" + (identity.studentId || "cert") + ".png";
+      link.download = `${LAB_CODE}_${identity.studentId || "cert"}.png`;
       link.href = canvas.toDataURL("image/png");
       link.click();
     }
+
 
     let hwState = {};
     let sessionMode = "LIVE";
@@ -548,9 +952,11 @@
     let lastPayload = null;
 
     function storeKey() { return "phys_hw_" + LAB_CODE; }
+
     function loadProgress() {
       try { hwState = JSON.parse(localStorage.getItem(storeKey()) || "{}"); } catch (e) { hwState = {}; }
     }
+
     function saveField(key, val) {
       hwState[key] = val;
       try { localStorage.setItem(storeKey(), JSON.stringify(hwState)); } catch (e) {}
@@ -559,7 +965,7 @@
     async function checkSessionLock() {
       if (!LAB_CODE || !identity.className) return;
       try {
-        const res = await fetch(API_URL + "?action=getSession&labCode=" + encodeURIComponent(LAB_CODE) + "&className=" + encodeURIComponent(identity.className));
+        const res = await fetch(`${API_URL}?action=getSession&labCode=${encodeURIComponent(LAB_CODE)}&className=${encodeURIComponent(identity.className)}`);
         const data = await res.json();
         if (data && data.ok) {
           sessionMode = (data.mode || "LIVE").toUpperCase();
@@ -581,44 +987,332 @@
       const el = document.getElementById("hint_" + id);
       if (el) el.style.display = el.style.display === "block" ? "none" : "block";
     }
+
     function selectChoice(qKey, val, btnEl) {
       saveField(qKey, val);
       const wrap = btnEl.parentElement;
-      wrap.querySelectorAll(".opt-btn").forEach(function (b) { b.classList.remove("selected"); });
+      wrap.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("selected"));
       btnEl.classList.add("selected");
     }
 
     function renderItem(item, partIdx, qIdx) {
-      const qKey = "p" + partIdx + "_q" + qIdx;
+      const qKey = `p${partIdx}_q${qIdx}`;
       const saved = hwState[qKey];
       let body = "";
 
       if (item.type === "mcq") {
         const letters = ["A", "B", "C", "D", "E"];
-        body = '<div class="opt-list">' + item.options.map(function (opt, oi) {
-          return '<button class="opt-btn ' + (String(saved) === String(oi) ? "selected" : "") + '" data-q="' + qKey + '" data-val="' + oi + '" onclick="selectChoice(\'' + qKey + '\', ' + oi + ', this)">' +
-            '<span class="opt-letter">' + (letters[oi] || (oi + 1)) + '</span><span>' + opt + '</span></button>';
-        }).join("") + '</div>';
+        body = `<div class="opt-list">` + item.options.map((opt, oi) => `
+          <button class="opt-btn ${String(saved) === String(oi) ? "selected" : ""}" data-q="${qKey}" data-val="${oi}" onclick="selectChoice('${qKey}', ${oi}, this)">
+            <span class="opt-letter">${letters[oi] || oi + 1}</span>
+            <span>${opt}</span>
+          </button>`).join("") + `</div>`;
       } else if (item.type === "tf") {
-        body = '<div class="opt-list">' + [["true", "True"], ["false", "False"]].map(function (pair) {
-          const val = pair[0], lbl = pair[1];
-          return '<button class="opt-btn ' + (String(saved) === val ? "selected" : "") + '" data-q="' + qKey + '" data-val="' + val + '" onclick="selectChoice(\'' + qKey + '\', \'' + val + '\', this)">' +
-            '<span class="opt-letter">' + lbl[0] + '</span><span>' + lbl + '</span></button>';
-        }).join("") + '</div>';
+        body = `<div class="opt-list">` + [["true", "True"], ["false", "False"]].map(([val, lbl]) => `
+          <button class="opt-btn ${String(saved) === val ? "selected" : ""}" data-q="${qKey}" data-val="${val}" onclick="selectChoice('${qKey}', '${val}', this)">
+            <span class="opt-letter">${lbl[0]}</span>
+            <span>${lbl}</span>
+          </button>`).join("") + `</div>`;
       } else if (item.type === "numeric") {
-        body = '<div class="math-line">' +
-          '<span class="math-token">' + (item.prefix || "Answer =") + '</span>' +
-          '<input type="text" inputmode="decimal" class="num-input" id="num_' + qKey + '" value="' + escapeHtml(saved || "") + '" placeholder="?" oninput="saveField(\'' + qKey + '\', this.value)" />' +
-          '<span class="math-token">' + (item.unit || "") + '</span>' +
-          '</div>';
+        body = `
+          <div class="math-line">
+            <span class="math-token">${item.prefix || "Answer ="}</span>
+            <input type="text" inputmode="decimal" class="num-input" id="num_${qKey}" value="${escapeHtml(saved || "")}" placeholder="?" oninput="saveField('${qKey}', this.value)" />
+            <span class="math-token">${item.unit || ""}</span>
+          </div>`;
       } else if (item.type === "problem3line") {
         const line1Html = renderMathTokens(item.line1, qKey, hwState, "saveField");
         const line2Html = renderMathTokens(item.line2, qKey, hwState, "saveField");
         const ansVal = hwState[qKey + "__ans"] || "";
         const unitVal = hwState[qKey + "__unit"] || "";
-        const tilesHtml = (item.tiles || []).map(function (tile) {
+        const tilesHtml = (item.tiles || []).map(tile => {
           const enc = encodeURIComponent(tile);
-          return '<span class="tile-chip" draggable="true" ondragstart="handleTileDragStart(event, \'' + enc + '\')" onclick="selectTile(this, \'' + enc + '\')">' + tile + '</span>';
+          return `<span class="tile-chip" draggable="true" ondragstart="handleTileDragStart(event, '${enc}')" onclick="selectTile(this, '${enc}')">${tile}</span>`;
         }).join("");
-        const unitOpts = ['<option value="">-- Unit --</option>']
-          .concat((item.line3.units || []).map(function (u)
+
+        const unitOpts = [`<option value="">-- Unit --</option>`]
+          .concat((item.line3.units || []).map(u => `<option value="${escapeHtml(u)}" ${unitVal === u ? "selected" : ""}>${u}</option>`)).join("");
+
+        body = `
+          <div class="step-box">
+            <div class="step-tag">LINE 1 (FORMULA)</div>
+            <div class="math-line">${line1Html}</div>
+            <div style="font-size:0.78rem; color:#64748b; margin-top:6px;">Drag a tile into a box, or tap a tile then tap a box (tap a filled box to clear):</div>
+            <div class="tile-bank">${tilesHtml}</div>
+          </div>
+          <div class="step-box">
+            <div class="step-tag">LINE 2 (SUBSTITUTION)</div>
+            <div class="math-line">${line2Html}</div>
+          </div>
+          <div class="step-box">
+            <div class="step-tag">LINE 3 (FINAL ANSWER + UNIT)</div>
+            <div class="math-line">
+              <span class="math-token">${item.line3.label || "Answer ="}</span>
+              <input type="text" inputmode="decimal" class="num-input" id="ans_${qKey}" value="${escapeHtml(ansVal)}" placeholder="?" oninput="saveField('${qKey}__ans', this.value)" />
+              <select class="unit-select" id="unit_${qKey}" onchange="saveField('${qKey}__unit', this.value)">${unitOpts}</select>
+            </div>
+          </div>`;
+      }
+
+      const hintBtn = item.hint ? `<button class="btn btn-outline btn-sm" style="margin-top:10px;" onclick="toggleHint('${qKey}')">💡 Show Hint</button><div class="hint-box" id="hint_${qKey}">${item.hint}</div>` : "";
+
+      return `
+        <article class="card" id="card_${qKey}">
+          <div class="q-top">
+            <span class="q-num">Question ${qIdx + 1}</span>
+            <span class="pts-badge">${item.points} pts</span>
+          </div>
+          <div style="font-size:0.98rem; font-weight:600;">${item.prompt}</div>
+          ${item.tableHtml ? item.tableHtml : ""}
+          ${item.svg ? `<div class="svg-box">${item.svg}</div>` : ""}
+          ${body}
+          ${hintBtn}
+          <div class="fb-box" id="fb_${qKey}"></div>
+        </article>`;
+    }
+
+    function renderHomework() {
+      const meta = LAB_DATA.meta || {};
+      let html = `
+        <div class="banner banner-review" id="reviewBanner" style="display:none;">📖 Review Mode — Assignment Closed for Submissions (Practice Only)</div>
+        <div class="banner banner-info">
+          <strong>${meta.topic || LAB_CODE}</strong> — Guided Physics Homework (100 pts). Use the hints, build each formula step by step, and finish to record your score.
+        </div>`;
+
+      (LAB_DATA.parts || []).forEach((part, pIdx) => {
+        const partPts = (part.items || []).reduce((acc, it) => acc + Number(it.points || 0), 0);
+        html += `<div class="part-header"><h2>${part.title}</h2><span class="pts-badge">${partPts} pts</span></div>`;
+        (part.items || []).forEach((item, qIdx) => {
+          html += renderItem(item, pIdx, qIdx);
+        });
+      });
+
+      html += `
+        <div class="card" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+          <button class="btn btn-outline" onclick="resetHomework()">🔄 Reset Answers</button>
+          <button class="btn btn-primary" onclick="finishHomework()">✅ Finish &amp; Check All Answers</button>
+        </div>
+        <div id="summaryWrap"></div>`;
+
+      document.getElementById("appRoot").innerHTML = html;
+    }
+
+    function resetHomework() {
+      if (!confirm("Clear all saved answers for this homework?")) return;
+      hwState = {};
+      try { localStorage.removeItem(storeKey()); } catch (e) {}
+      renderHomework();
+    }
+
+    function gradeTokensSlots(tokens, qKey) {
+      let slots = [];
+      (function walk(arr) {
+        (arr || []).forEach(tok => {
+          if (tok.t === "slot") slots.push(tok);
+          if (tok.t === "frac") { walk(tok.num); walk(tok.den); }
+        });
+      })(tokens);
+      let allOk = slots.length > 0;
+      slots.forEach(tok => {
+        const key = `${qKey}__slot__${tok.id}`;
+        const val = hwState[key] || "";
+        const accepted = Array.isArray(tok.ans) ? tok.ans : [tok.ans];
+        const ok = accepted.some(a => normTile(a) === normTile(val));
+        const el = document.querySelector(`[data-key="${key}"]`);
+        if (el) { el.classList.remove("ok", "bad"); el.classList.add(ok ? "ok" : "bad"); }
+        if (!ok) allOk = false;
+      });
+      return allOk;
+    }
+
+    function gradeTokensInputs(tokens, qKey) {
+      let inputs = [];
+      (function walk(arr) {
+        (arr || []).forEach(tok => {
+          if (tok.t === "input") inputs.push(tok);
+          if (tok.t === "frac") { walk(tok.num); walk(tok.den); }
+        });
+      })(tokens);
+      let allOk = inputs.length > 0;
+      inputs.forEach(tok => {
+        const key = `${qKey}__num__${tok.id}`;
+        const val = hwState[key] || "";
+        const ok = isNumMatch(val, tok.ans, 0.02);
+        const el = document.querySelector(`[data-key="${key}"]`);
+        if (el) { el.classList.remove("ok", "bad"); el.classList.add(ok ? "ok" : "bad"); }
+        if (!ok) allOk = false;
+      });
+      return allOk;
+    }
+
+    function countUnansweredHW() {
+      let total = 0, missing = 0;
+      (LAB_DATA.parts || []).forEach(function (part, pIdx) {
+        (part.items || []).forEach(function (item, qIdx) {
+          total++;
+          const qKey = "p" + pIdx + "_q" + qIdx;
+          let has;
+          if (item.type === "problem3line") {
+            has = Object.keys(hwState).some(function (k) {
+              return k.indexOf(qKey + "__") === 0 && String(hwState[k] || "") !== "";
+            });
+          } else {
+            has = hwState[qKey] !== undefined && String(hwState[qKey]) !== "";
+          }
+          if (!has) missing++;
+        });
+      });
+      return { total: total, missing: missing };
+    }
+
+    let finishingHW = false;
+    async function finishHomework() {
+      if (finishingHW) return;
+      if (!ensureIdentity()) return;
+      const u = countUnansweredHW();
+      if (u.missing === u.total) {
+        alert("You have not answered any question yet. Please answer at least one question before finishing.");
+        return;
+      }
+      if (u.missing > 0 && !confirm("You left " + u.missing + " of " + u.total + " questions unanswered (they will score 0).\n\nFinish and record your score anyway?")) return;
+      finishingHW = true;
+      try { await finishHomeworkCore(); } finally { finishingHW = false; }
+    }
+
+    async function finishHomeworkCore() {
+      if (!ensureIdentity()) return;
+      await checkSessionLock();
+
+      let totalEarned = 0, totalPossible = 0;
+      const partSummaries = [];
+
+      (LAB_DATA.parts || []).forEach((part, pIdx) => {
+        let pEarned = 0, pMax = 0;
+        (part.items || []).forEach((item, qIdx) => {
+          const qKey = `p${pIdx}_q${qIdx}`;
+          const pts = Number(item.points || 0);
+          pMax += pts;
+          let earned = 0;
+          let fbText = "";
+
+          if (item.type === "mcq" || item.type === "tf") {
+            const saved = hwState[qKey];
+            const ok = saved !== undefined && String(saved) === String(item.answer);
+            if (ok) earned = pts;
+            document.querySelectorAll(`[data-q="${qKey}"]`).forEach(btn => {
+              btn.classList.remove("correct", "wrong");
+              const v = btn.getAttribute("data-val");
+              if (String(v) === String(item.answer)) btn.classList.add("correct");
+              else if (String(v) === String(saved)) btn.classList.add("wrong");
+            });
+            fbText = ok ? `✅ Correct! (+${pts} pts) ${item.explanation || ""}` : `❌ Review: ${item.explanation || ""}`;
+          } else if (item.type === "numeric") {
+            const saved = hwState[qKey] || "";
+            const ok = isNumMatch(saved, item.answer, 0.02);
+            if (ok) earned = pts;
+            const inp = document.getElementById("num_" + qKey);
+            if (inp) { inp.classList.remove("ok", "bad"); inp.classList.add(ok ? "ok" : "bad"); }
+            fbText = ok ? `✅ Correct! (+${pts} pts) ${item.explanation || ""}` : `❌ Review: ${item.explanation || ""}`;
+          } else if (item.type === "problem3line") {
+            const ok1 = gradeTokensSlots(item.line1, qKey);
+            const ok2 = gradeTokensInputs(item.line2, qKey);
+            const ansVal = hwState[qKey + "__ans"] || "";
+            const unitVal = hwState[qKey + "__unit"] || "";
+            const ok3Num = isNumMatch(ansVal, item.line3.ans, 0.02);
+            const ok3Unit = String(unitVal).trim() === String(item.line3.unit).trim();
+
+            const ansEl = document.getElementById("ans_" + qKey);
+            const unitEl = document.getElementById("unit_" + qKey);
+            if (ansEl) { ansEl.classList.remove("ok", "bad"); ansEl.classList.add(ok3Num ? "ok" : "bad"); }
+            if (unitEl) { unitEl.classList.remove("ok", "bad"); unitEl.classList.add(ok3Unit ? "ok" : "bad"); }
+
+            // Exact integer breakdown per problem (supports 10 pts: 3+3+3+1, or 8 pts: 2+2+3+1, or proportional integers)
+            const w = item.stepPoints || (pts === 10 ? [3, 3, 3, 1] : pts === 8 ? [2, 2, 3, 1] : [Math.floor(pts*0.25), Math.floor(pts*0.25), Math.floor(pts*0.35), pts - 2*Math.floor(pts*0.25) - Math.floor(pts*0.35)]);
+            earned = (ok1 ? w[0] : 0) + (ok2 ? w[1] : 0) + (ok3Num ? w[2] : 0) + (ok3Unit ? w[3] : 0);
+            fbText = earned === pts
+              ? `✅ Perfect 3-line solution! (+${earned}/${pts} pts) ${item.explanation || ""}`
+              : `💡 Earned ${earned}/${pts} pts. ${item.explanation || ""}`;
+          }
+
+          pEarned += earned;
+          const fb = document.getElementById("fb_" + qKey);
+          if (fb) {
+            fb.className = "fb-box " + (earned === pts ? "fb-ok" : earned > 0 ? "fb-try" : "fb-bad");
+            fb.innerHTML = fbText;
+            fb.style.display = "block";
+          }
+        });
+        totalEarned += pEarned;
+        totalPossible += pMax;
+        partSummaries.push(`P${pIdx + 1}: ${pEarned}/${pMax}`);
+      });
+
+      const pct = totalPossible ? Math.round((totalEarned / totalPossible) * 100) : 0;
+      const tier = pct >= 90 ? "Mastery" : pct >= 75 ? "Proficient" : pct >= 60 ? "Developing" : "Needs Review";
+      const breakdown = partSummaries.join(" | ");
+
+      lastPayload = {
+        action: "submitResult",
+        studentId: identity.studentId,
+        studentName: identity.studentName,
+        className: identity.className,
+        labCode: LAB_CODE,
+        stage: "HW",
+        totalScore: pct + "%",
+        breakdown: breakdown,
+        tier: tier,
+        submissionId: makeSubmissionId("HW", stableSig(hwState))
+      };
+
+      document.getElementById("summaryWrap").innerHTML = `
+        <div class="summary-card">
+          <h3>📊 Homework Result</h3>
+          <div class="score-big">${totalEarned} / ${totalPossible} (${pct}%) — ${tier}</div>
+          <div style="font-weight:700; color:#334155;">${breakdown}</div>
+          <div class="cert-meta" id="verifyCodeBox">Server Verification Code: Pending...</div>
+          <div id="submitStatus" style="font-weight:700; color:#1e40af; margin:10px 0;">⏳ Saving official score to teacher...</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-outline" id="retryBtn" onclick="retrySubmitHW()">🚀 Retry / Submit Score</button>
+            <button class="btn btn-green" id="certBtn" disabled onclick="downloadCertificatePNG('Guided Homework', '${totalEarned}/${totalPossible} (${pct}%)', '${breakdown}', '${tier}')">🏅 Download Certificate (PNG)</button>
+          </div>
+        </div>`;
+
+      document.getElementById("summaryWrap").scrollIntoView({ behavior: "smooth" });
+      await retrySubmitHW();
+    }
+
+    async function retrySubmitHW() {
+      if (!lastPayload) return;
+      const stEl = document.getElementById("submitStatus");
+      if (sessionMode === "REVIEW") {
+        stEl.textContent = "📖 Review Mode: Submissions are closed.";
+        return;
+      }
+      const rBtnNow = document.getElementById("retryBtn");
+      if (rBtnNow) rBtnNow.disabled = true;
+      stEl.textContent = "⏳ Saving official score to teacher...";
+      const res = await postWithRetry(lastPayload);
+      if (res && res.ok) {
+        serverVerificationCode = res.verificationCode || "";
+        serverAttemptNumber = res.attemptNumber || 1;
+        stEl.textContent = res.duplicate ? "✅ Recorded Successfully (this submission was already saved)." : "✅ Recorded Successfully!";
+        document.getElementById("verifyCodeBox").textContent = `Server Verification Code: ${serverVerificationCode}`;
+        document.getElementById("certBtn").disabled = false;
+      } else {
+        const msg = (res && res.error) ? res.error : "Network error";
+        stEl.textContent = "❌ " + msg;
+        if (rBtnNow) rBtnNow.disabled = false;
+        if (msg.includes("IDENTITY_MISMATCH") || msg.includes("NAME_ID_MISMATCH")) toggleDrawer(true);
+      }
+    }
+
+    (async function boot() {
+      const data = await loadJsonPayload("HW");
+      if (!data) return;
+      loadProgress();
+      renderHomework();
+      initIdentityUI(() => checkSessionLock());
+    })();
+  </script>
+</body>
+</html>

@@ -563,6 +563,29 @@
       return String(val || "").trim().toUpperCase().replace(/\s+/g, "");
     }
 
+    // Same rule as the server: letters (any language), spaces, dot, apostrophe, hyphen.
+    const NAME_RE = /^[\p{L}\p{M}][\p{L}\p{M} .'\-]{1,59}$/u;
+
+    // Deterministic submission id: same student + same answers => same id, so a
+    // double-click or a network retry can never be counted as a second attempt.
+    function hashSig(str) {
+      let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+    }
+    function stableSig(obj) {
+      return Object.keys(obj || {}).sort().map(function (k) { return k + "=" + String(obj[k]); }).join("&");
+    }
+    function makeSubmissionId(stage, sig) {
+      return stage + "-" + hashSig(identity.studentId + "|" + LAB_CODE + "|" + sig);
+    }
+
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -699,6 +722,12 @@
       const sid = cleanStudentId(document.getElementById("idStudentId").value);
       document.getElementById("idStudentId").value = sid;
 
+      if (isNew && !NAME_RE.test(name)) {
+        err.textContent = "Please type your full name using letters only (no numbers or symbols).";
+        err.style.display = "block";
+        return;
+      }
+
       if (!cls || !name || !sid || sid.length < 4) {
         err.textContent = "Please select your Class, Name, and enter your valid Classera Student ID.";
         err.style.display = "block";
@@ -738,7 +767,8 @@
             errMsg.indexOf("IDENTITY_MISMATCH") !== -1 ||
             errMsg.indexOf("NAME_ID_MISMATCH") !== -1 ||
             errMsg.indexOf("SESSION_CLOSED_REVIEW") !== -1 ||
-            errMsg.indexOf("MAX_ATTEMPTS_REACHED") !== -1
+            errMsg.indexOf("MAX_ATTEMPTS_REACHED") !== -1 ||
+            errMsg.indexOf("INVALID_") !== -1
           ) {
             return data;
           }
@@ -1098,7 +1128,41 @@
       return allOk;
     }
 
+    function countUnansweredQuiz() {
+      let total = 0, missing = 0;
+      (LAB_DATA.sections || []).forEach(function (sec, sIdx) {
+        (sec.items || []).forEach(function (item, qIdx) {
+          total++;
+          const qKey = "s" + sIdx + "_q" + qIdx;
+          let has;
+          if (item.type === "problem3line") {
+            has = Object.keys(quizState).some(function (k) {
+              return k.indexOf(qKey + "__") === 0 && String(quizState[k] || "") !== "";
+            });
+          } else {
+            has = quizState[qKey] !== undefined && String(quizState[qKey]) !== "";
+          }
+          if (!has) missing++;
+        });
+      });
+      return { total: total, missing: missing };
+    }
+
+    let finishingQuiz = false;
     async function finishQuiz() {
+      if (attemptsLocked || finishingQuiz) return;
+      if (!ensureIdentity()) return;
+      const u = countUnansweredQuiz();
+      if (u.missing === u.total) {
+        alert("You have not answered any question yet. Please answer at least one question before submitting.");
+        return;
+      }
+      if (u.missing > 0 && !confirm("You left " + u.missing + " of " + u.total + " questions unanswered (they will score 0).\n\nSubmit your answers officially anyway?")) return;
+      finishingQuiz = true;
+      try { await finishQuizCore(); } finally { finishingQuiz = false; }
+    }
+
+    async function finishQuizCore() {
       if (attemptsLocked) return;
       if (!ensureIdentity()) return;
       await checkSessionLock();
@@ -1191,7 +1255,8 @@
         stage: "QUIZ",
         totalScore: pct + "%",
         breakdown: breakdown,
-        tier: tier
+        tier: tier,
+        submissionId: makeSubmissionId("QUIZ", stableSig(quizState))
       };
 
       document.getElementById("summaryWrap").innerHTML =
@@ -1217,12 +1282,14 @@
         stEl.textContent = "📖 Quiz is in Review Mode — submissions are closed.";
         return;
       }
+      const rBtnNow = document.getElementById("retryBtn");
+      if (rBtnNow) rBtnNow.disabled = true;
       stEl.textContent = "⏳ Recording official score on server...";
       const res = await postWithRetry(lastPayload);
       if (res && res.ok) {
         serverVerificationCode = res.verificationCode || "";
         serverAttemptNumber = res.attemptNumber || 1;
-        stEl.textContent = "✅ Official Score Recorded! (Attempt #" + serverAttemptNumber + ")";
+        stEl.textContent = res.duplicate ? "✅ Official Score Recorded (this submission was already saved)." : "✅ Official Score Recorded!";
         document.getElementById("verifyCodeBox").textContent = "Server Verification Code: " + serverVerificationCode;
         document.getElementById("certBtn").disabled = false;
       } else {
@@ -1236,6 +1303,7 @@
           stEl.textContent = "🔒 Maximum submission attempts reached for this quiz. Your official scores have been recorded.";
         } else {
           stEl.textContent = "❌ " + msg;
+          if (rBtnNow) rBtnNow.disabled = false;
           if (msg.indexOf("IDENTITY_MISMATCH") !== -1 || msg.indexOf("NAME_ID_MISMATCH") !== -1) toggleDrawer(true);
         }
       }
