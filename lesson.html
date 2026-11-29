@@ -650,9 +650,7 @@
   <main id="appRoot">
     <div class="loader-box">⏳ Loading interactive physics lesson...</div>
   </main>
-
   <script>
-
     const API_URL = "https://script.google.com/macros/s/AKfycby9mpCOTNpfOyrEfCMK82lNDtK-Vg9hjys14r4po6O7Qy7IWfB7BraprK5pCIGHIKxV3g/exec";
     const TEACHER_NAME = "Assem Alatrash";
     const CLASSES = ["G9A", "G9B", "G10A", "G10B", "G11A", "G11B", "G12 Advanced Physics"];
@@ -682,15 +680,15 @@
       const params = new URLSearchParams(window.location.search);
       const id = (params.get("id") || "").trim();
       if (!id) {
-        document.getElementById("appRoot").innerHTML = `
-          <div class="card" style="text-align:center; padding:32px;">
-            <h2>Missing Content ID</h2>
-            <p style="color:#475569; margin-top:8px;">Open this page with a valid lesson/activity ID in the URL, for example:</p>
-            <code style="display:inline-block; margin-top:10px; padding:8px 14px; background:#f1f5f9; border-radius:8px;">?id=Q2-G9-L2-${stageDefault}</code>
-          </div>`;
+        document.getElementById("appRoot").innerHTML =
+          '<div class="card" style="text-align:center; padding:32px;">' +
+          '<h2>Missing Content ID</h2>' +
+          '<p style="color:#475569; margin-top:8px;">Open this page with a valid activity ID in the URL, for example:</p>' +
+          '<code style="display:inline-block; margin-top:10px; padding:8px 14px; background:#f1f5f9; border-radius:8px;">?id=Q2-G9-L2-' + escapeHtml(stageDefault) + '</code>' +
+          '</div>';
         return null;
       }
-      const candidates = [`data/${id}.json`, `${id}.json`];
+      const candidates = ["data/" + id + ".json", id + ".json"];
       for (const url of candidates) {
         try {
           const res = await fetch(url + "?v=" + Date.now());
@@ -698,24 +696,24 @@
             const json = await res.json();
             LAB_DATA = json;
             LAB_CODE = (json.meta && json.meta.labCode) ? json.meta.labCode : id;
-            document.title = `${(json.meta && json.meta.topic) || LAB_CODE} — ${TEACHER_NAME}`;
+            document.title = ((json.meta && json.meta.topic) || LAB_CODE) + " — " + TEACHER_NAME;
             document.getElementById("labCodePill").textContent = LAB_CODE;
             return json;
           }
         } catch (e) {}
       }
-      document.getElementById("appRoot").innerHTML = `
-        <div class="card" style="text-align:center; padding:32px;">
-          <h2>Content File Not Found</h2>
-          <p style="color:#475569; margin-top:8px;">Could not load <strong>data/${escapeHtml(id)}.json</strong>. Make sure the JSON file is uploaded to the <code>data/</code> folder on GitHub.</p>
-        </div>`;
+      document.getElementById("appRoot").innerHTML =
+        '<div class="card" style="text-align:center; padding:32px;">' +
+        '<h2>Content File Not Found</h2>' +
+        '<p style="color:#475569; margin-top:8px;">Could not load <strong>data/' + escapeHtml(id) + '.json</strong>. Make sure the JSON file is valid and uploaded to the <code>data/</code> folder on GitHub.</p>' +
+        '</div>';
       return null;
     }
 
     function initIdentityUI(onSavedCallback) {
       const clsSel = document.getElementById("idClass");
       clsSel.innerHTML = '<option value="">-- Select Class --</option>' +
-        CLASSES.map(c => `<option value="${c}">${c}</option>`).join("");
+        CLASSES.map(function(c) { return '<option value="' + c + '">' + c + '</option>'; }).join("");
 
       try {
         const saved = JSON.parse(localStorage.getItem(ID_STORE_KEY) || "null");
@@ -724,13 +722,13 @@
         }
       } catch (e) {}
 
-      clsSel.addEventListener("change", () => fetchRosterForDrawer(clsSel.value, ""));
-      document.getElementById("idNameSelect").addEventListener("change", (e) => {
+      clsSel.addEventListener("change", function() { fetchRosterForDrawer(clsSel.value, ""); });
+      document.getElementById("idNameSelect").addEventListener("change", function(e) {
         const isNew = e.target.value === "__NEW__";
         document.getElementById("newNameWrap").style.display = isNew ? "block" : "none";
       });
-      document.getElementById("saveIdBtn").addEventListener("click", () => saveIdentity(onSavedCallback));
-      document.getElementById("editIdBtn").addEventListener("click", () => toggleDrawer(true));
+      document.getElementById("saveIdBtn").addEventListener("click", function() { saveIdentity(onSavedCallback); });
+      document.getElementById("editIdBtn").addEventListener("click", function() { toggleDrawer(true); });
 
       if (identity.className && identity.studentName && identity.studentId) {
         clsSel.value = identity.className;
@@ -760,11 +758,11 @@
         const data = await res.json();
         const list = (data && data.ok && Array.isArray(data.students)) ? data.students : [];
         sel.innerHTML = '<option value="">-- Select Your Name --</option>'
-          + list.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("")
+          + list.map(function(n) { return '<option value="' + escapeHtml(n) + '">' + escapeHtml(n) + '</option>'; }).join("")
           + '<option value="__NEW__">+ New Student (Not Listed)</option>';
         sel.disabled = false;
         if (preselectName) {
-          if (list.includes(preselectName)) {
+          if (list.indexOf(preselectName) !== -1) {
             sel.value = preselectName;
             newWrap.style.display = "none";
           } else {
@@ -790,7 +788,7 @@
     function updateSlimIdentityChip() {
       const chip = document.getElementById("studentChip");
       if (identity.studentName && identity.className) {
-        chip.textContent = `👤 ${identity.studentName} • ${identity.className}`;
+        chip.textContent = "👤 " + identity.studentName + " • " + identity.className;
       } else {
         chip.textContent = "👤 Not Signed In";
       }
@@ -811,7 +809,7 @@
         err.style.display = "block";
         return;
       }
-      identity = { className: cls, studentName: name, studentId: sid, isNew };
+      identity = { className: cls, studentName: name, studentId: sid, isNew: isNew };
       try { localStorage.setItem(ID_STORE_KEY, JSON.stringify(identity)); } catch (e) {}
       updateSlimIdentityChip();
       toggleDrawer(false);
@@ -828,9 +826,10 @@
       return false;
     }
 
-    async function postWithRetry(payload, maxRetries = 3) {
+    async function postWithRetry(payload, maxRetries) {
+      const tries = maxRetries || 3;
       let lastErr = "Network error";
-      for (let attempt = 1; attempt <= maxRetries; attempt++) {
+      for (let attempt = 1; attempt <= tries; attempt++) {
         try {
           const res = await fetch(API_URL, {
             method: "POST",
@@ -840,12 +839,11 @@
           const data = await res.json();
           if (data && data.ok) return data;
           const errMsg = (data && data.error) ? String(data.error) : "Submission rejected";
-          // Do not retry permanent validation/policy errors
           if (
-            errMsg.includes("IDENTITY_MISMATCH") ||
-            errMsg.includes("NAME_ID_MISMATCH") ||
-            errMsg.includes("SESSION_CLOSED_REVIEW") ||
-            errMsg.includes("MAX_ATTEMPTS_REACHED")
+            errMsg.indexOf("IDENTITY_MISMATCH") !== -1 ||
+            errMsg.indexOf("NAME_ID_MISMATCH") !== -1 ||
+            errMsg.indexOf("SESSION_CLOSED_REVIEW") !== -1 ||
+            errMsg.indexOf("MAX_ATTEMPTS_REACHED") !== -1
           ) {
             return data;
           }
@@ -853,25 +851,26 @@
         } catch (e) {
           lastErr = e.message || "Connection error";
         }
-        if (attempt < maxRetries) {
+        if (attempt < tries) {
           const jitter = 800 + Math.floor(Math.random() * 1700);
-          await new Promise(r => setTimeout(r, jitter));
+          await new Promise(function(r) { setTimeout(r, jitter); });
         }
       }
       return { ok: false, error: lastErr };
     }
 
-    function isNumMatch(rawVal, accepted, tol = 0.02) {
+    function isNumMatch(rawVal, accepted, tol) {
+      const tolerance = tol !== undefined ? tol : 0.02;
       const cleaned = String(rawVal === null || rawVal === undefined ? "" : rawVal).trim().replace(/,/g, "");
       if (cleaned === "") return false;
       const num = Number(cleaned);
       if (!Number.isFinite(num)) return false;
       const list = Array.isArray(accepted) ? accepted : [accepted];
-      return list.some(target => {
+      return list.some(function(target) {
         const t = Number(target);
         if (!Number.isFinite(t)) return false;
         if (t === 0) return Math.abs(num) <= 0.01;
-        return Math.abs(num - t) <= Math.abs(t) * tol + 1e-9;
+        return Math.abs(num - t) <= Math.abs(t) * tolerance + 1e-9;
       });
     }
 
@@ -881,23 +880,33 @@
 
     function renderMathTokens(tokens, problemKey, savedState, onChangeFnName) {
       if (!Array.isArray(tokens)) return "";
-      return tokens.map(tok => {
+      return tokens.map(function(tok) {
         if (tok.t === "text") {
-          return `<span class="math-token">${tok.v}</span>`;
+          return '<span class="math-token">' + tok.v + '</span>';
         }
         if (tok.t === "frac") {
-          return `<span class="frac"><span class="frac-num">${renderMathTokens(tok.num, problemKey, savedState, onChangeFnName)}</span><span class="frac-den">${renderMathTokens(tok.den, problemKey, savedState, onChangeFnName)}</span></span>`;
+          return '<span class="frac"><span class="frac-num">' +
+            renderMathTokens(tok.num, problemKey, savedState, onChangeFnName) +
+            '</span><span class="frac-den">' +
+            renderMathTokens(tok.den, problemKey, savedState, onChangeFnName) +
+            '</span></span>';
         }
         if (tok.t === "slot") {
-          const key = `${problemKey}__slot__${tok.id}`;
+          const key = problemKey + "__slot__" + tok.id;
           const val = (savedState && savedState[key]) ? savedState[key] : "";
-          return `<span class="drop-slot ${val ? 'filled' : ''}" data-key="${key}" onclick="handleSlotClick(this, '${key}', ${onChangeFnName})" ondragover="event.preventDefault()" ondrop="handleSlotDrop(event, this, '${key}', ${onChangeFnName})">${val || "?"}</span>`;
+          return '<span class="drop-slot ' + (val ? "filled" : "") + '" data-key="' + key +
+            '" onclick="handleSlotClick(this, \'' + key + '\', ' + onChangeFnName + ')"' +
+            ' ondragover="event.preventDefault()"' +
+            ' ondrop="handleSlotDrop(event, this, \'' + key + '\', ' + onChangeFnName + ')">' +
+            (val || "?") + '</span>';
         }
         if (tok.t === "input") {
-          const key = `${problemKey}__num__${tok.id}`;
+          const key = problemKey + "__num__" + tok.id;
           const val = (savedState && savedState[key] !== undefined) ? savedState[key] : "";
-          const supHtml = tok.sup ? `<sup>${tok.sup}</sup>` : "";
-          return `<span class="math-token"><input type="text" inputmode="decimal" class="num-input" data-key="${key}" value="${escapeHtml(val)}" placeholder="?" oninput="${onChangeFnName}('${key}', this.value)" />${supHtml}</span>`;
+          const supHtml = tok.sup ? ("<sup>" + tok.sup + "</sup>") : "";
+          return '<span class="math-token"><input type="text" inputmode="decimal" class="num-input" data-key="' +
+            key + '" value="' + escapeHtml(val) + '" placeholder="?" oninput="' +
+            onChangeFnName + '(\'' + key + '\', this.value)" />' + supHtml + '</span>';
         }
         return "";
       }).join("");
@@ -909,13 +918,13 @@
       if (selectedTileEl === el) {
         selectedTileEl = null;
         selectedTileValue = null;
-        document.querySelectorAll(".drop-slot").forEach(s => s.classList.remove("active-target"));
+        document.querySelectorAll(".drop-slot").forEach(function(s) { s.classList.remove("active-target"); });
         return;
       }
       selectedTileEl = el;
       selectedTileValue = val;
       el.classList.add("selected-tile");
-      document.querySelectorAll(".drop-slot").forEach(s => s.classList.add("active-target"));
+      document.querySelectorAll(".drop-slot").forEach(function(s) { s.classList.add("active-target"); });
     }
 
     function handleTileDragStart(ev, encodedVal) {
@@ -939,7 +948,7 @@
         if (selectedTileEl) selectedTileEl.classList.remove("selected-tile");
         selectedTileEl = null;
         selectedTileValue = null;
-        document.querySelectorAll(".drop-slot").forEach(s => s.classList.remove("active-target"));
+        document.querySelectorAll(".drop-slot").forEach(function(s) { s.classList.remove("active-target"); });
       } else if (slotEl.classList.contains("filled")) {
         slotEl.innerHTML = "?";
         slotEl.classList.remove("filled");
@@ -953,7 +962,6 @@
       canvas.height = 600;
       const ctx = canvas.getContext("2d");
 
-      // Background
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, 960, 600);
       ctx.strokeStyle = "#1e3a8a";
@@ -963,7 +971,6 @@
       ctx.lineWidth = 2;
       ctx.strokeRect(34, 34, 892, 532);
 
-      // Header Banner
       ctx.fillStyle = "#1e3a8a";
       ctx.fillRect(35, 35, 890, 96);
       ctx.fillStyle = "#ffffff";
@@ -972,24 +979,21 @@
       ctx.fillText("PHYSICS INTERACTIVE PLATFORM — OFFICIAL CERTIFICATE", 480, 78);
       ctx.font = "600 18px Segoe UI, Arial, sans-serif";
       ctx.fillStyle = "#dbeafe";
-      ctx.fillText(`Teacher ${TEACHER_NAME}  •  ${stageTitle}`, 480, 110);
+      ctx.fillText("Teacher " + TEACHER_NAME + "  •  " + stageTitle, 480, 110);
 
-      // Student Details
       ctx.fillStyle = "#0f172a";
       ctx.font = "bold 34px Segoe UI, Arial, sans-serif";
       ctx.fillText(identity.studentName || "Student", 480, 195);
 
       ctx.fillStyle = "#475569";
       ctx.font = "600 20px Segoe UI, Arial, sans-serif";
-      ctx.fillText(`Class: ${identity.className}   |   Student ID: ${identity.studentId}   |   Lab: ${LAB_CODE}`, 480, 232);
+      ctx.fillText("Class: " + identity.className + "   |   Student ID: " + identity.studentId + "   |   Lab: " + LAB_CODE, 480, 232);
 
-      // Topic
       const topic = (LAB_DATA && LAB_DATA.meta && LAB_DATA.meta.topic) ? LAB_DATA.meta.topic : LAB_CODE;
       ctx.fillStyle = "#1d4ed8";
       ctx.font = "bold 22px Segoe UI, Arial, sans-serif";
       ctx.fillText(topic, 480, 275);
 
-      // Score Box
       ctx.fillStyle = "#f0fdf4";
       ctx.strokeStyle = "#10b981";
       ctx.lineWidth = 2.5;
@@ -1001,31 +1005,29 @@
       ctx.fillText(scoreText, 480, 348);
       ctx.font = "600 17px Segoe UI, Arial, sans-serif";
       ctx.fillStyle = "#047857";
-      ctx.fillText(`${tierText}  •  ${breakdownText.slice(0, 72)}`, 480, 388);
+      ctx.fillText(tierText + "  •  " + String(breakdownText || "").slice(0, 72), 480, 388);
 
-      // Verification Footer
       const vCode = serverVerificationCode || "PENDING-SERVER-SYNC";
       const dateStr = new Date().toLocaleString();
       ctx.fillStyle = "#0f172a";
       ctx.font = "bold 18px Consolas, monospace";
-      ctx.fillText(`Server Verification Code: ${vCode}`, 480, 468);
+      ctx.fillText("Server Verification Code: " + vCode, 480, 468);
       ctx.fillStyle = "#64748b";
       ctx.font = "500 15px Segoe UI, Arial, sans-serif";
-      ctx.fillText(`Recorded: ${dateStr}  •  Parents can verify live scores on the official Parent Portal`, 480, 505);
+      ctx.fillText("Recorded: " + dateStr + "  •  Parents can verify live scores on the official Parent Portal", 480, 505);
       ctx.fillText("Academic Year 2026–2027", 480, 535);
 
       const link = document.createElement("a");
-      link.download = `${LAB_CODE}_${identity.studentId || "cert"}.png`;
+      link.download = LAB_CODE + "_" + (identity.studentId || "cert") + ".png";
       link.href = canvas.toDataURL("image/png");
       link.click();
     }
 
-
-    let currentSlideIdx = 0; // 0-based; last slide = slides.length (auto summary slide)
+    let currentSlideIdx = 0;
     let sessionMode = "LIVE";
     let maxOpenSlide = 1;
     let pollTimeout = null;
-    let cpState = {}; // slideNum -> { answer, submitted, correct, synced }
+    let cpState = {};
 
     function stateStoreKey() { return "phys_lesson_" + LAB_CODE; }
 
@@ -1040,7 +1042,7 @@
     async function pollSessionOnce() {
       if (!LAB_CODE || !identity.className) return;
       try {
-        const res = await fetch(`${API_URL}?action=getSession&labCode=${encodeURIComponent(LAB_CODE)}&className=${encodeURIComponent(identity.className)}`);
+        const res = await fetch(API_URL + "?action=getSession&labCode=" + encodeURIComponent(LAB_CODE) + "&className=" + encodeURIComponent(identity.className));
         const data = await res.json();
         if (data && data.ok) {
           sessionMode = (data.mode || "LIVE").toUpperCase();
@@ -1054,15 +1056,14 @@
     function scheduleNextPoll() {
       if (pollTimeout) clearTimeout(pollTimeout);
       if (document.hidden) return;
-      // 10s base + random 0-3s jitter to protect Apps Script concurrency
       const delay = 10000 + Math.floor(Math.random() * 3000);
-      pollTimeout = setTimeout(async () => {
+      pollTimeout = setTimeout(async function() {
         if (!document.hidden) await pollSessionOnce();
         scheduleNextPoll();
       }, delay);
     }
 
-    document.addEventListener("visibilitychange", () => {
+    document.addEventListener("visibilitychange", function() {
       if (document.hidden) {
         if (pollTimeout) clearTimeout(pollTimeout);
       } else {
@@ -1077,13 +1078,13 @@
         chip.textContent = "📖 REVIEW • All Open";
       } else {
         chip.className = "status-chip";
-        chip.textContent = `🟢 LIVE • S1–${maxOpenSlide}`;
+        chip.textContent = "🟢 LIVE • S1–" + maxOpenSlide;
       }
     }
 
     function evalSafeExpr(expr, vars) {
       let s = String(expr || "0");
-      Object.keys(vars).sort((a, b) => b.length - a.length).forEach(k => {
+      Object.keys(vars).sort(function(a, b) { return b.length - a.length; }).forEach(function(k) {
         const re = new RegExp("\\b" + k + "\\b", "g");
         s = s.replace(re, "(" + Number(vars[k]) + ")");
       });
@@ -1095,62 +1096,61 @@
       const slide = LAB_DATA.slides[slideIdx];
       if (!slide || !slide.simulation) return;
       const vars = {};
-      slide.simulation.sliders.forEach(sl => {
-        const el = document.getElementById(`sim_${slideIdx}_${sl.id}`);
+      slide.simulation.sliders.forEach(function(sl) {
+        const el = document.getElementById("sim_" + slideIdx + "_" + sl.id);
         if (el) {
           vars[sl.id] = Number(el.value);
-          const lbl = document.getElementById(`simval_${slideIdx}_${sl.id}`);
-          if (lbl) lbl.textContent = `${el.value} ${sl.unit || ""}`;
+          const lbl = document.getElementById("simval_" + slideIdx + "_" + sl.id);
+          if (lbl) lbl.textContent = el.value + " " + (sl.unit || "");
         }
       });
-      slide.simulation.outputs.forEach((out, oi) => {
+      slide.simulation.outputs.forEach(function(out, oi) {
         const val = evalSafeExpr(out.expr, vars);
         const dec = out.decimals !== undefined ? out.decimals : 1;
-        const valEl = document.getElementById(`simout_${slideIdx}_${oi}`);
-        if (valEl) valEl.textContent = `${val.toFixed(dec)} ${out.unit || ""}`;
+        const valEl = document.getElementById("simout_" + slideIdx + "_" + oi);
+        if (valEl) valEl.textContent = val.toFixed(dec) + " " + (out.unit || "");
         if (out.maxBar) {
           const pct = Math.max(0, Math.min(100, (val / out.maxBar) * 100));
-          const bar = document.getElementById(`simbar_${slideIdx}_${oi}`);
+          const bar = document.getElementById("simbar_" + slideIdx + "_" + oi);
           if (bar) bar.style.width = pct + "%";
         }
       });
     }
 
     function totalSlidesCount() {
-      return (LAB_DATA && LAB_DATA.slides ? LAB_DATA.slides.length : 0) + 1; // +1 summary slide
+      return (LAB_DATA && LAB_DATA.slides ? LAB_DATA.slides.length : 0) + 1;
     }
 
     function isSlideLocked(idx) {
       if (sessionMode === "REVIEW") return false;
-      const slideNum = idx + 1;
-      return slideNum > maxOpenSlide;
+      return (idx + 1) > maxOpenSlide;
     }
 
     function computeLessonStats() {
       const slides = LAB_DATA.slides || [];
       let totalCp = 0, answered = 0, correct = 0;
       const parts = [];
-      slides.forEach((s, i) => {
+      slides.forEach(function(s, i) {
         if (!s.checkpoint) return;
         totalCp++;
         const st = cpState[String(i + 1)];
         if (st && st.submitted) {
           answered++;
           if (st.correct) correct++;
-          parts.push(`S${i + 1}:${st.correct ? "✓" : "✗"}`);
+          parts.push("S" + (i + 1) + ":" + (st.correct ? "✓" : "✗"));
         } else {
-          parts.push(`S${i + 1}:–`);
+          parts.push("S" + (i + 1) + ":–");
         }
       });
       const partPct = totalCp ? Math.round((answered / totalCp) * 100) : 100;
       const accPct = totalCp ? Math.round((correct / totalCp) * 100) : 100;
-      return { totalCp, answered, correct, partPct, accPct, detail: parts.join(" ") };
+      return { totalCp: totalCp, answered: answered, correct: correct, partPct: partPct, accPct: accPct, detail: parts.join(" ") };
     }
 
     function selectLessonOption(slideNum, val) {
       const st = cpState[String(slideNum)] || {};
       if (st.submitted && sessionMode === "LIVE") return;
-      cpState[String(slideNum)] = { ...st, answer: val };
+      cpState[String(slideNum)] = Object.assign({}, st, { answer: val });
       saveLessonProgress();
       renderCurrentSlide();
     }
@@ -1163,7 +1163,7 @@
       let userAns = (cpState[String(slideNum)] || {}).answer;
 
       if (cp.type === "numeric") {
-        const inp = document.getElementById(`cpNum_${slideNum}`);
+        const inp = document.getElementById("cpNum_" + slideNum);
         userAns = inp ? inp.value.trim() : "";
       }
       if (userAns === undefined || userAns === null || userAns === "") {
@@ -1186,7 +1186,7 @@
 
       if (sessionMode === "REVIEW") return;
 
-      const statusEl = document.getElementById(`cpSync_${slideNum}`);
+      const statusEl = document.getElementById("cpSync_" + slideNum);
       if (statusEl) statusEl.textContent = "⏳ Sending live participation...";
 
       const res = await postWithRetry({
@@ -1207,7 +1207,7 @@
       } else {
         const msg = (res && res.error) ? res.error : "Network error";
         if (statusEl) statusEl.textContent = "⚠️ " + msg;
-        if (msg.includes("IDENTITY_MISMATCH") || msg.includes("NAME_ID_MISMATCH")) {
+        if (msg.indexOf("IDENTITY_MISMATCH") !== -1 || msg.indexOf("NAME_ID_MISMATCH") !== -1) {
           alert("Identity Error: " + msg);
           toggleDrawer(true);
         }
@@ -1217,8 +1217,8 @@
     async function finishLessonSubmission() {
       if (!ensureIdentity()) return;
       const stats = computeLessonStats();
-      const scoreText = `Participation: ${stats.partPct}% | Accuracy: ${stats.accPct}%`;
-      const breakdown = `Participation: ${stats.answered}/${stats.totalCp} (${stats.partPct}%) | Accuracy: ${stats.correct}/${stats.totalCp} (${stats.accPct}%) | ${stats.detail}`;
+      const scoreText = "Participation: " + stats.partPct + "% | Accuracy: " + stats.accPct + "%";
+      const breakdown = "Participation: " + stats.answered + "/" + stats.totalCp + " (" + stats.partPct + "%) | Accuracy: " + stats.correct + "/" + stats.totalCp + " (" + stats.accPct + "%) | " + stats.detail;
       const tier = stats.partPct >= 90 && stats.accPct >= 80 ? "Star Participant"
         : stats.partPct >= 75 ? "Active Participant" : "Developing Participation";
 
@@ -1243,13 +1243,13 @@
       if (res && res.ok) {
         serverVerificationCode = res.verificationCode || "";
         serverAttemptNumber = res.attemptNumber || 1;
-        stEl.textContent = `✅ Official participation recorded! Server Verification Code: ${serverVerificationCode}`;
+        stEl.textContent = "✅ Official participation recorded! Server Verification Code: " + serverVerificationCode;
         const certBtn = document.getElementById("certBtn");
         if (certBtn) certBtn.disabled = false;
         const vBox = document.getElementById("verifyCodeBox");
-        if (vBox) vBox.textContent = `Server Verification Code: ${serverVerificationCode}`;
+        if (vBox) vBox.textContent = "Server Verification Code: " + serverVerificationCode;
       } else {
-        stEl.textContent = `❌ Could not record: ${(res && res.error) || "Network error"}. Please tap Retry.`;
+        stEl.textContent = "❌ Could not record: " + ((res && res.error) || "Network error") + ". Please tap Retry.";
       }
     }
 
@@ -1261,42 +1261,40 @@
 
       let bannerHtml = "";
       if (sessionMode === "REVIEW") {
-        bannerHtml = `<div class="banner banner-review">📖 Review Mode — All Slides Open for Study | Live Submissions Closed</div>`;
+        bannerHtml = '<div class="banner banner-review">📖 Review Mode — All Slides Open for Study | Live Submissions Closed</div>';
       } else if (currentSlideIdx === 0) {
-        bannerHtml = `<div class="banner banner-info">Interactive Lesson Mode — Follow along with Teacher ${TEACHER_NAME} and submit each live checkpoint.</div>`;
+        bannerHtml = '<div class="banner banner-info">Interactive Lesson Mode — Follow along with Teacher ' + escapeHtml(TEACHER_NAME) + ' and submit each live checkpoint.</div>';
       }
 
       let bodyHtml = "";
       if (locked) {
-        bodyHtml = `
-          <div class="lock-overlay">
-            <h3>🔒 Slide ${currentSlideIdx + 1} is Locked</h3>
-            <p>Waiting for Teacher ${TEACHER_NAME} to unlock Slide ${currentSlideIdx + 1}...</p>
-            <p style="font-size:0.82rem; margin-top:8px;">This screen unlocks automatically once the teacher advances.</p>
-          </div>`;
+        bodyHtml =
+          '<div class="lock-overlay">' +
+          '<h3>🔒 Slide ' + (currentSlideIdx + 1) + ' is Locked</h3>' +
+          '<p>Waiting for Teacher ' + escapeHtml(TEACHER_NAME) + ' to unlock Slide ' + (currentSlideIdx + 1) + '...</p>' +
+          '<p style="font-size:0.82rem; margin-top:8px;">This screen unlocks automatically once the teacher advances.</p>' +
+          '</div>';
       } else if (isSummary) {
         const stats = computeLessonStats();
         const tier = stats.partPct >= 90 && stats.accPct >= 80 ? "Star Participant"
           : stats.partPct >= 75 ? "Active Participant" : "Developing Participation";
-        const scoreText = `Participation: ${stats.partPct}% | Accuracy: ${stats.accPct}%`;
-        const breakdown = `Participation: ${stats.answered}/${stats.totalCp} (${stats.partPct}%) | Accuracy: ${stats.correct}/${stats.totalCp} (${stats.accPct}%)`;
-        bodyHtml = `
-          <div class="card summary-card" style="margin-top:0;">
-            <span class="slide-badge">Lesson Complete</span>
-            <h2 class="slide-title" style="margin-top:8px;">🎉 Lesson Participation Summary</h2>
-            <div class="score-big">${scoreText}</div>
-            <p style="font-weight:700; color:#334155;">${breakdown}</p>
-            <p style="font-size:0.9rem; color:#475569; margin-top:6px;">
-              Parents see both your <strong>Participation</strong> and <strong>Accuracy</strong> live on the Parent Portal.
-            </p>
-            <div class="cert-meta" id="verifyCodeBox">Server Verification Code: ${serverVerificationCode || "Click Finish to generate"}</div>
-            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
-              <button class="btn btn-primary" onclick="finishLessonSubmission()" ${sessionMode === "REVIEW" ? "disabled" : ""}>✅ Finish Lesson &amp; Record Participation</button>
-              <button class="btn btn-outline" onclick="finishLessonSubmission()" ${sessionMode === "REVIEW" ? "disabled" : ""}>🚀 Retry Submit</button>
-              <button class="btn btn-green" id="certBtn" onclick="downloadCertificatePNG('Interactive Lesson', '${scoreText}', '${breakdown}', '${tier}')" ${serverVerificationCode ? "" : "disabled"}>🏅 Download Certificate (PNG)</button>
-            </div>
-            <div id="finalSubmitStatus" style="margin-top:12px; font-weight:700; color:#1e40af;"></div>
-          </div>`;
+        const scoreText = "Participation: " + stats.partPct + "% | Accuracy: " + stats.accPct + "%";
+        const breakdown = "Participation: " + stats.answered + "/" + stats.totalCp + " (" + stats.partPct + "%) | Accuracy: " + stats.correct + "/" + stats.totalCp + " (" + stats.accPct + "%)";
+        bodyHtml =
+          '<div class="card summary-card" style="margin-top:0;">' +
+          '<span class="slide-badge">Lesson Complete</span>' +
+          '<h2 class="slide-title" style="margin-top:8px;">🎉 Lesson Participation Summary</h2>' +
+          '<div class="score-big">' + escapeHtml(scoreText) + '</div>' +
+          '<p style="font-weight:700; color:#334155;">' + escapeHtml(breakdown) + '</p>' +
+          '<p style="font-size:0.9rem; color:#475569; margin-top:6px;">Parents see both your <strong>Participation</strong> and <strong>Accuracy</strong> live on the Parent Portal.</p>' +
+          '<div class="cert-meta" id="verifyCodeBox">Server Verification Code: ' + (serverVerificationCode || "Click Finish to generate") + '</div>' +
+          '<div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">' +
+          '<button class="btn btn-primary" onclick="finishLessonSubmission()" ' + (sessionMode === "REVIEW" ? "disabled" : "") + '>✅ Finish Lesson &amp; Record Participation</button>' +
+          '<button class="btn btn-outline" onclick="finishLessonSubmission()" ' + (sessionMode === "REVIEW" ? "disabled" : "") + '>🚀 Retry Submit</button>' +
+          '<button class="btn btn-green" id="certBtn" onclick="downloadCertificatePNG(\'Interactive Lesson\', \'' + escapeHtml(scoreText) + '\', \'' + escapeHtml(breakdown) + '\', \'' + escapeHtml(tier) + '\')" ' + (serverVerificationCode ? "" : "disabled") + '>🏅 Download Certificate (PNG)</button>' +
+          '</div>' +
+          '<div id="finalSubmitStatus" style="margin-top:12px; font-weight:700; color:#1e40af;"></div>' +
+          '</div>';
       } else {
         const s = LAB_DATA.slides[currentSlideIdx];
         const slideNum = currentSlideIdx + 1;
@@ -1305,26 +1303,25 @@
         let simHtml = "";
         if (s.simulation) {
           const sim = s.simulation;
-          simHtml = `
-            <div class="sim-box">
-              <h4>🧪 ${sim.title || "Interactive Explorer"}</h4>
-              <p style="font-size:0.88rem; color:#334155; margin-bottom:8px;">${sim.description || ""}</p>
-              ${sim.sliders.map(sl => `
-                <div class="sim-slider-row">
-                  <label><span>${sl.label}</span><span id="simval_${currentSlideIdx}_${sl.id}">${sl.value} ${sl.unit || ""}</span></label>
-                  <input type="range" id="sim_${currentSlideIdx}_${sl.id}" min="${sl.min}" max="${sl.max}" step="${sl.step}" value="${sl.value}" oninput="updateSimulation(${currentSlideIdx})" />
-                </div>
-              `).join("")}
-              <div class="sim-outputs">
-                ${sim.outputs.map((out, oi) => `
-                  <div class="sim-out-card">
-                    <div class="sim-out-val" id="simout_${currentSlideIdx}_${oi}">—</div>
-                    <div class="sim-out-lbl">${out.label}</div>
-                    ${out.maxBar ? `<div class="sim-bar-track"><div class="sim-bar-fill" id="simbar_${currentSlideIdx}_${oi}" style="width:0%"></div></div>` : ""}
-                  </div>
-                `).join("")}
-              </div>
-            </div>`;
+          simHtml =
+            '<div class="sim-box">' +
+            '<h4>🧪 ' + (sim.title || "Interactive Explorer") + '</h4>' +
+            '<p style="font-size:0.88rem; color:#334155; margin-bottom:8px;">' + (sim.description || "") + '</p>' +
+            sim.sliders.map(function(sl) {
+              return '<div class="sim-slider-row">' +
+                '<label><span>' + sl.label + '</span><span id="simval_' + currentSlideIdx + '_' + sl.id + '">' + sl.value + ' ' + (sl.unit || "") + '</span></label>' +
+                '<input type="range" id="sim_' + currentSlideIdx + '_' + sl.id + '" min="' + sl.min + '" max="' + sl.max + '" step="' + sl.step + '" value="' + sl.value + '" oninput="updateSimulation(' + currentSlideIdx + ')" />' +
+                '</div>';
+            }).join("") +
+            '<div class="sim-outputs">' +
+            sim.outputs.map(function(out, oi) {
+              return '<div class="sim-out-card">' +
+                '<div class="sim-out-val" id="simout_' + currentSlideIdx + '_' + oi + '">—</div>' +
+                '<div class="sim-out-lbl">' + out.label + '</div>' +
+                (out.maxBar ? ('<div class="sim-bar-track"><div class="sim-bar-fill" id="simbar_' + currentSlideIdx + '_' + oi + '" style="width:0%"></div></div>') : "") +
+                '</div>';
+            }).join("") +
+            '</div></div>';
         }
 
         let cpHtml = "";
@@ -1333,7 +1330,7 @@
           let inputHtml = "";
           if (cp.type === "mcq") {
             const letters = ["A", "B", "C", "D", "E"];
-            inputHtml = `<div class="opt-list">` + cp.options.map((opt, oi) => {
+            inputHtml = '<div class="opt-list">' + cp.options.map(function(opt, oi) {
               let cls = "opt-btn";
               if (st.submitted) {
                 if (oi === Number(cp.answer)) cls += " correct";
@@ -1341,10 +1338,11 @@
               } else if (Number(st.answer) === oi) {
                 cls += " selected";
               }
-              return `<button class="${cls}" onclick="selectLessonOption(${slideNum}, ${oi})"><span class="opt-letter">${letters[oi] || oi + 1}</span><span>${opt}</span></button>`;
-            }).join("") + `</div>`;
+              return '<button class="' + cls + '" onclick="selectLessonOption(' + slideNum + ', ' + oi + ')"><span class="opt-letter">' + (letters[oi] || (oi + 1)) + '</span><span>' + opt + '</span></button>';
+            }).join("") + '</div>';
           } else if (cp.type === "tf") {
-            inputHtml = `<div class="opt-list">` + [["true", "True"], ["false", "False"]].map(([val, lbl]) => {
+            inputHtml = '<div class="opt-list">' + [["true", "True"], ["false", "False"]].map(function(pair) {
+              const val = pair[0], lbl = pair[1];
               let cls = "opt-btn";
               if (st.submitted) {
                 if (String(cp.answer) === val) cls += " correct";
@@ -1352,58 +1350,56 @@
               } else if (String(st.answer) === val) {
                 cls += " selected";
               }
-              return `<button class="${cls}" onclick="selectLessonOption(${slideNum}, '${val}')"><span class="opt-letter">${lbl[0]}</span><span>${lbl}</span></button>`;
-            }).join("") + `</div>`;
+              return '<button class="' + cls + '" onclick="selectLessonOption(' + slideNum + ', \'' + val + '\')"><span class="opt-letter">' + lbl[0] + '</span><span>' + lbl + '</span></button>';
+            }).join("") + '</div>';
           } else if (cp.type === "numeric") {
             const nCls = st.submitted ? (st.correct ? "num-input ok" : "num-input bad") : "num-input";
-            inputHtml = `
-              <div class="math-line" style="margin-top:10px;">
-                <span class="math-token">${cp.prefix || "Answer ="}</span>
-                <input type="text" inputmode="decimal" id="cpNum_${slideNum}" class="${nCls}" value="${escapeHtml(st.answer || "")}" placeholder="?" ${st.submitted && sessionMode === "LIVE" ? "readonly" : ""} />
-                <span class="math-token">${cp.unit || ""}</span>
-              </div>`;
+            inputHtml =
+              '<div class="math-line" style="margin-top:10px;">' +
+              '<span class="math-token">' + (cp.prefix || "Answer =") + '</span>' +
+              '<input type="text" inputmode="decimal" id="cpNum_' + slideNum + '" class="' + nCls + '" value="' + escapeHtml(st.answer || "") + '" placeholder="?" ' + (st.submitted && sessionMode === "LIVE" ? "readonly" : "") + ' />' +
+              '<span class="math-token">' + (cp.unit || "") + '</span>' +
+              '</div>';
           }
 
           const fbClass = st.correct ? "fb-box fb-ok" : "fb-box fb-try";
           const fbMsg = st.correct
-            ? `✅ Spot on! ${cp.explanation || ""}`
-            : `💡 Great try! Mistakes are how physicists learn—let's review together. ${cp.explanation || ""}`;
+            ? ("✅ Spot on! " + (cp.explanation || ""))
+            : ("💡 Great try! Mistakes are how physicists learn—let's review together. " + (cp.explanation || ""));
 
-          cpHtml = `
-            <div class="cp-box">
-              <div class="cp-title">⚡ Live Checkpoint — Slide ${slideNum}</div>
-              ${s.pacingCue ? `<div class="pacing-cue">⏱️ ${s.pacingCue}</div>` : ""}
-              <div style="font-weight:700; font-size:1rem;">${cp.prompt}</div>
-              ${inputHtml}
-              <div style="margin-top:12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                <button class="btn btn-primary" onclick="submitCheckpoint(${currentSlideIdx})" ${st.submitted && sessionMode === "LIVE" ? "disabled" : ""}>
-                  ${st.submitted ? "✓ Submitted" : "✅ Submit Answer"}
-                </button>
-                <span id="cpSync_${slideNum}" style="font-size:0.84rem; font-weight:700; color:#475569;">
-                  ${st.synced ? "✅ Recorded live" : ""}
-                </span>
-              </div>
-              <div class="${fbClass}" style="display:${st.submitted ? "block" : "none"};">${fbMsg}</div>
-            </div>`;
+          cpHtml =
+            '<div class="cp-box">' +
+            '<div class="cp-title">⚡ Live Checkpoint — Slide ' + slideNum + '</div>' +
+            (s.pacingCue ? ('<div class="pacing-cue">⏱️ ' + s.pacingCue + '</div>') : "") +
+            '<div style="font-weight:700; font-size:1rem;">' + cp.prompt + '</div>' +
+            inputHtml +
+            '<div style="margin-top:12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">' +
+            '<button class="btn btn-primary" onclick="submitCheckpoint(' + currentSlideIdx + ')" ' + (st.submitted && sessionMode === "LIVE" ? "disabled" : "") + '>' +
+            (st.submitted ? "✓ Submitted" : "✅ Submit Answer") +
+            '</button>' +
+            '<span id="cpSync_' + slideNum + '" style="font-size:0.84rem; font-weight:700; color:#475569;">' +
+            (st.synced ? "✅ Recorded live" : "") +
+            '</span></div>' +
+            '<div class="' + fbClass + '" style="display:' + (st.submitted ? "block" : "none") + ';">' + fbMsg + '</div>' +
+            '</div>';
         }
 
-        bodyHtml = `
-          <article class="card slide-card">
-            <div class="slide-meta-row">
-              <span class="slide-badge">${s.badge || ("Slide " + slideNum)}</span>
-              <span style="font-size:0.8rem; color:#64748b; font-weight:700;">${(LAB_DATA.meta && LAB_DATA.meta.topic) || ""}</span>
-            </div>
-            <h2 class="slide-title">${s.title || ""}</h2>
-            ${s.bodyHtml ? `<div style="font-size:0.98rem;">${s.bodyHtml}</div>` : ""}
-            ${s.formulaBoxHtml ? `<div class="formula-box">${s.formulaBoxHtml}</div>` : ""}
-            ${s.svg ? `<div class="svg-box">${s.svg}</div>` : ""}
-            ${simHtml}
-            ${cpHtml}
-          </article>`;
+        bodyHtml =
+          '<article class="card slide-card">' +
+          '<div class="slide-meta-row">' +
+          '<span class="slide-badge">' + (s.badge || ("Slide " + slideNum)) + '</span>' +
+          '<span style="font-size:0.8rem; color:#64748b; font-weight:700;">' + ((LAB_DATA.meta && LAB_DATA.meta.topic) || "") + '</span>' +
+          '</div>' +
+          '<h2 class="slide-title">' + (s.title || "") + '</h2>' +
+          (s.bodyHtml ? ('<div style="font-size:0.98rem;">' + s.bodyHtml + '</div>') : "") +
+          (s.formulaBoxHtml ? ('<div class="formula-box">' + s.formulaBoxHtml + '</div>') : "") +
+          (s.svg ? ('<div class="svg-box">' + s.svg + '</div>') : "") +
+          simHtml +
+          cpHtml +
+          '</article>';
       }
 
-      // Fixed-size circular numbered pills with icon + color accessibility
-      const pillsHtml = Array.from({ length: total }, (_, i) => {
+      const pillsHtml = Array.from({ length: total }, function(_, i) {
         const isLock = isSlideLocked(i);
         const st = cpState[String(i + 1)];
         const isDone = st && st.submitted;
@@ -1412,18 +1408,17 @@
         if (isLock) cls += " locked";
         else if (isDone) cls += " done";
         const label = isLock ? "🔒" : (isDone ? "✓" : (i === total - 1 ? "★" : String(i + 1)));
-        return `<button class="${cls}" title="Slide ${i + 1}" onclick="goSlide(${i})">${label}</button>`;
+        return '<button class="' + cls + '" title="Slide ' + (i + 1) + '" onclick="goSlide(' + i + ')">' + label + '</button>';
       }).join("");
 
-      const navHtml = `
-        <nav class="nav-shell">
-          <div class="pill-strip">${pillsHtml}</div>
-          <div class="nav-arrows">
-            <button class="btn btn-outline" onclick="goSlide(${currentSlideIdx - 1})" ${currentSlideIdx === 0 ? "disabled" : ""}>← Previous</button>
-            <span class="slide-counter">Slide ${currentSlideIdx + 1} / ${total}</span>
-            <button class="btn btn-primary" onclick="goSlide(${currentSlideIdx + 1})" ${currentSlideIdx === total - 1 ? "disabled" : ""}>Next →</button>
-          </div>
-        </nav>`;
+      const navHtml =
+        '<nav class="nav-shell">' +
+        '<div class="pill-strip">' + pillsHtml + '</div>' +
+        '<div class="nav-arrows">' +
+        '<button class="btn btn-outline" onclick="goSlide(' + (currentSlideIdx - 1) + ')" ' + (currentSlideIdx === 0 ? "disabled" : "") + '>← Previous</button>' +
+        '<span class="slide-counter">Slide ' + (currentSlideIdx + 1) + ' / ' + total + '</span>' +
+        '<button class="btn btn-primary" onclick="goSlide(' + (currentSlideIdx + 1) + ')" ' + (currentSlideIdx === total - 1 ? "disabled" : "") + '>Next →</button>' +
+        '</div></nav>';
 
       document.getElementById("appRoot").innerHTML = bannerHtml + bodyHtml + navHtml;
       if (!locked && !isSummary && LAB_DATA.slides[currentSlideIdx].simulation) {
@@ -1443,11 +1438,12 @@
       const data = await loadJsonPayload("LESSON");
       if (!data) return;
       loadLessonProgress();
-      initIdentityUI(() => {
+      initIdentityUI(function() {
         pollSessionOnce().then(scheduleNextPoll);
       });
       renderCurrentSlide();
     })();
+
   </script>
 </body>
 </html>

@@ -545,9 +545,7 @@
   <main id="appRoot">
     <div class="loader-box">⏳ Loading physics quiz...</div>
   </main>
-
   <script>
-
     const API_URL = "https://script.google.com/macros/s/AKfycby9mpCOTNpfOyrEfCMK82lNDtK-Vg9hjys14r4po6O7Qy7IWfB7BraprK5pCIGHIKxV3g/exec";
     const TEACHER_NAME = "Assem Alatrash";
     const CLASSES = ["G9A", "G9B", "G10A", "G10B", "G11A", "G11B", "G12 Advanced Physics"];
@@ -577,15 +575,15 @@
       const params = new URLSearchParams(window.location.search);
       const id = (params.get("id") || "").trim();
       if (!id) {
-        document.getElementById("appRoot").innerHTML = `
-          <div class="card" style="text-align:center; padding:32px;">
-            <h2>Missing Content ID</h2>
-            <p style="color:#475569; margin-top:8px;">Open this page with a valid lesson/activity ID in the URL, for example:</p>
-            <code style="display:inline-block; margin-top:10px; padding:8px 14px; background:#f1f5f9; border-radius:8px;">?id=Q2-G9-L2-${stageDefault}</code>
-          </div>`;
+        document.getElementById("appRoot").innerHTML =
+          '<div class="card" style="text-align:center; padding:32px;">' +
+          '<h2>Missing Content ID</h2>' +
+          '<p style="color:#475569; margin-top:8px;">Open this page with a valid activity ID in the URL, for example:</p>' +
+          '<code style="display:inline-block; margin-top:10px; padding:8px 14px; background:#f1f5f9; border-radius:8px;">?id=Q2-G9-L2-' + escapeHtml(stageDefault) + '</code>' +
+          '</div>';
         return null;
       }
-      const candidates = [`data/${id}.json`, `${id}.json`];
+      const candidates = ["data/" + id + ".json", id + ".json"];
       for (const url of candidates) {
         try {
           const res = await fetch(url + "?v=" + Date.now());
@@ -593,24 +591,24 @@
             const json = await res.json();
             LAB_DATA = json;
             LAB_CODE = (json.meta && json.meta.labCode) ? json.meta.labCode : id;
-            document.title = `${(json.meta && json.meta.topic) || LAB_CODE} — ${TEACHER_NAME}`;
+            document.title = ((json.meta && json.meta.topic) || LAB_CODE) + " — " + TEACHER_NAME;
             document.getElementById("labCodePill").textContent = LAB_CODE;
             return json;
           }
         } catch (e) {}
       }
-      document.getElementById("appRoot").innerHTML = `
-        <div class="card" style="text-align:center; padding:32px;">
-          <h2>Content File Not Found</h2>
-          <p style="color:#475569; margin-top:8px;">Could not load <strong>data/${escapeHtml(id)}.json</strong>. Make sure the JSON file is uploaded to the <code>data/</code> folder on GitHub.</p>
-        </div>`;
+      document.getElementById("appRoot").innerHTML =
+        '<div class="card" style="text-align:center; padding:32px;">' +
+        '<h2>Content File Not Found</h2>' +
+        '<p style="color:#475569; margin-top:8px;">Could not load <strong>data/' + escapeHtml(id) + '.json</strong>. Make sure the JSON file is valid and uploaded to the <code>data/</code> folder on GitHub.</p>' +
+        '</div>';
       return null;
     }
 
     function initIdentityUI(onSavedCallback) {
       const clsSel = document.getElementById("idClass");
       clsSel.innerHTML = '<option value="">-- Select Class --</option>' +
-        CLASSES.map(c => `<option value="${c}">${c}</option>`).join("");
+        CLASSES.map(function(c) { return '<option value="' + c + '">' + c + '</option>'; }).join("");
 
       try {
         const saved = JSON.parse(localStorage.getItem(ID_STORE_KEY) || "null");
@@ -619,13 +617,13 @@
         }
       } catch (e) {}
 
-      clsSel.addEventListener("change", () => fetchRosterForDrawer(clsSel.value, ""));
-      document.getElementById("idNameSelect").addEventListener("change", (e) => {
+      clsSel.addEventListener("change", function() { fetchRosterForDrawer(clsSel.value, ""); });
+      document.getElementById("idNameSelect").addEventListener("change", function(e) {
         const isNew = e.target.value === "__NEW__";
         document.getElementById("newNameWrap").style.display = isNew ? "block" : "none";
       });
-      document.getElementById("saveIdBtn").addEventListener("click", () => saveIdentity(onSavedCallback));
-      document.getElementById("editIdBtn").addEventListener("click", () => toggleDrawer(true));
+      document.getElementById("saveIdBtn").addEventListener("click", function() { saveIdentity(onSavedCallback); });
+      document.getElementById("editIdBtn").addEventListener("click", function() { toggleDrawer(true); });
 
       if (identity.className && identity.studentName && identity.studentId) {
         clsSel.value = identity.className;
@@ -655,11 +653,11 @@
         const data = await res.json();
         const list = (data && data.ok && Array.isArray(data.students)) ? data.students : [];
         sel.innerHTML = '<option value="">-- Select Your Name --</option>'
-          + list.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("")
+          + list.map(function(n) { return '<option value="' + escapeHtml(n) + '">' + escapeHtml(n) + '</option>'; }).join("")
           + '<option value="__NEW__">+ New Student (Not Listed)</option>';
         sel.disabled = false;
         if (preselectName) {
-          if (list.includes(preselectName)) {
+          if (list.indexOf(preselectName) !== -1) {
             sel.value = preselectName;
             newWrap.style.display = "none";
           } else {
@@ -685,7 +683,7 @@
     function updateSlimIdentityChip() {
       const chip = document.getElementById("studentChip");
       if (identity.studentName && identity.className) {
-        chip.textContent = `👤 ${identity.studentName} • ${identity.className}`;
+        chip.textContent = "👤 " + identity.studentName + " • " + identity.className;
       } else {
         chip.textContent = "👤 Not Signed In";
       }
@@ -706,7 +704,7 @@
         err.style.display = "block";
         return;
       }
-      identity = { className: cls, studentName: name, studentId: sid, isNew };
+      identity = { className: cls, studentName: name, studentId: sid, isNew: isNew };
       try { localStorage.setItem(ID_STORE_KEY, JSON.stringify(identity)); } catch (e) {}
       updateSlimIdentityChip();
       toggleDrawer(false);
@@ -723,9 +721,10 @@
       return false;
     }
 
-    async function postWithRetry(payload, maxRetries = 3) {
+    async function postWithRetry(payload, maxRetries) {
+      const tries = maxRetries || 3;
       let lastErr = "Network error";
-      for (let attempt = 1; attempt <= maxRetries; attempt++) {
+      for (let attempt = 1; attempt <= tries; attempt++) {
         try {
           const res = await fetch(API_URL, {
             method: "POST",
@@ -735,12 +734,11 @@
           const data = await res.json();
           if (data && data.ok) return data;
           const errMsg = (data && data.error) ? String(data.error) : "Submission rejected";
-          // Do not retry permanent validation/policy errors
           if (
-            errMsg.includes("IDENTITY_MISMATCH") ||
-            errMsg.includes("NAME_ID_MISMATCH") ||
-            errMsg.includes("SESSION_CLOSED_REVIEW") ||
-            errMsg.includes("MAX_ATTEMPTS_REACHED")
+            errMsg.indexOf("IDENTITY_MISMATCH") !== -1 ||
+            errMsg.indexOf("NAME_ID_MISMATCH") !== -1 ||
+            errMsg.indexOf("SESSION_CLOSED_REVIEW") !== -1 ||
+            errMsg.indexOf("MAX_ATTEMPTS_REACHED") !== -1
           ) {
             return data;
           }
@@ -748,25 +746,26 @@
         } catch (e) {
           lastErr = e.message || "Connection error";
         }
-        if (attempt < maxRetries) {
+        if (attempt < tries) {
           const jitter = 800 + Math.floor(Math.random() * 1700);
-          await new Promise(r => setTimeout(r, jitter));
+          await new Promise(function(r) { setTimeout(r, jitter); });
         }
       }
       return { ok: false, error: lastErr };
     }
 
-    function isNumMatch(rawVal, accepted, tol = 0.02) {
+    function isNumMatch(rawVal, accepted, tol) {
+      const tolerance = tol !== undefined ? tol : 0.02;
       const cleaned = String(rawVal === null || rawVal === undefined ? "" : rawVal).trim().replace(/,/g, "");
       if (cleaned === "") return false;
       const num = Number(cleaned);
       if (!Number.isFinite(num)) return false;
       const list = Array.isArray(accepted) ? accepted : [accepted];
-      return list.some(target => {
+      return list.some(function(target) {
         const t = Number(target);
         if (!Number.isFinite(t)) return false;
         if (t === 0) return Math.abs(num) <= 0.01;
-        return Math.abs(num - t) <= Math.abs(t) * tol + 1e-9;
+        return Math.abs(num - t) <= Math.abs(t) * tolerance + 1e-9;
       });
     }
 
@@ -776,23 +775,33 @@
 
     function renderMathTokens(tokens, problemKey, savedState, onChangeFnName) {
       if (!Array.isArray(tokens)) return "";
-      return tokens.map(tok => {
+      return tokens.map(function(tok) {
         if (tok.t === "text") {
-          return `<span class="math-token">${tok.v}</span>`;
+          return '<span class="math-token">' + tok.v + '</span>';
         }
         if (tok.t === "frac") {
-          return `<span class="frac"><span class="frac-num">${renderMathTokens(tok.num, problemKey, savedState, onChangeFnName)}</span><span class="frac-den">${renderMathTokens(tok.den, problemKey, savedState, onChangeFnName)}</span></span>`;
+          return '<span class="frac"><span class="frac-num">' +
+            renderMathTokens(tok.num, problemKey, savedState, onChangeFnName) +
+            '</span><span class="frac-den">' +
+            renderMathTokens(tok.den, problemKey, savedState, onChangeFnName) +
+            '</span></span>';
         }
         if (tok.t === "slot") {
-          const key = `${problemKey}__slot__${tok.id}`;
+          const key = problemKey + "__slot__" + tok.id;
           const val = (savedState && savedState[key]) ? savedState[key] : "";
-          return `<span class="drop-slot ${val ? 'filled' : ''}" data-key="${key}" onclick="handleSlotClick(this, '${key}', ${onChangeFnName})" ondragover="event.preventDefault()" ondrop="handleSlotDrop(event, this, '${key}', ${onChangeFnName})">${val || "?"}</span>`;
+          return '<span class="drop-slot ' + (val ? "filled" : "") + '" data-key="' + key +
+            '" onclick="handleSlotClick(this, \'' + key + '\', ' + onChangeFnName + ')"' +
+            ' ondragover="event.preventDefault()"' +
+            ' ondrop="handleSlotDrop(event, this, \'' + key + '\', ' + onChangeFnName + ')">' +
+            (val || "?") + '</span>';
         }
         if (tok.t === "input") {
-          const key = `${problemKey}__num__${tok.id}`;
+          const key = problemKey + "__num__" + tok.id;
           const val = (savedState && savedState[key] !== undefined) ? savedState[key] : "";
-          const supHtml = tok.sup ? `<sup>${tok.sup}</sup>` : "";
-          return `<span class="math-token"><input type="text" inputmode="decimal" class="num-input" data-key="${key}" value="${escapeHtml(val)}" placeholder="?" oninput="${onChangeFnName}('${key}', this.value)" />${supHtml}</span>`;
+          const supHtml = tok.sup ? ("<sup>" + tok.sup + "</sup>") : "";
+          return '<span class="math-token"><input type="text" inputmode="decimal" class="num-input" data-key="' +
+            key + '" value="' + escapeHtml(val) + '" placeholder="?" oninput="' +
+            onChangeFnName + '(\'' + key + '\', this.value)" />' + supHtml + '</span>';
         }
         return "";
       }).join("");
@@ -804,13 +813,13 @@
       if (selectedTileEl === el) {
         selectedTileEl = null;
         selectedTileValue = null;
-        document.querySelectorAll(".drop-slot").forEach(s => s.classList.remove("active-target"));
+        document.querySelectorAll(".drop-slot").forEach(function(s) { s.classList.remove("active-target"); });
         return;
       }
       selectedTileEl = el;
       selectedTileValue = val;
       el.classList.add("selected-tile");
-      document.querySelectorAll(".drop-slot").forEach(s => s.classList.add("active-target"));
+      document.querySelectorAll(".drop-slot").forEach(function(s) { s.classList.add("active-target"); });
     }
 
     function handleTileDragStart(ev, encodedVal) {
@@ -834,7 +843,7 @@
         if (selectedTileEl) selectedTileEl.classList.remove("selected-tile");
         selectedTileEl = null;
         selectedTileValue = null;
-        document.querySelectorAll(".drop-slot").forEach(s => s.classList.remove("active-target"));
+        document.querySelectorAll(".drop-slot").forEach(function(s) { s.classList.remove("active-target"); });
       } else if (slotEl.classList.contains("filled")) {
         slotEl.innerHTML = "?";
         slotEl.classList.remove("filled");
@@ -848,7 +857,6 @@
       canvas.height = 600;
       const ctx = canvas.getContext("2d");
 
-      // Background
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, 960, 600);
       ctx.strokeStyle = "#1e3a8a";
@@ -858,7 +866,6 @@
       ctx.lineWidth = 2;
       ctx.strokeRect(34, 34, 892, 532);
 
-      // Header Banner
       ctx.fillStyle = "#1e3a8a";
       ctx.fillRect(35, 35, 890, 96);
       ctx.fillStyle = "#ffffff";
@@ -867,24 +874,21 @@
       ctx.fillText("PHYSICS INTERACTIVE PLATFORM — OFFICIAL CERTIFICATE", 480, 78);
       ctx.font = "600 18px Segoe UI, Arial, sans-serif";
       ctx.fillStyle = "#dbeafe";
-      ctx.fillText(`Teacher ${TEACHER_NAME}  •  ${stageTitle}`, 480, 110);
+      ctx.fillText("Teacher " + TEACHER_NAME + "  •  " + stageTitle, 480, 110);
 
-      // Student Details
       ctx.fillStyle = "#0f172a";
       ctx.font = "bold 34px Segoe UI, Arial, sans-serif";
       ctx.fillText(identity.studentName || "Student", 480, 195);
 
       ctx.fillStyle = "#475569";
       ctx.font = "600 20px Segoe UI, Arial, sans-serif";
-      ctx.fillText(`Class: ${identity.className}   |   Student ID: ${identity.studentId}   |   Lab: ${LAB_CODE}`, 480, 232);
+      ctx.fillText("Class: " + identity.className + "   |   Student ID: " + identity.studentId + "   |   Lab: " + LAB_CODE, 480, 232);
 
-      // Topic
       const topic = (LAB_DATA && LAB_DATA.meta && LAB_DATA.meta.topic) ? LAB_DATA.meta.topic : LAB_CODE;
       ctx.fillStyle = "#1d4ed8";
       ctx.font = "bold 22px Segoe UI, Arial, sans-serif";
       ctx.fillText(topic, 480, 275);
 
-      // Score Box
       ctx.fillStyle = "#f0fdf4";
       ctx.strokeStyle = "#10b981";
       ctx.lineWidth = 2.5;
@@ -896,25 +900,23 @@
       ctx.fillText(scoreText, 480, 348);
       ctx.font = "600 17px Segoe UI, Arial, sans-serif";
       ctx.fillStyle = "#047857";
-      ctx.fillText(`${tierText}  •  ${breakdownText.slice(0, 72)}`, 480, 388);
+      ctx.fillText(tierText + "  •  " + String(breakdownText || "").slice(0, 72), 480, 388);
 
-      // Verification Footer
       const vCode = serverVerificationCode || "PENDING-SERVER-SYNC";
       const dateStr = new Date().toLocaleString();
       ctx.fillStyle = "#0f172a";
       ctx.font = "bold 18px Consolas, monospace";
-      ctx.fillText(`Server Verification Code: ${vCode}`, 480, 468);
+      ctx.fillText("Server Verification Code: " + vCode, 480, 468);
       ctx.fillStyle = "#64748b";
       ctx.font = "500 15px Segoe UI, Arial, sans-serif";
-      ctx.fillText(`Recorded: ${dateStr}  •  Parents can verify live scores on the official Parent Portal`, 480, 505);
+      ctx.fillText("Recorded: " + dateStr + "  •  Parents can verify live scores on the official Parent Portal", 480, 505);
       ctx.fillText("Academic Year 2026–2027", 480, 535);
 
       const link = document.createElement("a");
-      link.download = `${LAB_CODE}_${identity.studentId || "cert"}.png`;
+      link.download = LAB_CODE + "_" + (identity.studentId || "cert") + ".png";
       link.href = canvas.toDataURL("image/png");
       link.click();
     }
-
 
     let quizState = {};
     let sessionMode = "LIVE";
@@ -935,7 +937,7 @@
     async function checkSessionLock() {
       if (!LAB_CODE || !identity.className) return;
       try {
-        const res = await fetch(`${API_URL}?action=getSession&labCode=${encodeURIComponent(LAB_CODE)}&className=${encodeURIComponent(identity.className)}`);
+        const res = await fetch(API_URL + "?action=getSession&labCode=" + encodeURIComponent(LAB_CODE) + "&className=" + encodeURIComponent(identity.className));
         const data = await res.json();
         if (data && data.ok) {
           sessionMode = (data.mode || "LIVE").toUpperCase();
@@ -956,126 +958,120 @@
     function selectChoice(qKey, val, btnEl) {
       saveField(qKey, val);
       const wrap = btnEl.parentElement;
-      wrap.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("selected"));
+      wrap.querySelectorAll(".opt-btn").forEach(function(b) { b.classList.remove("selected"); });
       btnEl.classList.add("selected");
     }
 
     function renderQuizItem(item, sIdx, qIdx) {
-      const qKey = `s${sIdx}_q${qIdx}`;
+      const qKey = "s" + sIdx + "_q" + qIdx;
       const saved = quizState[qKey];
       let body = "";
 
       if (item.type === "mcq") {
         const letters = ["A", "B", "C", "D", "E"];
-        body = `<div class="opt-list">` + item.options.map((opt, oi) => `
-          <button class="opt-btn ${String(saved) === String(oi) ? "selected" : ""}" data-q="${qKey}" data-val="${oi}" onclick="selectChoice('${qKey}', ${oi}, this)">
-            <span class="opt-letter">${letters[oi] || oi + 1}</span>
-            <span>${opt}</span>
-          </button>`).join("") + `</div>`;
+        body = '<div class="opt-list">' + item.options.map(function(opt, oi) {
+          return '<button class="opt-btn ' + (String(saved) === String(oi) ? "selected" : "") + '" data-q="' + qKey + '" data-val="' + oi + '" onclick="selectChoice(\'' + qKey + '\', ' + oi + ', this)">' +
+            '<span class="opt-letter">' + (letters[oi] || (oi + 1)) + '</span><span>' + opt + '</span></button>';
+        }).join("") + '</div>';
       } else if (item.type === "tf") {
-        body = `<div class="opt-list">` + [["true", "True"], ["false", "False"]].map(([val, lbl]) => `
-          <button class="opt-btn ${String(saved) === val ? "selected" : ""}" data-q="${qKey}" data-val="${val}" onclick="selectChoice('${qKey}', '${val}', this)">
-            <span class="opt-letter">${lbl[0]}</span>
-            <span>${lbl}</span>
-          </button>`).join("") + `</div>`;
+        body = '<div class="opt-list">' + [["true", "True"], ["false", "False"]].map(function(pair) {
+          const val = pair[0], lbl = pair[1];
+          return '<button class="opt-btn ' + (String(saved) === val ? "selected" : "") + '" data-q="' + qKey + '" data-val="' + val + '" onclick="selectChoice(\'' + qKey + '\', \'' + val + '\', this)">' +
+            '<span class="opt-letter">' + lbl[0] + '</span><span>' + lbl + '</span></button>';
+        }).join("") + '</div>';
       } else if (item.type === "numeric") {
-        body = `
-          <div class="math-line">
-            <span class="math-token">${item.prefix || "Answer ="}</span>
-            <input type="text" inputmode="decimal" class="num-input" id="num_${qKey}" value="${escapeHtml(saved || "")}" placeholder="?" oninput="saveField('${qKey}', this.value)" />
-            <span class="math-token">${item.unit || ""}</span>
-          </div>`;
+        body =
+          '<div class="math-line">' +
+          '<span class="math-token">' + (item.prefix || "Answer =") + '</span>' +
+          '<input type="text" inputmode="decimal" class="num-input" id="num_' + qKey + '" value="' + escapeHtml(saved || "") + '" placeholder="?" oninput="saveField(\'' + qKey + '\', this.value)" />' +
+          '<span class="math-token">' + (item.unit || "") + '</span>' +
+          '</div>';
       } else if (item.type === "problem3line") {
         const line1Html = renderMathTokens(item.line1, qKey, quizState, "saveField");
         const line2Html = renderMathTokens(item.line2, qKey, quizState, "saveField");
         const ansVal = quizState[qKey + "__ans"] || "";
         const unitVal = quizState[qKey + "__unit"] || "";
-        const tilesHtml = (item.tiles || []).map(tile => {
+        const tilesHtml = (item.tiles || []).map(function(tile) {
           const enc = encodeURIComponent(tile);
-          return `<span class="tile-chip" draggable="true" ondragstart="handleTileDragStart(event, '${enc}')" onclick="selectTile(this, '${enc}')">${tile}</span>`;
+          return '<span class="tile-chip" draggable="true" ondragstart="handleTileDragStart(event, \'' + enc + '\')" onclick="selectTile(this, \'' + enc + '\')">' + tile + '</span>';
         }).join("");
 
-        const unitOpts = [`<option value="">-- Unit --</option>`]
-          .concat((item.line3.units || []).map(u => `<option value="${escapeHtml(u)}" ${unitVal === u ? "selected" : ""}>${u}</option>`)).join("");
+        const unitOpts = ['<option value="">-- Unit --</option>']
+          .concat((item.line3.units || []).map(function(u) {
+            return '<option value="' + escapeHtml(u) + '" ' + (unitVal === u ? "selected" : "") + '>' + u + '</option>';
+          })).join("");
 
-        body = `
-          <div class="step-box">
-            <div class="step-tag">LINE 1 (FORMULA / LAW)</div>
-            <div class="math-line">${line1Html}</div>
-            <div style="font-size:0.78rem; color:#64748b; margin-top:6px;">Drag a tile to a box, or tap a tile then tap a box (tap a filled box to clear):</div>
-            <div class="tile-bank">${tilesHtml}</div>
-          </div>
-          <div class="step-box">
-            <div class="step-tag">LINE 2 (SUBSTITUTION)</div>
-            <div class="math-line">${line2Html}</div>
-          </div>
-          <div class="step-box">
-            <div class="step-tag">LINE 3 (FINAL ANSWER + UNIT)</div>
-            <div class="math-line">
-              <span class="math-token">${item.line3.label || "Answer ="}</span>
-              <input type="text" inputmode="decimal" class="num-input" id="ans_${qKey}" value="${escapeHtml(ansVal)}" placeholder="?" oninput="saveField('${qKey}__ans', this.value)" />
-              <select class="unit-select" id="unit_${qKey}" onchange="saveField('${qKey}__unit', this.value)">${unitOpts}</select>
-            </div>
-          </div>`;
+        body =
+          '<div class="step-box">' +
+          '<div class="step-tag">LINE 1 (FORMULA / LAW)</div>' +
+          '<div class="math-line">' + line1Html + '</div>' +
+          '<div style="font-size:0.78rem; color:#64748b; margin-top:6px;">Drag a tile to a box, or tap a tile then tap a box (tap a filled box to clear):</div>' +
+          '<div class="tile-bank">' + tilesHtml + '</div>' +
+          '</div>' +
+          '<div class="step-box">' +
+          '<div class="step-tag">LINE 2 (SUBSTITUTION)</div>' +
+          '<div class="math-line">' + line2Html + '</div>' +
+          '</div>' +
+          '<div class="step-box">' +
+          '<div class="step-tag">LINE 3 (FINAL ANSWER + UNIT)</div>' +
+          '<div class="math-line">' +
+          '<span class="math-token">' + (item.line3.label || "Answer =") + '</span>' +
+          '<input type="text" inputmode="decimal" class="num-input" id="ans_' + qKey + '" value="' + escapeHtml(ansVal) + '" placeholder="?" oninput="saveField(\'' + qKey + '__ans\', this.value)" />' +
+          '<select class="unit-select" id="unit_' + qKey + '" onchange="saveField(\'' + qKey + '__unit\', this.value)">' + unitOpts + '</select>' +
+          '</div></div>';
       }
 
-      return `
-        <article class="card" id="card_${qKey}">
-          <div class="q-top">
-            <span class="q-num">Q${qIdx + 1}</span>
-            <span class="pts-badge">${item.points} pts</span>
-          </div>
-          <div style="font-size:0.98rem; font-weight:600;">${item.prompt}</div>
-          ${item.tableHtml ? item.tableHtml : ""}
-          ${item.svg ? `<div class="svg-box">${item.svg}</div>` : ""}
-          ${body}
-          <div class="fb-box" id="fb_${qKey}"></div>
-        </article>`;
+      return '<article class="card" id="card_' + qKey + '">' +
+        '<div class="q-top"><span class="q-num">Q' + (qIdx + 1) + '</span><span class="pts-badge">' + item.points + ' pts</span></div>' +
+        '<div style="font-size:0.98rem; font-weight:600;">' + item.prompt + '</div>' +
+        (item.tableHtml ? item.tableHtml : "") +
+        (item.svg ? ('<div class="svg-box">' + item.svg + '</div>') : "") +
+        body +
+        '<div class="fb-box" id="fb_' + qKey + '"></div>' +
+        '</article>';
     }
 
     function renderQuiz() {
       const meta = LAB_DATA.meta || {};
-      let html = `
-        <div class="banner banner-review" id="reviewBanner" style="display:none;">📖 Quiz Closed — Review Mode Only (Submissions Disabled)</div>
-        <div class="banner banner-info">
-          <strong>${meta.topic || LAB_CODE}</strong> — Official Extended Quiz (100 pts). Your progress auto-saves automatically so you can pause and continue anytime.
-        </div>`;
+      let html =
+        '<div class="banner banner-review" id="reviewBanner" style="display:none;">📖 Quiz Closed — Review Mode Only (Submissions Disabled)</div>' +
+        '<div class="banner banner-info"><strong>' + escapeHtml(meta.topic || LAB_CODE) + '</strong> — Official Extended Quiz (100 pts). Your progress auto-saves so you can pause and continue anytime.</div>';
 
-      (LAB_DATA.sections || []).forEach((sec, sIdx) => {
-        const secPts = (sec.items || []).reduce((acc, it) => acc + Number(it.points || 0), 0);
-        html += `<div class="sec-header"><h2>${sec.title}</h2><span class="pts-badge">${secPts} pts</span></div>`;
+      (LAB_DATA.sections || []).forEach(function(sec, sIdx) {
+        const secPts = (sec.items || []).reduce(function(acc, it) { return acc + Number(it.points || 0); }, 0);
+        html += '<div class="sec-header"><h2>' + sec.title + '</h2><span class="pts-badge">' + secPts + ' pts</span></div>';
         if (sec.subtitle) {
-          html += `<p style="font-size:0.88rem; color:#475569; margin:-4px 0 12px;">${sec.subtitle}</p>`;
+          html += '<p style="font-size:0.88rem; color:#475569; margin:-4px 0 12px;">' + sec.subtitle + '</p>';
         }
-        (sec.items || []).forEach((item, qIdx) => {
+        (sec.items || []).forEach(function(item, qIdx) {
           html += renderQuizItem(item, sIdx, qIdx);
         });
       });
 
-      html += `
-        <div class="card" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:flex-end;">
-          <button class="btn btn-primary" id="finishQuizBtn" onclick="finishQuiz()">✅ Finish &amp; Check All Answers</button>
-        </div>
-        <div id="summaryWrap"></div>`;
+      html +=
+        '<div class="card" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:flex-end;">' +
+        '<button class="btn btn-primary" id="finishQuizBtn" onclick="finishQuiz()">✅ Finish &amp; Check All Answers</button>' +
+        '</div>' +
+        '<div id="summaryWrap"></div>';
 
       document.getElementById("appRoot").innerHTML = html;
     }
 
     function gradeQuizSlots(tokens, qKey) {
       let slots = [];
-      (function walk(arr) {
-        (arr || []).forEach(tok => {
+      (function collectSlots(arr) {
+        (arr || []).forEach(function(tok) {
           if (tok.t === "slot") slots.push(tok);
-          if (tok.t === "frac") { walk(tok.num); walk(tok.den); }
+          if (tok.t === "frac") { collectSlots(tok.num); collectSlots(tok.den); }
         });
       })(tokens);
       let allOk = slots.length > 0;
-      slots.forEach(tok => {
-        const key = `${qKey}__slot__${tok.id}`;
+      slots.forEach(function(tok) {
+        const key = qKey + "__slot__" + tok.id;
         const val = quizState[key] || "";
         const accepted = Array.isArray(tok.ans) ? tok.ans : [tok.ans];
-        const ok = accepted.some(a => normTile(a) === normTile(val));
-        const el = document.querySelector(`[data-key="${key}"]`);
+        const ok = accepted.some(function(a) { return normTile(a) === normTile(val); });
+        const el = document.querySelector('[data-key="' + key + '"]');
         if (el) { el.classList.remove("ok", "bad"); el.classList.add(ok ? "ok" : "bad"); }
         if (!ok) allOk = false;
       });
@@ -1084,18 +1080,18 @@
 
     function gradeQuizInputs(tokens, qKey) {
       let inputs = [];
-      (function walk(arr) {
-        (arr || []).forEach(tok => {
+      (function collectInputs(arr) {
+        (arr || []).forEach(function(tok) {
           if (tok.t === "input") inputs.push(tok);
-          if (tok.t === "frac") { walk(tok.num); walk(tok.den); }
+          if (tok.t === "frac") { collectInputs(tok.num); collectInputs(tok.den); }
         });
       })(tokens);
       let allOk = inputs.length > 0;
-      inputs.forEach(tok => {
-        const key = `${qKey}__num__${tok.id}`;
+      inputs.forEach(function(tok) {
+        const key = qKey + "__num__" + tok.id;
         const val = quizState[key] || "";
         const ok = isNumMatch(val, tok.ans, 0.02);
-        const el = document.querySelector(`[data-key="${key}"]`);
+        const el = document.querySelector('[data-key="' + key + '"]');
         if (el) { el.classList.remove("ok", "bad"); el.classList.add(ok ? "ok" : "bad"); }
         if (!ok) allOk = false;
       });
@@ -1110,11 +1106,10 @@
       let totalEarned = 0, totalPossible = 0;
       const secSummaries = [];
 
-      // IMPORTANT: Show ONLY whether each item is Correct or Incorrect — NEVER reveal the correct answer!
-      (LAB_DATA.sections || []).forEach((sec, sIdx) => {
+      (LAB_DATA.sections || []).forEach(function(sec, sIdx) {
         let sEarned = 0, sMax = 0;
-        (sec.items || []).forEach((item, qIdx) => {
-          const qKey = `s${sIdx}_q${qIdx}`;
+        (sec.items || []).forEach(function(item, qIdx) {
+          const qKey = "s" + sIdx + "_q" + qIdx;
           const pts = Number(item.points || 0);
           sMax += pts;
           let earned = 0;
@@ -1124,7 +1119,7 @@
             const saved = quizState[qKey];
             const ok = saved !== undefined && String(saved) === String(item.answer);
             if (ok) earned = pts;
-            document.querySelectorAll(`[data-q="${qKey}"]`).forEach(btn => {
+            document.querySelectorAll('[data-q="' + qKey + '"]').forEach(function(btn) {
               btn.classList.remove("correct", "wrong");
               const v = btn.getAttribute("data-val");
               if (String(v) === String(saved)) {
@@ -1132,8 +1127,8 @@
               }
             });
             fbMsg = ok
-              ? `✅ Correct (+${pts} pts)`
-              : `❌ Incorrect (0/${pts} pts) — Review your choice and try again.`;
+              ? ("✅ Correct (+" + pts + " pts)")
+              : ("❌ Incorrect (0/" + pts + " pts) — Review your choice and try again.");
           } else if (item.type === "numeric") {
             const saved = quizState[qKey] || "";
             const ok = isNumMatch(saved, item.answer, 0.02);
@@ -1141,8 +1136,8 @@
             const inp = document.getElementById("num_" + qKey);
             if (inp) { inp.classList.remove("ok", "bad"); inp.classList.add(ok ? "ok" : "bad"); }
             fbMsg = ok
-              ? `✅ Correct (+${pts} pts)`
-              : `❌ Incorrect (0/${pts} pts) — Check your calculation and try again.`;
+              ? ("✅ Correct (+" + pts + " pts)")
+              : ("❌ Incorrect (0/" + pts + " pts) — Check your calculation and try again.");
           } else if (item.type === "problem3line") {
             const ok1 = gradeQuizSlots(item.line1, qKey);
             const ok2 = gradeQuizInputs(item.line2, qKey);
@@ -1166,8 +1161,8 @@
             if (!ok3Unit) wrongParts.push("Line 3 (Unit)");
 
             fbMsg = earned === pts
-              ? `✅ All 3 lines & unit correct! (+${pts}/${pts} pts)`
-              : `❌ Earned ${earned}/${pts} pts — Please review: ${wrongParts.join(", ")}.`;
+              ? ("✅ All 3 lines & unit correct! (+" + pts + "/" + pts + " pts)")
+              : ("❌ Earned " + earned + "/" + pts + " pts — Please review: " + wrongParts.join(", ") + ".");
           }
 
           sEarned += earned;
@@ -1180,7 +1175,7 @@
         });
         totalEarned += sEarned;
         totalPossible += sMax;
-        secSummaries.push(`S${sIdx + 1}: ${sEarned}/${sMax}`);
+        secSummaries.push("S" + (sIdx + 1) + ": " + sEarned + "/" + sMax);
       });
 
       const pct = totalPossible ? Math.round((totalEarned / totalPossible) * 100) : 0;
@@ -1199,18 +1194,17 @@
         tier: tier
       };
 
-      document.getElementById("summaryWrap").innerHTML = `
-        <div class="summary-card">
-          <h3>🎯 Quiz Score Summary</h3>
-          <div class="score-big">${totalEarned} / ${totalPossible} (${pct}%) — ${tier}</div>
-          <div style="font-weight:700; color:#334155;">${breakdown}</div>
-          <div class="cert-meta" id="verifyCodeBox">Server Verification Code: Pending...</div>
-          <div id="submitStatus" style="font-weight:700; color:#1e40af; margin:10px 0;">⏳ Recording official score on server...</div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button class="btn btn-outline" id="retryBtn" onclick="retrySubmitQuiz()">🚀 Retry / Submit Score</button>
-            <button class="btn btn-green" id="certBtn" disabled onclick="downloadCertificatePNG('Official Quiz', '${totalEarned}/${totalPossible} (${pct}%)', '${breakdown}', '${tier}')">🏅 Download Certificate (PNG)</button>
-          </div>
-        </div>`;
+      document.getElementById("summaryWrap").innerHTML =
+        '<div class="summary-card">' +
+        '<h3>🎯 Quiz Score Summary</h3>' +
+        '<div class="score-big">' + totalEarned + ' / ' + totalPossible + ' (' + pct + '%) — ' + tier + '</div>' +
+        '<div style="font-weight:700; color:#334155;">' + escapeHtml(breakdown) + '</div>' +
+        '<div class="cert-meta" id="verifyCodeBox">Server Verification Code: Pending...</div>' +
+        '<div id="submitStatus" style="font-weight:700; color:#1e40af; margin:10px 0;">⏳ Recording official score on server...</div>' +
+        '<div style="display:flex; gap:10px; flex-wrap:wrap;">' +
+        '<button class="btn btn-outline" id="retryBtn" onclick="retrySubmitQuiz()">🚀 Retry / Submit Score</button>' +
+        '<button class="btn btn-green" id="certBtn" disabled onclick="downloadCertificatePNG(\'Official Quiz\', \'' + totalEarned + '/' + totalPossible + ' (' + pct + '%)\', \'' + escapeHtml(breakdown) + '\', \'' + tier + '\')">🏅 Download Certificate (PNG)</button>' +
+        '</div></div>';
 
       document.getElementById("summaryWrap").scrollIntoView({ behavior: "smooth" });
       await retrySubmitQuiz();
@@ -1228,12 +1222,12 @@
       if (res && res.ok) {
         serverVerificationCode = res.verificationCode || "";
         serverAttemptNumber = res.attemptNumber || 1;
-        stEl.textContent = `✅ Official Score Recorded! (Attempt #${serverAttemptNumber})`;
-        document.getElementById("verifyCodeBox").textContent = `Server Verification Code: ${serverVerificationCode}`;
+        stEl.textContent = "✅ Official Score Recorded! (Attempt #" + serverAttemptNumber + ")";
+        document.getElementById("verifyCodeBox").textContent = "Server Verification Code: " + serverVerificationCode;
         document.getElementById("certBtn").disabled = false;
       } else {
         const msg = (res && res.error) ? res.error : "Network error";
-        if (msg.includes("MAX_ATTEMPTS_REACHED")) {
+        if (msg.indexOf("MAX_ATTEMPTS_REACHED") !== -1) {
           attemptsLocked = true;
           const fBtn = document.getElementById("finishQuizBtn");
           if (fBtn) fBtn.disabled = true;
@@ -1242,7 +1236,7 @@
           stEl.textContent = "🔒 Maximum submission attempts reached for this quiz. Your official scores have been recorded.";
         } else {
           stEl.textContent = "❌ " + msg;
-          if (msg.includes("IDENTITY_MISMATCH") || msg.includes("NAME_ID_MISMATCH")) toggleDrawer(true);
+          if (msg.indexOf("IDENTITY_MISMATCH") !== -1 || msg.indexOf("NAME_ID_MISMATCH") !== -1) toggleDrawer(true);
         }
       }
     }
@@ -1252,8 +1246,9 @@
       if (!data) return;
       loadProgress();
       renderQuiz();
-      initIdentityUI(() => checkSessionLock());
+      initIdentityUI(function() { checkSessionLock(); });
     })();
+
   </script>
 </body>
 </html>
