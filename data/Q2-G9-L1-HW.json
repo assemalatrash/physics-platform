@@ -1,0 +1,151 @@
+{
+  "meta": {
+    "labCode": "Q2-G9-L1-HW",
+    "topic": "Constant Acceleration",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Constant Acceleration — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Constant Acceleration",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">a =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>v<sub>f</sub></span> − <span>v<sub>i</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\">t</span></span></span></div>"
+      },
+      {
+        "name": "Final Velocity",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>v<sub>f</sub></span> = <span>v<sub>i</sub></span> + a · t</span></div>"
+      },
+      {
+        "name": "Displacement (From Rest, vᵢ = 0)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">d =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· a · <span>t<sup>2</sup></span></span></div>"
+      },
+      {
+        "name": "Displacement (Average Velocity)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">d =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>v<sub>i</sub></span> + <span>v<sub>f</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· t</span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>Starts from rest:</strong> <span>v<sub>i</sub></span> = 0 m/s",
+      "<strong>Comes to a complete stop:</strong> <span>v<sub>f</sub></span> = 0 m/s",
+      "<strong>Constant velocity:</strong> a = 0 <span>m/s<sup>2</sup></span> (<span>v<sub>f</sub></span> = <span>v<sub>i</sub></span>)",
+      "<strong>Sign Rule:</strong> +a means speeding up forward; −a means slowing down (deceleration)"
+    ],
+    "units": [
+      "<strong>Displacement (d):</strong> m • <strong>Time (t):</strong> s • <strong>Velocity (<span>v<sub>i</sub></span>, <span>v<sub>f</sub></span>):</strong> m/s • <strong>Acceleration (a):</strong> <span>m/s<sup>2</sup></span>"
+    ],
+    "tips": [
+      "3-Line Method: Line 1 Formula → Line 2 Substitution → Line 3 Value + Unit.",
+      "Always check keywords: \"from rest\" means <span>v<sub>i</sub></span> = 0 m/s and \"stops\" means <span>v<sub>f</sub></span> = 0 m/s.",
+      "Use explicit fractions (1/2) instead of 0.5 and centered dot (·) for multiplication."
+    ]
+  },
+  "parts": [
+    {
+      "title": "Part 1 — Conceptual Foundations",
+      "items": [
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "What is the physical definition of acceleration?",
+          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"8\" y=\"8\" width=\"404\" height=\"114\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"92\" x2=\"390\" y2=\"92\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"65\" cy=\"78\" r=\"10\" fill=\"#2563eb\"/><circle cx=\"175\" cy=\"78\" r=\"10\" fill=\"#2563eb\"/><circle cx=\"315\" cy=\"78\" r=\"10\" fill=\"#2563eb\"/><line x1=\"77\" y1=\"78\" x2=\"102\" y2=\"78\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"110,78 102,74 102,82\" fill=\"#16a34a\"/><line x1=\"187\" y1=\"78\" x2=\"237\" y2=\"78\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"245,78 237,74 237,82\" fill=\"#16a34a\"/><line x1=\"327\" y1=\"78\" x2=\"378\" y2=\"78\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"386,78 378,74 378,82\" fill=\"#16a34a\"/><text x=\"65\" y=\"48\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">v = 2 m/s</text><text x=\"175\" y=\"48\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">v = 4 m/s</text><text x=\"315\" y=\"48\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">v = 6 m/s</text><text x=\"65\" y=\"110\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#475569\">t = 1 s</text><text x=\"175\" y=\"110\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#475569\">t = 2 s</text><text x=\"315\" y=\"110\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#475569\">t = 3 s</text></svg>",
+          "options": [
+            "The total distance traveled divided by total time",
+            "The rate of change of velocity over time",
+            "The speed of an object moving at a steady pace",
+            "The position of an object at rest"
+          ],
+          "answer": 1,
+          "hint": "Look at how the green velocity arrows grow longer every second. Acceleration measures how quickly velocity changes.",
+          "explanation": "Acceleration is defined as the rate at which an object's velocity changes over time: a = (vf - vi) / t."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "Which of the following is the standard SI unit for acceleration?",
+          "options": [
+            "m/s",
+            "m",
+            "m/s²",
+            "s²/m"
+          ],
+          "answer": 2,
+          "hint": "Acceleration divides a change in velocity (m/s) by time (s).",
+          "explanation": "Dividing velocity (m/s) by time (s) gives meters per second squared (m/s²), the standard SI unit for acceleration."
+        },
+        {
+          "type": "tf",
+          "points": 5,
+          "prompt": "True or False: A car driving along a straight highway at a steady, unchanging velocity of 25 m/s for 10 seconds has an acceleration of 0 m/s².",
+          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"8\" y=\"8\" width=\"404\" height=\"114\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"24\" y1=\"92\" x2=\"396\" y2=\"92\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"40\" y=\"68\" width=\"38\" height=\"18\" rx=\"4\" fill=\"#3b82f6\"/><circle cx=\"49\" cy=\"88\" r=\"4\" fill=\"#1e293b\"/><circle cx=\"69\" cy=\"88\" r=\"4\" fill=\"#1e293b\"/><line x1=\"82\" y1=\"77\" x2=\"120\" y2=\"77\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"128,77 120,73 120,81\" fill=\"#16a34a\"/><rect x=\"175\" y=\"68\" width=\"38\" height=\"18\" rx=\"4\" fill=\"#3b82f6\"/><circle cx=\"184\" cy=\"88\" r=\"4\" fill=\"#1e293b\"/><circle cx=\"204\" cy=\"88\" r=\"4\" fill=\"#1e293b\"/><line x1=\"217\" y1=\"77\" x2=\"255\" y2=\"77\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"263,77 255,73 255,81\" fill=\"#16a34a\"/><rect x=\"305\" y=\"68\" width=\"38\" height=\"18\" rx=\"4\" fill=\"#3b82f6\"/><circle cx=\"314\" cy=\"88\" r=\"4\" fill=\"#1e293b\"/><circle cx=\"334\" cy=\"88\" r=\"4\" fill=\"#1e293b\"/><line x1=\"347\" y1=\"77\" x2=\"385\" y2=\"77\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"393,77 385,73 385,81\" fill=\"#16a34a\"/><text x=\"80\" y=\"48\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">25 m/s</text><text x=\"215\" y=\"48\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">25 m/s</text><text x=\"345\" y=\"48\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">25 m/s</text><text x=\"59\" y=\"110\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#475569\">t = 0 s</text><text x=\"194\" y=\"110\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#475569\">t = 5 s</text><text x=\"324\" y=\"110\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#475569\">t = 10 s</text></svg>",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 0,
+          "hint": "Check whether the car's velocity changes between t = 0 s and t = 10 s.",
+          "explanation": "True. Because the velocity remains constant at 25 m/s (vf = vi), the change in velocity is 0, so a = (25 - 25) / 10 = 0 m/s²."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "A physics problem states that a runner \"starts from rest\" and later \"comes to a complete stop.\" What are the numerical values of the initial velocity (vi) and final velocity (vf)?",
+          "svg": "<svg viewBox=\"0 0 420 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"8\" y=\"8\" width=\"404\" height=\"109\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"80\" x2=\"380\" y2=\"80\" stroke=\"#64748b\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/><circle cx=\"75\" cy=\"80\" r=\"8\" fill=\"#16a34a\"/><circle cx=\"345\" cy=\"80\" r=\"8\" fill=\"#dc2626\"/><line x1=\"110\" y1=\"60\" x2=\"302\" y2=\"60\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"310,60 302,56 302,64\" fill=\"#2563eb\"/><text x=\"210\" y=\"50\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1d4ed8\">Motion along straight track</text><text x=\"75\" y=\"34\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">Starts from rest</text><text x=\"75\" y=\"105\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#334155\">vi = ?</text><text x=\"345\" y=\"34\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\">Complete stop</text><text x=\"345\" y=\"105\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#334155\">vf = ?</text></svg>",
+          "options": [
+            "vi = 10 m/s and vf = 0 m/s",
+            "vi = 0 m/s and vf = 10 m/s",
+            "vi = 0 m/s and vf = 0 m/s",
+            "vi = 1 m/s and vf = 1 m/s"
+          ],
+          "answer": 2,
+          "hint": "When an object is at rest or completely stopped, it is not moving at all.",
+          "explanation": "\"Starts from rest\" always means initial velocity vi = 0 m/s, and \"comes to a complete stop\" always means final velocity vf = 0 m/s."
+        },
+        {
+          "type": "tf",
+          "points": 5,
+          "prompt": "True or False: When a forward-moving bus applies its brakes and slows down, its acceleration is positive (+a).",
+          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"8\" y=\"8\" width=\"404\" height=\"114\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"24\" y1=\"96\" x2=\"396\" y2=\"96\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"145\" y=\"52\" width=\"110\" height=\"36\" rx=\"6\" fill=\"#f59e0b\" stroke=\"#b45309\" stroke-width=\"1.5\"/><rect x=\"156\" y=\"60\" width=\"22\" height=\"13\" rx=\"2\" fill=\"#fef3c7\"/><rect x=\"185\" y=\"60\" width=\"22\" height=\"13\" rx=\"2\" fill=\"#fef3c7\"/><rect x=\"214\" y=\"60\" width=\"28\" height=\"13\" rx=\"2\" fill=\"#fef3c7\"/><circle cx=\"170\" cy=\"90\" r=\"7\" fill=\"#1e293b\"/><circle cx=\"232\" cy=\"90\" r=\"7\" fill=\"#1e293b\"/><line x1=\"262\" y1=\"70\" x2=\"342\" y2=\"70\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"350,70 342,66 342,74\" fill=\"#16a34a\"/><text x=\"306\" y=\"58\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">Velocity (v)</text><line x1=\"138\" y1=\"70\" x2=\"68\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"60,70 68,66 68,74\" fill=\"#dc2626\"/><text x=\"98\" y=\"58\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\">Braking (a)</text><text x=\"210\" y=\"30\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#334155\">Bus slowing down while moving forward</text></svg>",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1,
+          "hint": "When slowing down, the final velocity is smaller than the initial velocity, so (vf - vi) is negative.",
+          "explanation": "False. Slowing down while moving forward is deceleration, which gives a negative acceleration (−a) because vf < vi."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "A bicycle starts from rest with a constant acceleration of 3 m/s². What does this mean for its velocity?",
+          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"8\" y=\"8\" width=\"404\" height=\"114\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"24\" y=\"46\" width=\"72\" height=\"42\" rx=\"6\" fill=\"#eff6ff\" stroke=\"#3b82f6\" stroke-width=\"1.5\"/><text x=\"60\" y=\"64\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#475569\">t = 0 s</text><text x=\"60\" y=\"80\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">0 m/s</text><line x1=\"98\" y1=\"67\" x2=\"118\" y2=\"67\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"126,67 118,63 118,71\" fill=\"#dc2626\"/><text x=\"112\" y=\"38\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#b91c1c\">+3</text><rect x=\"128\" y=\"46\" width=\"72\" height=\"42\" rx=\"6\" fill=\"#eff6ff\" stroke=\"#3b82f6\" stroke-width=\"1.5\"/><text x=\"164\" y=\"64\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#475569\">t = 1 s</text><text x=\"164\" y=\"80\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">3 m/s</text><line x1=\"202\" y1=\"67\" x2=\"222\" y2=\"67\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"230,67 222,63 222,71\" fill=\"#dc2626\"/><text x=\"216\" y=\"38\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#b91c1c\">+3</text><rect x=\"232\" y=\"46\" width=\"72\" height=\"42\" rx=\"6\" fill=\"#eff6ff\" stroke=\"#3b82f6\" stroke-width=\"1.5\"/><text x=\"268\" y=\"64\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#475569\">t = 2 s</text><text x=\"268\" y=\"80\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">6 m/s</text><line x1=\"306\" y1=\"67\" x2=\"326\" y2=\"67\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"334,67 326,63 326,71\" fill=\"#dc2626\"/><text x=\"320\" y=\"38\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#b91c1c\">+3</text><rect x=\"336\" y=\"46\" width=\"64\" height=\"42\" rx=\"6\" fill=\"#eff6ff\" stroke=\"#3b82f6\" stroke-width=\"1.5\"/><text x=\"368\" y=\"64\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#475569\">t = 3 s</text><text x=\"368\" y=\"80\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">9 m/s</text><text x=\"210\" y=\"109\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#475569\">Constant acceleration pattern: a = 3 m/s²</text></svg>",
+          "options": [
+            "Its velocity stays fixed at 3 m/s forever",
+            "Its velocity increases by 3 m/s every single second",
+            "It travels exactly 3 meters every second",
+            "Its velocity decreases by 3 m/s every second"
+          ],
+          "answer": 1,
+          "hint": "Follow the numbers inside the boxes from t = 0 s to t = 3 s.",
+          "explanation": "A constant acceleration of 3 m/s² means we add 3 m/s to the bicycle's velocity every second (0 → 3 → 6 → 9 m/s)."
+        }
+      ]
+    },
+    {
+      "title": "Part 2 — Visual & Diagram Analysis",
+      "items": [
+        {
+          "type": "numeric",
+          "points": 10,
+          "prompt": "The velocity-time graph shows a skateboarder accelerating uniformly from rest down a ramp. Using the plotted points, calculate the skateboarder's constant acceleration.",
+          "svg": "<svg viewBox=\"0 0 420 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"8\" y=\"8\" width=\"404\" height=\"159\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"75\" y1=\"135\" x2=\"365\" y2=\"135\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"75\" y1=\"109\" x2=\"365\" y2=\"109\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"75\" y1=\"83\" x2=\"365\" y2=\"83\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"75\" y1=\"57\" x2=\"365\" y2=\"57\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"75\" y1=\"31\" x2=\"365\" y2=\"31\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"145\" y1=\"25\" x2=\"145\" y2=\"135\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"215\" y1=\"25\" x2=\"215\" y2=\"135\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"285\" y1=\"25\" x2=\"285\" y2=\"135\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"355\" y1=\"25\" x2=\"355\" y2=\"135\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><line x1=\"75\" y1=\"135\" x2=\"375\" y2=\"135\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"383,135 375,131 375,139\" fill=\"#1e293b\"/><line x1=\"75\" y1=\"135\" x2=\"75\" y2=\"24\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"75,16 71,24 79,24\" fill=\"#1e293b\"/><line x1=\"75\" y1=\"135\" x2=\"355\" y2=\"31\" stroke=\"#2563eb\" stroke-width=\"3\"/><circle cx=\"75\" cy=\"135\" r=\"4.5\" fill=\"#dc2626\"/><circle cx=\"145\" cy=\"109\" r=\"4.5\" fill=\"#dc2626\"/><circle cx=\"215\" cy=\"83\" r=\"4.5\" fill=\"#dc2626\"/><circle cx=\"285\" cy=\"57\" r=\"4.5\" fill=\"#dc2626\"/><circle cx=\"355\" cy=\"31\" r=\"4.5\" fill=\"#dc2626\"/><text x=\"64\" y=\"139\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\">0</text><text x=\"64\" y=\"113\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\">3</text><text x=\"64\" y=\"87\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\">6</text><text x=\"64\" y=\"61\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\">9</text><text x=\"64\" y=\"35\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\">12</text><text x=\"75\" y=\"151\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\">0</text><text x=\"145\" y=\"151\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\">1</text><text x=\"215\" y=\"151\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\">2</text><text x=\"285\" y=\"151\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\">3</text><text x=\"355\" y=\"151\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\">4</text><text x=\"225\" y=\"163\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">Time t (s)</text><text x=\"24\" y=\"85\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\" transform=\"rotate(-90 24 85)\">Velocity v (m/s)</text><text x=\"330\" y=\"24\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">(4 s, 12 m/s)</text></svg>",
+          "prefix": "a =",
+          "unit": "(m/s²)",
+          "answer": 3,
+          "hint": "Read vi = 0 m/s at t = 0 s and vf = 12 m/s at t = 4 s, then calculate a = (vf - vi) / t.",
+          "explanation": "From the graph, vi = 0 m/s, vf = 12 m/s, and t = 4 s. Therefore, a = (12 - 0) / 4 = 3 m/s²."
+        },
+        {
+          "type": "mcq",
+          "points": 10,
+          "prompt": "Examine the 3-stage elevator diagram traveling from the ground floor to Floor 10. During which stage is the elevator's acceleration equal to zero (a = 0 m/s²)?",
+          "svg": "<svg viewBox=\"0 0 420 165\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"8\" y=\"8\" width=\"404\" height=\"149\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"24\" y=\"24\" width=\"112\" height=\"118\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"80\" y=\"42\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">Stage 1</text><rect x=\"58\" y=\"64\" width=\"44\" height=\"34\" rx=\"4\" fill=\"#3b82f6\"/><line x1=\"80\" y1=\"60\" x2=\"80\" y2=\"50\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"80,44 76,51 84,51\" fill=\"#16a34a\"/><text x=\"80\" y=\"114\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\">Speeding up</text><text x=\"80\" y=\"130\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#15803d\">0 → 3 m/s</text><rect x=\"154\" y=\"24\" width=\"112\" height=\"118\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"210\" y=\"42\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">Stage 2</text><rect x=\"188\" y=\"64\" width=\"44\" height=\"34\" rx=\"4\" fill=\"#3b82f6\"/><line x1=\"210\" y1=\"60\" x2=\"210\" y2=\"50\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"210,44

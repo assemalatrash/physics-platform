@@ -1,0 +1,572 @@
+{
+  "meta": {
+    "labCode": "Q2-G10-L1-HW",
+    "topic": "Rotational Motion Concepts",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Rotational Motion Concepts — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Arc Length",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">s = r · θ</span></div>"
+      },
+      {
+        "name": "Average Angular Velocity",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">ω =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">θ</span></span><span class=\"frac-den\"><span class=\"math-token\">t</span></span></span></div>"
+      },
+      {
+        "name": "Linear (Tangential) Speed",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">v = r · ω</span></div>"
+      },
+      {
+        "name": "Angular Acceleration",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">α =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>ω<sub>f</sub></span> − <span>ω<sub>i</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\">t</span></span></span></div>"
+      },
+      {
+        "name": "Final Angular Velocity",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>ω<sub>f</sub></span> = <span>ω<sub>i</sub></span> + α · t</span></div>"
+      },
+      {
+        "name": "Angular Displacement from Rest (ωi = 0)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">θ =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· α · <span>t<sup>2</sup></span></span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>Rigid Body Rule:</strong> Every point on a rigid spinning object has the <strong>exact same angular velocity (ω)</strong>.",
+      "<strong>Constant Spin:</strong> If angular velocity (ω) does not change, then <span>α = 0 rad/s<sup>2</sup></span>.",
+      "<strong>Starting from Rest:</strong> Initial angular velocity is <span>ω<sub>i</sub> = 0 rad/s</span>."
+    ],
+    "units": [
+      "<strong>Angular Displacement (θ):</strong> rad • <strong>Angular Velocity (ω):</strong> rad/s • <strong>Angular Acceleration (α):</strong> <span>rad/s<sup>2</sup></span>",
+      "<strong>Radius (r) &amp; Arc Length (s):</strong> m • <strong>Linear Speed (v):</strong> m/s • <strong>Time (t):</strong> s"
+    ],
+    "tips": [
+      "3-Line Method: Line 1 Formula → Line 2 Substitution → Line 3 Value + Unit.",
+      "Linear-to-Rotational Twins: d ↔ θ, v ↔ ω, and a ↔ α.",
+      "Use explicit fractions (1/2) and centered dot (·) for multiplication; double the radius (r) doubles linear speed (v)."
+    ]
+  },
+  "parts": [
+    {
+      "title": "Part 1 — Conceptual Foundations",
+      "items": [
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "A rigid wheel rotates around its central axis through an angular displacement (θ), moving a point on its rim along arc length (s). What is the standard SI unit for angular displacement (θ)?",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"135\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#e2e8f0\"/><circle cx=\"150\" cy=\"70\" r=\"48\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><circle cx=\"150\" cy=\"70\" r=\"4\" fill=\"#1e293b\"/><line x1=\"150\" y1=\"70\" x2=\"198\" y2=\"70\" stroke=\"#64748b\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/><line x1=\"150\" y1=\"70\" x2=\"184\" y2=\"36\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><path d=\"M 176 70 A 26 26 0 0 0 168 52\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/><polygon points=\"168,52 174,56 167,60\" fill=\"#dc2626\"/><path d=\"M 198 70 A 48 48 0 0 0 184 36\" fill=\"none\" stroke=\"#059669\" stroke-width=\"3.5\"/><text x=\"180\" y=\"63\" font-family=\"Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">θ</text><text x=\"162\" y=\"84\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#334155\">r</text><text x=\"202\" y=\"48\" font-family=\"Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#059669\">s = r · θ</text><text x=\"265\" y=\"62\" font-family=\"Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">Angular Displacement</text><text x=\"265\" y=\"80\" font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#475569\">SI unit of θ = ?</text></svg>",
+          "options": [
+            "Meter (m)",
+            "Radian (rad)",
+            "Radian per second (rad/s)",
+            "Newton (N)"
+          ],
+          "answer": 1,
+          "hint": "Think about the rotational twin of linear distance (m) used to measure angles in physics.",
+          "explanation": "The standard SI unit for angular displacement (θ) is the radian (rad). Meters measure linear distance (s or r), rad/s measures angular velocity (ω), and Newtons measure force."
+        },
+        {
+          "type": "tf",
+          "points": 5,
+          "prompt": "True or False: Two bugs sit on a spinning turntable—Bug A at r = 1 m from the center and Bug B at r = 3 m from the center. Both bugs have the exact same angular velocity (ω).",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"135\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#e2e8f0\"/><circle cx=\"150\" cy=\"68\" r=\"54\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"68\" r=\"18\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/><circle cx=\"150\" cy=\"68\" r=\"48\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/><line x1=\"150\" y1=\"68\" x2=\"198\" y2=\"68\" stroke=\"#475569\" stroke-width=\"1.5\"/><circle cx=\"150\" cy=\"68\" r=\"3.5\" fill=\"#0f172a\"/><circle cx=\"168\" cy=\"68\" r=\"5\" fill=\"#dc2626\"/><circle cx=\"198\" cy=\"68\" r=\"5\" fill=\"#2563eb\"/><text x=\"162\" y=\"58\" font-family=\"Arial, sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">A</text><text x=\"194\" y=\"58\" font-family=\"Arial, sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">B</text><path d=\"M 118 28 A 48 48 0 0 1 178 24\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/><polygon points=\"178,24 170,20 172,29\" fill=\"#0f172a\"/><text x=\"142\" y=\"19\" font-family=\"Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">ω</text><text x=\"240\" y=\"52\" font-family=\"Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">Bug A: r = 1 m</text><text x=\"240\" y=\"74\" font-family=\"Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">Bug B: r = 3 m</text><text x=\"240\" y=\"96\" font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#475569\">Same rigid turntable</text></svg>",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 0,
+          "hint": "Remember the Golden Rule of rigid body rotation: do both bugs complete one full rotation in the exact same time?",
+          "explanation": "True. Every point on a rigid spinning object sweeps through the exact same angle in the same amount of time, so both Bug A and Bug B share the exact same angular velocity (ω)."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "On a spinning carousel, Friend A sits on an inner horse at r = 2 m and Friend B sits on an outer horse at r = 6 m. How does Friend B's linear tangential speed (v) compare to Friend A's?",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"135\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#e2e8f0\"/><circle cx=\"135\" cy=\"68\" r=\"52\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><circle cx=\"135\" cy=\"68\" r=\"18\" fill=\"#dbeafe\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"68\" r=\"3.5\" fill=\"#1e293b\"/><circle cx=\"153\" cy=\"68\" r=\"4.5\" fill=\"#059669\"/><line x1=\"153\" y1=\"68\" x2=\"153\" y2=\"48\" stroke=\"#059669\" stroke-width=\"2.2\"/><polygon points=\"153,44 149,52 157,52\" fill=\"#059669\"/><circle cx=\"187\" cy=\"68\" r=\"4.5\" fill=\"#dc2626\"/><line x1=\"187\" y1=\"68\" x2=\"187\" y2=\"20\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"187,15 182,24 192,24\" fill=\"#dc2626\"/><text x=\"158\" y=\"52\" font-family=\"Arial, sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#059669\">vA</text><text x=\"194\" y=\"34\" font-family=\"Arial, sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">vB</text><text x=\"235\" y=\"48\" font-family=\"Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#059669\">Friend A: r = 2 m</text><text x=\"235\" y=\"70\" font-family=\"Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">Friend B: r = 6 m</text><text x=\"235\" y=\"94\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#1e293b\">Formula: v = r · ω</text></svg>",
+          "options": [
+            "Same linear speed as Friend A",
+            "3 times greater than Friend A",
+            "3 times smaller than Friend A",
+            "6 times greater than Friend A"
+          ],
+          "answer": 1,
+          "hint": "Both friends share the same ω. Use v = r · ω and compare the ratio of their radii (6 m vs. 2 m).",
+          "explanation": "Since v = r · ω and ω is identical for both riders, linear speed is directly proportional to radius r. Because Friend B is 3 times farther from the center (6 m / 2 m = 3), Friend B moves 3 times faster linearly."
+        },
+        {
+          "type": "tf",
+          "points": 5,
+          "prompt": "True or False: A ceiling fan spins at a steady, unchanging angular velocity of ω = 8 rad/s for 10 minutes. Therefore, its angular acceleration is α = 8 rad/s².",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"135\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#e2e8f0\"/><circle cx=\"135\" cy=\"68\" r=\"10\" fill=\"#334155\"/><ellipse cx=\"135\" cy=\"36\" rx=\"8\" ry=\"22\" fill=\"#94a3b8\" stroke=\"#334155\" stroke-width=\"1.5\"/><ellipse cx=\"135\" cy=\"100\" rx=\"8\" ry=\"22\" fill=\"#94a3b8\" stroke=\"#334155\" stroke-width=\"1.5\"/><ellipse cx=\"103\" cy=\"68\" rx=\"22\" ry=\"8\" fill=\"#94a3b8\" stroke=\"#334155\" stroke-width=\"1.5\"/><ellipse cx=\"167\" cy=\"68\" rx=\"22\" ry=\"8\" fill=\"#94a3b8\" stroke=\"#334155\" stroke-width=\"1.5\"/><path d=\"M 176 34 A 50 50 0 0 1 190 68\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\"/><polygon points=\"190,68 185,60 194,61\" fill=\"#2563eb\"/><text x=\"225\" y=\"52\" font-family=\"Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e293b\">Steady Spin</text><text x=\"225\" y=\"74\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#2563eb\">ω = 8 rad/s (constant)</text><text x=\"225\" y=\"96\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#dc2626\">α = ?</text></svg>",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1,
+          "hint": "Angular acceleration (α) measures how fast ω is changing: α = (ωf − ωi) / t.",
+          "explanation": "False. Angular acceleration measures the rate of change of angular velocity. Because ω is constant (ωf = ωi = 8 rad/s), the change is zero, so α = 0 rad/s²."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "Every linear motion quantity has a rotational twin. Which rotational quantity corresponds directly to linear acceleration (a in m/s²)?",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"135\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#e2e8f0\"/><rect x=\"25\" y=\"18\" width=\"150\" height=\"98\" rx=\"6\" fill=\"#eff6ff\" stroke=\"#93c5fd\"/><rect x=\"245\" y=\"18\" width=\"150\" height=\"98\" rx=\"6\" fill=\"#fef2f2\" stroke=\"#fca5a5\"/><text x=\"100\" y=\"38\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">Linear Motion</text><text x=\"320\" y=\"38\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\">Rotational Twin</text><text x=\"100\" y=\"62\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#1e293b\">Distance: d (m)</text><text x=\"320\" y=\"62\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#1e293b\">Angle: θ (rad)</text><text x=\"100\" y=\"84\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#1e293b\">Velocity: v (m/s)</text><text x=\"320\" y=\"84\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#1e293b\">Ang. Vel: ω (rad/s)</text><text x=\"100\" y=\"106\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">Accel: a (m/s²)</text><text x=\"320\" y=\"106\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">?</text><line x1=\"182\" y1=\"58\" x2=\"234\" y2=\"58\" stroke=\"#64748b\" stroke-width=\"1.8\"/><polygon points=\"238,58 231,54 231,62\" fill=\"#64748b\"/><line x1=\"182\" y1=\"80\" x2=\"234\" y2=\"80\" stroke=\"#64748b\" stroke-width=\"1.8\"/><polygon points=\"238,80 231,76 231,84\" fill=\"#64748b\"/><line x1=\"182\" y1=\"102\" x2=\"234\" y2=\"102\" stroke=\"#dc2626\" stroke-width=\"2\"/><polygon points=\"238,102 231,98 231,106\" fill=\"#dc2626\"/></svg>",
+          "options": [
+            "Angular displacement (θ)",
+            "Angular velocity (ω)",
+            "Angular acceleration (α)",
+            "Arc length (s)"
+          ],
+          "answer": 2,
+          "hint": "Look at the Greek letters: d ↔ θ, v ↔ ω, so a matches the Greek letter alpha.",
+          "explanation": "Angular acceleration (α, measured in rad/s²) is the rotational twin of linear acceleration (a, measured in m/s²)."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "A spinning potter's wheel is switched off and slows smoothly from ωi = 15 rad/s to a complete stop (ωf = 0 rad/s). What is the sign of its angular acceleration (α)?",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"135\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#e2e8f0\"/><ellipse cx=\"145\" cy=\"82\" rx=\"62\" ry=\"24\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\"/><ellipse cx=\"145\" cy=\"74\" rx=\"62\" ry=\"24\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"145\" cy=\"74\" r=\"5\" fill=\"#1e293b\"/><path d=\"M 100 45 A 60 22 0 0 1 190 45\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\"/><polygon points=\"190,45 182,41 184,49\" fill=\"#2563eb\"/><text x=\"145\" y=\"32\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">Slowing Down</text><text x=\"240\" y=\"48\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#1e293b\">ωi = 15 rad/s</text><text x=\"240\" y=\"70\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#1e293b\">ωf = 0 rad/s</text><text x=\"240\" y=\"96\" font-family=\"Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">Sign of α = ?</text></svg>",
+          "options": [
+            "Positive (+)",
+            "Zero (0)",
+            "Negative (−)",
+            "Undefined"
+          ],
+          "answer": 2,
+          "hint": "Substitute ωf = 0 and ωi = 15 into α = (ωf − ωi) / t and check the sign of the numerator.",
+          "explanation": "Because the wheel slows down, ωf is less than ωi (0 − 15 = −15), making the angular acceleration α negative (−)."
+        }
+      ]
+    },
+    {
+      "title": "Part 2 — Visual & Diagram Analysis",
+      "items": [
+        {
+          "type": "numeric",
+          "points": 10,
+          "prompt": "In the turntable diagram below, the platform rotates at a steady angular velocity of ω = 4 rad/s. The Ladybug sits at r = 1 m (moving at v = 4 m/s), and the Beetle sits at r = 3 m. Calculate the Beetle's linear tangential speed (v).",
+          "svg": "<svg viewBox=\"0 0 420 155\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"155\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#e2e8f0\"/><circle cx=\"145\" cy=\"82\" r=\"60\" fill=\"#f0fdf4\" stroke=\"#15803d\" stroke-width=\"2\"/><circle cx=\"145\" cy=\"82\" r=\"20\" fill=\"none\" stroke=\"#86efac\" stroke-width=\"1.5\" stroke-dasharray=\"3,3\"/><circle cx=\"145\" cy=\"82\" r=\"54\" fill=\"none\" stroke=\"#86efac\" stroke-width=\"1.5\" stroke-dasharray=\"3,3\"/><line x1=\"145\" y1=\"82\" x2=\"199\" y2=\"82\" stroke=\"#475569\" stroke-width=\"1.5\"/><circle cx=\"145\" cy=\"82\" r=\"3.5\" fill=\"#0f172a\"/><circle cx=\"165\" cy=\"82\" r=\"5\" fill=\"#dc2626\"/><line x1=\"165\" y1=\"82\" x2=\"165\" y2=\"60\" stroke=\"#dc2626\" stroke-width=\"2\"/><polygon points=\"165,55 161,63 169,63\" fill=\"#dc2626\"/><circle cx=\"199\" cy=\"82\" r=\"5.5\" fill=\"#2563eb\"/><line x1=\"199\" y1=\"82\" x2=\"199\" y2=\"32\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"199,26 194,35 204,35\" fill=\"#2563eb\"/><text x=\"148\" y=\"52\" font-family=\"Arial, sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#dc2626\">4 m/s</text><text x=\"207\" y=\"46\" font-family=\"Arial, sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">v = ?</text><path d=\"M 105 32 A 58 58 0 0 1 178 28\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/><polygon points=\"178,28 170,24 172,33\" fill=\"#0f172a\"/><text x=\"136\" y=\"18\" font-family=\"Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">ω = 4 rad/s</text><text x=\"248\" y=\"52\" font-family=\"Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">Ladybug: r = 1 m</text><text x=\"248\" y=\"76\" font-family=\"Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">Beetle: r = 3 m</text><text x=\"248\" y=\"102\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#1e293b\">Use: v = r · ω</text></svg>",
+          "prefix": "v =",
+          "unit": "(m/s)",
+          "answer": 12,
+          "hint": "Read the Beetle's radius (r = 3 m) and the turntable's angular velocity (ω = 4 rad/s), then multiply using v = r · ω.",
+          "explanation": "Using v = r · ω: v = 3 · 4 = 12 (m/s). Because the Beetle is 3 times farther from the center than the Ladybug, its linear speed is 3 times greater (12 m/s vs. 4 m/s)."
+        },
+        {
+          "type": "numeric",
+          "points": 10,
+          "prompt": "The angular velocity vs. time (ω–t) graph below shows a jet turbine spinning up from rest at a constant rate. Use the graph to calculate its constant angular acceleration (α).",
+          "svg": "<svg viewBox=\"0 0 420 155\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"155\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#e2e8f0\"/><line x1=\"70\" y1=\"125\" x2=\"360\" y2=\"125\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"365,125 357,121 357,129\" fill=\"#1e293b\"/><line x1=\"70\" y1=\"125\" x2=\"70\" y2=\"20\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"70,15 66,23 74,23\" fill=\"#1e293b\"/><line x1=\"70\" y1=\"95\" x2=\"340\" y2=\"95\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/><line x1=\"70\" y1=\"65\" x2=\"340\" y2=\"65\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/><line x1=\"70\" y1=\"35\" x2=\"340\" y2=\"35\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/><line x1=\"170\" y1=\"125\" x2=\"170\" y2=\"35\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/><line x1=\"270\" y1=\"125\" x2=\"270\" y2=\"35\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/><line x1=\"70\" y1=\"125\" x2=\"270\" y2=\"35\" stroke=\"#2563eb\" stroke-width=\"3\"/><circle cx=\"70\" cy=\"125\" r=\"4\" fill=\"#dc2626\"/><circle cx=\"270\" cy=\"35\" r=\"4.5\" fill=\"#dc2626\"/><text x=\"278\" y=\"39\" font-family=\"Arial, sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">(5 s, 30 rad/s)</text><text x=\"62\" y=\"129\" text-anchor=\"end\" font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#475569\">0</text><text x=\"62\" y=\"99\" text-anchor=\"end\" font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#475569\">10</text><text x=\"62\" y=\"69\" text-anchor=\"end\" font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#475569\">20</text><text x=\"62\" y=\"39\" text-anchor=\"end\" font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#475569\">30</text><text x=\"170\" y=\"140\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#475569\">2.5</text><text x=\"270\" y=\"140\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">5</text><text x=\"370\" y=\"129\" font-family=\"Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">t (s)</text><text x=\"18\" y=\"25\" font-family=\"Arial, sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">ω (rad/s)</text></svg>",
+          "prefix": "α =",
+          "unit": "(rad/s²)",
+          "answer": 6,
+          "hint": "Find the slope of the line: α = (ωf − ωi) / t using the start point (0, 0) and end point (5 s, 30 rad/s).",
+          "explanation": "From the graph, ωi = 0 rad/s, ωf = 30 rad/s, and t = 5 s. Using α = (ωf − ωi) / t = (30 − 0) / 5 = 6 (rad/s²)."
+        },
+        {
+          "type": "mcq",
+          "points": 10,
+          "prompt": "A giant wind turbine blade of length r = 40 m rotates steadily at ω = 2 rad/s. Point P is halfway along the blade (r = 20 m) and Point T is at the outer tip (r = 40 m). What are the linear speeds at P and T?",
+          "svg": "<svg viewBox=\"0 0 420 155\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"155\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#e2e8f0\"/><line x1=\"130\" y1=\"145\" x2=\"130\" y2=\"82\" stroke=\"#64748b\" stroke-width=\"6\"/><line x1=\"130\" y1=\"82\" x2=\"230\" y2=\"82\" stroke=\"#0284c7\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"130\" y1=\"82\" x2=\"80\" y2=\"110\" stroke=\"#94a3b8\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"130\" y1=\"82\" x2=\"80\" y2=\"54\" stroke=\"#94a3b8\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"130\" cy=\"82\" r=\"7\" fill=\"#1e293b\"/><circle cx=\"180\" cy=\"82\" r=\"4.5\" fill=\"#059669\"/><line x1=\"180\" y1=\"82\" x2=\"180\" y2=\"56\" stroke=\"#059669\" stroke-width=\"2.2\"/><polygon points=\"180,50 176,58 184,58\" fill=\"#059669\"/><circle cx=\"230\" cy=\"82\" r=\"4.5\" fill=\"#dc2626\"/><line x1=\"230\" y1=\"82\" x2=\"230\" y2=\"34\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"230,28 225,37 235,37\" fill=\"#dc2626\"/><text x=\"176\" y=\"100\" font-family=\"Arial, sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#059669\">P (20 m)</text><text x=\"216\" y=\"100\" font-family=\"Arial, sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">T (40 m)</text><text x=\"186\" y=\"52\" font-family=\"Arial, sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#059669\">vP</text><text x=\"236\" y=\"36\" font-family=\"Arial, sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#dc2626\">vT</text><text x=\"272\" y=\"58\" font-family=\"Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">ω = 2 rad/s</text><text x=\"272\" y=\"80\" font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#059669\">rP = 20 m</text><text x=\"272\" y=\"98\" font-family=\"Arial, sans-serif\" font-size=\"11\" fill=\"#dc2626\">rT = 40 m</text></svg>",
+          "options": [
+            "vP = 20 m/s, vT = 40 m/s",
+            "vP = 40 m/s, vT = 80 m/s",
+            "vP = 80 m/s, vT = 40 m/s",
+            "vP = 80 m/s, vT = 80 m/s"
+          ],
+          "answer": 1,
+          "hint": "Apply v = r · ω separately for Point P (r = 20 m) and Point T (r = 40 m) using ω = 2 rad/s.",
+          "explanation": "Both points share ω = 2 rad/s. At Point P: vP = 20 · 2 = 40 m/s. At the outer tip T: vT = 40 · 2 = 80 m/s."
+        }
+      ]
+    },
+    {
+      "title": "Part 3 — Guided 3-Line Problem Solving",
+      "items": [
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A wind turbine blade rotates through an angular displacement of θ = 36 rad in t = 9 s. Use the 3-Line Method to calculate the average angular velocity (ω) of the blade.",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"135\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#e2e8f0\"/><circle cx=\"140\" cy=\"68\" r=\"46\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><circle cx=\"140\" cy=\"68\" r=\"5\" fill=\"#1e293b\"/><line x1=\"140\" y1=\"68\" x2=\"186\" y2=\"68\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/><line x1=\"140\" y1=\"68\" x2=\"165\" y2=\"29\" stroke=\"#2563eb\" stroke-width=\"3\"/><path d=\"M 172 68 A 32 32 0 0 0 157 41\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><polygon points=\"157,41 164,44 159,50\" fill=\"#dc2626\"/><text x=\"176\" y=\"52\" font-family=\"Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">θ = 36 rad</text><text x=\"245\" y=\"48\" font-family=\"Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">Given:</text><text x=\"245\" y=\"68\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#334155\">θ = 36 rad</text><text x=\"245\" y=\"88\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#334155\">t = 9 s</text><text x=\"245\" y=\"108\" font-family=\"Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">Find: ω = ?</text></svg>",
+          "tiles": [
+            "θ",
+            "t",
+            "r",
+            "α",
+            "v"
+          ],
+          "line1": [
+            {
+              "t": "text",
+              "v": "<span>ω =</span>"
+            },
+            {
+              "t": "frac",
+              "num": [
+                {
+                  "t": "slot",
+                  "id": "s1",
+                  "ans": "θ"
+                }
+              ],
+              "den": [
+                {
+                  "t": "slot",
+                  "id": "s2",
+                  "ans": "t"
+                }
+              ]
+            }
+          ],
+          "line2": [
+            {
+              "t": "text",
+              "v": "<span>ω =</span>"
+            },
+            {
+              "t": "frac",
+              "num": [
+                {
+                  "t": "input",
+                  "id": "n1",
+                  "ans": [
+                    36
+                  ]
+                }
+              ],
+              "den": [
+                {
+                  "t": "input",
+                  "id": "n2",
+                  "ans": [
+                    9
+                  ]
+                }
+              ]
+            }
+          ],
+          "line3": {
+            "label": "ω =",
+            "ans": [
+              4
+            ],
+            "unit": "rad/s",
+            "units": [
+              "rad",
+              "rad/s",
+              "rad/s²",
+              "m/s",
+              "s"
+            ]
+          },
+          "hint": "Angular velocity is angular displacement divided by time: ω = θ / t.",
+          "explanation": "Line 1: ω = θ / t. Line 2: ω = 36 / 9. Line 3: ω = 4 (rad/s)."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A horse on a carousel is located at a radius of r = 4 m from the center while the carousel spins at an angular velocity of ω = 3 rad/s. Use the 3-Line Method to calculate the horse's linear tangential speed (v).",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"135\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#e2e8f0\"/><circle cx=\"135\" cy=\"68\" r=\"48\" fill=\"#fefce8\" stroke=\"#ca8a04\" stroke-width=\"2\"/><circle cx=\"135\" cy=\"68\" r=\"4\" fill=\"#1e293b\"/><line x1=\"135\" y1=\"68\" x2=\"183\" y2=\"68\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"183\" cy=\"68\" r=\"5\" fill=\"#dc2626\"/><line x1=\"183\" y1=\"68\" x2=\"183\" y2=\"26\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"183,20 178,29 188,29\" fill=\"#dc2626\"/><text x=\"152\" y=\"83\" font-family=\"Arial, sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">r = 4 m</text><text x=\"190\" y=\"38\" font-family=\"Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">v = ?</text><text x=\"245\" y=\"48\" font-family=\"Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">Given:</text><text x=\"245\" y=\"68\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#334155\">r = 4 m</text><text x=\"245\" y=\"88\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#334155\">ω = 3 rad/s</text><text x=\"245\" y=\"108\" font-family=\"Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">Find: v = ?</text></svg>",
+          "tiles": [
+            "r",
+            "ω",
+            "·",
+            "θ",
+            "t",
+            "1/2"
+          ],
+          "line1": [
+            {
+              "t": "text",
+              "v": "<span>v =</span>"
+            },
+            {
+              "t": "slot",
+              "id": "s1",
+              "ans": "r"
+            },
+            {
+              "t": "slot",
+              "id": "s2",
+              "ans": "·"
+            },
+            {
+              "t": "slot",
+              "id": "s3",
+              "ans": "ω"
+            }
+          ],
+          "line2": [
+            {
+              "t": "text",
+              "v": "<span>v =</span>"
+            },
+            {
+              "t": "input",
+              "id": "n1",
+              "ans": [
+                4
+              ]
+            },
+            {
+              "t": "text",
+              "v": "<span>·</span>"
+            },
+            {
+              "t": "input",
+              "id": "n2",
+              "ans": [
+                3
+              ]
+            }
+          ],
+          "line3": {
+            "label": "v =",
+            "ans": [
+              12
+            ],
+            "unit": "m/s",
+            "units": [
+              "m",
+              "m/s",
+              "rad",
+              "rad/s",
+              "rad/s²"
+            ]
+          },
+          "hint": "Connect linear tangential speed to radius and angular velocity using v = r · ω.",
+          "explanation": "Line 1: v = r · ω. Line 2: v = 4 · 3. Line 3: v = 12 (m/s)."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A grinding wheel starts from rest (ωi = 0 rad/s) and reaches a final angular velocity of ωf = 28 rad/s in t = 7 s. Use the 3-Line Method to calculate its constant angular acceleration (α).",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"135\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#e2e8f0\"/><circle cx=\"135\" cy=\"68\" r=\"44\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"68\" r=\"12\" fill=\"#94a3b8\" stroke=\"#334155\" stroke-width=\"2\"/><path d=\"M 102 32 A 48 48 0 0 1 172 34\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.5\"/><polygon points=\"172,34 163,31 167,39\" fill=\"#059669\"/><text x=\"135\" y=\"19\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#059669\">Speeding Up (α)</text><text x=\"235\" y=\"42\" font-family=\"Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">Given:</text><text x=\"235\" y=\"62\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#334155\">ωi = 0 rad/s</text><text x=\"235\" y=\"80\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#334155\">ωf = 28 rad/s</text><text x=\"235\" y=\"98\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#334155\">t = 7 s</text><text x=\"235\" y=\"118\" font-family=\"Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#059669\">Find: α = ?</text></svg>",
+          "tiles": [
+            "ωf",
+            "ωi",
+            "t",
+            "θ",
+            "r",
+            "1/2"
+          ],
+          "line1": [
+            {
+              "t": "text",
+              "v": "<span>α =</span>"
+            },
+            {
+              "t": "frac",
+              "num": [
+                {
+                  "t": "slot",
+                  "id": "s1",
+                  "ans": "ωf"
+                },
+                {
+                  "t": "text",
+                  "v": "<span>−</span>"
+                },
+                {
+                  "t": "slot",
+                  "id": "s2",
+                  "ans": "ωi"
+                }
+              ],
+              "den": [
+                {
+                  "t": "slot",
+                  "id": "s3",
+                  "ans": "t"
+                }
+              ]
+            }
+          ],
+          "line2": [
+            {
+              "t": "text",
+              "v": "<span>α =</span>"
+            },
+            {
+              "t": "frac",
+              "num": [
+                {
+                  "t": "input",
+                  "id": "n1",
+                  "ans": [
+                    28
+                  ]
+                },
+                {
+                  "t": "text",
+                  "v": "<span>−</span>"
+                },
+                {
+                  "t": "input",
+                  "id": "n2",
+                  "ans": [
+                    0
+                  ]
+                }
+              ],
+              "den": [
+                {
+                  "t": "input",
+                  "id": "n3",
+                  "ans": [
+                    7
+                  ]
+                }
+              ]
+            }
+          ],
+          "line3": {
+            "label": "α =",
+            "ans": [
+              4
+            ],
+            "unit": "rad/s²",
+            "units": [
+              "rad",
+              "rad/s",
+              "rad/s²",
+              "m/s²",
+              "s"
+            ]
+          },
+          "hint": "Use the angular acceleration formula α = (ωf − ωi) / t with ωi = 0, ωf = 28, and t = 7.",
+          "explanation": "Line 1: α = (ωf − ωi) / t. Line 2: α = (28 − 0) / 7. Line 3: α = 4 (rad/s²)."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A turbine starts from rest (ωi = 0 rad/s) and experiences a constant angular acceleration of α = 2 rad/s² for t = 5 s. Use the 3-Line Method to calculate its total angular displacement (θ).",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"135\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#e2e8f0\"/><circle cx=\"135\" cy=\"68\" r=\"46\" fill=\"#eef2ff\" stroke=\"#4f46e5\" stroke-width=\"2\"/><line x1=\"135\" y1=\"22\" x2=\"135\" y2=\"114\" stroke=\"#6366f1\" stroke-width=\"3\"/><line x1=\"89\" y1=\"68\" x2=\"181\" y2=\"68\" stroke=\"#6366f1\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"68\" r=\"8\" fill=\"#312e81\"/><path d=\"M 178 44 A 48 48 0 0 1 180 90\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><polygon points=\"180,90 175,82 184,83\" fill=\"#dc2626\"/><text x=\"235\" y=\"40\" font-family=\"Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">Given (from rest):</text><text x=\"235\" y=\"60\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#334155\">ωi = 0 rad/s</text><text x=\"235\" y=\"78\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#334155\">α = 2 rad/s²</text><text x=\"235\" y=\"96\" font-family=\"Arial, sans-serif\" font-size=\"12\" fill=\"#334155\">t = 5 s</text><text x=\"235\" y=\"116\" font-family=\"Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#4f46e5\">Find: θ = ?</text></svg>",
+          "tiles": [
+            "1/2",
+            "α",
+            "·",
+            "ω",
+            "r",
+            "v"
+          ],
+          "line1": [
+            {
+              "t": "text",
+              "v": "<span>θ =</span>"
+            },
+            {
+              "t": "slot",
+              "id": "s1",
+              "ans": "1/2"
+            },
+            {
+              "t": "slot",
+              "id": "s2",
+              "ans": "·"
+            },
+            {
+              "t": "slot",
+              "id": "s3",
+              "ans": "α"
+            },
+            {
+              "t": "slot",
+              "id": "s4",
+              "ans": "·"
+            },
+            {
+              "t": "text",
+              "v": "<span>t<sup>2</sup></span>"
+            }
+          ],
+          "line2": [
+            {
+              "t": "text",
+              "v": "<span>θ =</span>"
+            },
+            {
+              "t": "frac",
+              "num": [
+                {
+                  "t": "text",
+                  "v": "1"
+                }
+              ],
+              "den": [
+                {
+                  "t": "text",
+                  "v": "2"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "<span>·</span>"
+            },
+            {
+              "t": "input",
+              "id": "n1",
+              "ans": [
+                2
+              ]
+            },
+            {
+              "t": "text",
+              "v": "<span>·</span>"
+            },
+            {
+              "t": "input",
+              "id": "n2",
+              "ans": [
+                5
+              ],
+              "sup": "2"
+            }
+          ],
+          "line3": {
+            "label": "θ =",
+            "ans": [
+              25
+            ],
+            "unit": "rad",
+            "units": [
+              "rad",
+              "rad/s",
+              "rad/s²",
+              "m",
+              "s"
+            ]
+          },
+          "hint": "When starting from rest (ωi = 0), use θ = 1/2 · α · t². Remember to square the time (5² = 25).",
+          "explanation": "Line 1: θ = 1/2 · α · t². Line 2: θ = 1/2 · 2 · 5². Line 3: θ = 25 (rad)."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+{
+  "meta": {
+    "labCode": "Q2-G12-L1-HW",
+    "topic": "Free Body Diagrams",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Free Body Diagrams — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Weight (Gravity)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">W = m · g</span></div>"
+      },
+      {
+        "name": "Horizontal FBD Acceleration",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">a =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>F<sub>app</sub></span> − f</span></span><span class=\"frac-den\"><span class=\"math-token\">m</span></span></span></div>"
+      },
+      {
+        "name": "Vertical Elevator / Tension (Accelerating Up)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">T = W + m · a</span><span class=\"math-token\" style=\"margin-left:10px;\">(or N = W + m · a)</span></div>"
+      },
+      {
+        "name": "Vertical Elevator / Tension (Accelerating Down)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">T = W − m · a</span><span class=\"math-token\" style=\"margin-left:10px;\">(or N = W − m · a)</span></div>"
+      },
+      {
+        "name": "Ramp Parallel Weight Component",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>W<sub>∥</sub></span> = W · sin θ</span></div>"
+      },
+      {
+        "name": "Ramp Normal Force",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">N = W · cos θ</span></div>"
+      },
+      {
+        "name": "Coupled Two-Body System Acceleration",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">a =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">F</span></span><span class=\"frac-den\"><span class=\"math-token\"><span>m<sub>1</sub></span> + <span>m<sub>2</sub></span></span></span></span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>Gravity:</strong> <span>g = 10 m/s<sup>2</sup></span> or <span>9.8 m/s<sup>2</sup></span> downward",
+      "<strong>Key Ramp Ratios:</strong> <span>sin 30° = 1/2</span> • 3-4-5 triangle: <span>sin θ = 3/5</span>, <span>cos θ = 4/5</span>"
+    ],
+    "units": [
+      "<strong>Force / Weight / Tension / Normal / Friction (F, W, T, N, f):</strong> N • <strong>Mass (m):</strong> kg • <strong>Acceleration (a):</strong> <span>m/s<sup>2</sup></span> • <strong>Velocity (v):</strong> m/s"
+    ],
+    "tips": [
+      "5 AP FBD Rules: Represent the object as a dot, draw ONLY external force arrows starting on the dot pointing outward, match relative lengths, and NEVER draw velocity (v), acceleration (a), or Fnet.",
+      "Balanced forces (at rest or constant velocity, a = 0) must have equal opposite arrow lengths.",
+      "On any tilted ramp, Weight (W) points straight vertically down while Normal Force (N) tilts perpendicular (90°) to the ramp and is always less than W.",
+      "In a combined two-body system FBD, internal string tension (T) cancels out; isolate a single block to find T.",
+      "3-Line Method: Line 1 Formula → Line 2 Substitution → Line 3 Value + Unit."
+    ]
+  },
+  "parts": [
+    {
+      "title": "Part 1 — Conceptual Foundations",
+      "items": [
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "A tennis ball is tossed straight upward into the air. At the exact instant halfway up to its peak (ignoring air resistance), which Free Body Diagram correctly represents all forces acting on the ball?",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"412\" height=\"127\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"115\" y1=\"115\" x2=\"115\" y2=\"35\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><polygon points=\"115,26 110,35 120,35\" fill=\"#94a3b8\"/><text x=\"32\" y=\"62\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#64748b\">Rising path</text><text x=\"32\" y=\"76\" font-family=\"sans-serif\" font-size=\"10\" fill=\"#64748b\">(ignore air)</text><circle cx=\"115\" cy=\"68\" r=\"11\" fill=\"#bef264\" stroke=\"#4d7c0f\" stroke-width=\"2\"/><line x1=\"185\" y1=\"20\" x2=\"185\" y2=\"118\" stroke=\"#e2e8f0\" stroke-width=\"1.5\"/><text x=\"210\" y=\"30\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">Free Body Diagram (Mid-Air)</text><circle cx=\"295\" cy=\"72\" r=\"6\" fill=\"#0f172a\"/><text x=\"312\" y=\"76\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#475569\">Which arrow(s)?</text><text x=\"210\" y=\"114\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#64748b\">Hand is no longer touching ball</text></svg>",
+          "options": [
+            "Two arrows: a long upward throwing force and a shorter downward Weight (W)",
+            "Exactly one arrow: downward Weight (W) pointing straight down",
+            "Two arrows: an upward velocity (v) arrow and a downward Weight (W) arrow",
+            "Zero arrows because the ball is not touching the ground or the hand"
+          ],
+          "answer": 1,
+          "hint": "Once the ball leaves your hand, contact is broken. Ask yourself which physical object is still pulling on the ball in mid-air.",
+          "explanation": "After leaving your hand, there is no upward 'hand force,' and velocity is never drawn on an FBD. Ignoring air resistance, only Earth's gravity (downward Weight, W) acts on the rising ball."
+        },
+        {
+          "type": "tf",
+          "points": 5,
+          "prompt": "True or False: On an official AP Physics Free Body Diagram, you should draw both a velocity arrow (v) and a net force arrow (Fnet) alongside the external forces to clearly show the object's motion.",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"412\" height=\"127\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"35\" y1=\"102\" x2=\"385\" y2=\"102\" stroke=\"#94a3b8\" stroke-width=\"2\"/><rect x=\"145\" y=\"74\" width=\"56\" height=\"26\" rx=\"4\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"1.5\"/><circle cx=\"173\" cy=\"87\" r=\"4.5\" fill=\"#0f172a\"/><line x1=\"173\" y1=\"87\" x2=\"173\" y2=\"34\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"173,26 168,35 178,35\" fill=\"#2563eb\"/><text x=\"184\" y=\"38\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">N</text><line x1=\"173\" y1=\"87\" x2=\"173\" y2=\"120\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"173,128 168,119 178,119\" fill=\"#dc2626\"/><text x=\"184\" y=\"124\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">W</text><line x1=\"178\" y1=\"87\" x2=\"262\" y2=\"87\" stroke=\"#ef4444\" stroke-width=\"2.5\" stroke-dasharray=\"5,3\"/><polygon points=\"270,87 261,82 261,92\" fill=\"#ef4444\"/><text x=\"278\" y=\"83\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#ef4444\">v / Fnet ?</text><text x=\"278\" y=\"98\" font-family=\"sans-serif\" font-size=\"10\" fill=\"#64748b\">Allowed on FBD?</text></svg>",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1,
+          "hint": "Recall Golden AP FBD Rule #4 regarding forbidden vectors on graded diagrams.",
+          "explanation": "False. Velocity (v), acceleration (a), and net force (Fnet) are strictly forbidden on an official AP Physics Free Body Diagram—only real external physical forces acting on the object are allowed."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "A passenger of weight W = 500 N stands on a bathroom scale inside an elevator rising upward at a steady, constant velocity of 4 m/s. How does the upward Normal Force (N) arrow compare to the downward Weight (W) arrow on the passenger's FBD?",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"412\" height=\"127\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"48\" y=\"20\" width=\"92\" height=\"98\" rx=\"4\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"68\" y=\"104\" width=\"52\" height=\"10\" fill=\"#94a3b8\" stroke=\"#334155\" stroke-width=\"1.5\"/><circle cx=\"94\" cy=\"68\" r=\"6\" fill=\"#0f172a\"/><line x1=\"158\" y1=\"92\" x2=\"158\" y2=\"44\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/><polygon points=\"158,36 153,45 163,45\" fill=\"#0f766e\"/><text x=\"168\" y=\"54\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f766e\">v = 4 m/s</text><text x=\"168\" y=\"68\" font-family=\"sans-serif\" font-size=\"10\" fill=\"#0f766e\">(constant)</text><circle cx=\"305\" cy=\"68\" r=\"5.5\" fill=\"#0f172a\"/><line x1=\"305\" y1=\"68\" x2=\"305\" y2=\"28\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"305,20 300,29 310,29\" fill=\"#2563eb\"/><text x=\"318\" y=\"34\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">N = ?</text><line x1=\"305\" y1=\"68\" x2=\"305\" y2=\"108\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"305,116 300,107 310,107\" fill=\"#dc2626\"/><text x=\"318\" y=\"114\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">W = 500 N</text></svg>",
+          "options": [
+            "N is longer than W because the elevator is moving upward",
+            "N is shorter than W because gravity pulls downward",
+            "N and W have the exact same length (N = 500 N) because constant velocity means a = 0 m/s²",
+            "N equals 0 N whenever the elevator moves smoothly"
+          ],
+          "answer": 2,
+          "hint": "Constant velocity means the acceleration is zero. What does a = 0 tell you about the balance of vertical forces?",
+          "explanation": "Moving at a constant velocity means a = 0 m/s², so vertical forces are balanced (Fnet = 0). Therefore, the upward Normal Force arrow and downward Weight arrow must be equal in length (N = W = 500 N)."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "A wooden block rests on a tilted ramp inclined at angle θ. On its Free Body Diagram, how does the Normal Force (N) arrow compare in direction and magnitude to the Weight (W) arrow?",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"412\" height=\"127\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><polygon points=\"70,122 270,122 270,18\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"102\" y=\"116\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">θ</text><circle cx=\"181\" cy=\"57\" r=\"5.5\" fill=\"#0f172a\"/><line x1=\"181\" y1=\"57\" x2=\"181\" y2=\"104\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"181,112 176,103 186,103\" fill=\"#dc2626\"/><text x=\"190\" y=\"108\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">W</text><line x1=\"181\" y1=\"57\" x2=\"164\" y2=\"28\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"160,21 169,26 160,31\" fill=\"#2563eb\"/><text x=\"138\" y=\"28\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">N</text><text x=\"292\" y=\"52\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">Tilted Ramp</text><text x=\"292\" y=\"68\" font-family=\"sans-serif\" font-size=\"10\" fill=\"#475569\">Compare N to W</text><text x=\"292\" y=\"83\" font-family=\"sans-serif\" font-size=\"10\" fill=\"#475569\">(direction &amp; size)</text></svg>",
+          "options": [
+            "N points straight vertically upward and equals W",
+            "N points perpendicular (90°) outward from the ramp surface and is less than W",
+            "N points parallel down the ramp and is greater than W",
+            "N points horizontally to the left and equals W"
+          ],
+          "answer": 1,
+          "hint": "Remember that a Normal Force always pushes at 90° to the contact surface, and on a ramp N = W · cos θ.",
+          "explanation": "The Normal Force always acts perpendicular (90°) outward from the ramp surface, while Weight points straight vertically down. Because N = W · cos θ and cos θ < 1 on a ramp, N is always smaller than W."
+        },
+        {
+          "type": "tf",
+          "points": 5,
+          "prompt": "True or False: A wooden crate is sliding to the right across a rough horizontal floor and slowing down (with no one pushing or pulling it anymore). The ONLY horizontal force arrow on its Free Body Diagram is kinetic friction (f) pointing to the left.",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"412\" height=\"127\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"35\" y1=\"105\" x2=\"385\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"180\" y=\"65\" width=\"64\" height=\"40\" rx=\"4\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"1.8\"/><circle cx=\"212\" cy=\"85\" r=\"5\" fill=\"#0f172a\"/><line x1=\"212\" y1=\"85\" x2=\"212\" y2=\"35\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"212,27 207,36 217,36\" fill=\"#2563eb\"/><text x=\"222\" y=\"36\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">N</text><line x1=\"212\" y1=\"85\" x2=\"212\" y2=\"120\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"212,128 207,119 217,119\" fill=\"#dc2626\"/><text x=\"222\" y=\"124\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">W</text><line x1=\"212\" y1=\"85\" x2=\"130\" y2=\"85\" stroke=\"#d97706\" stroke-width=\"2.5\"/><polygon points=\"122,85 131,80 131,90\" fill=\"#d97706\"/><text x=\"108\" y=\"89\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#d97706\">f</text><line x1=\"274\" y1=\"50\" x2=\"344\" y2=\"50\" stroke=\"#64748b\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/><polygon points=\"352,50 343,45 343,55\" fill=\"#64748b\"/><text x=\"268\" y=\"38\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#475569\">Sliding right, slowing</text><text x=\"268\" y=\"68\" font-family=\"sans-serif\" font-size=\"10\" fill=\"#64748b\">(no hand pushing)</text></svg>",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 0,
+          "hint": "Inertia keeps an object sliding without needing a forward force. Which real contact force opposes the rightward slide?",
+          "explanation": "True. No forward 'motion force' exists once pushing stops. Vertically, W and N cancel out; horizontally, only leftward kinetic friction (f) acts on the crate to slow it down."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "Two blocks (m1 and m2) are tied together by a taut rope on a frictionless table and pulled horizontally by an external force F. Why does the rope tension (T) disappear when you draw the Free Body Diagram of the COMBINED two-block system?",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"412\" height=\"127\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"28\" y1=\"104\" x2=\"392\" y2=\"104\" stroke=\"#94a3b8\" stroke-width=\"2\"/><rect x=\"48\" y=\"26\" width=\"248\" height=\"86\" rx=\"16\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/><text x=\"64\" y=\"42\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f766e\">Combined System Boundary (m1 + m2)</text><rect x=\"70\" y=\"66\" width=\"56\" height=\"38\" rx=\"4\" fill=\"#bae6fd\" stroke=\"#0369a1\" stroke-width=\"1.8\"/><text x=\"88\" y=\"90\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#0c4a6e\">m2</text><rect x=\"214\" y=\"66\" width=\"56\" height=\"38\" rx=\"4\" fill=\"#bae6fd\" stroke=\"#0369a1\" stroke-width=\"1.8\"/><text x=\"232\" y=\"90\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#0c4a6e\">m1</text><line x1=\"126\" y1=\"85\" x2=\"214\" y2=\"85\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"132\" y1=\"76\" x2=\"160\" y2=\"76\" stroke=\"#9333ea\" stroke-width=\"2\"/><polygon points=\"168,76 159,72 159,80\" fill=\"#9333ea\"/><text x=\"142\" y=\"71\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#9333ea\">T</text><line x1=\"208\" y1=\"76\" x2=\"180\" y2=\"76\" stroke=\"#9333ea\" stroke-width=\"2\"/><polygon points=\"172,76 181,72 181,80\" fill=\"#9333ea\"/><text x=\"190\" y=\"71\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#9333ea\">T</text><line x1=\"270\" y1=\"85\" x2=\"354\" y2=\"85\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"363,85 353,80 353,90\" fill=\"#dc2626\"/><text x=\"368\" y=\"89\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">F</text></svg>",
+          "options": [
+            "Because string tension becomes zero whenever two blocks accelerate together",
+            "Because gravity cancels out horizontal rope tension",
+            "Because internal tension forces form an equal and opposite Newton's 3rd Law pair that cancels within the system",
+            "Because only the front block experiences tension from the rope"
+          ],
+          "answer": 2,
+          "hint": "Look at the two purple T arrows inside the dashed system boundary—how do their directions and magnitudes compare?",
+          "explanation": "Inside the combined (m1 + m2) system boundary, the rope pulls m2 forward with +T and pulls m1 backward with −T. This equal and opposite internal Newton's 3rd Law pair cancels out, leaving only the external pull F."
+        }
+      ]
+    },
+    {
+      "title": "Part 2 — Visual & Diagram Analysis",
+      "items": [
+        {
+          "type": "numeric",
+          "points": 10,
+          "prompt": "A block of weight W = 150 N rests on an inclined ramp shaped like a 3-4-5 right triangle (height = 3 m, base = 4 m, ramp = 5 m, so cos θ = 4/5). Read the Free Body Diagram and calculate the Normal Force (N) exerted by the ramp on the block.",
+          "svg": "<svg viewBox=\"0 0 420 155\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"412\" height=\"147\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><polygon points=\"70,138 230,138 230,18\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"220\" y=\"128\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"#475569\" stroke-width=\"1.5\"/><text x=\"142\" y=\"150\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">4 m</text><text x=\"236\" y=\"84\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">3 m</text><text x=\"102\" y=\"132\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">θ</text><circle cx=\"145\" cy=\"72\" r=\"5.5\" fill=\"#0f172a\"/><line x1=\"145\" y1=\"72\" x2=\"145\" y2=\"120\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"145,128 140,119 150,119\" fill=\"#dc2626\"/><text x=\"154\" y=\"124\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">W = 150 N</text><line x1=\"145\" y1=\"72\" x2=\"123\" y2=\"43\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"118,36 128,41 120,47\" fill=\"#2563eb\"/><text x=\"82\" y=\"38\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">N = ?</text><rect x=\"272\" y=\"28\" width=\"130\" height=\"86\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"284\" y=\"48\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">3-4-5 Ramp Data</text><text x=\"284\" y=\"67\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\">Ramp length = 5 m</text><text x=\"284\" y=\"84\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\">cos θ = 4/5</text><text x=\"284\" y=\"101\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#2563eb\">N = W · cos θ</text></svg>",
+          "prefix": "N =",
+          "unit": "(N)",
+          "answer": 120,
+          "hint": "Use the ramp Normal Force formula N = W · cos θ with W = 150 N and cos θ = 4/5.",
+          "explanation": "Perpendicular to the ramp, N balances the perpendicular component of weight: N = W · cos θ = 150 · (4/5) = 120 (N)."
+        },
+        {
+          "type": "mcq",
+          "points": 10,
+          "prompt": "A 50 kg passenger stands on a bathroom scale inside an elevator. The Free Body Diagram below shows a downward Weight arrow of W = 500 N and a shorter upward Normal Force arrow of N = 400 N. What is the magnitude and direction of the elevator's acceleration?",
+          "svg": "<svg viewBox=\"0 0 420 155\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"412\" height=\"147\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"42\" y=\"20\" width=\"104\" height=\"114\" rx=\"6\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"64\" y=\"118\" width=\"60\" height=\"12\" rx=\"2\" fill=\"#94a3b8\" stroke=\"#334155\" stroke-width=\"1.5\"/><text x=\"72\" y=\"128\" font-family=\"sans-serif\" font-size=\"9\" font-weight=\"bold\" fill=\"#ffffff\">400 N</text><text x=\"65\" y=\"42\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">m = 50 kg</text><text x=\"60\" y=\"60\" font-family=\"sans-serif\" font-size=\"10\" fill=\"#475569\">Elevator Scale</text><circle cx=\"235\" cy=\"72\" r=\"6\" fill=\"#0f172a\"/><line x1=\"235\" y1=\"72\" x2=\"235\" y2=\"34\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"235,25 229,35 241,35\" fill=\"#2563eb\"/><text x=\"250\" y=\"38\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">N = 400 N</text><line x1=\"235\" y1=\"72\" x2=\"235\" y2=\"130\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"235,139 229,129 241,129\" fill=\"#dc2626\"/><text x=\"250\" y=\"135\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">W = 500 N</text><text x=\"250\" y=\"76\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#475569\">W &gt; N</text></svg>",
+          "options": [
+            "2 m/s² upward",
+            "2 m/s² downward",
+            "4 m/s² downward",
+            "0 m/s² (constant velocity)"
+          ],
+          "answer": 1,
+          "hint": "Check which vertical arrow is longer to find the direction of net force, then divide Fnet by the mass m = 50 kg.",
+          "explanation": "Since downward Weight (500 N) is longer than upward Normal Force (400 N), the net force points downward: Fnet = 500 − 400 = 100 N down. Thus a = Fnet / m = 100 / 50 = 2 m/s² downward."
+        },
+        {
+          "type": "numeric",
+          "points": 10,
+          "prompt": "A 100 N rolling suitcase is pulled across a flat airport floor by a handle tilted 30° above the horizontal with force F = 40 N (providing an upward vertical pull of Fy = 40 · 1/2 = 20 N). Analyze the diagram and calculate the upward Normal Force (N) exerted by the floor.",
+          "svg": "<svg viewBox=\"0 0 420 155\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"412\" height=\"147\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"28\" y1=\"108\" x2=\"258\" y2=\"108\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"122\" y=\"60\" width=\"56\" height=\"46\" rx=\"5\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/><circle cx=\"150\" cy=\"83\" r=\"5\" fill=\"#0f172a\"/><line x1=\"150\" y1=\"83\" x2=\"150\" y2=\"38\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"150,30 145,39 155,39\" fill=\"#2563eb\"/><text x=\"108\" y=\"38\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">N = ?</text><line x1=\"150\" y1=\"83\" x2=\"150\" y2=\"134\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"150,142 145,133 155,133\" fill=\"#dc2626\"/><text x=\"160\" y=\"140\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">W = 100 N</text><line x1=\"150\" y1=\"83\" x2=\"222\" y2=\"83\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/><line x1=\"150\" y1=\"83\" x2=\"203\" y2=\"52\" stroke=\"#0f766e\" stroke-width=\"2.5\"/><polygon points=\"211,48 200,48 205,57\" fill=\"#0f766e\"/><text x=\"190\" y=\"38\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f766e\">F = 40 N</text><text x=\"190\" y=\"78\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#475569\">30°</text><rect x=\"268\" y=\"24\" width=\"136\" height=\"102\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"280\" y=\"44\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">Vertical Balance</text><text x=\"280\" y=\"64\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f766e\">Fy = 40 · 1/2 = 20 N</text><text x=\"280\" y=\"83\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#dc2626\">W = 100 N (down)</text><text x=\"280\" y=\"103\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">N = W − Fy</text></svg>",
+          "prefix": "N =",
+          "unit": "(N)",
+          "answer": 80,
+          "hint": "Because your angled pull lifts upward with Fy = 20 N, the floor does not need to push up with the full 100 N weight. Use N = W − Fy.",
+          "explanation": "With zero vertical acceleration, Up = Down, so N + Fy = W. Therefore, N = W − Fy = 100 − 20 = 80 (N)."
+        }
+      ]
+    },
+    {
+      "title": "Part 3 — Guided 3-Line Problem Solving",
+      "items": [
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [3, 3, 3, 1],
+          "prompt": "The Free Body Diagram of a 12 kg crate on a warehouse floor shows a rightward applied pull of Fapp = 85 N and a leftward kinetic friction force of f = 25 N. Use the 3-Line Method to calculate the horizontal acceleration (a) of the crate.",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"412\" height=\"127\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"106\" x2=\"390\" y2=\"106\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"170\" y=\"62\" width=\"72\" height=\"44\" rx=\"4\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\"/><circle cx=\"206\" cy=\"84\" r=\"5\" fill=\"#0f172a\"/><text x=\"184\" y=\"54\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">m = 12 kg</text><line x1=\"206\" y1=\"84\" x2=\"206\" y2=\"28\" stroke=\"#2563eb\" stroke-width=\"2\"/><polygon points=\"206,20 201,29 211,29\" fill=\"#2563eb\"/><text x=\"214\" y=\"30\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">N</text><line x1=\"206\" y1=\"84\" x2=\"206\" y2=\"120\" stroke=\"#dc2626\" stroke-width=\"2\"/><polygon points=\"206,128 201,119 211,119\" fill=\"#dc2626\"/><text x=\"214\" y=\"125\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">W</text><line x1=\"206\" y1=\"84\" x2=\"332\" y2=\"84\" stroke=\"#0f766e\" stroke-width=\"3\"/><polygon points=\"341,84 331,79 331,89\" fill=\"#0f766e\"/><text x=\"272\" y=\"75\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f766e\">Fapp = 85 N</text><line x1=\"206\" y1=\"84\" x2=\"124\" y2=\"84\" stroke=\"#d97706\" stroke-width=\"2.5\"/><polygon points=\"115,84 125,79 125,89\" fill=\"#d97706\"/><text x=\"72\" y=\"75\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#d97706\">f = 25 N</text></svg>",
+          "tiles": ["Fapp", "f", "m", "W", "T", "N"],
+          "line1": [
+            { "t": "text", "v": "<span>a =</span>" },
+            {
+              "t": "frac",
+              "num": [
+                { "t": "slot", "id": "s1", "ans": "Fapp" },
+                { "t": "text", "v": "<span>−</span>" },
+                { "t": "slot", "id": "s2", "ans": "f" }
+              ],
+              "den": [
+                { "t": "slot", "id": "s3", "ans": "m" }
+              ]
+            }
+          ],
+          "line2": [
+            { "t": "text", "v": "<span>a =</span>" },
+            {
+              "t": "frac",
+              "num": [
+                { "t": "input", "id": "n1", "ans": [85] },
+                { "t": "text", "v": "<span>−</span>" },
+                { "t": "input", "id": "n2", "ans": [25] }
+              ],
+              "den": [
+                { "t": "input", "id": "n3", "ans": [12] }
+              ]
+            }
+          ],
+          "line3": {
+            "label": "a =",
+            "ans": [5],
+            "unit": "m/s²",
+            "units": ["m/s²", "N", "m/s", "kg", "m"]
+          },
+          "hint": "Find the horizontal net force (Right minus Left: Fapp − f) and divide by the crate's mass m.",
+          "explanation": "Line 1: a = (Fapp − f) / m. Line 2: a = (85 − 25) / 12 = 60 / 12. Line 3: a = 5 (m/s²)."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [3, 3, 3, 1],
+          "prompt": "An 8 kg supply box hangs from a vertical crane cable and accelerates straight upward at a = 3 m/s². First determine its downward weight (W = m · g, using g = 10 m/s² or 9.8 m/s²), then use the 3-Line Method to calculate the upward tension (T) in the cable.",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"412\" height=\"127\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"122\" y=\"58\" width=\"54\" height=\"38\" rx=\"4\" fill=\"#e0e7ff\" stroke=\"#3730a3\" stroke-width=\"1.8\"/><circle cx=\"149\" cy=\"77\" r=\"5\" fill=\"#0f172a\"/><line x1=\"149\" y1=\"77\" x2=\"149\" y2=\"22\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"149,14 144,23 154,23\" fill=\"#2563eb\"/><text x=\"162\" y=\"28\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">T = ?</text><line x1=\"149\" y1=\"77\" x2=\"149\" y2=\"118\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"149,126 144,117 154,117\" fill=\"#dc2626\"/><text x=\"162\" y=\"122\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">W = m · g</text><line x1=\"248\" y1=\"96\" x2=\"248\" y2=\"40\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/><polygon points=\"248,32 243,41 253,41\" fill=\"#0f766e\"/><text x=\"262\" y=\"52\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f766e\">a = 3 m/s² (up)</text><text x=\"262\" y=\"74\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#1e293b\">m = 8 kg</text><text x=\"262\" y=\"92\" font-family=\"sans-serif\" font-size=\"10\" fill=\"#475569\">Up arrow T &gt; Down arrow W</text></svg>",
+          "tiles": ["W", "+", "−", "m", "a", "N"],
+          "line1": [
+            { "t": "text", "v": "<span>T =</span>" },
+            { "t": "slot", "id": "s1", "ans": "W" },
+            { "t": "slot", "id": "s2", "ans": "+" },
+            { "t": "slot", "id": "s3", "ans": "m" },
+            { "t": "text", "v": "<span>·</span>" },
+            { "t": "slot", "id": "s4", "ans": "a" }
+          ],
+          "line2": [
+            { "t": "text", "v": "<span>T =</span>" },
+            { "t": "input", "id": "n1", "ans": [80, 78.4] },
+            { "t": "text", "v": "<span>+</span>" },
+            { "t": "input", "id": "n2", "ans": [8] },
+            { "t": "text", "v": "<span>·</span>" },
+            { "t": "input", "id": "n3", "ans": [3] }
+          ],
+          "line3": {
+            "label": "T =",
+            "ans": [104, 102.4],
+            "unit": "N",
+            "units": ["N", "kg", "m/s²", "m/s", "m"]
+          },
+          "hint": "Because the box accelerates upward, tension must overcome gravity AND provide m · a upward: T = W + m · a, where W = 8 · g.",
+          "explanation": "First find W = m · g = 8 · 10 = 80 N (or 8 · 9.8 = 78.4 N). Line 1: T = W + m · a. Line 2: T = 80 + 8 · 3 (or 78.4 + 8 · 3). Line 3: T = 104 (N) [or 102.4 (N) with g = 9.8 m/s²]."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [3, 3, 3, 1],
+          "prompt": "A heavy shipping crate of weight W = 120 N rests on a smooth 30° inclined ramp (where sin 30° = 1/2). Use the 3-Line Method to calculate the parallel weight component (W∥) pulling the crate down the ramp.",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"412\" height=\"127\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><polygon points=\"65,124 265,124 265,18\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"96\" y=\"118\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">30°</text><circle cx=\"181\" cy=\"57\" r=\"5.5\" fill=\"#0f172a\"/><line x1=\"181\" y1=\"57\" x2=\"181\" y2=\"104\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"181,112 176,103 186,103\" fill=\"#dc2626\"/><text x=\"189\" y=\"108\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">W = 120 N</text><line x1=\"181\" y1=\"57\" x2=\"164\" y2=\"28\" stroke=\"#2563eb\" stroke-width=\"2\"/><polygon points=\"160,21 169,26 160,31\" fill=\"#2563eb\"/><text x=\"142\" y=\"27\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">N</text><line x1=\"181\" y1=\"57\" x2=\"150\" y2=\"75\" stroke=\"#0f766e\" stroke-width=\"2.5\" stroke-dasharray=\"4,2\"/><polygon points=\"142,79.5 147.3,70.7 152.3,79.3\" fill=\"#0f766e\"/><text x=\"92\" y=\"76\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f766e\">W∥ = ?</text><rect x=\"282\" y=\"26\" width=\"122\" height=\"76\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"292\" y=\"46\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">30° Ramp Data</text><text x=\"292\" y=\"66\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\">W = 120 N</text><text x=\"292\" y=\"85\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f766e\">sin 30° = 1/2</text></svg>",
+          "tiles": ["W", "·", "sin θ", "cos θ", "N", "m"],
+          "line1": [
+            { "t": "text", "v": "<span>W<sub>∥</sub> =</span>" },
+            { "t": "slot", "id": "s1", "ans": "W" },
+            { "t": "slot", "id": "s2", "ans": "·" },
+            { "t": "slot", "id": "s3", "ans": "sin θ" }
+          ],
+          "line2": [
+            { "t": "text", "v": "<span>W<sub>∥</sub> =</span>" },
+            { "t": "input", "id": "n1", "ans": [120] },
+            { "t": "text", "v": "<span>·</span>" },
+            {
+              "t": "frac",
+              "num": [{ "t": "input", "id": "n2", "ans": [1] }],
+              "den": [{ "t": "input", "id": "n3", "ans": [2] }]
+            }
+          ],
+          "line3": {
+            "label": "W∥ =",
+            "ans": [60],
+            "unit": "N",
+            "units": ["N", "kg", "m/s²", "m/s", "m"]
+          },
+          "hint": "Use the parallel weight formula W∥ = W · sin θ and substitute the exact fraction 1/2 for sin 30°.",
+          "explanation": "Line 1: W∥ = W · sin θ. Line 2: W∥ = 120 · (1/2). Line 3: W∥ = 60 (N)."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [3, 3, 3, 1],
+          "prompt": "Two blocks (m1 = 4 kg and m2 = 6 kg) are tied together by a taut rope on a frictionless table and pulled horizontally by an external force of F = 50 N. Use the combined-system FBD and the 3-Line Method to calculate the shared acceleration (a) of the two-block system.",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"412\" height=\"127\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"24\" y1=\"106\" x2=\"396\" y2=\"106\" stroke=\"#94a3b8\" stroke-width=\"2\"/><rect x=\"44\" y=\"26\" width=\"244\" height=\"86\" rx=\"14\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/><text x=\"58\" y=\"42\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f766e\">Combined System (frictionless)</text><rect x=\"64\" y=\"64\" width=\"64\" height=\"42\" rx=\"4\" fill=\"#bae6fd\" stroke=\"#0369a1\" stroke-width=\"1.8\"/><text x=\"74\" y=\"89\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#0c4a6e\">m2 = 6 kg</text><rect x=\"204\" y=\"64\" width=\"64\" height=\"42\" rx=\"4\" fill=\"#bae6fd\" stroke=\"#0369a1\" stroke-width=\"1.8\"/><text x=\"214\" y=\"89\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#0c4a6e\">m1 = 4 kg</text><line x1=\"128\" y1=\"85\" x2=\"204\" y2=\"85\" stroke=\"#475569\" stroke-width=\"2.5\"/><text x=\"138\" y=\"76\" font-family=\"sans-serif\" font-size=\"10\" fill=\"#64748b\">internal T</text><line x1=\"268\" y1=\"85\" x2=\"356\" y2=\"85\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"365,85 355,80 355,90\" fill=\"#dc2626\"/><text x=\"316\" y=\"75\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">F = 50 N</text></svg>",
+          "tiles": ["F", "m1", "m2", "T", "W", "f"],
+          "line1": [
+            { "t": "text", "v": "<span>a =</span>" },
+            {
+              "t": "frac",
+              "num": [
+                { "t": "slot", "id": "s1", "ans": "F" }
+              ],
+              "den": [
+                { "t": "slot", "id": "s2", "ans": "m1" },
+                { "t": "text", "v": "<span>+</span>" },
+                { "t": "slot", "id": "s3", "ans": "m2" }
+              ]
+            }
+          ],
+          "line2": [
+            { "t": "text", "v": "<span>a =</span>" },
+            {
+              "t": "frac",
+              "num": [
+                { "t": "input", "id": "n1", "ans": [50] }
+              ],
+              "den": [
+                { "t": "input", "id": "n2", "ans": [4] },
+                { "t": "text", "v": "<span>+</span>" },
+                { "t": "input", "id": "n3", "ans": [6] }
+              ]
+            }
+          ],
+          "line3": {
+            "label": "a =",
+            "ans": [5],
+            "unit": "m/s²",
+            "units": ["m/s²", "N", "kg", "m/s", "s"]
+          },
+          "hint": "Treat both blocks as one combined system so internal tension cancels: divide the external pull F by the total mass (m1 + m2).",
+          "explanation": "Line 1: a = F / (m1 + m2). Line 2: a = 50 / (4 + 6) = 50 / 10. Line 3: a = 5 (m/s²)."
+        }
+      ]
+    }
+  ]
+}

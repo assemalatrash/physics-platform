@@ -1,0 +1,435 @@
+{
+  "meta": {
+    "labCode": "Q2-G9-L1-LESSON",
+    "topic": "Constant Acceleration",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Constant Acceleration — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Finding Acceleration",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">a =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>v<sub>f</sub></span> - <span>v<sub>i</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\">t</span></span></span></div>"
+      },
+      {
+        "name": "Finding Final Velocity",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>v<sub>f</sub></span> = <span>v<sub>i</sub></span> + a · t</span></div>"
+      },
+      {
+        "name": "Displacement (From Rest, v_i = 0)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">d =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· a · <span>t<sup>2</sup></span></span></div>"
+      },
+      {
+        "name": "Displacement (Average Velocity)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">d =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>v<sub>i</sub></span> + <span>v<sub>f</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· t</span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>Starts from rest:</strong> <span>v<sub>i</sub></span> = 0 m/s",
+      "<strong>Comes to a complete stop:</strong> <span>v<sub>f</sub></span> = 0 m/s",
+      "<strong>Constant (steady) velocity:</strong> a = 0 <span>m/s<sup>2</sup></span>"
+    ],
+    "units": [
+      "<strong>Initial / Final Velocity (<span>v<sub>i</sub></span>, <span>v<sub>f</sub></span>):</strong> m/s (meters per second)",
+      "<strong>Acceleration (a):</strong> <span>m/s<sup>2</sup></span> (meters per second squared)",
+      "<strong>Time (t):</strong> s (seconds)",
+      "<strong>Displacement (d):</strong> m (meters)"
+    ],
+    "tips": [
+      "Always use the 3-Line Math Rule: (1) Formula, (2) Substitution, (3) Answer with unit in parentheses.",
+      "Positive acceleration (+a) means speeding up forward; negative acceleration (-a) means braking or slowing down.",
+      "Always compute <span>v<sub>f</sub></span> - <span>v<sub>i</sub></span> in that exact order so you get the right sign."
+    ]
+  },
+  "slides": [
+    {
+      "badge": "Concept",
+      "title": "What Is Acceleration?",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🚶",
+          "label": "Classroom Walk",
+          "text": "Student A walks steadily at 2 m/s; Student B speeds up from 0 to 3 m/s.",
+          "tone": "blue"
+        },
+        {
+          "icon": "🐆",
+          "label": "Cheetah vs. Jet",
+          "text": "High top speed is not acceleration; gaining speed quickly is acceleration.",
+          "tone": "amber"
+        },
+        {
+          "icon": "⚡",
+          "label": "Definition",
+          "text": "Acceleration (a) is the rate velocity changes over time, measured in <span>m/s<sup>2</sup></span>.",
+          "tone": "green"
+        }
+      ],
+      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"12\" width=\"400\" height=\"72\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#93c5fd\" stroke-width=\"1.5\"/><text x=\"24\" y=\"32\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">Student A: Constant Velocity (a = 0 m/s²)</text><line x1=\"35\" y1=\"56\" x2=\"82\" y2=\"56\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"90,56 80,51 80,61\" fill=\"#2563eb\"/><text x=\"46\" y=\"75\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#1d4ed8\">2 m/s</text><line x1=\"160\" y1=\"56\" x2=\"207\" y2=\"56\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"215,56 205,51 205,61\" fill=\"#2563eb\"/><text x=\"171\" y=\"75\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#1d4ed8\">2 m/s</text><line x1=\"285\" y1=\"56\" x2=\"332\" y2=\"56\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"340,56 330,51 330,61\" fill=\"#2563eb\"/><text x=\"296\" y=\"75\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#1d4ed8\">2 m/s</text><rect x=\"10\" y=\"98\" width=\"400\" height=\"75\" rx=\"10\" fill=\"#ecfdf5\" stroke=\"#6ee7b7\" stroke-width=\"1.5\"/><text x=\"24\" y=\"118\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#065f46\">Student B: Accelerating (+1 m/s every second)</text><line x1=\"35\" y1=\"142\" x2=\"62\" y2=\"142\" stroke=\"#059669\" stroke-width=\"3\"/><polygon points=\"70,142 60,137 60,147\" fill=\"#059669\"/><text x=\"36\" y=\"162\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#047857\">1 m/s</text><line x1=\"135\" y1=\"142\" x2=\"192\" y2=\"142\" stroke=\"#059669\" stroke-width=\"3\"/><polygon points=\"200,142 190,137 190,147\" fill=\"#059669\"/><text x=\"152\" y=\"162\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#047857\">2 m/s</text><line x1=\"260\" y1=\"142\" x2=\"352\" y2=\"142\" stroke=\"#059669\" stroke-width=\"3\"/><polygon points=\"360,142 350,137 350,147\" fill=\"#059669\"/><text x=\"295\" y=\"162\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#047857\">3 m/s</text></svg>",
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "What is the physical definition of acceleration?",
+        "options": [
+          "The total distance traveled divided by total time",
+          "The rate of change of velocity over time",
+          "The speed of an object moving in a circle",
+          "The position of an object at rest"
+        ],
+        "answer": 1,
+        "explanation": "Acceleration specifically measures how quickly an object's velocity changes each second."
+      }
+    },
+    {
+      "badge": "Visual",
+      "title": "Constant Acceleration Step-by-Step",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🔁",
+          "label": "Steady Change",
+          "text": "Constant acceleration means velocity changes by the exact same amount every second.",
+          "tone": "blue"
+        },
+        {
+          "icon": "🚲",
+          "label": "Bicycle Pattern",
+          "text": "At a = 3 <span>m/s<sup>2</sup></span> from rest, velocity climbs 0 → 3 → 6 → 9 m/s.",
+          "tone": "green"
+        },
+        {
+          "icon": "➖",
+          "label": "Zero Acceleration",
+          "text": "Moving at a constant, unchanging velocity means acceleration is zero (0 <span>m/s<sup>2</sup></span>).",
+          "tone": "purple"
+        }
+      ],
+      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"25\" y1=\"150\" x2=\"395\" y2=\"150\" stroke=\"#94a3b8\" stroke-width=\"2\"/><circle cx=\"45\" cy=\"150\" r=\"5\" fill=\"#334155\"/><text x=\"33\" y=\"170\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\">t = 0 s</text><text x=\"29\" y=\"132\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#059669\">0 m/s</text><circle cx=\"145\" cy=\"150\" r=\"5\" fill=\"#334155\"/><text x=\"133\" y=\"170\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\">t = 1 s</text><line x1=\"145\" y1=\"118\" x2=\"177\" y2=\"118\" stroke=\"#059669\" stroke-width=\"3\"/><polygon points=\"185,118 175,113 175,123\" fill=\"#059669\"/><text x=\"148\" y=\"107\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#059669\">3 m/s</text><circle cx=\"245\" cy=\"150\" r=\"5\" fill=\"#334155\"/><text x=\"233\" y=\"170\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\">t = 2 s</text><line x1=\"245\" y1=\"92\" x2=\"302\" y2=\"92\" stroke=\"#059669\" stroke-width=\"3\"/><polygon points=\"310,92 300,87 300,97\" fill=\"#059669\"/><text x=\"260\" y=\"81\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#059669\">6 m/s</text><circle cx=\"345\" cy=\"150\" r=\"5\" fill=\"#334155\"/><text x=\"333\" y=\"170\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\">t = 3 s</text><line x1=\"305\" y1=\"56\" x2=\"392\" y2=\"56\" stroke=\"#059669\" stroke-width=\"3\"/><polygon points=\"400,56 390,51 390,61\" fill=\"#059669\"/><text x=\"338\" y=\"45\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#059669\">9 m/s</text><rect x=\"20\" y=\"16\" width=\"175\" height=\"28\" rx=\"6\" fill=\"#fef2f2\" stroke=\"#fca5a5\" stroke-width=\"1.5\"/><text x=\"32\" y=\"34\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\">Add +3 m/s every second</text></svg>",
+      "checkpoint": {
+        "type": "tf",
+        "prompt": "A car driving on a straight highway at a steady 25 m/s for 10 seconds has an acceleration of 0 <span>m/s<sup>2</sup></span>.",
+        "answer": "true",
+        "explanation": "True! Because the velocity does not change at all, the acceleration is 0 m/s²."
+      }
+    },
+    {
+      "badge": "Concept",
+      "title": "Key Variables, SI Units & Word Clues",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "⏱️",
+          "label": "Velocities & Time",
+          "text": "<span>v<sub>i</sub></span> (initial velocity) and <span>v<sub>f</sub></span> (final velocity) use m/s; time (t) uses seconds (s).",
+          "tone": "blue"
+        },
+        {
+          "icon": "📏",
+          "label": "Acceleration & Distance",
+          "text": "Acceleration (a) uses <span>m/s<sup>2</sup></span>; straight-line displacement (d) uses meters (m).",
+          "tone": "purple"
+        },
+        {
+          "icon": "🔑",
+          "label": "Hidden Numbers",
+          "text": "\"Starts from rest\" means <span>v<sub>i</sub></span> = 0 m/s; \"comes to a stop\" means <span>v<sub>f</sub></span> = 0 m/s.",
+          "tone": "amber"
+        }
+      ]
+    },
+    {
+      "badge": "Visual",
+      "title": "Positive, Negative & Zero Acceleration",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🟢",
+          "label": "Positive (+a)",
+          "text": "Object speeds up forward; acceleration points in the same direction as velocity.",
+          "tone": "green"
+        },
+        {
+          "icon": "🔴",
+          "label": "Negative (-a)",
+          "text": "Object slows down (decelerates) forward; acceleration opposes velocity.",
+          "tone": "red"
+        },
+        {
+          "icon": "⚪",
+          "label": "Zero (a = 0)",
+          "text": "Velocity stays completely steady so <span>v<sub>f</sub></span> equals <span>v<sub>i</sub></span>.",
+          "tone": "blue"
+        }
+      ],
+      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"12\" y=\"10\" width=\"396\" height=\"48\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#6ee7b7\" stroke-width=\"1.5\"/><text x=\"24\" y=\"30\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#065f46\">Speeding Up (+a)</text><text x=\"24\" y=\"48\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#047857\">v and a point same way</text><line x1=\"200\" y1=\"25\" x2=\"282\" y2=\"25\" stroke=\"#059669\" stroke-width=\"3\"/><polygon points=\"290,25 280,20 280,30\" fill=\"#059669\"/><text x=\"298\" y=\"29\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#059669\">v (velocity)</text><line x1=\"200\" y1=\"45\" x2=\"262\" y2=\"45\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"270,45 260,40 260,50\" fill=\"#dc2626\"/><text x=\"278\" y=\"49\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">+a</text><rect x=\"12\" y=\"68\" width=\"396\" height=\"48\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#93c5fd\" stroke-width=\"1.5\"/><text x=\"24\" y=\"88\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">Constant Velocity (a = 0)</text><text x=\"24\" y=\"106\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#1d4ed8\">No change in speed</text><line x1=\"200\" y1=\"92\" x2=\"282\" y2=\"92\" stroke=\"#059669\" stroke-width=\"3\"/><polygon points=\"290,92 280,87 280,97\" fill=\"#059669\"/><text x=\"298\" y=\"96\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#059669\">v steady (a = 0)</text><rect x=\"12\" y=\"126\" width=\"396\" height=\"48\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#fca5a5\" stroke-width=\"1.5\"/><text x=\"24\" y=\"146\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#991b1b\">Slowing Down (-a)</text><text x=\"24\" y=\"164\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#b91c1c\">Braking opposes motion</text><line x1=\"200\" y1=\"141\" x2=\"282\" y2=\"141\" stroke=\"#059669\" stroke-width=\"3\"/><polygon points=\"290,141 280,136 280,146\" fill=\"#059669\"/><text x=\"298\" y=\"145\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#059669\">v (forward)</text><line x1=\"270\" y1=\"161\" x2=\"208\" y2=\"161\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"200,161 210,156 210,166\" fill=\"#dc2626\"/><text x=\"278\" y=\"165\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">-a (braking)</text></svg>",
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "When a moving bus applies its brakes and slows down, its acceleration is:",
+        "options": [
+          "Positive",
+          "Zero",
+          "Negative",
+          "Infinite"
+        ],
+        "answer": 2,
+        "explanation": "Slowing down while moving forward produces negative acceleration (deceleration)."
+      }
+    },
+    {
+      "badge": "Simulation",
+      "title": "Interactive Lab: Constant Acceleration Explorer",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🧪",
+          "label": "Virtual Lab",
+          "text": "Just like PhET's Moving Man, test how acceleration changes velocity and distance.",
+          "tone": "purple"
+        },
+        {
+          "icon": "📈",
+          "label": "Watch the Pattern",
+          "text": "Set <span>v<sub>i</sub></span> = 0 and a = 2 <span>m/s<sup>2</sup></span>, then slide time t from 1 to 6 s.",
+          "tone": "blue"
+        },
+        {
+          "icon": "🛑",
+          "label": "Test Braking",
+          "text": "Try <span>v<sub>i</sub></span> = 6 m/s and a = -2 <span>m/s<sup>2</sup></span> to see velocity drop toward zero.",
+          "tone": "amber"
+        }
+      ],
+      "simulation": {
+        "title": "Constant Acceleration Motion Explorer",
+        "description": "Drag initial velocity, acceleration, and time to observe final velocity and displacement.",
+        "sliders": [
+          { "id": "vi", "label": "Initial Velocity (vi)", "unit": "m/s", "min": 0, "max": 10, "step": 1, "value": 0 },
+          { "id": "a", "label": "Acceleration (a)", "unit": "m/s²", "min": -4, "max": 6, "step": 1, "value": 2 },
+          { "id": "t", "label": "Time (t)", "unit": "s", "min": 0, "max": 6, "step": 1, "value": 3 }
+        ],
+        "outputs": [
+          { "label": "Final Velocity (vf)", "unit": "m/s", "expr": "vi + a * t", "decimals": 1, "maxBar": 46 },
+          { "label": "Displacement (d)", "unit": "m", "expr": "vi * t + (1 / 2) * a * t * t", "decimals": 1, "maxBar": 168 }
+        ]
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Finding Acceleration & The 3-Line Rule",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "1️⃣",
+          "label": "Line 1: Formula",
+          "text": "Write the physics equation clearly with symbols before plugging in numbers.",
+          "tone": "blue"
+        },
+        {
+          "icon": "2️⃣",
+          "label": "Line 2: Substitution",
+          "text": "Replace each symbol with the given whole numbers from the problem.",
+          "tone": "purple"
+        },
+        {
+          "icon": "3️⃣",
+          "label": "Line 3: Answer",
+          "text": "Write the final number with its SI unit inside parentheses, like (<span>m/s<sup>2</sup></span>).",
+          "tone": "green"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\">a =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>v<sub>f</sub></span> - <span>v<sub>i</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\">t</span></span></span></div>",
+      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"30,155 390,155 30,55\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"62\" cy=\"54\" r=\"10\" fill=\"#2563eb\"/><text x=\"82\" y=\"44\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">Start: vᵢ = 0 m/s</text><circle cx=\"335\" cy=\"132\" r=\"10\" fill=\"#059669\"/><line x1=\"348\" y1=\"132\" x2=\"392\" y2=\"132\" stroke=\"#059669\" stroke-width=\"3\"/><polygon points=\"400,132 390,127 390,137\" fill=\"#059669\"/><text x=\"278\" y=\"112\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#065f46\">End: vf = 12 m/s</text><rect x=\"148\" y=\"16\" width=\"135\" height=\"26\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#f59e0b\" stroke-width=\"1.5\"/><text x=\"162\" y=\"33\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#92400e\">Time: t = 4 s</text><text x=\"42\" y=\"174\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#475569\">Skateboarder accelerating down a straight ramp</text></svg>",
+      "pacingCue": "Take 30 seconds to write all 3 lines on paper — accuracy matters more than speed!",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A skateboarder starts from rest (0 m/s) and reaches a final velocity of 12 m/s in 4 seconds. Calculate the constant acceleration.",
+        "answer": [3],
+        "prefix": "a =",
+        "unit": "(m/s²)",
+        "explanation": "Using a = (12 - 0) / 4 gives 3 m/s²."
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Calculating Final Velocity",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🚴",
+          "label": "Already Moving",
+          "text": "Start with the initial velocity <span>v<sub>i</sub></span> and add the speed gained (a · t).",
+          "tone": "blue"
+        },
+        {
+          "icon": "🧮",
+          "label": "Multiply First",
+          "text": "Follow order of operations: calculate a · t before adding <span>v<sub>i</sub></span>.",
+          "tone": "amber"
+        },
+        {
+          "icon": "✅",
+          "label": "Unit Check",
+          "text": "Multiplying <span>m/s<sup>2</sup></span> by s cancels one second, leaving m/s.",
+          "tone": "green"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\"><span>v<sub>f</sub></span> = <span>v<sub>i</sub></span> + a · t</span></div>",
+      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"20\" y1=\"140\" x2=\"400\" y2=\"140\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"65\" cy=\"124\" r=\"14\" fill=\"#3b82f6\"/><text x=\"36\" y=\"164\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">vᵢ = 4 m/s</text><line x1=\"84\" y1=\"124\" x2=\"132\" y2=\"124\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"140,124 130,119 130,129\" fill=\"#2563eb\"/><rect x=\"148\" y=\"30\" width=\"136\" height=\"46\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#fca5a5\" stroke-width=\"1.5\"/><text x=\"165\" y=\"50\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\">a = 2 m/s²</text><text x=\"165\" y=\"68\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#92400e\">t = 5 s</text><line x1=\"160\" y1=\"96\" x2=\"262\" y2=\"96\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"270,96 260,91 260,101\" fill=\"#dc2626\"/><circle cx=\"310\" cy=\"124\" r=\"14\" fill=\"#059669\"/><line x1=\"328\" y1=\"124\" x2=\"392\" y2=\"124\" stroke=\"#059669\" stroke-width=\"3\"/><polygon points=\"400,124 390,119 390,129\" fill=\"#059669\"/><text x=\"288\" y=\"164\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#065f46\">vf = ? m/s</text></svg>",
+      "pacingCue": "Take 30 seconds to apply the 3-Line Math Rule — multiply a · t first, then add vi!",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A cyclist moving at 4 m/s accelerates at a constant 2 <span>m/s<sup>2</sup></span> for 5 seconds. What is the cyclist's final velocity?",
+        "answer": [14],
+        "prefix": "vf =",
+        "unit": "(m/s)",
+        "explanation": "Using vf = 4 + 2 · 5 gives 4 + 10 = 14 m/s."
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Calculating Braking Acceleration",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🚦",
+          "label": "Complete Stop",
+          "text": "When a car brakes to a stop, its final velocity is <span>v<sub>f</sub></span> = 0 m/s.",
+          "tone": "red"
+        },
+        {
+          "icon": "➖",
+          "label": "Order Matters",
+          "text": "Always subtract <span>v<sub>f</sub></span> - <span>v<sub>i</sub></span>; subtracting 0 - 20 gives a negative numerator.",
+          "tone": "amber"
+        },
+        {
+          "icon": "📉",
+          "label": "Meaning of Minus",
+          "text": "A negative answer confirms the car is decelerating (slowing down).",
+          "tone": "blue"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\">a =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>v<sub>f</sub></span> - <span>v<sub>i</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\">t</span></span></span></div>",
+      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"20\" y1=\"145\" x2=\"400\" y2=\"145\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"42\" y=\"110\" width=\"64\" height=\"30\" rx=\"6\" fill=\"#3b82f6\"/><text x=\"35\" y=\"166\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">vᵢ = 20 m/s</text><line x1=\"112\" y1=\"125\" x2=\"172\" y2=\"125\" stroke=\"#059669\" stroke-width=\"3\"/><polygon points=\"180,125 170,120 170,130\" fill=\"#059669\"/><text x=\"122\" y=\"114\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#059669\">Moving</text><line x1=\"250\" y1=\"76\" x2=\"178\" y2=\"76\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"170,76 180,71 180,81\" fill=\"#dc2626\"/><text x=\"176\" y=\"62\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\">Braking (-a) for t = 5 s</text><rect x=\"292\" y=\"110\" width=\"64\" height=\"30\" rx=\"6\" fill=\"#94a3b8\"/><text x=\"288\" y=\"166\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">vf = 0 m/s</text><rect x=\"372\" y=\"34\" width=\"24\" height=\"60\" rx=\"5\" fill=\"#1e293b\"/><circle cx=\"384\" cy=\"50\" r=\"7\" fill=\"#ef4444\"/><line x1=\"384\" y1=\"94\" x2=\"384\" y2=\"145\" stroke=\"#334155\" stroke-width=\"3\"/></svg>",
+      "pacingCue": "Take 30 seconds — watch the minus sign when you calculate (vf - vi) / t!",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A car traveling at 20 m/s brakes to a complete stop (0 m/s) in 5 seconds. What is the car's acceleration?",
+        "answer": [-4],
+        "prefix": "a =",
+        "unit": "(m/s²)",
+        "explanation": "Using a = (0 - 20) / 5 gives -4 m/s², showing deceleration."
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Displacement Starting from Rest",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🏃",
+          "label": "From Rest Only",
+          "text": "Use this formula whenever an object starts from rest (<span>v<sub>i</sub></span> = 0 m/s).",
+          "tone": "blue"
+        },
+        {
+          "icon": "2️⃣",
+          "label": "Square Time First",
+          "text": "Always compute <span>t<sup>2</sup></span> (t · t) before multiplying by 1/2 · a.",
+          "tone": "amber"
+        },
+        {
+          "icon": "📐",
+          "label": "Growing Distance",
+          "text": "Because speed rises each second, the sprinter covers more meters in later seconds.",
+          "tone": "green"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\">d =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· a · <span>t<sup>2</sup></span></span></div>",
+      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"24\" y1=\"132\" x2=\"396\" y2=\"132\" stroke=\"#64748b\" stroke-width=\"2.5\"/><circle cx=\"34\" cy=\"132\" r=\"5\" fill=\"#2563eb\"/><text x=\"24\" y=\"154\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#1e3a8a\">0 s</text><circle cx=\"60\" cy=\"132\" r=\"5\" fill=\"#2563eb\"/><text x=\"50\" y=\"154\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#1e3a8a\">2 s</text><circle cx=\"154\" cy=\"132\" r=\"5\" fill=\"#2563eb\"/><text x=\"144\" y=\"154\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#1e3a8a\">4 s</text><circle cx=\"374\" cy=\"132\" r=\"6\" fill=\"#059669\"/><text x=\"364\" y=\"154\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#065f46\">6 s</text><line x1=\"34\" y1=\"96\" x2=\"366\" y2=\"96\" stroke=\"#059669\" stroke-width=\"3\"/><polygon points=\"374,96 364,91 364,101\" fill=\"#059669\"/><text x=\"165\" y=\"84\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#065f46\">Total Displacement d = ?</text><rect x=\"24\" y=\"20\" width=\"372\" height=\"34\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#93c5fd\" stroke-width=\"1.5\"/><text x=\"42\" y=\"42\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">Sprinter: vᵢ = 0 m/s  |  a = 2 m/s²  |  t = 6 s</text></svg>",
+      "pacingCue": "Take 30 seconds to calculate on paper — square the time (6²) first!",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A sprinter starts from rest and accelerates at a constant 2 <span>m/s<sup>2</sup></span> for 6 seconds. What total displacement (d) does the sprinter cover?",
+        "answer": [36],
+        "prefix": "d =",
+        "unit": "(m)",
+        "explanation": "Using d = (1/2) · 2 · 6² gives 1 · 36 = 36 m."
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Displacement Using Average Velocity",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🎳",
+          "label": "Two Velocities Given",
+          "text": "When both <span>v<sub>i</sub></span> and <span>v<sub>f</sub></span> are known, average them to find displacement quickly.",
+          "tone": "purple"
+        },
+        {
+          "icon": "➕",
+          "label": "Add Then Halve",
+          "text": "Compute (<span>v<sub>i</sub></span> + <span>v<sub>f</sub></span>) / 2 first, then multiply by time t.",
+          "tone": "blue"
+        },
+        {
+          "icon": "🚀",
+          "label": "No Acceleration Needed",
+          "text": "This formula lets you find distance directly without calculating a first.",
+          "tone": "green"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\">d =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>v<sub>i</sub></span> + <span>v<sub>f</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· t</span></div>",
+      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"20\" y=\"122\" width=\"380\" height=\"26\" rx=\"4\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"1.5\"/><circle cx=\"62\" cy=\"104\" r=\"16\" fill=\"#1e293b\"/><line x1=\"84\" y1=\"104\" x2=\"126\" y2=\"104\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"134,104 124,99 124,109\" fill=\"#2563eb\"/><text x=\"36\" y=\"168\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">vᵢ = 2 m/s</text><circle cx=\"318\" cy=\"104\" r=\"16\" fill=\"#1e293b\"/><line x1=\"338\" y1=\"104\" x2=\"392\" y2=\"104\" stroke=\"#059669\" stroke-width=\"3\"/><polygon points=\"400,104 390,99 390,109\" fill=\"#059669\"/><text x=\"292\" y=\"168\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#065f46\">vf = 8 m/s</text><rect x=\"148\" y=\"24\" width=\"124\" height=\"30\" rx=\"6\" fill=\"#f3e8ff\" stroke=\"#c084fc\" stroke-width=\"1.5\"/><text x=\"164\" y=\"43\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#6b21a8\">Time: t = 4 s</text><text x=\"162\" y=\"76\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">Distance d = ?</text></svg>",
+      "pacingCue": "Take 30 seconds — average 2 m/s and 8 m/s first, then multiply by 4 seconds!",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A bowling ball speeds up smoothly from 2 m/s to 8 m/s in 4 seconds. How far did the ball travel?",
+        "answer": [20],
+        "prefix": "d =",
+        "unit": "(m)",
+        "explanation": "Average velocity is (2 + 8) / 2 = 5 m/s, and 5 · 4 = 20 m."
+      }
+    },
+    {
+      "badge": "Live Check",
+      "title": "Real-World Check: The Elevator Ride",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "⬆️",
+          "label": "Stage 1: Starting Up",
+          "text": "Leaving the ground floor, the elevator speeds up upward (+a).",
+          "tone": "green"
+        },
+        {
+          "icon": "➡️",
+          "label": "Stage 2: Middle Floors",
+          "text": "Cruising upward at a steady 3 m/s means zero acceleration (a = 0).",
+          "tone": "blue"
+        },
+        {
+          "icon": "🛑",
+          "label": "Stage 3: Arriving",
+          "text": "Slowing to a stop at Floor 10 produces negative acceleration (-a).",
+          "tone": "red"
+        }
+      ],
+      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"28\" y=\"14\" width=\"68\" height=\"158\" rx=\"6\" fill=\"#f1f5f9\" stroke=\"#94a3b8\" stroke-width=\"2\"/><rect x=\"40\" y=\"24\" width=\"44\" height=\"32\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"46\" y=\"44\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#991b1b\">Fl. 10</text><rect x=\"40\" y=\"76\" width=\"44\" height=\"32\" rx=\"4\" fill=\"#dbeafe\" stroke=\"#3b82f6\" stroke-width=\"1.5\"/><text x=\"49\" y=\"96\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#1e3a8a\">Mid</text><rect x=\"40\" y=\"128\" width=\"44\" height=\"32\" rx=\"4\" fill=\"#d1fae5\" stroke=\"#10b981\" stroke-width=\"1.5\"/><text x=\"44\" y=\"148\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#065f46\">Start</text><line x1=\"116\" y1=\"156\" x2=\"116\" y2=\"32\" stroke=\"#059669\" stroke-width=\"3\"/><polygon points=\"116,24 111,34 121,34\" fill=\"#059669\"/><text x=\"136\" y=\"44\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\">Stage 3: Slowing to stop (-a)</text><text x=\"136\" y=\"96\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">Stage 2: Steady 3 m/s (a = 0)</text><text x=\"136\" y=\"148\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#047857\">Stage 1: Speeding up (+a)</text></svg>",
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "During Stage 2, the elevator moves upward at a steady, unchanging velocity of 3 m/s. What is its acceleration?",
+        "options": [
+          "3 <span>m/s<sup>2</sup></span>",
+          "-3 <span>m/s<sup>2</sup></span>",
+          "0 <span>m/s<sup>2</sup></span>",
+          "9 <span>m/s<sup>2</sup></span>"
+        ],
+        "answer": 2,
+        "explanation": "A steady, unchanging velocity always means zero acceleration (0 m/s²)."
+      }
+    }
+  ]
+}

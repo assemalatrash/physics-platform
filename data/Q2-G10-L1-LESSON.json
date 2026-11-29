@@ -1,0 +1,467 @@
+{
+  "meta": {
+    "labCode": "Q2-G10-L1-LESSON",
+    "topic": "Rotational Motion Concepts",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Rotational Motion Concepts — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Arc Length (Linear Distance)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">s = r · θ</span></div>"
+      },
+      {
+        "name": "Average Angular Velocity",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">ω =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">θ</span></span><span class=\"frac-den\"><span class=\"math-token\">t</span></span></span></div>"
+      },
+      {
+        "name": "Linear (Tangential) Speed",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">v = r · ω</span></div>"
+      },
+      {
+        "name": "Angular Acceleration",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">α =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>ω<sub>f</sub></span> − <span>ω<sub>i</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\">t</span></span></span></div>"
+      },
+      {
+        "name": "Final Angular Velocity",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>ω<sub>f</sub></span> = <span>ω<sub>i</sub></span> + α · t</span></div>"
+      },
+      {
+        "name": "Angular Displacement from Rest (ωi = 0)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">θ =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· α · <span>t<sup>2</sup></span></span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>Starting from Rest:</strong> <span>ω<sub>i</sub> = 0 rad/s</span>",
+      "<strong>Steady Constant Spin:</strong> <span>α = 0 rad/s<sup>2</sup></span>",
+      "<strong>One Full Revolution:</strong> <span>2π ≈ 6.28 rad</span>"
+    ],
+    "units": [
+      "<strong>Angular Displacement (θ):</strong> rad (radians)",
+      "<strong>Radius &amp; Arc Length (r, s):</strong> m (meters)",
+      "<strong>Angular Velocity (ω):</strong> rad/s (radians per second)",
+      "<strong>Tangential Linear Speed (v):</strong> m/s (meters per second)",
+      "<strong>Angular Acceleration (α):</strong> <span>rad/s<sup>2</sup></span> (radians per second squared)",
+      "<strong>Time (t):</strong> s (seconds)"
+    ],
+    "tips": [
+      "Every point on a rigid spinning object has the exact same angular velocity (ω).",
+      "Outer points move faster linearly because v = r · ω (doubling r doubles v).",
+      "Follow the 3-Line Math Rule: Line 1 Formula, Line 2 Substitution, Line 3 Answer with units in parentheses.",
+      "Always write 1/2 for fractions and · for multiplication; slowing down gives a negative α."
+    ]
+  },
+  "slides": [
+    {
+      "badge": "Concept",
+      "title": "The Door & Carousel Challenge",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🚪",
+          "label": "Door Stickers",
+          "text": "Sticker A sits near the hinge while Sticker B sits near the handle as the door swings.",
+          "tone": "blue"
+        },
+        {
+          "icon": "🎠",
+          "label": "Same Angle",
+          "text": "Both stickers rotate through the exact same angle in the exact same time.",
+          "tone": "green"
+        },
+        {
+          "icon": "📏",
+          "label": "Longer Path",
+          "text": "Outer points travel a much larger circle, so they move faster in m/s.",
+          "tone": "amber"
+        }
+      ],
+      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"185\" rx=\"12\" fill=\"#f8fafc\"/><line x1=\"70\" y1=\"145\" x2=\"300\" y2=\"145\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"5,5\"/><line x1=\"70\" y1=\"145\" x2=\"230\" y2=\"25\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M 115 145 A 45 45 0 0 0 106 118\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"2.5\"/><path d=\"M 160 145 A 90 90 0 0 0 142 91\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\" stroke-dasharray=\"4,3\"/><path d=\"M 270 145 A 200 200 0 0 0 230 25\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"3\" stroke-dasharray=\"4,3\"/><circle cx=\"70\" cy=\"145\" r=\"6\" fill=\"#0f172a\"/><circle cx=\"142\" cy=\"91\" r=\"6\" fill=\"#2563eb\"/><circle cx=\"230\" cy=\"25\" r=\"6\" fill=\"#d97706\"/><text x=\"70\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">Hinge</text><text x=\"124\" y=\"137\" font-size=\"13\" font-weight=\"bold\" fill=\"#7c3aed\">θ</text><text x=\"120\" y=\"84\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">A</text><text x=\"176\" y=\"122\" font-size=\"11\" fill=\"#2563eb\">Short arc</text><text x=\"244\" y=\"28\" font-size=\"12\" font-weight=\"bold\" fill=\"#d97706\">B (Long arc)</text><text x=\"340\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f766e\">Same angle θ!</text></svg>",
+      "checkpoint": {
+        "type": "tf",
+        "prompt": "Two friends sit on inner and outer horses of a spinning carousel. Both turn through the exact same angle in one full spin.",
+        "answer": "true",
+        "explanation": "Every point on a rigid rotating platform turns through the exact same angle in the same time."
+      }
+    },
+    {
+      "badge": "Visual",
+      "title": "Angular Displacement (θ) & Arc Length (s)",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🎯",
+          "label": "Axis of Rotation",
+          "text": "The straight line around which a rigid object spins, like a wheel axle.",
+          "tone": "purple"
+        },
+        {
+          "icon": "📐",
+          "label": "Angular Displacement",
+          "text": "The angle θ turned by a spinning object, measured in radians (rad).",
+          "tone": "blue"
+        },
+        {
+          "icon": "🌀",
+          "label": "Arc Length (s)",
+          "text": "Linear distance along the rim equals radius times angle: s = r · θ.",
+          "tone": "green"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\">s = r · θ</span></div>",
+      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"185\" rx=\"12\" fill=\"#f8fafc\"/><circle cx=\"150\" cy=\"95\" r=\"68\" fill=\"#eff6ff\" stroke=\"#93c5fd\" stroke-width=\"2\"/><line x1=\"150\" y1=\"95\" x2=\"218\" y2=\"95\" stroke=\"#334155\" stroke-width=\"2.5\"/><line x1=\"150\" y1=\"95\" x2=\"191\" y2=\"41\" stroke=\"#334155\" stroke-width=\"2.5\"/><path d=\"M 218 95 A 68 68 0 0 0 191 41\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><path d=\"M 178 95 A 28 28 0 0 0 167 73\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"2.5\"/><circle cx=\"150\" cy=\"95\" r=\"4\" fill=\"#0f172a\"/><text x=\"136\" y=\"100\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">O</text><text x=\"184\" y=\"112\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">r</text><text x=\"183\" y=\"84\" font-size=\"13\" font-weight=\"bold\" fill=\"#7c3aed\">θ</text><text x=\"226\" y=\"58\" font-size=\"12\" font-weight=\"bold\" fill=\"#ea580c\">Arc length s</text><rect x=\"296\" y=\"62\" width=\"106\" height=\"62\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"349\" y=\"88\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">s = r · θ</text><text x=\"349\" y=\"110\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">θ in radians (rad)</text></svg>",
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "A wheel of radius r = 2 m rotates through an angle of θ = 5 rad. What linear arc length (s) does a point on the rim travel?",
+        "options": [
+          "2.5 m",
+          "7 m",
+          "10 m",
+          "20 m"
+        ],
+        "answer": 2,
+        "explanation": "Using s = r · θ, we multiply 2 · 5 = 10 m."
+      }
+    },
+    {
+      "badge": "Concept",
+      "title": "Angular Velocity (ω)",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "⏱️",
+          "label": "Rate of Spin",
+          "text": "Angular velocity (ω) measures how fast angular displacement (θ) changes over time (t).",
+          "tone": "blue"
+        },
+        {
+          "icon": "📏",
+          "label": "SI Unit",
+          "text": "The standard SI unit for angular velocity (ω) is radians per second (rad/s).",
+          "tone": "purple"
+        },
+        {
+          "icon": "⭐",
+          "label": "Golden Rule",
+          "text": "Every point on a rigid spinning wheel shares the exact same angular velocity (ω).",
+          "tone": "green"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\">ω =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">θ</span></span><span class=\"frac-den\"><span class=\"math-token\">t</span></span></span></div>",
+      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"185\" rx=\"12\" fill=\"#f8fafc\"/><circle cx=\"145\" cy=\"98\" r=\"68\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><line x1=\"145\" y1=\"98\" x2=\"213\" y2=\"98\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"145\" cy=\"98\" r=\"4\" fill=\"#0f172a\"/><circle cx=\"176\" cy=\"98\" r=\"6\" fill=\"#2563eb\"/><circle cx=\"204\" cy=\"98\" r=\"6\" fill=\"#ea580c\"/><path d=\"M 102 36 A 76 76 0 0 1 148 22\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\"/><polygon points=\"156,22 146,17 146,27\" fill=\"#0f766e\"/><text x=\"176\" y=\"118\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">A</text><text x=\"204\" y=\"118\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#ea580c\">B</text><text x=\"166\" y=\"25\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f766e\">ω</text><rect x=\"245\" y=\"58\" width=\"155\" height=\"78\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"322\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">Same Spin Rate!</text><text x=\"322\" y=\"105\" text-anchor=\"middle\" font-size=\"12\" fill=\"#2563eb\">Point A: ω = 4 rad/s</text><text x=\"322\" y=\"124\" text-anchor=\"middle\" font-size=\"12\" fill=\"#ea580c\">Point B: ω = 4 rad/s</text></svg>",
+      "pacingCue": "Take 30 seconds to calculate carefully on paper using the 3-Line Math Rule!",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A Ferris wheel rotates through θ = 24 rad in 6 seconds. Calculate its average angular velocity (ω).",
+        "answer": [
+          4
+        ],
+        "prefix": "ω =",
+        "unit": "(rad/s)",
+        "explanation": "Using ω = θ / t, we divide 24 / 6 = 4 rad/s."
+      }
+    },
+    {
+      "badge": "Visual",
+      "title": "Tangential Linear Speed (v = r · ω)",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🚀",
+          "label": "Linear Speed (v)",
+          "text": "Tangential speed (v) is the straight-line speed in m/s along the circular path.",
+          "tone": "blue"
+        },
+        {
+          "icon": "📈",
+          "label": "Radius Matters",
+          "text": "Doubling the radius (r) doubles tangential speed (v) while ω stays the same.",
+          "tone": "green"
+        },
+        {
+          "icon": "🐞",
+          "label": "Ladybug Discovery",
+          "text": "At ω = 4 rad/s, the outer bug at r = 2 m moves twice as fast linearly.",
+          "tone": "amber"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\">v = r · ω</span></div>",
+      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"185\" rx=\"12\" fill=\"#f8fafc\"/><circle cx=\"135\" cy=\"105\" r=\"66\" fill=\"#fefce8\" stroke=\"#eab308\" stroke-width=\"2.5\"/><line x1=\"135\" y1=\"105\" x2=\"201\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"135\" cy=\"105\" r=\"4\" fill=\"#0f172a\"/><circle cx=\"168\" cy=\"105\" r=\"5.5\" fill=\"#2563eb\"/><circle cx=\"201\" cy=\"105\" r=\"5.5\" fill=\"#dc2626\"/><line x1=\"168\" y1=\"105\" x2=\"168\" y2=\"75\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"168,67 163,77 173,77\" fill=\"#2563eb\"/><line x1=\"201\" y1=\"105\" x2=\"201\" y2=\"39\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"201,31 196,41 206,41\" fill=\"#dc2626\"/><text x=\"168\" y=\"124\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">A</text><text x=\"201\" y=\"124\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">B</text><rect x=\"232\" y=\"48\" width=\"172\" height=\"102\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"318\" y=\"72\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">Both have ω = 4 rad/s</text><text x=\"318\" y=\"96\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">A (r = 1 m): v = 4 m/s</text><text x=\"318\" y=\"118\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">B (r = 2 m): v = 8 m/s</text><text x=\"318\" y=\"139\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">Double r → Double v!</text></svg>",
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "Child A sits at r = 1 m and Child B sits at r = 3 m on a spinning carousel. How does Child B's linear speed (v) compare to Child A's?",
+        "options": [
+          "Exact same linear speed",
+          "3 times greater than Child A",
+          "3 times smaller than Child A",
+          "Zero linear speed"
+        ],
+        "answer": 1,
+        "explanation": "Since v = r · ω and both share the same ω, tripling the radius triples linear speed v."
+      }
+    },
+    {
+      "badge": "Simulation",
+      "title": "Interactive Explorer: Turntable & Carousel",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🎛️",
+          "label": "Drag & Observe",
+          "text": "Adjust radius (r) and angular velocity (ω) to watch tangential speed (v) change instantly.",
+          "tone": "blue"
+        },
+        {
+          "icon": "🔍",
+          "label": "Test the Rule",
+          "text": "Keep ω fixed and double r — notice how both v and arc length s double.",
+          "tone": "green"
+        }
+      ],
+      "simulation": {
+        "title": "Ladybug Revolution & Carousel Simulator",
+        "description": "Drag radius (r), angular velocity (ω), and time (t) to compare linear speed (v), angle turned (θ), and arc length (s).",
+        "sliders": [
+          {
+            "id": "r",
+            "label": "Radius (r)",
+            "unit": "m",
+            "min": 1,
+            "max": 6,
+            "step": 1,
+            "value": 2
+          },
+          {
+            "id": "w",
+            "label": "Angular Velocity (ω)",
+            "unit": "rad/s",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 4
+          },
+          {
+            "id": "t",
+            "label": "Spin Time (t)",
+            "unit": "s",
+            "min": 1,
+            "max": 5,
+            "step": 1,
+            "value": 2
+          }
+        ],
+        "outputs": [
+          {
+            "label": "Tangential Speed (v)",
+            "unit": "m/s",
+            "expr": "r * w",
+            "decimals": 1,
+            "maxBar": 60
+          },
+          {
+            "label": "Angle Turned (θ)",
+            "unit": "rad",
+            "expr": "w * t",
+            "decimals": 1,
+            "maxBar": 50
+          },
+          {
+            "label": "Arc Length (s)",
+            "unit": "m",
+            "expr": "r * w * t",
+            "decimals": 1,
+            "maxBar": 300
+          }
+        ]
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Calculating Tangential Speed (v)",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🌬️",
+          "label": "Giant Wind Turbines",
+          "text": "A 40 m blade turning at 2 rad/s reaches a tip speed of 80 m/s!",
+          "tone": "purple"
+        },
+        {
+          "icon": "📝",
+          "label": "3-Line Math Rule",
+          "text": "Write Line 1 Formula, Line 2 Substitution, and Line 3 Answer with units in parentheses.",
+          "tone": "blue"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\">v = r · ω</span></div>",
+      "pacingCue": "Take 30 seconds to write all 3 lines on paper — accuracy matters more than speed!",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A giant gear of radius r = 2 m spins at ω = 5 rad/s. Calculate the linear tangential speed (v) on its outer rim.",
+        "answer": [
+          10
+        ],
+        "prefix": "v =",
+        "unit": "(m/s)",
+        "explanation": "Using v = r · ω, we multiply 2 · 5 = 10 m/s."
+      }
+    },
+    {
+      "badge": "Concept",
+      "title": "Angular Acceleration (α)",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "⚡",
+          "label": "Changing Spin",
+          "text": "Angular acceleration (α) is the rate at which angular velocity (ω) changes over time.",
+          "tone": "blue"
+        },
+        {
+          "icon": "📏",
+          "label": "SI Unit",
+          "text": "The standard SI unit for angular acceleration (α) is <span>rad/s<sup>2</sup></span>.",
+          "tone": "purple"
+        },
+        {
+          "icon": "🛑",
+          "label": "Zero vs. Negative",
+          "text": "Steady spin means <span>α = 0 rad/s<sup>2</sup></span>; slowing to a stop gives negative α.",
+          "tone": "red"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\">α =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>ω<sub>f</sub></span> − <span>ω<sub>i</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\">t</span></span></span></div>",
+      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"185\" rx=\"12\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"52\" width=\"118\" height=\"78\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#3b82f6\" stroke-width=\"2\"/><text x=\"77\" y=\"80\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">Start (t = 0 s)</text><text x=\"77\" y=\"106\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#2563eb\">ωi = 0 rad/s</text><line x1=\"146\" y1=\"91\" x2=\"264\" y2=\"91\" stroke=\"#0f766e\" stroke-width=\"3.5\"/><polygon points=\"274,91 262,85 262,97\" fill=\"#0f766e\"/><text x=\"210\" y=\"75\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f766e\">Speeding Up (+α)</text><text x=\"210\" y=\"116\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">α = 6 rad/s²</text><rect x=\"284\" y=\"52\" width=\"118\" height=\"78\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"343\" y=\"80\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#7f1d1d\">End (t = 5 s)</text><text x=\"343\" y=\"106\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">ωf = 30 rad/s</text></svg>",
+      "checkpoint": {
+        "type": "tf",
+        "prompt": "A ceiling fan spins at a steady, unchanging angular velocity of 8 rad/s for 10 minutes. Its angular acceleration (α) is <span>0 rad/s<sup>2</sup></span>.",
+        "answer": "true",
+        "explanation": "Because angular velocity is constant and not changing, angular acceleration is zero."
+      }
+    },
+    {
+      "badge": "Visual",
+      "title": "Linear vs. Rotational Twins",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🔄",
+          "label": "Same Math, New Symbols",
+          "text": "Every linear motion variable (d, v, a) matches a rotational twin (θ, ω, α).",
+          "tone": "purple"
+        },
+        {
+          "icon": "➡️",
+          "label": "Velocity Twin",
+          "text": "Linear <span>v<sub>f</sub> = v<sub>i</sub> + a · t</span> becomes <span>ω<sub>f</sub> = ω<sub>i</sub> + α · t</span>.",
+          "tone": "blue"
+        },
+        {
+          "icon": "📐",
+          "label": "Displacement Twin",
+          "text": "Starting from rest, distance becomes rotational angle: <span>θ = 1/2 · α · t<sup>2</sup></span>.",
+          "tone": "green"
+        }
+      ],
+      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"185\" rx=\"12\" fill=\"#f8fafc\"/><text x=\"100\" y=\"26\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e40af\">Linear Motion</text><text x=\"320\" y=\"26\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#6b21a8\">Rotational Twin</text><rect x=\"35\" y=\"38\" width=\"130\" height=\"36\" rx=\"7\" fill=\"#eff6ff\" stroke=\"#3b82f6\" stroke-width=\"1.5\"/><text x=\"100\" y=\"61\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e3a8a\">d (m)</text><line x1=\"182\" y1=\"56\" x2=\"238\" y2=\"56\" stroke=\"#475569\" stroke-width=\"2.5\"/><polygon points=\"174,56 184,51 184,61\" fill=\"#475569\"/><polygon points=\"246,56 236,51 236,61\" fill=\"#475569\"/><rect x=\"255\" y=\"38\" width=\"130\" height=\"36\" rx=\"7\" fill=\"#faf5ff\" stroke=\"#9333ea\" stroke-width=\"1.5\"/><text x=\"320\" y=\"61\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#581c87\">θ (rad)</text><rect x=\"35\" y=\"86\" width=\"130\" height=\"36\" rx=\"7\" fill=\"#eff6ff\" stroke=\"#3b82f6\" stroke-width=\"1.5\"/><text x=\"100\" y=\"109\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e3a8a\">v (m/s)</text><line x1=\"182\" y1=\"104\" x2=\"238\" y2=\"104\" stroke=\"#475569\" stroke-width=\"2.5\"/><polygon points=\"174,104 184,99 184,109\" fill=\"#475569\"/><polygon points=\"246,104 236,99 236,109\" fill=\"#475569\"/><rect x=\"255\" y=\"86\" width=\"130\" height=\"36\" rx=\"7\" fill=\"#faf5ff\" stroke=\"#9333ea\" stroke-width=\"1.5\"/><text x=\"320\" y=\"109\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#581c87\">ω (rad/s)</text><rect x=\"35\" y=\"134\" width=\"130\" height=\"36\" rx=\"7\" fill=\"#eff6ff\" stroke=\"#3b82f6\" stroke-width=\"1.5\"/><text x=\"100\" y=\"157\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e3a8a\">a (m/s²)</text><line x1=\"182\" y1=\"152\" x2=\"238\" y2=\"152\" stroke=\"#475569\" stroke-width=\"2.5\"/><polygon points=\"174,152 184,147 184,157\" fill=\"#475569\"/><polygon points=\"246,152 236,147 236,157\" fill=\"#475569\"/><rect x=\"255\" y=\"134\" width=\"130\" height=\"36\" rx=\"7\" fill=\"#faf5ff\" stroke=\"#9333ea\" stroke-width=\"1.5\"/><text x=\"320\" y=\"157\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#581c87\">α (rad/s²)</text></svg>",
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "Which rotational symbol corresponds directly to linear acceleration (a)?",
+        "options": [
+          "θ (angular displacement)",
+          "ω (angular velocity)",
+          "α (angular acceleration)",
+          "r (radius)"
+        ],
+        "answer": 2,
+        "explanation": "Angular acceleration (α) is the rotational twin of linear acceleration (a)."
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Calculating Angular Acceleration (α)",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "✈️",
+          "label": "Starting from Rest",
+          "text": "When a turbine starts from rest, its initial angular velocity is <span>ω<sub>i</sub> = 0 rad/s</span>.",
+          "tone": "blue"
+        },
+        {
+          "icon": "➖",
+          "label": "Order Matters",
+          "text": "Always subtract initial from final (<span>ω<sub>f</sub> − ω<sub>i</sub></span>), then divide by time t.",
+          "tone": "amber"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\">α =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>ω<sub>f</sub></span> − <span>ω<sub>i</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\">t</span></span></span></div>",
+      "pacingCue": "Take 30 seconds to calculate carefully on paper — accuracy matters more than speed!",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A jet turbine starts from rest (<span>ω<sub>i</sub> = 0 rad/s</span>) and reaches <span>ω<sub>f</sub> = 30 rad/s</span> in 5 seconds. Calculate α.",
+        "answer": [
+          6
+        ],
+        "prefix": "α =",
+        "unit": "(rad/s²)",
+        "explanation": "Using α = (30 − 0) / 5, we get 6 rad/s²."
+      }
+    },
+    {
+      "badge": "Visual",
+      "title": "Final Angular Velocity & 3-Line Rule",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "⚙️",
+          "label": "Already Spinning",
+          "text": "If a flywheel is already spinning, include its non-zero initial velocity <span>ω<sub>i</sub></span>.",
+          "tone": "blue"
+        },
+        {
+          "icon": "🔢",
+          "label": "Multiply First",
+          "text": "Calculate <span>α · t</span> first, then add <span>ω<sub>i</sub></span> to find final velocity <span>ω<sub>f</sub></span>.",
+          "tone": "green"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\"><span>ω<sub>f</sub></span> = <span>ω<sub>i</sub></span> + α · t</span></div>",
+      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"185\" rx=\"12\" fill=\"#f8fafc\"/><rect x=\"26\" y=\"14\" width=\"368\" height=\"156\" rx=\"10\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><text x=\"210\" y=\"38\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">Worked Example: ωi = 4 rad/s, α = 3 rad/s², t = 5 s</text><line x1=\"46\" y1=\"49\" x2=\"374\" y2=\"49\" stroke=\"#e2e8f0\" stroke-width=\"1.5\"/><text x=\"50\" y=\"78\" font-size=\"13\" font-weight=\"bold\" fill=\"#2563eb\">Line 1 (Formula):</text><text x=\"205\" y=\"78\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">ωf = ωi + α · t</text><text x=\"50\" y=\"112\" font-size=\"13\" font-weight=\"bold\" fill=\"#7c3aed\">Line 2 (Substitute):</text><text x=\"205\" y=\"112\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">ωf = 4 + 3 · 5</text><text x=\"50\" y=\"146\" font-size=\"13\" font-weight=\"bold\" fill=\"#16a34a\">Line 3 (Answer):</text><text x=\"205\" y=\"146\" font-size=\"15\" font-weight=\"bold\" fill=\"#15803d\">ωf = 19 (rad/s)</text></svg>"
+    },
+    {
+      "badge": "Calculation",
+      "title": "Angular Displacement from Rest (θ)",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🎠",
+          "label": "Spin-Up Angle",
+          "text": "Starting from rest (<span>ω<sub>i</sub> = 0</span>), angle turned grows with time squared (<span>t<sup>2</sup></span>).",
+          "tone": "purple"
+        },
+        {
+          "icon": "📏",
+          "label": "Clean Math Habit",
+          "text": "Write 1/2 explicitly, square time t first, and place (rad) in parentheses.",
+          "tone": "green"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\">θ =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· α · <span>t<sup>2</sup></span></span></div>",
+      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"185\" rx=\"12\" fill=\"#f8fafc\"/><circle cx=\"125\" cy=\"98\" r=\"58\" fill=\"#faf5ff\" stroke=\"#9333ea\" stroke-width=\"2.5\"/><path d=\"M 125 28 A 70 70 0 0 1 195 98\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"3.5\"/><polygon points=\"195,107 190,97 200,97\" fill=\"#7c3aed\"/><text x=\"125\" y=\"92\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#581c87\">ωi = 0 rad/s</text><text x=\"125\" y=\"112\" text-anchor=\"middle\" font-size=\"12\" fill=\"#6b21a8\">α = 2 rad/s²</text><rect x=\"226\" y=\"52\" width=\"172\" height=\"90\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"312\" y=\"78\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">Carousel Spin-Up</text><text x=\"312\" y=\"102\" text-anchor=\"middle\" font-size=\"12\" fill=\"#475569\">Time: t = 6 s</text><text x=\"312\" y=\"124\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#7c3aed\">Square t first: 6² = 36</text></svg>",
+      "pacingCue": "Take 30 seconds to square t first and calculate carefully on paper!",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A merry-go-round starts from rest (<span>ω<sub>i</sub> = 0 rad/s</span>) and accelerates at <span>α = 2 rad/s<sup>2</sup></span> for 6 seconds. Calculate total angular displacement (θ).",
+        "answer": [
+          36
+        ],
+        "prefix": "θ =",
+        "unit": "(rad)",
+        "explanation": "Using θ = 1/2 · 2 · 6², we compute 1 · 36 = 36 rad."
+      }
+    }
+  ]
+}
+```[cite: 1]

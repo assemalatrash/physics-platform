@@ -1,0 +1,483 @@
+{
+  "meta": {
+    "labCode": "Q2-G11-L1-LESSON",
+    "topic": "Reflection, Refraction, and Total Internal Reflection",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Reflection, Refraction, and Total Internal Reflection — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Law of Reflection",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>θ<sub>i</sub></span> = <span>θ<sub>r</sub></span></span></div>"
+      },
+      {
+        "name": "Index of Refraction",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">n =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">c</span></span><span class=\"frac-den\"><span class=\"math-token\">v</span></span></span></div>"
+      },
+      {
+        "name": "Speed of Light in a Medium",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">v =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">c</span></span><span class=\"frac-den\"><span class=\"math-token\">n</span></span></span></div>"
+      },
+      {
+        "name": "Snell's Law of Refraction",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>n<sub>1</sub></span> · sin <span>θ<sub>1</sub></span> = <span>n<sub>2</sub></span> · sin <span>θ<sub>2</sub></span></span></div>"
+      },
+      {
+        "name": "Critical Angle (requires n1 > n2)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">sin <span>θ<sub>c</sub></span> =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>n<sub>2</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\"><span>n<sub>1</sub></span></span></span></span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>Speed of light in vacuum:</strong> c = 300,000 km/s",
+      "<strong>Index of air:</strong> <span>n<sub>air</sub></span> = 1",
+      "<strong>Benchmark sines:</strong> sin(30°) = 1/2 and sin(90°) = 1",
+      "<strong>3-4-5 right triangle sines:</strong> sin θ = 3/5 or sin θ = 4/5"
+    ],
+    "units": [
+      "<strong>Angles (<span>θ<sub>i</sub></span>, <span>θ<sub>r</sub></span>, <span>θ<sub>1</sub></span>, <span>θ<sub>2</sub></span>, <span>θ<sub>c</sub></span>):</strong> degrees (°)",
+      "<strong>Light speed (c, v):</strong> km/s",
+      "<strong>Index of refraction (n):</strong> unitless (pure ratio, n ≥ 1)"
+    ],
+    "tips": [
+      "Always measure every optical angle from the perpendicular Normal Line—never from the surface!",
+      "Fast to slow (<span>n<sub>1</sub></span> &lt; <span>n<sub>2</sub></span>) bends toward the normal; slow to fast (<span>n<sub>1</sub></span> &gt; <span>n<sub>2</sub></span>) bends away.",
+      "Total Internal Reflection needs TWO conditions: <span>n<sub>1</sub></span> &gt; <span>n<sub>2</sub></span> AND <span>θ<sub>1</sub></span> &gt; <span>θ<sub>c</sub></span>.",
+      "Use the 3-Line Math Rule: Formula → Substitution → Final Answer with units in parentheses."
+    ]
+  },
+  "slides": [
+    {
+      "badge": "Concept",
+      "title": "Light Rays, Boundaries & Everyday Illusions",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "✏️",
+          "label": "Broken Pencil",
+          "text": "A straight pencil in water looks bent because light bends at the surface.",
+          "tone": "blue"
+        },
+        {
+          "icon": "🌐",
+          "label": "Fiber Optics",
+          "text": "Glass fibers trap internet laser beams around corners without letting light leak out.",
+          "tone": "purple"
+        },
+        {
+          "icon": "🔦",
+          "label": "Ray Model",
+          "text": "In Geometric Optics, light travels as straight rays that reflect or refract at boundaries.",
+          "tone": "green"
+        }
+      ],
+      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"185\" rx=\"12\" fill=\"#f8fafc\" /><rect x=\"120\" y=\"92\" width=\"160\" height=\"75\" fill=\"#bae6fd\" opacity=\"0.75\" /><path d=\"M120 32 L120 167 L280 167 L280 32\" fill=\"none\" stroke=\"#334155\" stroke-width=\"3\" /><line x1=\"120\" y1=\"92\" x2=\"280\" y2=\"92\" stroke=\"#0284c7\" stroke-width=\"2\" /><line x1=\"155\" y1=\"22\" x2=\"200\" y2=\"92\" stroke=\"#d97706\" stroke-width=\"7\" stroke-linecap=\"round\" /><line x1=\"200\" y1=\"92\" x2=\"236\" y2=\"155\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"4,4\" /><line x1=\"214\" y1=\"92\" x2=\"250\" y2=\"155\" stroke=\"#d97706\" stroke-width=\"7\" stroke-linecap=\"round\" /><text x=\"18\" y=\"62\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">Air (fast)</text><text x=\"18\" y=\"132\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#0369a1\">Water (slower)</text><text x=\"294\" y=\"76\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#b45309\">Light refracts at</text><text x=\"294\" y=\"92\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#b45309\">water surface</text><text x=\"294\" y=\"142\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#475569\">Apparent shift</text></svg>"
+    },
+    {
+      "badge": "Visual",
+      "title": "The Normal Line & Law of Reflection",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "📐",
+          "label": "Normal Line",
+          "text": "Draw the dashed Normal Line perpendicular (90°) to the surface at the hit point.",
+          "tone": "blue"
+        },
+        {
+          "icon": "⚠️",
+          "label": "Golden Rule",
+          "text": "Always measure optical angles from the Normal Line, never from the flat mirror surface.",
+          "tone": "amber"
+        },
+        {
+          "icon": "🪞",
+          "label": "Law of Reflection",
+          "text": "The angle of incidence (<span>θ<sub>i</sub></span>) always equals the angle of reflection (<span>θ<sub>r</sub></span>).",
+          "tone": "green"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\"><span>θ<sub>i</sub></span> = <span>θ<sub>r</sub></span></span></div>",
+      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"185\" rx=\"12\" fill=\"#f8fafc\" /><rect x=\"40\" y=\"148\" width=\"340\" height=\"12\" fill=\"#cbd5e1\" /><line x1=\"40\" y1=\"148\" x2=\"380\" y2=\"148\" stroke=\"#1e293b\" stroke-width=\"3\" /><line x1=\"210\" y1=\"24\" x2=\"210\" y2=\"148\" stroke=\"#64748b\" stroke-width=\"2\" stroke-dasharray=\"5,4\" /><rect x=\"210\" y=\"136\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\" /><line x1=\"105\" y1=\"43\" x2=\"210\" y2=\"148\" stroke=\"#2563eb\" stroke-width=\"3\" /><polygon points=\"165,103 153,99 161,91\" fill=\"#2563eb\" /><line x1=\"210\" y1=\"148\" x2=\"307\" y2=\"51\" stroke=\"#16a34a\" stroke-width=\"3\" /><polygon points=\"315,43 303,47 311,55\" fill=\"#16a34a\" /><path d=\"M182 120 A40 40 0 0 1 210 108\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\" /><path d=\"M210 108 A40 40 0 0 1 238 120\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2\" /><text x=\"210\" y=\"16\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#475569\">Normal Line (90°)</text><text x=\"190\" y=\"98\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#2563eb\">θi</text><text x=\"230\" y=\"98\" text-anchor=\"start\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#16a34a\">θr</text><text x=\"24\" y=\"48\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">Incident Ray</text><text x=\"324\" y=\"48\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#16a34a\">Reflected Ray</text><text x=\"210\" y=\"176\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">Flat Mirror Surface</text></svg>",
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "A light ray strikes a flat mirror at 35° measured from the mirror surface. What is the angle of reflection (<span>θ<sub>r</sub></span>)?",
+        "options": [
+          "35°",
+          "55°",
+          "70°",
+          "90°"
+        ],
+        "answer": 1,
+        "explanation": "Angles are measured from the normal, so <span>θ<sub>i</sub></span> = 90° − 35° = 55°, giving <span>θ<sub>r</sub></span> = 55°."
+      }
+    },
+    {
+      "badge": "Concept",
+      "title": "Index of Refraction & Light Speed",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🚀",
+          "label": "Vacuum Speed",
+          "text": "Light reaches its top speed of c = 300,000 km/s in vacuum or air.",
+          "tone": "blue"
+        },
+        {
+          "icon": "💎",
+          "label": "Optical Density",
+          "text": "Index n = c / v compares vacuum speed to slowed speed inside transparent materials.",
+          "tone": "purple"
+        },
+        {
+          "icon": "🐢",
+          "label": "Higher n Rule",
+          "text": "Index n is unitless and always ≥ 1; higher n means slower light.",
+          "tone": "red"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\">n =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">c</span></span><span class=\"frac-den\"><span class=\"math-token\">v</span></span></span><span class=\"math-token\" style=\"margin-left:14px;\">c = 300,000 km/s</span></div>",
+      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"185\" rx=\"12\" fill=\"#f8fafc\" /><text x=\"16\" y=\"46\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">Air (n = 1)</text><rect x=\"115\" y=\"30\" width=\"240\" height=\"24\" rx=\"4\" fill=\"#2563eb\" /><text x=\"235\" y=\"46\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#ffffff\">300,000 km/s</text><line x1=\"355\" y1=\"42\" x2=\"370\" y2=\"42\" stroke=\"#2563eb\" stroke-width=\"3\" /><polygon points=\"378,42 368,37 368,47\" fill=\"#2563eb\" /><text x=\"16\" y=\"96\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">Crystal (n = 2)</text><rect x=\"115\" y=\"80\" width=\"120\" height=\"24\" rx=\"4\" fill=\"#7c3aed\" /><text x=\"175\" y=\"96\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\">150,000 km/s</text><line x1=\"235\" y1=\"92\" x2=\"250\" y2=\"92\" stroke=\"#7c3aed\" stroke-width=\"3\" /><polygon points=\"258,92 248,87 248,97\" fill=\"#7c3aed\" /><text x=\"16\" y=\"146\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">Dense (n = 3)</text><rect x=\"115\" y=\"130\" width=\"80\" height=\"24\" rx=\"4\" fill=\"#dc2626\" /><line x1=\"195\" y1=\"142\" x2=\"210\" y2=\"142\" stroke=\"#dc2626\" stroke-width=\"3\" /><polygon points=\"218,142 208,137 208,147\" fill=\"#dc2626\" /><text x=\"226\" y=\"146\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">100,000 km/s</text><text x=\"210\" y=\"176\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#475569\">Higher Index (n) = Slower Speed of Light</text></svg>",
+      "checkpoint": {
+        "type": "tf",
+        "prompt": "If Material A has n = 2 and Material B has n = 3, light travels faster inside Material B.",
+        "answer": "false",
+        "explanation": "A higher index of refraction slows light more, so light travels faster in Material A (n = 2)."
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Calculating Index with the 3-Line Rule",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "1️⃣",
+          "label": "Line 1: Formula",
+          "text": "Write the exact physics law first before plugging in any numbers.",
+          "tone": "blue"
+        },
+        {
+          "icon": "2️⃣",
+          "label": "Line 2: Substitute",
+          "text": "Insert given values using clean fractions and centered multiplication dots (·).",
+          "tone": "green"
+        },
+        {
+          "icon": "3️⃣",
+          "label": "Line 3: Answer",
+          "text": "State the final value with its unit in parentheses, such as (unitless).",
+          "tone": "amber"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\">n =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">c</span></span><span class=\"frac-den\"><span class=\"math-token\">v</span></span></span></div>",
+      "pacingCue": "Take 30 seconds to write all 3 lines on paper — accuracy matters more than speed!",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Light travels in vacuum at c = 300,000 km/s and slows to v = 150,000 km/s in a plastic block. Calculate its index of refraction (n).",
+        "answer": [
+          2
+        ],
+        "prefix": "n =",
+        "unit": "(unitless)",
+        "explanation": "Using n = c / v = 300,000 / 150,000 gives n = 2 (unitless)."
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Finding Light Speed Inside a Medium",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🔄",
+          "label": "Rearranged Formula",
+          "text": "Solve n = c / v for speed to get v = c / n.",
+          "tone": "blue"
+        },
+        {
+          "icon": "⚡",
+          "label": "Quick Example",
+          "text": "In glass with n = 2, light slows to v = 300,000 / 2 = 150,000 km/s.",
+          "tone": "green"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\">v =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">c</span></span><span class=\"frac-den\"><span class=\"math-token\">n</span></span></span></div>",
+      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"185\" rx=\"12\" fill=\"#f8fafc\" /><rect x=\"18\" y=\"24\" width=\"172\" height=\"136\" fill=\"#f1f5f9\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" /><rect x=\"190\" y=\"24\" width=\"212\" height=\"136\" fill=\"#ede9fe\" stroke=\"#7c3aed\" stroke-width=\"2\" /><text x=\"104\" y=\"48\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">Vacuum (n = 1)</text><text x=\"296\" y=\"48\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#5b21b6\">Crystal (n = 3)</text><line x1=\"34\" y1=\"96\" x2=\"174\" y2=\"96\" stroke=\"#ef4444\" stroke-width=\"4\" /><polygon points=\"184,96 172,90 172,102\" fill=\"#ef4444\" /><line x1=\"196\" y1=\"96\" x2=\"358\" y2=\"96\" stroke=\"#b91c1c\" stroke-width=\"4\" /><polygon points=\"368,96 356,90 356,102\" fill=\"#b91c1c\" /><text x=\"104\" y=\"130\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#ef4444\">c = 300,000 km/s</text><text x=\"296\" y=\"130\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#5b21b6\">v = c / 3 = ?</text></svg>",
+      "pacingCue": "Take 30 seconds to calculate carefully on paper using the 3-Line Math Rule!",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A transparent crystal has an index of refraction of n = 3. Using c = 300,000 km/s, calculate the speed of light (v) inside it.",
+        "answer": [
+          100000
+        ],
+        "prefix": "v =",
+        "unit": "(km/s)",
+        "explanation": "Using v = c / n = 300,000 / 3 gives v = 100,000 (km/s)."
+      }
+    },
+    {
+      "badge": "Visual",
+      "title": "Refraction: Bending Toward vs. Away",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🌊",
+          "label": "Why Light Bends",
+          "text": "Entering a new medium at an angle changes light speed, causing refraction.",
+          "tone": "blue"
+        },
+        {
+          "icon": "↘️",
+          "label": "Fast to Slow",
+          "text": "When <span>n<sub>1</sub></span> &lt; <span>n<sub>2</sub></span> (air to glass), light slows and bends toward the normal.",
+          "tone": "green"
+        },
+        {
+          "icon": "↗️",
+          "label": "Slow to Fast",
+          "text": "When <span>n<sub>1</sub></span> &gt; <span>n<sub>2</sub></span> (glass to air), light speeds up and bends away.",
+          "tone": "amber"
+        }
+      ],
+      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"185\" rx=\"12\" fill=\"#f8fafc\" /><rect x=\"12\" y=\"28\" width=\"188\" height=\"68\" fill=\"#ffffff\" stroke=\"#cbd5e1\" /><rect x=\"12\" y=\"96\" width=\"188\" height=\"72\" fill=\"#bae6fd\" stroke=\"#38bdf8\" /><line x1=\"106\" y1=\"32\" x2=\"106\" y2=\"164\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\" /><line x1=\"46\" y1=\"36\" x2=\"106\" y2=\"96\" stroke=\"#2563eb\" stroke-width=\"3\" /><polygon points=\"80,70 69,67 77,59\" fill=\"#2563eb\" /><line x1=\"106\" y1=\"96\" x2=\"131\" y2=\"147\" stroke=\"#16a34a\" stroke-width=\"3\" /><polygon points=\"136,156 127,149.3 136,144.8\" fill=\"#16a34a\" /><text x=\"106\" y=\"18\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#16a34a\">Fast → Slow (Toward)</text><text x=\"20\" y=\"88\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#475569\">Air (n1)</text><text x=\"20\" y=\"114\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#0369a1\">Glass (n2)</text><text x=\"148\" y=\"132\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#16a34a\">θ2 &lt; θ1</text><rect x=\"220\" y=\"28\" width=\"188\" height=\"68\" fill=\"#bae6fd\" stroke=\"#38bdf8\" /><rect x=\"220\" y=\"96\" width=\"188\" height=\"72\" fill=\"#ffffff\" stroke=\"#cbd5e1\" /><line x1=\"314\" y1=\"32\" x2=\"314\" y2=\"164\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\" /><line x1=\"284\" y1=\"36\" x2=\"314\" y2=\"96\" stroke=\"#2563eb\" stroke-width=\"3\" /><polygon points=\"302,72 293,65.3 302,60.8\" fill=\"#2563eb\" /><line x1=\"314\" y1=\"96\" x2=\"386\" y2=\"132\" stroke=\"#d97706\" stroke-width=\"3\" /><polygon points=\"394,136 382.9,136 387.3,127\" fill=\"#d97706\" /><text x=\"314\" y=\"18\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#d97706\">Slow → Fast (Away)</text><text x=\"228\" y=\"88\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#0369a1\">Glass (n1)</text><text x=\"228\" y=\"114\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#475569\">Air (n2)</text><text x=\"334\" y=\"158\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#d97706\">θ2 &gt; θ1</text></svg>",
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "When a light ray travels from air (<span>n<sub>1</sub></span> = 1) into water (<span>n<sub>2</sub></span> &gt; 1) at an angle, how does it bend?",
+        "options": [
+          "Toward the normal line",
+          "Away from the normal line",
+          "Straight with zero bending",
+          "Backward at 180°"
+        ],
+        "answer": 0,
+        "explanation": "Light slows down when entering water (higher index), so it bends toward the normal line."
+      }
+    },
+    {
+      "badge": "Concept",
+      "title": "Snell's Law & Magic Sine Values",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "⚖️",
+          "label": "Snell's Law",
+          "text": "Snell's Law links both media: <span>n<sub>1</sub></span> · sin <span>θ<sub>1</sub></span> = <span>n<sub>2</sub></span> · sin <span>θ<sub>2</sub></span>.",
+          "tone": "blue"
+        },
+        {
+          "icon": "📐",
+          "label": "Exact Sines",
+          "text": "Remember two benchmark values: sin(30°) = 1/2 and sin(90°) = 1.",
+          "tone": "purple"
+        },
+        {
+          "icon": "🔺",
+          "label": "3-4-5 Triangles",
+          "text": "Class problems use 3-4-5 triangles giving clean ratios like 3/5 or 4/5.",
+          "tone": "green"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\"><span>n<sub>1</sub></span> · sin <span>θ<sub>1</sub></span> = <span>n<sub>2</sub></span> · sin <span>θ<sub>2</sub></span></span></div>",
+      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"185\" rx=\"12\" fill=\"#f8fafc\" /><polygon points=\"42,146 162,146 162,56\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\" /><rect x=\"150\" y=\"134\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.5\" /><text x=\"102\" y=\"24\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e40af\">3-4-5 Triangle (sin θ = 3/5)</text><text x=\"102\" y=\"166\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">4</text><text x=\"172\" y=\"105\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">3</text><text x=\"92\" y=\"92\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">5</text><text x=\"66\" y=\"139\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">θ</text><polygon points=\"246,146 366,146 366,77\" fill=\"#f3e8ff\" stroke=\"#7c3aed\" stroke-width=\"2.5\" /><rect x=\"354\" y=\"134\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.5\" /><text x=\"308\" y=\"24\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#6b21a8\">Special Angle (sin 30° = 1/2)</text><text x=\"375\" y=\"116\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">1</text><text x=\"296\" y=\"102\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#7c3aed\">2</text><text x=\"276\" y=\"139\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#7c3aed\">30°</text></svg>"
+    },
+    {
+      "badge": "Calculation",
+      "title": "Solving Snell's Law Step-by-Step",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🎯",
+          "label": "Isolate Unknown",
+          "text": "Rearrange Snell's Law to find <span>n<sub>2</sub></span> by dividing both sides by sin <span>θ<sub>2</sub></span>.",
+          "tone": "blue"
+        },
+        {
+          "icon": "✂️",
+          "label": "Fraction Shortcut",
+          "text": "Dividing fractions with matching denominators cancels them out cleanly—(4/5) ÷ (2/5) = 2.",
+          "tone": "green"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\"><span>n<sub>2</sub></span> =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>n<sub>1</sub></span> · sin <span>θ<sub>1</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\">sin <span>θ<sub>2</sub></span></span></span></span></div>",
+      "pacingCue": "Take 30 seconds to substitute fractions carefully on paper before answering!",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A light ray in air (<span>n<sub>1</sub></span> = 1) enters a block where sin <span>θ<sub>1</sub></span> = 4/5 and sin <span>θ<sub>2</sub></span> = 2/5. Calculate <span>n<sub>2</sub></span>.",
+        "answer": [
+          2
+        ],
+        "prefix": "n2 =",
+        "unit": "(unitless)",
+        "explanation": "Using <span>n<sub>2</sub></span> = (1 · 4/5) / (2/5) gives <span>n<sub>2</sub></span> = 2 (unitless)."
+      }
+    },
+    {
+      "badge": "Simulation",
+      "title": "Interactive Optics & Snell's Law Explorer",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🧪",
+          "label": "Explore Speed",
+          "text": "Increase medium index n and watch light speed v drop proportionally.",
+          "tone": "purple"
+        },
+        {
+          "icon": "📊",
+          "label": "Explore Bending",
+          "text": "Higher index n shrinks refracted sin <span>θ<sub>2</sub></span> and lowers the critical sine sin <span>θ<sub>c</sub></span>.",
+          "tone": "blue"
+        }
+      ],
+      "simulation": {
+        "title": "Bending Light & Critical Sine Explorer",
+        "description": "Drag the medium index (n) and incident sin θ1 to watch speed, refraction, and critical sine update live.",
+        "sliders": [
+          {
+            "id": "n",
+            "label": "Medium Index (n)",
+            "unit": "",
+            "min": 1,
+            "max": 3,
+            "step": 0.5,
+            "value": 2
+          },
+          {
+            "id": "s1",
+            "label": "Air Incident sin θ1",
+            "unit": "",
+            "min": 0.2,
+            "max": 1,
+            "step": 0.2,
+            "value": 0.8
+          }
+        ],
+        "outputs": [
+          {
+            "label": "Speed in Medium (v)",
+            "unit": "km/s",
+            "expr": "300000 / n",
+            "decimals": 0,
+            "maxBar": 300000
+          },
+          {
+            "label": "Refracted sin θ2",
+            "unit": "",
+            "expr": "s1 / n",
+            "decimals": 2,
+            "maxBar": 1
+          },
+          {
+            "label": "Critical sin θc (to Air)",
+            "unit": "",
+            "expr": "1 / n",
+            "decimals": 2,
+            "maxBar": 1
+          }
+        ]
+      }
+    },
+    {
+      "badge": "Visual",
+      "title": "Total Internal Reflection & Critical Angle",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🚫",
+          "label": "Condition 1",
+          "text": "Total Internal Reflection only happens when going from higher <span>n<sub>1</sub></span> to lower <span>n<sub>2</sub></span>.",
+          "tone": "red"
+        },
+        {
+          "icon": "📏",
+          "label": "Critical Angle",
+          "text": "At critical angle <span>θ<sub>c</sub></span>, the refracted ray skims along the surface at 90°.",
+          "tone": "amber"
+        },
+        {
+          "icon": "💥",
+          "label": "100% Trapped",
+          "text": "When <span>θ<sub>1</sub></span> &gt; <span>θ<sub>c</sub></span>, zero light escapes and 100% reflects back inside!",
+          "tone": "green"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\">sin <span>θ<sub>c</sub></span> =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>n<sub>2</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\"><span>n<sub>1</sub></span></span></span></span></div>",
+      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"185\" rx=\"12\" fill=\"#f8fafc\" /><rect x=\"14\" y=\"24\" width=\"392\" height=\"72\" fill=\"#ffffff\" /><rect x=\"14\" y=\"96\" width=\"392\" height=\"74\" fill=\"#bfdbfe\" /><line x1=\"14\" y1=\"96\" x2=\"406\" y2=\"96\" stroke=\"#0284c7\" stroke-width=\"2\" /><line x1=\"80\" y1=\"28\" x2=\"80\" y2=\"164\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\" /><line x1=\"210\" y1=\"28\" x2=\"210\" y2=\"164\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\" /><line x1=\"340\" y1=\"28\" x2=\"340\" y2=\"164\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\" /><line x1=\"55\" y1=\"160\" x2=\"80\" y2=\"96\" stroke=\"#2563eb\" stroke-width=\"2.5\" /><polygon points=\"70,122 70.6,132.9 62.2,129.7\" fill=\"#2563eb\" /><line x1=\"80\" y1=\"96\" x2=\"119\" y2=\"49\" stroke=\"#2563eb\" stroke-width=\"2.5\" /><polygon points=\"125,42 122.1,52.6 115.1,46.8\" fill=\"#2563eb\" /><line x1=\"168\" y1=\"160\" x2=\"210\" y2=\"96\" stroke=\"#d97706\" stroke-width=\"2.5\" /><polygon points=\"193,122 191.3,132.9 183.7,127.9\" fill=\"#d97706\" /><line x1=\"210\" y1=\"96\" x2=\"268\" y2=\"96\" stroke=\"#d97706\" stroke-width=\"3\" /><polygon points=\"276,96 266,91 266,101\" fill=\"#d97706\" /><line x1=\"285\" y1=\"151\" x2=\"340\" y2=\"96\" stroke=\"#dc2626\" stroke-width=\"2.5\" /><polygon points=\"318,118 315,129 307,121\" fill=\"#dc2626\" /><line x1=\"340\" y1=\"96\" x2=\"388\" y2=\"144\" stroke=\"#dc2626\" stroke-width=\"2.5\" /><polygon points=\"395,151 384,148 392,140\" fill=\"#dc2626\" /><text x=\"80\" y=\"16\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">1. θ1 &lt; θc</text><text x=\"210\" y=\"16\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#d97706\">2. θ1 = θc (90°)</text><text x=\"340\" y=\"16\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">3. θ1 &gt; θc (TIR)</text><text x=\"20\" y=\"88\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#475569\">Air (n2)</text><text x=\"20\" y=\"112\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#1e40af\">Glass (n1)</text></svg>",
+      "checkpoint": {
+        "type": "tf",
+        "prompt": "Total Internal Reflection can occur when light travels from air (<span>n<sub>1</sub></span> = 1) into glass (<span>n<sub>2</sub></span> = 3/2).",
+        "answer": "false",
+        "explanation": "Total Internal Reflection only happens when light travels from a higher index to a lower index (<span>n<sub>1</sub></span> &gt; <span>n<sub>2</sub></span>)."
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Calculating the Critical Angle",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "📐",
+          "label": "Critical Formula",
+          "text": "Set <span>θ<sub>2</sub></span> = 90° (sin 90° = 1) in Snell's Law to get sin <span>θ<sub>c</sub></span> = <span>n<sub>2</sub></span> / <span>n<sub>1</sub></span>.",
+          "tone": "blue"
+        },
+        {
+          "icon": "✅",
+          "label": "Quick Check",
+          "text": "Always verify <span>n<sub>2</sub></span> &lt; <span>n<sub>1</sub></span> so your ratio sin <span>θ<sub>c</sub></span> stays less than 1.",
+          "tone": "purple"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\">sin <span>θ<sub>c</sub></span> =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>n<sub>2</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\"><span>n<sub>1</sub></span></span></span></span></div>",
+      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"185\" rx=\"12\" fill=\"#f8fafc\" /><rect x=\"24\" y=\"24\" width=\"372\" height=\"71\" fill=\"#ffffff\" stroke=\"#cbd5e1\" /><rect x=\"24\" y=\"95\" width=\"372\" height=\"72\" fill=\"#c7d2fe\" stroke=\"#6366f1\" /><line x1=\"185\" y1=\"30\" x2=\"185\" y2=\"162\" stroke=\"#64748b\" stroke-width=\"2\" stroke-dasharray=\"5,4\" /><rect x=\"185\" y=\"83\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\" /><line x1=\"148\" y1=\"159\" x2=\"185\" y2=\"95\" stroke=\"#4f46e5\" stroke-width=\"3\" /><polygon points=\"170,121 169.3,132.2 160.7,127.2\" fill=\"#4f46e5\" /><line x1=\"185\" y1=\"95\" x2=\"335\" y2=\"95\" stroke=\"#d97706\" stroke-width=\"3.5\" /><polygon points=\"345,95 333,89 333,101\" fill=\"#d97706\" /><text x=\"40\" y=\"52\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">Air (n2 = 1)</text><text x=\"40\" y=\"152\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#3730a3\">Prism (n1 = 2)</text><text x=\"196\" y=\"148\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#4f46e5\">θc = ?</text><text x=\"285\" y=\"80\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#d97706\">θ2 = 90° (skims surface)</text></svg>",
+      "pacingCue": "Take 30 seconds to apply sin θc = n2 / n1 using sin(30°) = 1/2!",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Light inside a glass prism (<span>n<sub>1</sub></span> = 2) approaches air (<span>n<sub>2</sub></span> = 1). Given sin(30°) = 1/2, calculate the critical angle (<span>θ<sub>c</sub></span>).",
+        "answer": [
+          30
+        ],
+        "prefix": "θc =",
+        "unit": "(degrees)",
+        "explanation": "Since sin <span>θ<sub>c</sub></span> = <span>n<sub>2</sub></span> / <span>n<sub>1</sub></span> = 1/2, the critical angle is <span>θ<sub>c</sub></span> = 30 (degrees)."
+      }
+    },
+    {
+      "badge": "Live Check",
+      "title": "Fiber Optics & Sparkling Diamonds",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🌐",
+          "label": "Fiber-Optic Core",
+          "text": "Internet cables trap lasers using a high-index core surrounded by lower-index cladding.",
+          "tone": "blue"
+        },
+        {
+          "icon": "💎",
+          "label": "Diamond Sparkle",
+          "text": "Diamond's huge index (n ≈ 2.4) creates a tiny 24° critical angle, trapping light.",
+          "tone": "purple"
+        },
+        {
+          "icon": "✨",
+          "label": "Wave Frequency",
+          "text": "When light refracts, speed and wavelength change, but frequency f stays unchanged.",
+          "tone": "green"
+        }
+      ],
+      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"185\" rx=\"12\" fill=\"#f8fafc\" /><rect x=\"24\" y=\"34\" width=\"372\" height=\"114\" rx=\"10\" fill=\"#cbd5e1\" stroke=\"#64748b\" stroke-width=\"1.5\" /><rect x=\"24\" y=\"58\" width=\"372\" height=\"66\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\" /><line x1=\"35\" y1=\"118\" x2=\"115\" y2=\"58\" stroke=\"#dc2626\" stroke-width=\"3\" /><polygon points=\"83,82 77.7,91.6 72.3,84.4\" fill=\"#dc2626\" /><line x1=\"115\" y1=\"58\" x2=\"203\" y2=\"124\" stroke=\"#dc2626\" stroke-width=\"3\" /><polygon points=\"167,97 156.3,94.6 161.7,87.4\" fill=\"#dc2626\" /><line x1=\"203\" y1=\"124\" x2=\"291\" y2=\"58\" stroke=\"#dc2626\" stroke-width=\"3\" /><polygon points=\"255,85 249.7,94.6 244.3,87.4\" fill=\"#dc2626\" /><line x1=\"291\" y1=\"58\" x2=\"364\" y2=\"113\" stroke=\"#dc2626\" stroke-width=\"3\" /><polygon points=\"371,118 360.3,115.6 365.7,108.4\" fill=\"#dc2626\" /><text x=\"210\" y=\"22\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">Fiber-Optic Cable (Total Internal Reflection)</text><text x=\"210\" y=\"50\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">Outer Cladding (lower n2)</text><text x=\"210\" y=\"168\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#0369a1\">Inner Core (higher n1 &gt; n2) — 100% Trapped Laser</text></svg>",
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "In a fiber-optic cable, how must the inner core index (<span>n<sub>1</sub></span>) compare to the outer cladding (<span>n<sub>2</sub></span>)?",
+        "options": [
+          "Core must be higher than cladding (n1 > n2)",
+          "Core must be lower than cladding (n1 < n2)",
+          "Both must have an index of 0",
+          "Core must be made of opaque metal"
+        ],
+        "answer": 0,
+        "explanation": "Total Internal Reflection traps laser pulses inside the core only when <span>n<sub>1</sub></span> &gt; <span>n<sub>2</sub></span>."
+      }
+    }
+  ]
+}
