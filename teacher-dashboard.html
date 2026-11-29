@@ -5,261 +5,74 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Teacher Live Control Dashboard — Teacher Assem Alatrash</title>
   <style>
-    :root {
-      --bg: #ffffff;
-      --surface: #f8fafc;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #475569;
-      --primary: #1d4ed8;
-      --green: #059669;
-      --green-bg: #ecfdf5;
-      --amber: #d97706;
-      --amber-bg: #fffbeb;
-      --slate-bg: #f1f5f9;
-      --red: #dc2626;
-    }
+    :root { --bg:#fff; --surface:#f8fafc; --border:#e2e8f0; --text:#0f172a; --muted:#475569;
+      --primary:#1d4ed8; --green:#059669; --green-bg:#ecfdf5; --amber:#d97706; --amber-bg:#fffbeb;
+      --slate-bg:#f1f5f9; --red:#dc2626; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-    header {
-      border-bottom: 1.5px solid var(--border);
-      background: #0f172a;
-      color: #ffffff;
-      padding: 14px 20px;
-    }
-    .head-wrap {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { border-bottom: 1.5px solid var(--border); background: #0f172a; color: #fff; padding: 14px 20px; }
+    .head-wrap { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between;
+      align-items: center; gap: 12px; flex-wrap: wrap; }
     .head-wrap h1 { font-size: 1.15rem; font-weight: 800; }
     .head-wrap a { color: #93c5fd; text-decoration: none; font-weight: 700; font-size: 0.9rem; }
-
-    main {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 22px 20px 60px;
-    }
-    .card {
-      background: #ffffff;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 20px;
-    }
-    .controls-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-      align-items: end;
-    }
-    label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-    input, select {
-      width: 100%;
-      min-height: 44px;
-      padding: 8px 12px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 0.94rem;
-      background: #ffffff;
-      color: var(--text);
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 44px;
-      padding: 8px 16px;
-      border-radius: 10px;
-      border: 1.5px solid transparent;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .btn-primary { background: var(--primary); color: #ffffff; }
+    main { max-width: 1280px; margin: 0 auto; padding: 22px 20px 60px; }
+    .card { background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 20px; }
+    .controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px; align-items: end; }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    input, select { width: 100%; min-height: 44px; padding: 8px 12px; border: 1.5px solid #cbd5e1;
+      border-radius: 10px; font-size: 0.94rem; background: #fff; color: var(--text); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 44px; padding: 8px 16px; border-radius: 10px; border: 1.5px solid transparent;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: all 0.15s ease; }
+    .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: #1e40af; }
-    .btn-green { background: var(--green); color: #ffffff; }
+    .btn-green { background: var(--green); color: #fff; }
     .btn-green:hover { background: #047857; }
-    .btn-amber { background: var(--amber); color: #ffffff; }
+    .btn-amber { background: var(--amber); color: #fff; }
     .btn-amber:hover { background: #b45309; }
-    .btn-outline { background: #ffffff; color: var(--text); border-color: #cbd5e1; }
+    .btn-outline { background: #fff; color: var(--text); border-color: #cbd5e1; }
     .btn-outline:hover { background: var(--surface); }
-
-    .session-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 20px;
-      margin-bottom: 20px;
-    }
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.9rem;
-    }
+    .session-bar { display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 14px; background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 16px 20px; margin-bottom: 20px; }
+    .status-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px;
+      border-radius: 999px; font-weight: 800; font-size: 0.9rem; }
     .status-live { background: #dcfce7; color: #166534; }
     .status-review { background: #fef3c7; color: #92400e; }
-
-    .slide-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .slide-num-box {
-      font-size: 1.15rem;
-      font-weight: 800;
-      padding: 6px 14px;
-      background: #ffffff;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      min-width: 110px;
-      text-align: center;
-    }
-
-    .board-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .board-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-    @media (max-width: 900px) {
-      .board-grid { grid-template-columns: 1fr; }
-    }
-    .col-box {
-      border-radius: 14px;
-      border: 1.5px solid var(--border);
-      overflow: hidden;
-      background: #ffffff;
-      display: flex;
-      flex-direction: column;
-    }
-    .col-head {
-      padding: 14px 16px;
-      font-weight: 800;
-      font-size: 1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .slide-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .slide-num-box { font-size: 1.15rem; font-weight: 800; padding: 6px 14px; background: #fff;
+      border: 1.5px solid #cbd5e1; border-radius: 10px; min-width: 110px; text-align: center; }
+    .board-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 900px) { .board-grid { grid-template-columns: 1fr; } }
+    .col-box { border-radius: 14px; border: 1.5px solid var(--border); overflow: hidden;
+      background: #fff; display: flex; flex-direction: column; }
+    .col-head { padding: 14px 16px; font-weight: 800; font-size: 1rem;
+      display: flex; justify-content: space-between; align-items: center; }
     .col-correct .col-head { background: var(--green-bg); color: #065f46; border-bottom: 1.5px solid #a7f3d0; }
     .col-try .col-head { background: var(--amber-bg); color: #92400e; border-bottom: 1.5px solid #fde68a; }
     .col-wait .col-head { background: var(--slate-bg); color: #334155; border-bottom: 1.5px solid #cbd5e1; }
-
-    .col-note {
-      padding: 10px 14px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      background: #fffdf5;
-      color: #92400e;
-      border-bottom: 1px solid #fef3c7;
-    }
-    .stu-list {
-      list-style: none;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 540px;
-      overflow-y: auto;
-    }
-    .stu-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-    .rank-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 28px;
-      height: 28px;
-      border-radius: 999px;
-      background: #e2e8f0;
-      font-size: 0.82rem;
-      font-weight: 800;
-      margin-right: 8px;
-    }
-    .absent-btn {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      color: #64748b;
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .col-note { padding: 10px 14px; font-size: 0.84rem; font-weight: 600;
+      background: #fffdf5; color: #92400e; border-bottom: 1px solid #fef3c7; }
+    .stu-list { list-style: none; padding: 10px; display: flex; flex-direction: column;
+      gap: 8px; max-height: 540px; overflow-y: auto; }
+    .stu-item { display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 10px 12px; border-radius: 10px; background: var(--surface);
+      border: 1px solid var(--border); font-weight: 700; font-size: 0.92rem; }
+    .rank-badge { display: inline-flex; align-items: center; justify-content: center;
+      min-width: 28px; height: 28px; border-radius: 999px; background: #e2e8f0;
+      font-size: 0.82rem; font-weight: 800; margin-right: 8px; }
+    .absent-btn { background: #fff; border: 1px solid #cbd5e1; color: #64748b;
+      border-radius: 6px; padding: 4px 8px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
     .absent-btn:hover { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
-
-    .phase-banner {
-      background: #eff6ff;
-      border: 1.5px solid #bfdbfe;
-      color: #1e40af;
-      padding: 12px 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      margin-bottom: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: #0f172a;
-      color: #ffffff;
-      padding: 12px 18px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      display: none;
-      z-index: 100;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-    }
+    .phase-banner { background: #eff6ff; border: 1.5px solid #bfdbfe; color: #1e40af;
+      padding: 12px 16px; border-radius: 10px; font-weight: 700; margin-bottom: 16px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .toast { position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: #fff;
+      padding: 12px 18px; border-radius: 10px; font-weight: 700; font-size: 0.9rem;
+      display: none; z-index: 100; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+    .sync-meta { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
   </style>
 </head>
 <body>
@@ -271,7 +84,6 @@
   </header>
 
   <main>
-    <!-- Setup Controls -->
     <section class="card">
       <div class="controls-grid">
         <div>
@@ -291,11 +103,11 @@
           </select>
         </div>
         <div>
-          <label for="labCodeInput">Lab Code (e.g. Q2-G12-L2-LESSON)</label>
+          <label for="labCodeInput">Lab Code</label>
           <input type="text" id="labCodeInput" value="Q2-G12-L2-LESSON" />
         </div>
         <div>
-          <label for="slideInput">Current Question / Slide #</label>
+          <label for="slideInput">Current Slide #</label>
           <input type="number" id="slideInput" value="1" min="1" max="50" onchange="fetchBoard()" />
         </div>
         <div style="display:flex; gap:8px;">
@@ -304,60 +116,41 @@
       </div>
     </section>
 
-    <!-- Live Slide Pacing & Mode Bar -->
     <section class="session-bar">
       <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
         <span class="status-pill status-live" id="modeBadge">🟢 LIVE — Accepting Answers</span>
         <button class="btn btn-green" onclick="setMode('LIVE')">🟢 Start LIVE</button>
-        <button class="btn btn-amber" onclick="setMode('REVIEW')">📖 End Lesson (REVIEW Mode)</button>
+        <button class="btn btn-amber" onclick="setMode('REVIEW')">📖 End Lesson (REVIEW)</button>
       </div>
-
       <div class="slide-controls">
-        <button class="btn btn-outline" onclick="changeMaxSlide(-1)">◀ Prev Slide</button>
+        <button class="btn btn-outline" onclick="changeMaxSlide(-1)">◀ Prev</button>
         <div class="slide-num-box" id="maxSlideDisplay">Open: 1</div>
-        <button class="btn btn-primary" onclick="changeMaxSlide(1)">Unlock Next Slide ▶</button>
+        <button class="btn btn-primary" onclick="changeMaxSlide(1)">Unlock Next ▶</button>
       </div>
     </section>
 
-    <!-- Competition Board Header -->
     <div class="phase-banner">
-      <span id="phaseText">⏳ Answering Phase: Correctness is hidden until you click "Reveal 3 Lists" (prevents answer sharing).</span>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <span id="phaseText">⏳ Answering Phase: Correctness is hidden until you click "Reveal 3 Lists".</span>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <span class="sync-meta" id="lastUpdate">Not synced yet</span>
         <button class="btn btn-primary" id="revealBtn" onclick="toggleReveal()">🏆 Reveal 3 Lists</button>
         <button class="btn btn-outline" id="autoRefreshBtn" onclick="toggleAutoRefresh()">⏱️ Auto-Refresh: ON (5s)</button>
         <button class="btn btn-outline" onclick="clearAbsences()" id="absentCountBtn" style="display:none;">Restore Absent (0)</button>
       </div>
     </div>
 
-    <!-- 3-Column Live Board -->
     <section class="board-grid" id="boardGrid">
-      <!-- Column 1 -->
       <div class="col-box col-correct">
-        <div class="col-head">
-          <span id="col1Title">✅ Submitted Answers</span>
-          <span id="col1Count">0</span>
-        </div>
+        <div class="col-head"><span id="col1Title">✅ Submitted Answers</span><span id="col1Count">0</span></div>
         <ul class="stu-list" id="col1List"></ul>
       </div>
-
-      <!-- Column 2 -->
       <div class="col-box col-try" id="col2Box">
-        <div class="col-head">
-          <span>💡 Great Try — Almost There!</span>
-          <span id="col2Count">0</span>
-        </div>
-        <div class="col-note">
-          Mistakes are how physicists learn! Great effort participating—let's review the idea together.
-        </div>
+        <div class="col-head"><span>💡 Great Try — Almost There!</span><span id="col2Count">0</span></div>
+        <div class="col-note">Mistakes are how physicists learn! Great effort participating—let's review together.</div>
         <ul class="stu-list" id="col2List"></ul>
       </div>
-
-      <!-- Column 3 -->
       <div class="col-box col-wait">
-        <div class="col-head">
-          <span>⏳ Not Yet Participated</span>
-          <span id="col3Count">0</span>
-        </div>
+        <div class="col-head"><span>⏳ Not Yet Participated</span><span id="col3Count">0</span></div>
         <ul class="stu-list" id="col3List"></ul>
       </div>
     </section>
@@ -375,12 +168,22 @@
     let absentIds = new Set();
     let lastBoardData = null;
 
+    // [FIX] XSS defense - escape all server-provided strings before innerHTML
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.style.display = "block";
       clearTimeout(t._timer);
-      t._timer = setTimeout(() => t.style.display = "none", 2600);
+      t._timer = setTimeout(function () { t.style.display = "none"; }, 2600);
     }
 
     function getParams() {
@@ -432,25 +235,20 @@
         }
         currentMode = data.mode;
         currentMaxSlide = data.maxSlide;
-        if (currentMode === "LIVE") {
-          document.getElementById("slideInput").value = currentMaxSlide;
-        }
+        if (currentMode === "LIVE") document.getElementById("slideInput").value = currentMaxSlide;
         updateModeUI();
-        showToast(currentMode === "REVIEW" ? "📖 Switched to REVIEW mode (Submissions Closed)" : "✅ Unlocked Slide " + currentMaxSlide);
+        showToast(currentMode === "REVIEW" ? "📖 Switched to REVIEW" : "✅ Unlocked Slide " + currentMaxSlide);
         fetchBoard();
       } catch (err) {
         showToast("❌ Network error updating session.");
       }
     }
 
+    // [FIX] Don't send maxSlide=99 for REVIEW — preserve current slide value
     function setMode(mode) {
-      if (mode === "REVIEW") {
-        pushSessionUpdate("REVIEW", 99);
-      } else {
-        const s = parseInt(document.getElementById("slideInput").value, 10) || 1;
-        revealMode = false;
-        pushSessionUpdate("LIVE", s);
-      }
+      const s = parseInt(document.getElementById("slideInput").value, 10) || 1;
+      revealMode = false;
+      pushSessionUpdate(mode === "REVIEW" ? "REVIEW" : "LIVE", s);
     }
 
     function changeMaxSlide(delta) {
@@ -459,11 +257,9 @@
       pushSessionUpdate("LIVE", next);
     }
 
-    function connectSession() {
-      fetchBoard(true);
-    }
+    function connectSession() { fetchBoard(true); }
 
-    async function fetchBoard(showNotice = false) {
+    async function fetchBoard(showNotice) {
       const p = getParams();
       if (!p.teacherPin || !p.labCode) return;
       try {
@@ -477,6 +273,7 @@
         const data = await res.json();
         if (!data.ok) {
           if (showNotice) showToast("❌ " + (data.error || "Check Teacher PIN"));
+          document.getElementById("lastUpdate").textContent = "⚠️ Sync error: " + (data.error || "unknown");
           return;
         }
         if (data.session) {
@@ -486,36 +283,24 @@
         }
         lastBoardData = data;
         renderBoard();
+        document.getElementById("lastUpdate").textContent = "Last sync: " + new Date().toLocaleTimeString();
         if (showNotice) showToast("✅ Synced with Google Sheets");
       } catch (err) {
+        document.getElementById("lastUpdate").textContent = "⚠️ Connection failed";
         if (showNotice) showToast("❌ Could not reach Google Sheets.");
       }
     }
 
-    function toggleReveal() {
-      revealMode = !revealMode;
-      renderBoard();
-    }
-
-    function markAbsent(studentId) {
-      absentIds.add(studentId);
-      renderBoard();
-    }
-
-    function clearAbsences() {
-      absentIds.clear();
-      renderBoard();
-    }
-
-    function resetAbsences() {
-      absentIds.clear();
-    }
+    function toggleReveal() { revealMode = !revealMode; renderBoard(); }
+    function markAbsent(studentId) { absentIds.add(studentId); renderBoard(); }
+    function clearAbsences() { absentIds.clear(); renderBoard(); }
+    function resetAbsences() { absentIds.clear(); }
 
     function renderBoard() {
       if (!lastBoardData) return;
       const correct = lastBoardData.correct || [];
       const incorrect = lastBoardData.incorrect || [];
-      const pending = (lastBoardData.pending || []).filter(s => !absentIds.has(s.studentId));
+      const pending = (lastBoardData.pending || []).filter(function (s) { return !absentIds.has(s.studentId); });
 
       const absBtn = document.getElementById("absentCountBtn");
       if (absentIds.size > 0) {
@@ -534,55 +319,57 @@
       const revealBtn = document.getElementById("revealBtn");
 
       if (!revealMode) {
-        // Answering Phase: combine submitted without revealing right/wrong
-        const submitted = [...correct, ...incorrect].sort((a, b) => a.timeMs - b.timeMs);
+        const submitted = correct.concat(incorrect).sort(function (a, b) { return a.timeMs - b.timeMs; });
         col1Title.textContent = "✅ Submitted (Order of Arrival)";
         document.getElementById("col1Count").textContent = submitted.length;
-        col1List.innerHTML = submitted.map((s, idx) => `
-          <li class="stu-item">
-            <span><span class="rank-badge">${idx + 1}</span>${s.studentName}</span>
-            <span style="color:#059669; font-size:0.82rem;">Submitted</span>
-          </li>
-        `).join("") || '<li class="stu-item" style="color:#64748b; justify-content:center;">Waiting for first answer...</li>';
+        col1List.innerHTML = submitted.map(function (s, idx) {
+          return '<li class="stu-item">' +
+            '<span><span class="rank-badge">' + (idx + 1) + '</span>' + escapeHtml(s.studentName) + '</span>' +
+            '<span style="color:#059669; font-size:0.82rem;">Submitted</span>' +
+            '</li>';
+        }).join("") || '<li class="stu-item" style="color:#64748b; justify-content:center;">Waiting for first answer...</li>';
 
         col2Box.style.opacity = "0.45";
         document.getElementById("col2Count").textContent = "—";
         col2List.innerHTML = '<li class="stu-item" style="color:#64748b; justify-content:center;">Hidden until Reveal</li>';
-
         phaseText.textContent = "⏳ Answering Phase: Correctness is hidden until you click \"Reveal 3 Lists\".";
         revealBtn.textContent = "🏆 Reveal 3 Lists";
       } else {
-        // Reveal Phase: 3 full lists
         col1Title.textContent = "🏆 Speed & Accuracy Champions";
         document.getElementById("col1Count").textContent = correct.length;
-        col1List.innerHTML = correct.map((s, idx) => {
+        col1List.innerHTML = correct.map(function (s, idx) {
           const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : (idx + 1);
-          return `
-            <li class="stu-item" style="background:#f0fdf4; border-color:#bbf7d0;">
-              <span><span class="rank-badge" style="background:#dcfce7; color:#166534;">${medal}</span>${s.studentName}</span>
-            </li>
-          `;
+          return '<li class="stu-item" style="background:#f0fdf4; border-color:#bbf7d0;">' +
+            '<span><span class="rank-badge" style="background:#dcfce7; color:#166534;">' + medal + '</span>' + escapeHtml(s.studentName) + '</span>' +
+            '</li>';
         }).join("") || '<li class="stu-item" style="color:#64748b; justify-content:center;">No correct answers yet</li>';
 
         col2Box.style.opacity = "1";
         document.getElementById("col2Count").textContent = incorrect.length;
-        col2List.innerHTML = incorrect.map(s => `
-          <li class="stu-item" style="background:#fffbeb; border-color:#fde68a;">
-            <span>💡 ${s.studentName}</span>
-          </li>
-        `).join("") || '<li class="stu-item" style="color:#64748b; justify-content:center;">Everyone who answered got it right!</li>';
+        col2List.innerHTML = incorrect.map(function (s) {
+          return '<li class="stu-item" style="background:#fffbeb; border-color:#fde68a;">' +
+            '<span>💡 ' + escapeHtml(s.studentName) + '</span>' +
+            '</li>';
+        }).join("") || '<li class="stu-item" style="color:#64748b; justify-content:center;">Everyone who answered got it right!</li>';
 
         phaseText.textContent = "🏆 Results Revealed! Celebrating fast & accurate thinkers and encouraging every participant.";
         revealBtn.textContent = "🙈 Hide Results (Next Question)";
       }
 
       document.getElementById("col3Count").textContent = pending.length;
-      col3List.innerHTML = pending.map(s => `
-        <li class="stu-item">
-          <span>${s.studentName}</span>
-          <button class="absent-btn" onclick="markAbsent('${s.studentId}')">Absent</button>
-        </li>
-      `).join("") || '<li class="stu-item" style="color:#059669; justify-content:center;">🎉 100% Class Participation!</li>';
+      col3List.innerHTML = pending.map(function (s) {
+        return '<li class="stu-item">' +
+          '<span>' + escapeHtml(s.studentName) + '</span>' +
+          '<button class="absent-btn" data-student-id="' + escapeHtml(s.studentId) + '">Absent</button>' +
+          '</li>';
+      }).join("") || '<li class="stu-item" style="color:#059669; justify-content:center;">🎉 100% Class Participation!</li>';
+
+      // [FIX] Event listeners via dataset, not inline onclick
+      col3List.querySelectorAll(".absent-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          markAbsent(btn.getAttribute("data-student-id"));
+        });
+      });
     }
 
     function toggleAutoRefresh() {
@@ -590,15 +377,11 @@
       document.getElementById("autoRefreshBtn").textContent = autoRefresh ? "⏱️ Auto-Refresh: ON (5s)" : "⏱️ Auto-Refresh: OFF";
       setupTimer();
     }
-
     function setupTimer() {
       if (refreshTimer) clearInterval(refreshTimer);
-      if (autoRefresh) {
-        refreshTimer = setInterval(() => fetchBoard(false), 5000);
-      }
+      if (autoRefresh) refreshTimer = setInterval(function () { fetchBoard(false); }, 5000);
     }
 
-    // Start polling on load
     fetchBoard(false);
     setupTimer();
   </script>
