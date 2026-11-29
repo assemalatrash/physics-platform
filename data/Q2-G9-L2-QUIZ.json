@@ -1,356 +1,644 @@
 {
-meta {
-labCode Q2-G9-L2-QUIZ,
-topic Free Fall,
-teacher Assem Alatrash
-},
-sections [
-{
-title Section 1 — Core Quiz Multiple Choice,
-subtitle 10 multiple-choice questions from the lesson core.,
-items [
-{
-type mcq,
-points 3,
-prompt In free fall (ignoring air resistance), how much downward speed does a dropped object gain every second near Earth's surface,
-options [
-1 ms,
-5 ms,
-10 ms,
-20 ms
-],
-answer 2
-},
-{
-type mcq,
-points 3,
-prompt Why does a flat sheet of paper fall slower than a heavy book in a classroom,
-svg svg viewBox=0 0 420 180 xmlns=[httpwww.w3.org2000svg](httpwww.w3.org2000svg)marker id=arr-s1q2-air viewBox=0 0 10 10 refX=8 refY=5 markerWidth=6 markerHeight=6 orient=auto-start-reversepath d=M 0 1 L 10 5 L 0 9 z fill=#0284c7marker id=arr-s1q2-g viewBox=0 0 10 10 refX=8 refY=5 markerWidth=6 markerHeight=6 orient=auto-start-reversepath d=M 0 1 L 10 5 L 0 9 z fill=#dc2626rect x=10 y=10 width=400 height=160 rx=10 fill=#f8fafc stroke=#cbd5e1line x1=30 y1=152 x2=390 y2=152 stroke=#64748b stroke-width=3rect x=85 y=108 width=70 height=26 rx=3 fill=#334155 stroke=#0f172a stroke-width=1.5text x=120 y=125 text-anchor=middle font-size=11 font-weight=bold fill=#ffffffBookline x1=120 y1=134 x2=120 y2=148 stroke=#dc2626 stroke-width=2.5 marker-end=url(#arr-s1q2-g)path d=M 255 62 Q 290 54 325 62 L 320 72 Q 290 64 250 72 Z fill=#ffffff stroke=#475569 stroke-width=1.8text x=290 y=42 text-anchor=middle font-size=11 font-weight=bold fill=#334155Flat Paperline x1=270 y1=104 x2=270 y2=76 stroke=#0284c7 stroke-width=2.2 marker-end=url(#arr-s1q2-air)line x1=290 y1=104 x2=290 y2=76 stroke=#0284c7 stroke-width=2.2 marker-end=url(#arr-s1q2-air)line x1=310 y1=104 x2=310 y2=76 stroke=#0284c7 stroke-width=2.2 marker-end=url(#arr-s1q2-air)text x=290 y=122 text-anchor=middle font-size=11 font-weight=bold fill=#0284c7Upward Air Push,
-options [
-Because gravity does not pull on paper,
-Because air resistance pushes upward against the flat sheet of paper,
-Because the book has zero acceleration,
-Because paper has negative mass
-],
-answer 1
-},
-{
-type mcq,
-points 3,
-prompt A marble is dropped from rest and falls freely for 3 seconds. What is its final velocity (using g = 10 ms²),
-options [
-10 ms,
-15 ms,
-30 ms,
-45 ms
-],
-answer 2
-},
-{
-type mcq,
-points 3,
-prompt A pebble is dropped from rest and falls freely for 1 second. How far (d) does it fall during that first second (using d = ½ · g · t²),
-options [
-5 m,
-10 m,
-15 m,
-20 m
-],
-answer 0
-},
-{
-type mcq,
-points 3,
-prompt A brick is dropped from rest from a tall scaffold and falls for 5 seconds. What vertical distance (d) does it fall (using g = 10 ms²),
-options [
-25 m,
-50 m,
-100 m,
-125 m
-],
-answer 3
-},
-{
-type mcq,
-points 3,
-prompt An object falls from rest and hits the ground with a speed of 40 ms. Using g = 10 ms², how long was the object falling,
-options [
-2 s,
-4 s,
-8 s,
-40 s
-],
-answer 1
-},
-{
-type mcq,
-points 3,
-prompt A ball is thrown straight downward with an initial speed of 2 ms. What is its downward speed after 2 seconds of free fall (using g = 10 ms²),
-svg svg viewBox=0 0 420 175 xmlns=[httpwww.w3.org2000svg](httpwww.w3.org2000svg)marker id=arr-s1q7-v viewBox=0 0 10 10 refX=8 refY=5 markerWidth=6 markerHeight=6 orient=auto-start-reversepath d=M 0 1 L 10 5 L 0 9 z fill=#2563ebrect x=10 y=10 width=400 height=155 rx=10 fill=#f8fafc stroke=#cbd5e1rect x=45 y=35 width=95 height=118 fill=#cbd5e1 stroke=#64748b stroke-width=1.5text x=92 y=96 text-anchor=middle font-size=12 font-weight=bold fill=#334155Balconycircle cx=175 cy=42 r=11 fill=#f97316 stroke=#9a3412 stroke-width=1.5line x1=175 y1=55 x2=175 y2=95 stroke=#2563eb stroke-width=2.8 marker-end=url(#arr-s1q7-v)text x=195 y=62 font-size=12 font-weight=bold fill=#2563ebvᵢ = 2 ms (downward)text x=195 y=84 font-size=12 fill=#334155t = 2 s, g = 10 ms²circle cx=175 cy=135 r=11 fill=#f97316 fill-opacity=0.4 stroke=#9a3412 stroke-dasharray=3,2 stroke-width=1.5text x=195 y=139 font-size=12 font-weight=bold fill=#dc2626v_f =  (ms),
-options [
-12 ms,
-20 ms,
-22 ms,
-40 ms
-],
-answer 2
-},
-{
-type mcq,
-points 3,
-prompt A baseball is thrown straight upward with an initial speed of 20 ms. Using g = 10 ms², how many seconds will it take to reach its highest point where v = 0 ms,
-svg svg viewBox=0 0 420 185 xmlns=[httpwww.w3.org2000svg](httpwww.w3.org2000svg)marker id=arr-s1q8-up viewBox=0 0 10 10 refX=8 refY=5 markerWidth=6 markerHeight=6 orient=auto-start-reversepath d=M 0 1 L 10 5 L 0 9 z fill=#16a34amarker id=arr-s1q8-g viewBox=0 0 10 10 refX=8 refY=5 markerWidth=6 markerHeight=6 orient=auto-start-reversepath d=M 0 1 L 10 5 L 0 9 z fill=#dc2626rect x=10 y=10 width=400 height=165 rx=10 fill=#f8fafc stroke=#cbd5e1line x1=40 y1=158 x2=380 y2=158 stroke=#64748b stroke-width=2.5line x1=150 y1=140 x2=150 y2=44 stroke=#94a3b8 stroke-width=2 stroke-dasharray=5,4circle cx=150 cy=144 r=10 fill=#ffffff stroke=#dc2626 stroke-width=2line x1=150 y1=132 x2=150 y2=95 stroke=#16a34a stroke-width=2.8 marker-end=url(#arr-s1q8-up)text x=170 y=142 font-size=12 font-weight=bold fill=#16a34avᵢ = 20 ms upwardcircle cx=150 cy=38 r=10 fill=#fef08a stroke=#ca8a04 stroke-width=2text x=170 y=42 font-size=12 font-weight=bold fill=#0f172aHighest Point v = 0 ms, t = line x1=330 y1=55 x2=330 y2=110 stroke=#dc2626 stroke-width=2.8 marker-end=url(#arr-s1q8-g)text x=330 y=128 text-anchor=middle font-size=11 font-weight=bold fill=#dc2626g = 10 ms²,
-options [
-1 s,
-2 s,
-4 s,
-10 s
-],
-answer 1
-},
-{
-type mcq,
-points 3,
-prompt If a feather and a hammer are dropped at the same height on the Moon (where there is no air), what happens,
-svg svg viewBox=0 0 420 175 xmlns=[httpwww.w3.org2000svg](httpwww.w3.org2000svg)marker id=arr-s1q9-g viewBox=0 0 10 10 refX=8 refY=5 markerWidth=6 markerHeight=6 orient=auto-start-reversepath d=M 0 1 L 10 5 L 0 9 z fill=#facc15rect x=10 y=10 width=400 height=155 rx=10 fill=#0f172a stroke=#334155path d=M 10 142 Q 210 128 410 142 L 410 165 L 10 165 Z fill=#94a3b8text x=210 y=30 text-anchor=middle font-size=12 font-weight=bold fill=#e2e8f0MOON SURFACE (NO AIR RESISTANCE)line x1=60 y1=58 x2=360 y2=58 stroke=#475569 stroke-dasharray=4,4rect x=125 y=48 width=36 height=14 rx=2 fill=#cbd5e1rect x=139 y=62 width=8 height=32 rx=2 fill=#b45309text x=143 y=112 text-anchor=middle font-size=11 fill=#e2e8f0Hammerpath d=M 265 65 Q 285 45 305 55 Q 290 72 265 65 Z fill=#f8fafc stroke=#cbd5e1 stroke-width=1.5text x=285 y=112 text-anchor=middle font-size=11 fill=#e2e8f0Featherline x1=210 y1=66 x2=210 y2=112 stroke=#facc15 stroke-width=2.5 marker-end=url(#arr-s1q9-g)text x=210 y=155 text-anchor=middle font-size=11 font-weight=bold fill=#0f172aLunar Ground,
-options [
-The hammer hits the Moon's surface first,
-The feather floats upward into space,
-Both hit the Moon's surface at the exact same time,
-Neither falls because the Moon has no gravity
-],
-answer 2
-},
-{
-type mcq,
-points 3,
-prompt As an object falls freely from rest, what happens to the distance it covers during each new second,
-options [
-It covers the same distance every second,
-It covers a larger distance each second because its speed is increasing,
-It covers a smaller distance each second,
-Its distance becomes zero
-],
-answer 1
-}
-]
-},
-{
-title Section 2 — 3-Step Problem Solving,
-subtitle Build the formula, substitute values, and select the correct unit.,
-items [
-{
-type problem3line,
-points 8,
-stepPoints [2, 2, 3, 1],
-prompt A wrench is dropped from rest from the top of a tower and takes 5 seconds to hit the ground. Using g = 10 ms², calculate the final velocity (vf) of the wrench just before hitting the ground.,
-svg svg viewBox=0 0 420 185 xmlns=[httpwww.w3.org2000svg](httpwww.w3.org2000svg)marker id=arr-s2p1-g viewBox=0 0 10 10 refX=8 refY=5 markerWidth=6 markerHeight=6 orient=auto-start-reversepath d=M 0 1 L 10 5 L 0 9 z fill=#dc2626rect x=10 y=10 width=400 height=165 rx=10 fill=#f8fafc stroke=#cbd5e1rect x=65 y=35 width=75 height=125 fill=#cbd5e1 stroke=#475569 stroke-width=1.8text x=102 y=102 text-anchor=middle font-size=12 font-weight=bold fill=#334155Towerline x1=35 y1=160 x2=385 y2=160 stroke=#475569 stroke-width=3rect x=162 y=38 width=24 height=8 rx=3 fill=#475569text x=198 y=46 font-size=12 font-weight=bold fill=#0f172aWrench dropped (vᵢ = 0 ms)line x1=174 y1=52 x2=174 y2=142 stroke=#dc2626 stroke-width=2.5 stroke-dasharray=5,4 marker-end=url(#arr-s2p1-g)text x=198 y=96 font-size=12 fill=#334155t = 5 stext x=198 y=116 font-size=12 fill=#334155g = 10 ms²text x=198 y=148 font-size=12 font-weight=bold fill=#dc2626v_f =  (ms),
-tiles [g, vi, d, t2],
-line1 [
-{ t text, v vf = },
-{ t slot, id f1, ans g },
-{ t text, v · t }
-],
-line2 [
-{ t text, v vf = },
-{ t input, id n1, ans [10, 9.8] },
-{ t text, v · },
-{ t input, id n2, ans [5] }
-],
-line3 {
-label vf =,
-ans [50, 49],
-unit ms,
-units [ms, ms², m, s, N]
-}
-},
-{
-type problem3line,
-points 8,
-stepPoints [2, 2, 3, 1],
-prompt A ball is dropped from rest from a high balcony and takes 4 seconds to hit the ground. Using g = 10 ms², calculate the height (d) of the balcony.,
-svg svg viewBox=0 0 420 185 xmlns=[httpwww.w3.org2000svg](httpwww.w3.org2000svg)marker id=arr-s2p2-h viewBox=0 0 10 10 refX=8 refY=5 markerWidth=6 markerHeight=6 orient=auto-start-reversepath d=M 0 1 L 10 5 L 0 9 z fill=#2563ebrect x=10 y=10 width=400 height=165 rx=10 fill=#f8fafc stroke=#cbd5e1rect x=55 y=38 width=85 height=122 fill=#e2e8f0 stroke=#475569 stroke-width=1.8rect x=125 y=38 width=30 height=12 fill=#64748btext x=97 y=102 text-anchor=middle font-size=12 font-weight=bold fill=#334155Balconyline x1=35 y1=160 x2=385 y2=160 stroke=#475569 stroke-width=3circle cx=176 cy=44 r=9 fill=#f97316 stroke=#9a3412 stroke-width=1.5line x1=176 y1=56 x2=176 y2=150 stroke=#94a3b8 stroke-width=2 stroke-dasharray=4,4line x1=225 y1=46 x2=225 y2=156 stroke=#2563eb stroke-width=2.2 marker-start=url(#arr-s2p2-h) marker-end=url(#arr-s2p2-h)text x=240 y=84 font-size=12 font-weight=bold fill=#2563ebHeight d =  (m)text x=240 y=106 font-size=12 fill=#334155Dropped vᵢ = 0 mstext x=240 y=126 font-size=12 fill=#334155t = 4 s, g = 10 ms²,
-tiles [t2, t, vf, vi],
-line1 [
-{ t text, v d = },
-{ t frac, num [{ t text, v 1 }], den [{ t text, v 2 }] },
-{ t text, v · g · },
-{ t slot, id f1, ans t2 }
-],
-line2 [
-{ t text, v d = },
-{ t frac, num [{ t text, v 1 }], den [{ t text, v 2 }] },
-{ t text, v · },
-{ t input, id n1, ans [10, 9.8] },
-{ t text, v · },
-{ t input, id n2, ans [4], sup 2 }
-],
-line3 {
-label d =,
-ans [80, 78.4],
-unit m,
-units [m, ms, ms², s, kg]
-}
-},
-{
-type problem3line,
-points 8,
-stepPoints [2, 2, 3, 1],
-prompt A rock is dropped from rest into a canyon and reaches a downward velocity of 60 ms just before hitting the bottom. Using g = 10 ms², calculate the time (t) it was falling.,
-svg svg viewBox=0 0 420 185 xmlns=[httpwww.w3.org2000svg](httpwww.w3.org2000svg)marker id=arr-s2p3-v viewBox=0 0 10 10 refX=8 refY=5 markerWidth=6 markerHeight=6 orient=auto-start-reversepath d=M 0 1 L 10 5 L 0 9 z fill=#dc2626rect x=10 y=10 width=400 height=165 rx=10 fill=#f8fafc stroke=#cbd5e1polygon points=25,40 125,40 145,160 25,160 fill=#d6d3d1 stroke=#78716c stroke-width=1.8text x=75 y=105 text-anchor=middle font-size=12 font-weight=bold fill=#44403cCanyonline x1=145 y1=160 x2=385 y2=160 stroke=#78716c stroke-width=3circle cx=175 cy=45 r=8 fill=#57534etext x=195 y=49 font-size=12 fill=#334155Rock dropped (vᵢ = 0 ms)line x1=175 y1=56 x2=175 y2=136 stroke=#dc2626 stroke-width=2.5 stroke-dasharray=5,4 marker-end=url(#arr-s2p3-v)text x=195 y=96 font-size=12 font-weight=bold fill=#2563ebTime t =  (s)text x=195 y=118 font-size=12 fill=#334155g = 10 ms²text x=195 y=144 font-size=12 font-weight=bold fill=#dc2626v_f = 60 ms at bottom,
-tiles [vf, g, d, vi, t2],
-line1 [
-{ t text, v t = },
-{ t frac, num [{ t slot, id f1, ans vf }], den [{ t slot, id f2, ans g }] }
-],
-line2 [
-{ t text, v t = },
-{ t frac, num [{ t input, id n1, ans [60] }], den [{ t input, id n2, ans [10, 9.8] }] }
-],
-line3 {
-label t =,
-ans [6, 6.12, 6.1],
-unit s,
-units [s, ms, ms², m, N]
-}
-},
-{
-type problem3line,
-points 8,
-stepPoints [2, 2, 3, 1],
-prompt A student throws a stone straight downward from a bridge with an initial velocity (vi) of 6 ms. Using g = 10 ms², calculate the downward velocity (vf) of the stone after 3 seconds.,
-svg svg viewBox=0 0 420 185 xmlns=[httpwww.w3.org2000svg](httpwww.w3.org2000svg)marker id=arr-s2p4-v viewBox=0 0 10 10 refX=8 refY=5 markerWidth=6 markerHeight=6 orient=auto-start-reversepath d=M 0 1 L 10 5 L 0 9 z fill=#2563ebrect x=10 y=10 width=400 height=165 rx=10 fill=#f8fafc stroke=#cbd5e1rect x=30 y=42 width=135 height=16 fill=#94a3b8 stroke=#475569 stroke-width=1.5text x=95 y=54 text-anchor=middle font-size=11 font-weight=bold fill=#0f172aBridgerect x=30 y=152 width=360 height=16 fill=#bae6fdcircle cx=175 cy=50 r=8 fill=#475569line x1=175 y1=60 x2=175 y2=102 stroke=#2563eb stroke-width=2.6 marker-end=url(#arr-s2p4-v)text x=195 y=64 font-size=12 font-weight=bold fill=#2563ebThrown downward vᵢ = 6 mstext x=195 y=92 font-size=12 fill=#334155t = 3 s, g = 10 ms²circle cx=175 cy=138 r=8 fill=#475569 fill-opacity=0.4 stroke=#475569 stroke-dasharray=3,2text x=195 y=142 font-size=12 font-weight=bold fill=#dc2626v_f =  (ms),
-tiles [vi, g, d, t2, vf],
-line1 [
-{ t text, v vf = },
-{ t slot, id f1, ans vi },
-{ t text, v + },
-{ t slot, id f2, ans g },
-{ t text, v · t }
-],
-line2 [
-{ t text, v vf = },
-{ t input, id n1, ans [6] },
-{ t text, v + },
-{ t input, id n2, ans [10, 9.8] },
-{ t text, v · },
-{ t input, id n3, ans [3] }
-],
-line3 {
-label vf =,
-ans [36, 35.4],
-unit ms,
-units [ms, ms², m, s, kg]
-}
-}
-]
-},
-{
-title Section 3 — Visual Logic & Intuitive Reasoning,
-subtitle Observe carefully and deduce the logical physics outcome.,
-items [
-{
-type mcq,
-points 4,
-prompt In the classroom experiment shown, crumpling a flat sheet of paper into a tight ball makes it hit the floor at the same time as the heavy marker. What did crumpling the paper change,
-svg svg viewBox=0 0 420 200 xmlns=[httpwww.w3.org2000svg](httpwww.w3.org2000svg)marker id=arr-s3q1-air viewBox=0 0 10 10 refX=8 refY=5 markerWidth=6 markerHeight=6 orient=auto-start-reversepath d=M 0 1 L 10 5 L 0 9 z fill=#0284c7marker id=arr-s3q1-g viewBox=0 0 10 10 refX=8 refY=5 markerWidth=6 markerHeight=6 orient=auto-start-reversepath d=M 0 1 L 10 5 L 0 9 z fill=#dc2626rect x=10 y=10 width=195 height=180 rx=10 fill=#f8fafc stroke=#cbd5e1rect x=215 y=10 width=195 height=180 rx=10 fill=#f0fdf4 stroke=#86efactext x=107 y=30 text-anchor=middle font-size=12 font-weight=bold fill=#334155Trial 1 Flat Papertext x=312 y=30 text-anchor=middle font-size=12 font-weight=bold fill=#166534Trial 2 Crumpled Ballline x1=25 y1=172 x2=190 y2=172 stroke=#64748b stroke-width=2.5line x1=230 y1=172 x2=395 y2=172 stroke=#64748b stroke-width=2.5rect x=55 y=142 width=14 height=26 rx=3 fill=#1e293btext x=62 y=135 text-anchor=middle font-size=10 fill=#334155Markerpath d=M 112 68 Q 142 60 172 68 L 168 76 Q 142 68 108 76 Z fill=#ffffff stroke=#475569 stroke-width=1.6line x1=128 y1=104 x2=128 y2=80 stroke=#0284c7 stroke-width=2 marker-end=url(#arr-s3q1-air)line x1=154 y1=104 x2=154 y2=80 stroke=#0284c7 stroke-width=2 marker-end=url(#arr-s3q1-air)text x=142 y=120 text-anchor=middle font-size=10 font-weight=bold fill=#0284c7Strong Air Dragrect x=265 y=142 width=14 height=26 rx=3 fill=#1e293bcircle cx=345 cy=156 r=11 fill=#ffffff stroke=#475569 stroke-width=1.8path d=M 339 152 L 350 158 M 342 162 L 351 150 stroke=#94a3b8 stroke-width=1.2line x1=272 y1=86 x2=272 y2=134 stroke=#dc2626 stroke-width=2 stroke-dasharray=4,3 marker-end=url(#arr-s3q1-g)line x1=345 y1=86 x2=345 y2=138 stroke=#dc2626 stroke-width=2 stroke-dasharray=4,3 marker-end=url(#arr-s3q1-g)text x=312 y=65 text-anchor=middle font-size=11 font-weight=bold fill=#166534Hit Floor Together!,
-options [
-It increased the paper's mass so gravity pulled harder on it.,
-It greatly reduced the upward air resistance acting on the paper.,
-It turned off Earth's gravity around the marker.,
-It removed all the air from the classroom.
-],
-answer 1
-},
-{
-type tf,
-points 4,
-prompt True or False Inside the vacuum chamber with all air removed, the 10 kg bowling ball will reach the floor first because it is 10 times heavier than the 1 kg ball.,
-svg svg viewBox=0 0 420 200 xmlns=[httpwww.w3.org2000svg](httpwww.w3.org2000svg)marker id=arr-s3q2-g viewBox=0 0 10 10 refX=8 refY=5 markerWidth=6 markerHeight=6 orient=auto-start-reversepath d=M 0 1 L 10 5 L 0 9 z fill=#dc2626rect x=20 y=12 width=380 height=176 rx=14 fill=#f1f5f9 stroke=#475569 stroke-width=2.5text x=210 y=34 text-anchor=middle font-size=13 font-weight=bold fill=#0f172aVACUUM CHAMBER (NO AIR)line x1=55 y1=66 x2=365 y2=66 stroke=#94a3b8 stroke-dasharray=5,4circle cx=140 cy=66 r=13 fill=#3b82f6 stroke=#1d4ed8 stroke-width=2text x=140 y=48 text-anchor=middle font-size=12 font-weight=bold fill=#1d4ed81 kgline x1=140 y1=84 x2=140 y2=134 stroke=#dc2626 stroke-width=2.8 marker-end=url(#arr-s3q2-g)text x=140 y=152 text-anchor=middle font-size=11 font-weight=bold fill=#dc2626g = 10 ms²circle cx=280 cy=66 r=24 fill=#1e293b stroke=#0f172a stroke-width=2text x=280 y=70 text-anchor=middle font-size=12 font-weight=bold fill=#ffffff10 kgline x1=280 y1=95 x2=280 y2=145 stroke=#dc2626 stroke-width=2.8 marker-end=url(#arr-s3q2-g)text x=280 y=163 text-anchor=middle font-size=11 font-weight=bold fill=#dc2626g = 10 ms²line x1=35 y1=176 x2=385 y2=176 stroke=#334155 stroke-width=3,
-options [
-True,
-False
-],
-answer 1
-},
-{
-type mcq,
-points 4,
-prompt A flash camera snaps a photo every 1 second of a ball dropped from rest in free fall. Which vertical photo strip correctly shows the ball's positions as it speeds up downward,
-svg svg viewBox=0 0 420 205 xmlns=[httpwww.w3.org2000svg](httpwww.w3.org2000svg)marker id=arr-s3q3-down viewBox=0 0 10 10 refX=8 refY=5 markerWidth=6 markerHeight=6 orient=auto-start-reversepath d=M 0 1 L 10 5 L 0 9 z fill=#64748brect x=10 y=10 width=400 height=185 rx=10 fill=#f8fafc stroke=#cbd5e1rect x=45 y=34 width=80 height=148 rx=6 fill=#1e293btext x=85 y=27 text-anchor=middle font-size=12 font-weight=bold fill=#0f172aStrip Acircle cx=85 cy=50 r=7 fill=#facc15circle cx=85 cy=88 r=7 fill=#facc15circle cx=85 cy=126 r=7 fill=#facc15circle cx=85 cy=164 r=7 fill=#facc15rect x=170 y=34 width=80 height=148 rx=6 fill=#1e293btext x=210 y=27 text-anchor=middle font-size=12 font-weight=bold fill=#0f172aStrip Bcircle cx=210 cy=46 r=7 fill=#38bdf8circle cx=210 cy=62 r=7 fill=#38bdf8circle cx=210 cy=98 r=7 fill=#38bdf8circle cx=210 cy=166 r=7 fill=#38bdf8rect x=295 y=34 width=80 height=148 rx=6 fill=#1e293btext x=335 y=27 text-anchor=middle font-size=12 font-weight=bold fill=#0f172aStrip Ccircle cx=335 cy=46 r=7 fill=#f472b6circle cx=335 cy=114 r=7 fill=#f472b6circle cx=335 cy=150 r=7 fill=#f472b6circle cx=335 cy=166 r=7 fill=#f472b6line x1=24 y1=50 x2=24 y2=165 stroke=#64748b stroke-width=2 marker-end=url(#arr-s3q3-down)text x=24 y=42 text-anchor=middle font-size=9 font-weight=bold fill=#475569Down,
-options [
-Strip A (equal distance every second),
-Strip B (distance grows larger every second),
-Strip C (distance gets smaller every second),
-None of the strips, because the ball stops moving after 1 second
-],
-answer 1
-},
-{
-type tf,
-points 4,
-prompt True or False At the exact highest point of its upward toss, the ball momentarily stops (v = 0 ms), so Earth's gravity also turns off and its acceleration becomes 0 ms².,
-svg svg viewBox=0 0 420 195 xmlns=[httpwww.w3.org2000svg](httpwww.w3.org2000svg)marker id=arr-s3q4-g viewBox=0 0 10 10 refX=8 refY=5 markerWidth=6 markerHeight=6 orient=auto-start-reversepath d=M 0 1 L 10 5 L 0 9 z fill=#dc2626rect x=10 y=10 width=400 height=175 rx=10 fill=#f8fafc stroke=#cbd5e1path d=M 110 165 Q 210 -50 310 165 fill=none stroke=#94a3b8 stroke-width=2.2 stroke-dasharray=5,4circle cx=210 cy=58 r=13 fill=#fde047 stroke=#ca8a04 stroke-width=2.2text x=210 y=32 text-anchor=middle font-size=13 font-weight=bold fill=#0f172aHIGHEST POINT (Peak)text x=318 y=62 text-anchor=middle font-size=12 font-weight=bold fill=#16a34av = 0 msline x1=210 y1=76 x2=210 y2=128 stroke=#dc2626 stroke-width=3 marker-end=url(#arr-s3q4-g)text x=210 y=148 text-anchor=middle font-size=12 font-weight=bold fill=#dc2626Acceleration g = ,
-options [
-True,
-False
-],
-answer 1
-},
-{
-type mcq,
-points 4,
-prompt Look at the velocity snapshots of a ball thrown straight up at 20 ms. One second after passing the peak (at t = 3 s), which way is the ball moving and how fast,
-svg svg viewBox=0 0 420 200 xmlns=[httpwww.w3.org2000svg](httpwww.w3.org2000svg)marker id=arr-s3q5-up viewBox=0 0 10 10 refX=8 refY=5 markerWidth=6 markerHeight=6 orient=auto-start-reversepath d=M 0 1 L 10 5 L 0 9 z fill=#16a34amarker id=arr-s3q5-down viewBox=0 0 10 10 refX=8 refY=5 markerWidth=6 markerHeight=6 orient=auto-start-reversepath d=M 0 1 L 10 5 L 0 9 z fill=#2563ebrect x=10 y=10 width=400 height=180 rx=10 fill=#f8fafc stroke=#cbd5e1circle cx=70 cy=155 r=9 fill=#f97316 stroke=#9a3412 stroke-width=1.5line x1=70 y1=144 x2=70 y2=86 stroke=#16a34a stroke-width=2.8 marker-end=url(#arr-s3q5-up)text x=70 y=178 text-anchor=middle font-size=11 font-weight=bold fill=#334155t = 0 stext x=70 y=76 text-anchor=middle font-size=10 font-weight=bold fill=#16a34a20 ms upcircle cx=165 cy=105 r=9 fill=#f97316 stroke=#9a3412 stroke-width=1.5line x1=165 y1=94 x2=165 y2=62 stroke=#16a34a stroke-width=2.8 marker-end=url(#arr-s3q5-up)text x=165 y=178 text-anchor=middle font-size=11 font-weight=bold fill=#334155t = 1 stext x=165 y=52 text-anchor=middle font-size=10 font-weight=bold fill=#16a34a10 ms upcircle cx=255 cy=58 r=9 fill=#fde047 stroke=#ca8a04 stroke-width=1.8text x=255 y=38 text-anchor=middle font-size=10 font-weight=bold fill=#0f172aPeak 0 mstext x=255 y=178 text-anchor=middle font-size=11 font-weight=bold fill=#334155t = 2 scircle cx=345 cy=105 r=9 fill=#f97316 stroke=#9a3412 stroke-width=1.5line x1=345 y1=116 x2=345 y2=148 stroke=#2563eb stroke-width=2.8 marker-end=url(#arr-s3q5-down)text x=345 y=90 text-anchor=middle font-size=12 font-weight=bold fill=#dc2626text x=345 y=178 text-anchor=middle font-size=11 font-weight=bold fill=#334155t = 3 s,
-options [
-Upward at 10 ms,
-Still stopped at 0 ms,
-Downward at 10 ms,
-Downward at 30 ms
-],
-answer 2
-}
-]
-},
-{
-title Section 4 — Pattern Recognition & Physics Detective,
-subtitle Use the data table or trend to deduce the missing pattern.,
-items [
-{
-type numeric,
-points 6,
-prompt A student drops a rock from a high cliff in a free-fall simulation and records its downward speed every second. Follow the pattern in the table to deduce the rock's downward speed at t = 5 s.,
-tableHtml table class=data-tableTime t (s)Downward Speed (ms)001102203304405,
-svg svg viewBox=0 0 420 175 xmlns=[httpwww.w3.org2000svg](httpwww.w3.org2000svg)marker id=arr-s4q1-ax viewBox=0 0 10 10 refX=8 refY=5 markerWidth=6 markerHeight=6 orient=auto-start-reversepath d=M 0 1 L 10 5 L 0 9 z fill=#334155rect x=10 y=10 width=400 height=155 rx=10 fill=#f8fafc stroke=#cbd5e1line x1=65 y1=140 x2=375 y2=140 stroke=#334155 stroke-width=2 marker-end=url(#arr-s4q1-ax)line x1=65 y1=140 x2=65 y2=24 stroke=#334155 stroke-width=2 marker-end=url(#arr-s4q1-ax)text x=220 y=160 text-anchor=middle font-size=11 font-weight=bold fill=#334155Time (s)text x=32 y=85 text-anchor=middle font-size=11 font-weight=bold fill=#334155 transform=rotate(-90 32 85)Speed (ms)line x1=65 y1=140 x2=285 y2=52 stroke=#2563eb stroke-width=2.8line x1=285 y1=52 x2=340 y2=30 stroke=#2563eb stroke-width=2.4 stroke-dasharray=5,4circle cx=65 cy=140 r=4.5 fill=#2563ebcircle cx=120 cy=118 r=4.5 fill=#2563ebcircle cx=175 cy=96 r=4.5 fill=#2563ebcircle cx=230 cy=74 r=4.5 fill=#2563ebcircle cx=285 cy=52 r=4.5 fill=#2563ebcircle cx=340 cy=30 r=6 fill=#fde047 stroke=#dc2626 stroke-width=2text x=355 y=34 font-size=12 font-weight=bold fill=#dc2626text x=120 y=152 text-anchor=middle font-size=10 fill=#4755691text x=175 y=152 text-anchor=middle font-size=10 fill=#4755692text x=230 y=152 text-anchor=middle font-size=10 fill=#4755693text x=285 y=152 text-anchor=middle font-size=10 fill=#4755694text x=340 y=152 text-anchor=middle font-size=10 font-weight=bold fill=#dc26265,
-prefix Speed =,
-unit (ms),
-answer [50, 49]
-},
-{
-type numeric,
-points 6,
-prompt Hikers estimate the depth of an empty well by timing a dropped stone. Notice how the distance fallen (d) follows the pattern d = 5 · t². Use the table pattern to deduce the depth fallen after 4 seconds.,
-tableHtml table class=data-tableTime t (s)t²Distance Fallen d (m)11524203945416,
-svg svg viewBox=0 0 420 185 xmlns=[httpwww.w3.org2000svg](httpwww.w3.org2000svg)marker id=arr-s4q2-d viewBox=0 0 10 10 refX=8 refY=5 markerWidth=6 markerHeight=6 orient=auto-start-reversepath d=M 0 1 L 10 5 L 0 9 z fill=#0284c7rect x=10 y=10 width=400 height=165 rx=10 fill=#f8fafc stroke=#cbd5e1rect x=120 y=24 width=80 height=140 fill=#e2e8f0 stroke=#64748b stroke-width=2text x=65 y=96 text-anchor=middle font-size=12 font-weight=bold fill=#475569Well Shaftcircle cx=160 cy=32 r=6 fill=#475569line x1=160 y1=40 x2=160 y2=156 stroke=#0284c7 stroke-width=2.2 stroke-dasharray=4,3 marker-end=url(#arr-s4q2-d)line x1=200 y1=42 x2=222 y2=42 stroke=#64748b stroke-width=1.5text x=230 y=46 font-size=11 fill=#334155t = 1 s → 5 mline x1=200 y1=66 x2=222 y2=66 stroke=#64748b stroke-width=1.5text x=230 y=70 font-size=11 fill=#334155t = 2 s → 20 mline x1=200 y1=104 x2=222 y2=104 stroke=#64748b stroke-width=1.5text x=230 y=108 font-size=11 fill=#334155t = 3 s → 45 mline x1=200 y1=156 x2=222 y2=156 stroke=#dc2626 stroke-width=2text x=230 y=160 font-size=12 font-weight=bold fill=#dc2626t = 4 s →  m,
-prefix d =,
-unit (m),
-answer [80, 78.4]
-},
-{
-type mcq,
-points 6,
-prompt A ball is launched straight upward at 30 ms under gravity alone. Based on the data table and graph, how does its upward speed change every second, and when does it reach its highest point,
-tableHtml table class=data-tableTime t (s)Upward Speed (ms)03012021030,
-svg svg viewBox=0 0 420 175 xmlns=[httpwww.w3.org2000svg](httpwww.w3.org2000svg)marker id=arr-s4q3-ax viewBox=0 0 10 10 refX=8 refY=5 markerWidth=6 markerHeight=6 orient=auto-start-reversepath d=M 0 1 L 10 5 L 0 9 z fill=#334155rect x=10 y=10 width=400 height=155 rx=10 fill=#f8fafc stroke=#cbd5e1line x1=65 y1=138 x2=365 y2=138 stroke=#334155 stroke-width=2 marker-end=url(#arr-s4q3-ax)line x1=65 y1=138 x2=65 y2=24 stroke=#334155 stroke-width=2 marker-end=url(#arr-s4q3-ax)text x=215 y=158 text-anchor=middle font-size=11 font-weight=bold fill=#334155Time (s)text x=32 y=84 text-anchor=middle font-size=11 font-weight=bold fill=#334155 transform=rotate(-90 32 84)Speed (ms)line x1=65 y1=42 x2=305 y2=138 stroke=#dc2626 stroke-width=2.8circle cx=65 cy=42 r=5 fill=#dc2626text x=55 y=46 text-anchor=end font-size=10 fill=#47556930circle cx=145 cy=74 r=5 fill=#dc2626text x=145 y=150 text-anchor=middle font-size=10 fill=#4755691circle cx=225 cy=106 r=5 fill=#dc2626text x=225 y=150 text-anchor=middle font-size=10 fill=#4755692circle cx=305 cy=138 r=6 fill=#fde047 stroke=#ca8a04 stroke-width=2text x=305 y=150 text-anchor=middle font-size=10 font-weight=bold fill=#0f172a3text x=316 y=128 font-size=11 font-weight=bold fill=#ca8a04Peak (0 ms),
-options [
-It decreases by 10 ms each second and reaches its peak at t = 3 s.,
-It increases by 10 ms each second and reaches its peak at t = 1 s.,
-It stays constant at 30 ms and never reaches a peak.,
-It decreases by 5 ms each second and reaches its peak at t = 6 s.
-],
-answer 0
-}
-]
-}
-]
+  "meta": {
+    "labCode": "Q2-G9-L2-QUIZ",
+    "topic": "Free Fall",
+    "teacher": "Assem Alatrash"
+  },
+  "sections": [
+    {
+      "title": "Section 1 — Core Quiz Multiple Choice",
+      "subtitle": "10 core multiple-choice questions on free fall (3 pts each).",
+      "items": [
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "In free fall (ignoring air resistance), how much downward speed does a dropped object gain every second near Earth's surface (with <span>g = 10 m/s<sup>2</sup></span>)?",
+          "options": [
+            "1 m/s",
+            "5 m/s",
+            "10 m/s",
+            "20 m/s"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "Why does a flat sheet of paper fall slower than a heavy book in a classroom?",
+          "svg": "<svg viewBox=\"0 0 420 155\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"25\" y1=\"136\" x2=\"395\" y2=\"136\" stroke=\"#64748b\" stroke-width=\"2.5\"/><rect x=\"85\" y=\"92\" width=\"66\" height=\"22\" rx=\"3\" fill=\"#334155\"/><text x=\"118\" y=\"107\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\">Book</text><line x1=\"118\" y1=\"116\" x2=\"118\" y2=\"128\" stroke=\"#dc2626\" stroke-width=\"2\"/><polygon points=\"118,133 114,126 122,126\" fill=\"#dc2626\"/><path d=\"M 255 58 Q 290 50 325 58 L 320 66 Q 290 58 250 66 Z\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"1.6\"/><text x=\"290\" y=\"38\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#334155\">Flat Paper</text><line x1=\"272\" y1=\"96\" x2=\"272\" y2=\"74\" stroke=\"#0284c7\" stroke-width=\"2\"/><polygon points=\"272,68 268,75 276,75\" fill=\"#0284c7\"/><line x1=\"290\" y1=\"96\" x2=\"290\" y2=\"74\" stroke=\"#0284c7\" stroke-width=\"2\"/><polygon points=\"290,68 286,75 294,75\" fill=\"#0284c7\"/><line x1=\"308\" y1=\"96\" x2=\"308\" y2=\"74\" stroke=\"#0284c7\" stroke-width=\"2\"/><polygon points=\"308,68 304,75 312,75\" fill=\"#0284c7\"/><text x=\"290\" y=\"114\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#0284c7\">Upward Air Push</text></svg>",
+          "options": [
+            "Because gravity does not pull on paper",
+            "Because air resistance pushes upward against the flat sheet of paper",
+            "Because the book has zero acceleration",
+            "Because paper has negative mass"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "Which statement best describes an object in true free fall?",
+          "options": [
+            "Only gravity acts on the object (ignoring air resistance)",
+            "The object moves at constant velocity with zero acceleration",
+            "Air resistance equals the weight of the object",
+            "The object is moving horizontally at a constant height"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A coin is dropped from rest (<span>v<sub>i</sub> = 0</span>) with <span>g = 10 m/s<sup>2</sup></span>. What is its speed after <span>4 s</span>?",
+          "options": [
+            "14 m/s",
+            "20 m/s",
+            "40 m/s",
+            "80 m/s"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A ball is dropped from rest with <span>g = 10 m/s<sup>2</sup></span>. How far does it fall in <span>3 s</span>?",
+          "options": [
+            "15 m",
+            "30 m",
+            "45 m",
+            "90 m"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "In a vacuum tube, a heavy steel sphere and a light ping-pong ball are released from the same height at the same time. Which is true?",
+          "options": [
+            "The steel sphere reaches the bottom first",
+            "The ping-pong ball reaches the bottom first",
+            "Both have the same acceleration and hit at the same time",
+            "Neither accelerates without air"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A stone is thrown straight downward at <span>5 m/s</span>. Using <span>g = 10 m/s<sup>2</sup></span>, what is its speed after <span>2 s</span>?",
+          "options": [
+            "10 m/s",
+            "15 m/s",
+            "20 m/s",
+            "25 m/s"
+          ],
+          "answer": 3
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "Why does the distance fallen in each second increase as an object falls?",
+          "options": [
+            "Because gravity gets stronger as the object gets lower",
+            "Because the object's speed increases each second",
+            "Because air resistance decreases to zero",
+            "Because time slows down"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A ball is dropped from rest for <span>1 s</span> and travels <span>5 m</span> (with <span>g = 10 m/s<sup>2</sup></span>). How far does it travel from the start in <span>4 s</span>?",
+          "options": [
+            "20 m",
+            "40 m",
+            "80 m",
+            "160 m"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A ball is thrown straight upward with an initial speed of <span>30 m/s</span> (with <span>g = 10 m/s<sup>2</sup></span>). How does its speed change on the way up, and what is its velocity at the peak?",
+          "options": [
+            "It decreases by 10 m/s each second and reaches 0 m/s at the peak",
+            "It increases by 10 m/s each second and reaches 0 m/s at t = 1 s",
+            "It stays constant at 30 m/s and never reaches a peak",
+            "It decreases by 5 m/s each second and reaches 0 m/s at t = 6 s"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "title": "Section 2 — 3-Step Problem Solving",
+      "subtitle": "4 core problems: complete Line 1 (Formula), Line 2 (Substitution), and Line 3 (Answer + Unit) — 8 pts each.",
+      "items": [
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "A stone is dropped from rest (<span>v<sub>i</sub> = 0</span>) and falls for <span>3 s</span>. Calculate the distance <span>d</span> it falls.",
+          "tiles": [
+            "d",
+            "1/2",
+            "g",
+            "t",
+            "·",
+            "v"
+          ],
+          "line1": [
+            {
+              "t": "text",
+              "v": "<span>d =</span>"
+            },
+            {
+              "t": "slot",
+              "id": "s1",
+              "ans": "1/2"
+            },
+            {
+              "t": "slot",
+              "id": "s2",
+              "ans": "·"
+            },
+            {
+              "t": "slot",
+              "id": "s3",
+              "ans": "g"
+            },
+            {
+              "t": "slot",
+              "id": "s4",
+              "ans": "·"
+            },
+            {
+              "t": "text",
+              "v": "<span>t<sup>2</sup></span>"
+            }
+          ],
+          "line2": [
+            {
+              "t": "text",
+              "v": "<span>d =</span>"
+            },
+            {
+              "t": "frac",
+              "num": [
+                {
+                  "t": "text",
+                  "v": "1"
+                }
+              ],
+              "den": [
+                {
+                  "t": "text",
+                  "v": "2"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "<span>·</span>"
+            },
+            {
+              "t": "input",
+              "id": "n1",
+              "ans": [
+                10,
+                9.8
+              ]
+            },
+            {
+              "t": "text",
+              "v": "<span>·</span>"
+            },
+            {
+              "t": "input",
+              "id": "n2",
+              "ans": [
+                3
+              ],
+              "sup": "2"
+            }
+          ],
+          "line3": {
+            "label": "d =",
+            "ans": [
+              45,
+              44.1
+            ],
+            "unit": "m",
+            "units": [
+              "m",
+              "m/s",
+              "s",
+              "m/s²",
+              "kg"
+            ]
+          }
+        },
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "A ball is dropped from rest (<span>v<sub>i</sub> = 0</span>) and falls for <span>5 s</span>. Calculate its final downward speed <span>v<sub>f</sub></span>.",
+          "tiles": [
+            "v<sub>f</sub>",
+            "g",
+            "t",
+            "d",
+            "·",
+            "+"
+          ],
+          "line1": [
+            {
+              "t": "text",
+              "v": "<span>v<sub>f</sub> =</span>"
+            },
+            {
+              "t": "slot",
+              "id": "s1",
+              "ans": "g"
+            },
+            {
+              "t": "slot",
+              "id": "s2",
+              "ans": "·"
+            },
+            {
+              "t": "slot",
+              "id": "s3",
+              "ans": "t"
+            }
+          ],
+          "line2": [
+            {
+              "t": "text",
+              "v": "<span>v<sub>f</sub> =</span>"
+            },
+            {
+              "t": "input",
+              "id": "n1",
+              "ans": [
+                10,
+                9.8
+              ]
+            },
+            {
+              "t": "text",
+              "v": "<span>·</span>"
+            },
+            {
+              "t": "input",
+              "id": "n2",
+              "ans": [
+                5
+              ]
+            }
+          ],
+          "line3": {
+            "label": "v<sub>f</sub> =",
+            "ans": [
+              50,
+              49
+            ],
+            "unit": "m/s",
+            "units": [
+              "m/s",
+              "m",
+              "s",
+              "m/s²",
+              "N"
+            ]
+          }
+        },
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "A metal ball is thrown straight down with initial speed <span>v<sub>i</sub> = 8 m/s</span> and falls for <span>2 s</span>. Calculate its downward speed <span>v<sub>f</sub></span>.",
+          "tiles": [
+            "v<sub>f</sub>",
+            "v<sub>i</sub>",
+            "g",
+            "t",
+            "+",
+            "·"
+          ],
+          "line1": [
+            {
+              "t": "text",
+              "v": "<span>v<sub>f</sub> =</span>"
+            },
+            {
+              "t": "slot",
+              "id": "s1",
+              "ans": "v<sub>i</sub>"
+            },
+            {
+              "t": "slot",
+              "id": "s2",
+              "ans": "+"
+            },
+            {
+              "t": "slot",
+              "id": "s3",
+              "ans": "g"
+            },
+            {
+              "t": "slot",
+              "id": "s4",
+              "ans": "·"
+            },
+            {
+              "t": "slot",
+              "id": "s5",
+              "ans": "t"
+            }
+          ],
+          "line2": [
+            {
+              "t": "text",
+              "v": "<span>v<sub>f</sub> =</span>"
+            },
+            {
+              "t": "input",
+              "id": "n1",
+              "ans": [
+                8
+              ]
+            },
+            {
+              "t": "text",
+              "v": "<span>+</span>"
+            },
+            {
+              "t": "input",
+              "id": "n2",
+              "ans": [
+                10,
+                9.8
+              ]
+            },
+            {
+              "t": "text",
+              "v": "<span>·</span>"
+            },
+            {
+              "t": "input",
+              "id": "n3",
+              "ans": [
+                2
+              ]
+            }
+          ],
+          "line3": {
+            "label": "v<sub>f</sub> =",
+            "ans": [
+              28,
+              27.6
+            ],
+            "unit": "m/s",
+            "units": [
+              "m/s",
+              "m",
+              "s",
+              "m/s²",
+              "kg"
+            ]
+          }
+        },
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "An object is dropped from rest (<span>v<sub>i</sub> = 0</span>) and takes <span>2 s</span> to hit the ground. Calculate the height <span>d</span> it fell.",
+          "tiles": [
+            "d",
+            "1/2",
+            "g",
+            "t",
+            "·",
+            "v"
+          ],
+          "line1": [
+            {
+              "t": "text",
+              "v": "<span>d =</span>"
+            },
+            {
+              "t": "slot",
+              "id": "s1",
+              "ans": "1/2"
+            },
+            {
+              "t": "slot",
+              "id": "s2",
+              "ans": "·"
+            },
+            {
+              "t": "slot",
+              "id": "s3",
+              "ans": "g"
+            },
+            {
+              "t": "slot",
+              "id": "s4",
+              "ans": "·"
+            },
+            {
+              "t": "text",
+              "v": "<span>t<sup>2</sup></span>"
+            }
+          ],
+          "line2": [
+            {
+              "t": "text",
+              "v": "<span>d =</span>"
+            },
+            {
+              "t": "frac",
+              "num": [
+                {
+                  "t": "text",
+                  "v": "1"
+                }
+              ],
+              "den": [
+                {
+                  "t": "text",
+                  "v": "2"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "<span>·</span>"
+            },
+            {
+              "t": "input",
+              "id": "n1",
+              "ans": [
+                10,
+                9.8
+              ]
+            },
+            {
+              "t": "text",
+              "v": "<span>·</span>"
+            },
+            {
+              "t": "input",
+              "id": "n2",
+              "ans": [
+                2
+              ],
+              "sup": "2"
+            }
+          ],
+          "line3": {
+            "label": "d =",
+            "ans": [
+              20,
+              19.6
+            ],
+            "unit": "m",
+            "units": [
+              "m",
+              "m/s",
+              "s",
+              "m/s²",
+              "N"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Section 3 — Visual Logic & Intuitive Reasoning",
+      "subtitle": "Everyday visual deduction questions (4 pts each) — rely on observation and logic.",
+      "items": [
+        {
+          "type": "mcq",
+          "points": 4,
+          "prompt": "Two identical coins are dropped from the same height: Coin A is dropped from rest, while Coin B is flicked slightly downward. Which one reaches the bottom first?",
+          "svg": "<svg viewBox=\"0 0 420 120\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"125\" cy=\"36\" r=\"10\" fill=\"#2563eb\"/><text x=\"125\" y=\"20\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">Coin A (v_i = 0)</text><circle cx=\"295\" cy=\"36\" r=\"10\" fill=\"#059669\"/><text x=\"295\" y=\"20\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">Coin B (v_i &gt; 0)</text><line x1=\"30\" y1=\"102\" x2=\"390\" y2=\"102\" stroke=\"#475569\" stroke-width=\"2\"/></svg>",
+          "options": [
+            "Coin B, because it starts with a head-start downward speed",
+            "Coin A, because it starts with zero speed",
+            "Both arrive at the exact same time",
+            "Neither reaches the bottom"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "tf",
+          "points": 4,
+          "prompt": "True or False: If you drop a tennis ball from your hand, it moves faster right before hitting the floor than right when you let go.",
+          "answer": "true"
+        },
+        {
+          "type": "mcq",
+          "points": 4,
+          "prompt": "Look at the two shapes below. If both are dropped from the same height in a classroom with air, which one experiences more air resistance?",
+          "svg": "<svg viewBox=\"0 0 420 115\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"85\" y=\"42\" width=\"75\" height=\"10\" rx=\"2\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.5\"/><text x=\"122\" y=\"28\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">Shape 1 (Wide)</text><circle cx=\"295\" cy=\"47\" r=\"11\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.5\"/><text x=\"295\" y=\"28\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">Shape 2 (Compact)</text></svg>",
+          "options": [
+            "Shape 1 (Wide)",
+            "Shape 2 (Compact)",
+            "Both feel the exact same air resistance",
+            "Neither feels any air resistance"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "points": 4,
+          "prompt": "A ball is tossed straight up and caught at the same height it was thrown from. Compared to its upward speed leaving your hand, its downward speed returning to your hand (ignoring air) is:",
+          "options": [
+            "Smaller",
+            "About the same",
+            "Ten times larger",
+            "Zero"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "points": 4,
+          "prompt": "If a stone is dropped from rest, which motion matches what happens to its spacing between equal time intervals?",
+          "options": [
+            "Dots stay evenly spaced apart",
+            "Dots get closer together over time",
+            "Dots get farther apart over time",
+            "Dots stay in one single spot"
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "title": "Section 4 — Pattern Recognition & Physics Detective",
+      "subtitle": "Spot the pattern in the table or trend to complete each item (6 pts each).",
+      "items": [
+        {
+          "type": "numeric",
+          "points": 6,
+          "prompt": "Look at the table for a dropped object (<span>v<sub>i</sub> = 0</span>). What speed completes the row for <span>t = 3 s</span>?",
+          "tableHtml": "<table class=\"data-table\"><thead><tr><th>Time t (s)</th><th>Speed v (m/s)</th></tr></thead><tbody><tr><td>0</td><td>0</td></tr><tr><td>1</td><td>10</td></tr><tr><td>2</td><td>20</td></tr><tr><td>3</td><td>?</td></tr></tbody></table>",
+          "prefix": "v =",
+          "unit": "(m/s)",
+          "answer": [
+            30,
+            29.4
+          ]
+        },
+        {
+          "type": "mcq",
+          "points": 6,
+          "prompt": "Look at the distance fallen each second for a dropped object: 1st second = 5 m, 2nd second = 15 m, 3rd second = 25 m. What is the pattern?",
+          "options": [
+            "Distance increases by 10 m each second",
+            "Distance stays constant at 5 m each second",
+            "Distance is multiplied by 10 each second",
+            "Distance decreases by 5 m each second"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "numeric",
+          "points": 6,
+          "prompt": "A dropped object falls <span>5 m</span> in <span>1 s</span> and <span>20 m</span> in <span>2 s</span> (with <span>g = 10 m/s<sup>2</sup></span>). How far does it fall in <span>4 s</span>?",
+          "prefix": "d =",
+          "unit": "(m)",
+          "answer": [
+            80,
+            78.4
+          ]
+        }
+      ]
+    }
+  ]
 }
