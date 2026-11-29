@@ -1,0 +1,468 @@
+{
+  "meta": {
+    "labCode": "Q2-G12-L2-QUIZ",
+    "topic": "Forces on Systems",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Forces on Systems — Official Reference Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Whole-System Acceleration (Golden Law)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">a =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>F<sub>net,ext</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\"><span>m<sub>total</sub></span></span></span></span></div>"
+      },
+      {
+        "name": "Horizontal Coupled System (Frictionless)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">a =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">F</span></span><span class=\"frac-den\"><span class=\"math-token\"><span>m<sub>1</sub></span> + <span>m<sub>2</sub></span></span></span></span></div>"
+      },
+      {
+        "name": "Horizontal Coupled System (With Friction)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">a =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">F − <span>f<sub>total</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\"><span>m<sub>1</sub></span> + <span>m<sub>2</sub></span></span></span></span></div>"
+      },
+      {
+        "name": "Internal Tension / Contact Force (Trailing or Front Block)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">T = <span>m<sub>2</sub></span> · a &nbsp;&nbsp;|&nbsp;&nbsp; <span>F<sub>contact</sub></span> = <span>m<sub>2</sub></span> · a</span></div>"
+      },
+      {
+        "name": "Modified Atwood Machine (Table Block & Hanging Weight)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">a =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>m<sub>2</sub></span> · g</span></span><span class=\"frac-den\"><span class=\"math-token\"><span>m<sub>1</sub></span> + <span>m<sub>2</sub></span></span></span></span></div>"
+      },
+      {
+        "name": "Standard Vertical Atwood Machine (m₁ > m₂)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">a =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">(<span>m<sub>1</sub></span> − <span>m<sub>2</sub></span>) · g</span></span><span class=\"frac-den\"><span class=\"math-token\"><span>m<sub>1</sub></span> + <span>m<sub>2</sub></span></span></span></span></div>"
+      },
+      {
+        "name": "Vertical Atwood Rope Tension (Lighter Rising Block m₂)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">T = <span>m<sub>2</sub></span> · g + <span>m<sub>2</sub></span> · a</span></div>"
+      },
+      {
+        "name": "Coupled System Displacement from Rest",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">d =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· a · <span>t<sup>2</sup></span></span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>Gravity:</strong> <span>g = 10 m/s<sup>2</sup></span> or <span>9.8 m/s<sup>2</sup></span> downward"
+    ],
+    "units": [
+      "<strong>Force / Tension / Weight (F, T, W, f):</strong> N • <strong>Mass (m):</strong> kg • <strong>Acceleration (a, g):</strong> <span>m/s<sup>2</sup></span> • <strong>Distance (d):</strong> m • <strong>Time (t):</strong> s"
+    ],
+    "tips": [
+      "Two-Step Strategy: First treat all connected objects as ONE combined system to find shared acceleration (a), then zoom in on one individual block to find internal tension (T) or contact force.",
+      "Internal Newton's Third Law force pairs always cancel out inside a chosen system boundary.",
+      "Always divide by the TOTAL accelerating mass (m₁ + m₂) when solving for system acceleration.",
+      "Double-check your SI unit selection on Line 3 of every problem."
+    ]
+  },
+  "sections": [
+    {
+      "title": "Section 1 — Core Quiz Multiple Choice",
+      "subtitle": "10 core multiple-choice questions from the lesson (3 pts each).",
+      "items": [
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "Why can you NOT accelerate a stalled car forward by sitting inside the driver's seat and pushing forward on the dashboard?",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"135\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"20\" y1=\"112\" x2=\"400\" y2=\"112\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"80\" y=\"18\" width=\"260\" height=\"104\" rx=\"14\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/><text x=\"210\" y=\"13\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">Car + Driver System Boundary</text><rect x=\"105\" y=\"52\" width=\"210\" height=\"46\" rx=\"8\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"102\" r=\"10\" fill=\"#334155\"/><circle cx=\"270\" cy=\"102\" r=\"10\" fill=\"#334155\"/><circle cx=\"175\" cy=\"68\" r=\"8\" fill=\"#f59e0b\" stroke=\"#92400e\" stroke-width=\"1.5\"/><rect x=\"248\" y=\"58\" width=\"12\" height=\"34\" fill=\"#475569\"/><line x1=\"190\" y1=\"72\" x2=\"234\" y2=\"72\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"244,72 234,67 234,77\" fill=\"#dc2626\"/><line x1=\"244\" y1=\"84\" x2=\"200\" y2=\"84\" stroke=\"#0f766e\" stroke-width=\"2.5\"/><polygon points=\"190,84 200,79 200,89\" fill=\"#0f766e\"/><text x=\"217\" y=\"46\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">Internal Pair Cancels</text></svg>",
+          "options": [
+            "Because your hands are too weak",
+            "Because your push on the dashboard is an internal force inside the car-driver system and cancels out by Newton's Third Law",
+            "Because the dashboard has zero inertia",
+            "Because friction prevents the engine from turning on"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A firework rocket follows a parabolic arc through the air and explodes mid-flight into dozens of pieces (ignore air resistance). What is the downward acceleration of the center of mass of all the pieces right after the explosion?",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"135\" fill=\"#0f172a\" rx=\"8\"/><path d=\"M 45 118 Q 210 -15 375 118\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/><circle cx=\"210\" cy=\"52\" r=\"6\" fill=\"#facc15\"/><line x1=\"210\" y1=\"52\" x2=\"210\" y2=\"24\" stroke=\"#f97316\" stroke-width=\"2\"/><polygon points=\"210,16 206,24 214,24\" fill=\"#f97316\"/><line x1=\"210\" y1=\"52\" x2=\"242\" y2=\"52\" stroke=\"#f97316\" stroke-width=\"2\"/><polygon points=\"250,52 242,48 242,56\" fill=\"#f97316\"/><line x1=\"210\" y1=\"52\" x2=\"178\" y2=\"52\" stroke=\"#f97316\" stroke-width=\"2\"/><polygon points=\"170,52 178,48 178,56\" fill=\"#f97316\"/><line x1=\"210\" y1=\"52\" x2=\"210\" y2=\"80\" stroke=\"#f97316\" stroke-width=\"2\"/><polygon points=\"210,88 206,80 214,80\" fill=\"#f97316\"/><line x1=\"300\" y1=\"42\" x2=\"300\" y2=\"78\" stroke=\"#ef4444\" stroke-width=\"2.5\"/><polygon points=\"300,88 295,78 305,78\" fill=\"#ef4444\"/><text x=\"312\" y=\"68\" font-size=\"12\" font-weight=\"bold\" fill=\"#fca5a5\">g</text><text x=\"210\" y=\"122\" text-anchor=\"middle\" font-size=\"11\" fill=\"#cbd5e1\">Center-of-Mass Trajectory (Only External Force: Gravity)</text></svg>",
+          "options": [
+            "0 m/s²",
+            "10 m/s² (unchanged, because internal explosion forces cannot alter center-of-mass motion)",
+            "20 m/s²",
+            "Infinite"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "Three blocks of masses 2 kg, 3 kg, and 5 kg are connected in a line on a frictionless floor and pulled horizontally with a force of F = 40 N. Using a = F / m_total, what is their shared acceleration?",
+          "svg": "<svg viewBox=\"0 0 420 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"125\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"20\" y1=\"96\" x2=\"400\" y2=\"96\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"40\" y=\"56\" width=\"58\" height=\"40\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"2\" rx=\"4\"/><text x=\"69\" y=\"81\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e3a8a\">2 kg</text><line x1=\"98\" y1=\"76\" x2=\"130\" y2=\"76\" stroke=\"#334155\" stroke-width=\"2.5\"/><rect x=\"130\" y=\"52\" width=\"64\" height=\"44\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"2\" rx=\"4\"/><text x=\"162\" y=\"79\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#14532d\">3 kg</text><line x1=\"194\" y1=\"76\" x2=\"226\" y2=\"76\" stroke=\"#334155\" stroke-width=\"2.5\"/><rect x=\"226\" y=\"46\" width=\"74\" height=\"50\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\" rx=\"4\"/><text x=\"263\" y=\"76\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#78350f\">5 kg</text><line x1=\"300\" y1=\"71\" x2=\"365\" y2=\"71\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"375,71 365,66 365,76\" fill=\"#dc2626\"/><text x=\"340\" y=\"60\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">F = 40 N</text><text x=\"210\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">Frictionless Floor</text></svg>",
+          "options": [
+            "2 m/s²",
+            "4 m/s²",
+            "8 m/s²",
+            "10 m/s²"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "Two blocks touching side by side on a frictionless floor (Block A = 8 kg on the left, Block B = 2 kg on the right) are pushed to the right with F = 30 N (so a = 3 m/s²). What is the contact force between Block A and Block B?",
+          "svg": "<svg viewBox=\"0 0 420 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"125\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"20\" y1=\"96\" x2=\"400\" y2=\"96\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"55\" y1=\"68\" x2=\"125\" y2=\"68\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"135,68 125,63 125,73\" fill=\"#dc2626\"/><text x=\"92\" y=\"56\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">F = 30 N</text><rect x=\"135\" y=\"40\" width=\"110\" height=\"56\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"2\" rx=\"4\"/><text x=\"190\" y=\"65\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e3a8a\">Block A</text><text x=\"190\" y=\"83\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e3a8a\">8 kg</text><rect x=\"245\" y=\"56\" width=\"64\" height=\"40\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\" rx=\"4\"/><text x=\"277\" y=\"73\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#78350f\">Block B</text><text x=\"277\" y=\"89\" text-anchor=\"middle\" font-size=\"11\" fill=\"#78350f\">2 kg</text><line x1=\"185\" y1=\"24\" x2=\"250\" y2=\"24\" stroke=\"#0f766e\" stroke-width=\"2.5\"/><polygon points=\"260,24 250,19 250,29\" fill=\"#0f766e\"/><text x=\"222\" y=\"16\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f766e\">a = 3 m/s²</text><text x=\"210\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">Frictionless Floor</text></svg>",
+          "options": [
+            "6 N (since Block A only needs to push the 2 kg Block B)",
+            "24 N",
+            "30 N",
+            "60 N"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "Now reverse the push in Question 4: push Block B (2 kg) to the left with the exact same F = 30 N so both blocks accelerate left at a = 3 m/s². What is the new contact force between Block B and Block A?",
+          "svg": "<svg viewBox=\"0 0 420 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"125\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"20\" y1=\"96\" x2=\"400\" y2=\"96\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"110\" y=\"40\" width=\"110\" height=\"56\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"2\" rx=\"4\"/><text x=\"165\" y=\"65\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e3a8a\">Block A</text><text x=\"165\" y=\"83\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e3a8a\">8 kg</text><rect x=\"220\" y=\"56\" width=\"64\" height=\"40\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\" rx=\"4\"/><text x=\"252\" y=\"73\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#78350f\">Block B</text><text x=\"252\" y=\"89\" text-anchor=\"middle\" font-size=\"11\" fill=\"#78350f\">2 kg</text><line x1=\"365\" y1=\"76\" x2=\"294\" y2=\"76\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"284,76 294,71 294,81\" fill=\"#dc2626\"/><text x=\"330\" y=\"64\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">F = 30 N</text><line x1=\"235\" y1=\"24\" x2=\"170\" y2=\"24\" stroke=\"#0f766e\" stroke-width=\"2.5\"/><polygon points=\"160,24 170,19 170,29\" fill=\"#0f766e\"/><text x=\"198\" y=\"16\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f766e\">a = 3 m/s²</text><text x=\"210\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">Frictionless Floor</text></svg>",
+          "options": [
+            "6 N",
+            "24 N (since Block B must push the heavier 8 kg Block A)",
+            "30 N",
+            "0 N"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "In a Modified Atwood Machine, m₁ = 5 kg sits on a frictionless table and m₂ = 5 kg hangs off the edge (use g = 10 m/s²). Using a = (m₂ · g) / (m₁ + m₂), what is the acceleration of the system?",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"135\" fill=\"#f8fafc\" rx=\"8\"/><rect x=\"45\" y=\"62\" width=\"210\" height=\"60\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"145\" y=\"98\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">Frictionless Table</text><rect x=\"100\" y=\"26\" width=\"68\" height=\"36\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"2\" rx=\"4\"/><text x=\"134\" y=\"49\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">m₁ = 5 kg</text><circle cx=\"265\" cy=\"54\" r=\"11\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"168\" y1=\"43\" x2=\"265\" y2=\"43\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"276\" y1=\"54\" x2=\"276\" y2=\"78\" stroke=\"#334155\" stroke-width=\"2\"/><rect x=\"248\" y=\"78\" width=\"56\" height=\"34\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\" rx=\"4\"/><text x=\"276\" y=\"99\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#78350f\">m₂ = 5 kg</text><line x1=\"325\" y1=\"76\" x2=\"325\" y2=\"108\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"325,118 320,108 330,108\" fill=\"#dc2626\"/><text x=\"355\" y=\"100\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">W₂ = 50 N</text></svg>",
+          "options": [
+            "2 m/s²",
+            "5 m/s²",
+            "10 m/s²",
+            "50 m/s²"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "For the Modified Atwood Machine in Question 6 (m₁ = 5 kg on the table accelerating at a = 5 m/s²), what is the tension (T = m₁ · a) in the connecting string?",
+          "options": [
+            "5 N",
+            "25 N",
+            "50 N",
+            "100 N"
+          ],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "In a Standard Vertical Atwood Machine, m₁ = 6 kg and m₂ = 6 kg hang on opposite sides of a frictionless pulley (use g = 10 m/s²). What is the system's acceleration (a) and rope tension (T)?",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"135\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"150\" y1=\"14\" x2=\"270\" y2=\"14\" stroke=\"#475569\" stroke-width=\"3\"/><line x1=\"210\" y1=\"14\" x2=\"210\" y2=\"34\" stroke=\"#475569\" stroke-width=\"2.5\"/><circle cx=\"210\" cy=\"36\" r=\"15\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"195\" y1=\"36\" x2=\"195\" y2=\"76\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"225\" y1=\"36\" x2=\"225\" y2=\"76\" stroke=\"#334155\" stroke-width=\"2\"/><rect x=\"164\" y=\"76\" width=\"62\" height=\"36\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"2\" rx=\"4\"/><text x=\"195\" y=\"99\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">6 kg</text><rect x=\"202\" y=\"76\" width=\"62\" height=\"36\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"2\" rx=\"4\"/><text x=\"233\" y=\"99\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">6 kg</text><text x=\"125\" y=\"98\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#475569\">W₁ = 60 N</text><text x=\"305\" y=\"98\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#475569\">W₂ = 60 N</text></svg>",
+          "options": [
+            "a = 0 m/s² and T = 60 N",
+            "a = 10 m/s² and T = 0 N",
+            "a = 5 m/s² and T = 120 N",
+            "a = 0 m/s² and T = 120 N"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "In a Standard Vertical Atwood Machine with m₁ = 6 kg (W₁ = 60 N) and m₂ = 4 kg (W₂ = 40 N), the system accelerates at a = 2 m/s² (m₂ rises, m₁ falls). Using T = m₂ · g + m₂ · a, what is the tension (T) in the string?",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"135\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"150\" y1=\"14\" x2=\"270\" y2=\"14\" stroke=\"#475569\" stroke-width=\"3\"/><line x1=\"210\" y1=\"14\" x2=\"210\" y2=\"34\" stroke=\"#475569\" stroke-width=\"2.5\"/><circle cx=\"210\" cy=\"36\" r=\"16\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"194\" y1=\"36\" x2=\"194\" y2=\"82\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"226\" y1=\"36\" x2=\"226\" y2=\"68\" stroke=\"#334155\" stroke-width=\"2\"/><rect x=\"160\" y=\"82\" width=\"60\" height=\"38\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"2\" rx=\"4\"/><text x=\"190\" y=\"106\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">6 kg</text><rect x=\"208\" y=\"68\" width=\"54\" height=\"34\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\" rx=\"4\"/><text x=\"235\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#78350f\">4 kg</text><line x1=\"140\" y1=\"76\" x2=\"140\" y2=\"112\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"140,122 135,112 145,112\" fill=\"#dc2626\"/><text x=\"96\" y=\"102\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">a = 2 m/s²</text><line x1=\"282\" y1=\"106\" x2=\"282\" y2=\"70\" stroke=\"#0f766e\" stroke-width=\"2.5\"/><polygon points=\"282,60 277,70 287,70\" fill=\"#0f766e\"/><text x=\"328\" y=\"88\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f766e\">a = 2 m/s²</text></svg>",
+          "options": [
+            "32 N",
+            "40 N",
+            "48 N",
+            "60 N"
+          ],
+          "answer": 2
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "Two connected crates on a rough floor (m₁ = 4 kg, m₂ = 6 kg) are pulled right by F = 70 N while total kinetic friction opposing the system is f_total = 20 N. Using a = (F − f_total) / (m₁ + m₂), what is the system's acceleration?",
+          "svg": "<svg viewBox=\"0 0 420 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"125\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"20\" y1=\"92\" x2=\"400\" y2=\"92\" stroke=\"#475569\" stroke-width=\"2.5\"/><line x1=\"35\" y1=\"98\" x2=\"45\" y2=\"92\" stroke=\"#64748b\" stroke-width=\"1.5\"/><line x1=\"75\" y1=\"98\" x2=\"85\" y2=\"92\" stroke=\"#64748b\" stroke-width=\"1.5\"/><line x1=\"115\" y1=\"98\" x2=\"125\" y2=\"92\" stroke=\"#64748b\" stroke-width=\"1.5\"/><line x1=\"155\" y1=\"98\" x2=\"165\" y2=\"92\" stroke=\"#64748b\" stroke-width=\"1.5\"/><line x1=\"195\" y1=\"98\" x2=\"205\" y2=\"92\" stroke=\"#64748b\" stroke-width=\"1.5\"/><line x1=\"235\" y1=\"98\" x2=\"245\" y2=\"92\" stroke=\"#64748b\" stroke-width=\"1.5\"/><line x1=\"275\" y1=\"98\" x2=\"285\" y2=\"92\" stroke=\"#64748b\" stroke-width=\"1.5\"/><line x1=\"315\" y1=\"98\" x2=\"325\" y2=\"92\" stroke=\"#64748b\" stroke-width=\"1.5\"/><line x1=\"355\" y1=\"98\" x2=\"365\" y2=\"92\" stroke=\"#64748b\" stroke-width=\"1.5\"/><rect x=\"108\" y=\"48\" width=\"72\" height=\"44\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\" rx=\"4\"/><text x=\"144\" y=\"75\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#78350f\">m₂ = 6 kg</text><line x1=\"180\" y1=\"70\" x2=\"216\" y2=\"70\" stroke=\"#334155\" stroke-width=\"2.5\"/><rect x=\"216\" y=\"52\" width=\"64\" height=\"40\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"2\" rx=\"4\"/><text x=\"248\" y=\"77\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">m₁ = 4 kg</text><line x1=\"280\" y1=\"72\" x2=\"352\" y2=\"72\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"362,72 352,67 352,77\" fill=\"#dc2626\"/><text x=\"324\" y=\"60\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">F = 70 N</text><line x1=\"108\" y1=\"80\" x2=\"52\" y2=\"80\" stroke=\"#7c3aed\" stroke-width=\"2.5\"/><polygon points=\"42,80 52,75 52,85\" fill=\"#7c3aed\"/><text x=\"72\" y=\"68\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#7c3aed\">f = 20 N</text><text x=\"210\" y=\"116\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">Rough Floor</text></svg>",
+          "options": [
+            "2 m/s²",
+            "5 m/s²",
+            "7 m/s²",
+            "9 m/s²"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "title": "Section 2 — 3-Step Problem Solving",
+      "subtitle": "Complete Line 1 (Formula), Line 2 (Substitution), and Line 3 (Final Answer + Unit) — 8 pts each.",
+      "items": [
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [2, 2, 3, 1],
+          "prompt": "Two train carts of masses m₁ = 5 kg and m₂ = 7 kg are tied together on a frictionless horizontal track and pulled by an external force of F = 72 N. Calculate the shared acceleration (a) of the system.",
+          "svg": "<svg viewBox=\"0 0 420 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"125\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"20\" y1=\"98\" x2=\"400\" y2=\"98\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"62\" y=\"48\" width=\"82\" height=\"40\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\" rx=\"5\"/><circle cx=\"80\" cy=\"92\" r=\"6\" fill=\"#334155\"/><circle cx=\"126\" cy=\"92\" r=\"6\" fill=\"#334155\"/><text x=\"103\" y=\"73\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#78350f\">m₂ = 7 kg</text><line x1=\"144\" y1=\"68\" x2=\"194\" y2=\"68\" stroke=\"#334155\" stroke-width=\"2.5\"/><rect x=\"194\" y=\"48\" width=\"82\" height=\"40\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"2\" rx=\"5\"/><circle cx=\"212\" cy=\"92\" r=\"6\" fill=\"#334155\"/><circle cx=\"258\" cy=\"92\" r=\"6\" fill=\"#334155\"/><text x=\"235\" y=\"73\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">m₁ = 5 kg</text><line x1=\"276\" y1=\"68\" x2=\"352\" y2=\"68\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"362,68 352,63 352,73\" fill=\"#dc2626\"/><text x=\"320\" y=\"56\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">F = 72 N</text><text x=\"170\" y=\"26\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f766e\">a = ?</text><text x=\"210\" y=\"116\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">Frictionless Horizontal Track</text></svg>",
+          "tiles": ["F", "m₁", "m₂", "g", "T", "d"],
+          "line1": [
+            { "t": "text", "v": "<span>a =</span>" },
+            {
+              "t": "frac",
+              "num": [{ "t": "slot", "id": "s1", "ans": "F" }],
+              "den": [
+                { "t": "slot", "id": "s2", "ans": "m₁" },
+                { "t": "text", "v": "<span>+</span>" },
+                { "t": "slot", "id": "s3", "ans": "m₂" }
+              ]
+            }
+          ],
+          "line2": [
+            { "t": "text", "v": "<span>a =</span>" },
+            {
+              "t": "frac",
+              "num": [{ "t": "input", "id": "n1", "ans": [72] }],
+              "den": [
+                { "t": "input", "id": "n2", "ans": [5] },
+                { "t": "text", "v": "<span>+</span>" },
+                { "t": "input", "id": "n3", "ans": [7] }
+              ]
+            }
+          ],
+          "line3": {
+            "label": "a =",
+            "ans": [6],
+            "unit": "m/s²",
+            "units": ["m/s²", "m/s", "N", "kg", "m", "s"]
+          }
+        },
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [2, 2, 3, 1],
+          "prompt": "Two carts connected by a horizontal rope accelerate across a frictionless track at a = 3 m/s². If the trailing back cart has a mass of m₂ = 8 kg, calculate the tension (T) in the connecting rope.",
+          "svg": "<svg viewBox=\"0 0 420 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"125\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"20\" y1=\"98\" x2=\"400\" y2=\"98\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"62\" y=\"48\" width=\"86\" height=\"40\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\" rx=\"5\"/><circle cx=\"80\" cy=\"92\" r=\"6\" fill=\"#334155\"/><circle cx=\"130\" cy=\"92\" r=\"6\" fill=\"#334155\"/><text x=\"105\" y=\"73\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#78350f\">m₂ = 8 kg</text><line x1=\"148\" y1=\"68\" x2=\"226\" y2=\"68\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"196,68 186,63 186,73\" fill=\"#dc2626\"/><text x=\"188\" y=\"56\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">T = ?</text><rect x=\"226\" y=\"48\" width=\"82\" height=\"40\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"2\" rx=\"5\"/><circle cx=\"244\" cy=\"92\" r=\"6\" fill=\"#334155\"/><circle cx=\"290\" cy=\"92\" r=\"6\" fill=\"#334155\"/><text x=\"267\" y=\"73\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">Front Cart</text><line x1=\"150\" y1=\"24\" x2=\"240\" y2=\"24\" stroke=\"#0f766e\" stroke-width=\"2.5\"/><polygon points=\"250,24 240,19 240,29\" fill=\"#0f766e\"/><text x=\"200\" y=\"16\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f766e\">a = 3 m/s²</text><text x=\"210\" y=\"116\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">Frictionless Horizontal Track</text></svg>",
+          "tiles": ["m₂", "·", "a", "g", "m₁", "v"],
+          "line1": [
+            { "t": "text", "v": "<span>T =</span>" },
+            { "t": "slot", "id": "s1", "ans": "m₂" },
+            { "t": "slot", "id": "s2", "ans": "·" },
+            { "t": "slot", "id": "s3", "ans": "a" }
+          ],
+          "line2": [
+            { "t": "text", "v": "<span>T =</span>" },
+            { "t": "input", "id": "n1", "ans": [8] },
+            { "t": "text", "v": "<span>·</span>" },
+            { "t": "input", "id": "n2", "ans": [3] }
+          ],
+          "line3": {
+            "label": "T =",
+            "ans": [24],
+            "unit": "N",
+            "units": ["N", "kg", "m/s²", "m/s", "m", "s"]
+          }
+        },
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [2, 2, 3, 1],
+          "prompt": "In a Modified Atwood Machine, a block of mass m₁ = 7 kg sits on a frictionless horizontal table connected over a pulley to a hanging block of mass m₂ = 3 kg. Using g = 10 m/s², calculate the acceleration (a) of the system.",
+          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"130\" fill=\"#f8fafc\" rx=\"8\"/><rect x=\"45\" y=\"60\" width=\"210\" height=\"58\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"148\" y=\"95\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">Frictionless Table</text><rect x=\"95\" y=\"24\" width=\"76\" height=\"36\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"2\" rx=\"4\"/><text x=\"133\" y=\"47\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">m₁ = 7 kg</text><circle cx=\"265\" cy=\"52\" r=\"11\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"171\" y1=\"41\" x2=\"265\" y2=\"41\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"276\" y1=\"52\" x2=\"276\" y2=\"74\" stroke=\"#334155\" stroke-width=\"2\"/><rect x=\"244\" y=\"74\" width=\"64\" height=\"34\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\" rx=\"4\"/><text x=\"276\" y=\"96\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#78350f\">m₂ = 3 kg</text><line x1=\"330\" y1=\"72\" x2=\"330\" y2=\"104\" stroke=\"#0f766e\" stroke-width=\"2.5\"/><polygon points=\"330,114 325,104 335,104\" fill=\"#0f766e\"/><text x=\"362\" y=\"95\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f766e\">a = ?</text></svg>",
+          "tiles": ["m₂", "g", "m₁", "F", "T", "1/2"],
+          "line1": [
+            { "t": "text", "v": "<span>a =</span>" },
+            {
+              "t": "frac",
+              "num": [
+                { "t": "slot", "id": "s1", "ans": "m₂" },
+                { "t": "text", "v": "<span>·</span>" },
+                { "t": "slot", "id": "s2", "ans": "g" }
+              ],
+              "den": [
+                { "t": "slot", "id": "s3", "ans": "m₁" },
+                { "t": "text", "v": "<span>+</span>" },
+                { "t": "slot", "id": "s4", "ans": "m₂" }
+              ]
+            }
+          ],
+          "line2": [
+            { "t": "text", "v": "<span>a =</span>" },
+            {
+              "t": "frac",
+              "num": [
+                { "t": "input", "id": "n1", "ans": [3] },
+                { "t": "text", "v": "<span>·</span>" },
+                { "t": "input", "id": "n2", "ans": [10, 9.8] }
+              ],
+              "den": [
+                { "t": "input", "id": "n3", "ans": [7] },
+                { "t": "text", "v": "<span>+</span>" },
+                { "t": "input", "id": "n4", "ans": [3] }
+              ]
+            }
+          ],
+          "line3": {
+            "label": "a =",
+            "ans": [3, 2.94],
+            "unit": "m/s²",
+            "units": ["m/s²", "m/s", "N", "kg", "m", "s"]
+          }
+        },
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [2, 2, 3, 1],
+          "prompt": "In a Standard Vertical Atwood Machine, two masses m₁ = 8 kg and m₂ = 2 kg hang from opposite ends of a string over a frictionless pulley. Using g = 10 m/s², calculate the magnitude of the system's acceleration (a).",
+          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"130\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"150\" y1=\"14\" x2=\"270\" y2=\"14\" stroke=\"#475569\" stroke-width=\"3\"/><line x1=\"210\" y1=\"14\" x2=\"210\" y2=\"34\" stroke=\"#475569\" stroke-width=\"2.5\"/><circle cx=\"210\" cy=\"36\" r=\"16\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"194\" y1=\"36\" x2=\"194\" y2=\"78\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"226\" y1=\"36\" x2=\"226\" y2=\"64\" stroke=\"#334155\" stroke-width=\"2\"/><rect x=\"152\" y=\"78\" width=\"72\" height=\"38\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"2\" rx=\"4\"/><text x=\"188\" y=\"102\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">m₁ = 8 kg</text><rect x=\"212\" y=\"64\" width=\"68\" height=\"32\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\" rx=\"4\"/><text x=\"246\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#78350f\">m₂ = 2 kg</text><line x1=\"128\" y1=\"72\" x2=\"128\" y2=\"108\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"128,118 123,108 133,108\" fill=\"#dc2626\"/><text x=\"96\" y=\"98\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">a = ?</text><line x1=\"300\" y1=\"102\" x2=\"300\" y2=\"66\" stroke=\"#0f766e\" stroke-width=\"2.5\"/><polygon points=\"300,56 295,66 305,66\" fill=\"#0f766e\"/><text x=\"334\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f766e\">a = ?</text></svg>",
+          "tiles": ["m₁", "m₂", "g", "T", "F", "1/2"],
+          "line1": [
+            { "t": "text", "v": "<span>a =</span>" },
+            {
+              "t": "frac",
+              "num": [
+                { "t": "text", "v": "<span>(</span>" },
+                { "t": "slot", "id": "s1", "ans": "m₁" },
+                { "t": "text", "v": "<span>−</span>" },
+                { "t": "slot", "id": "s2", "ans": "m₂" },
+                { "t": "text", "v": "<span>) ·</span>" },
+                { "t": "slot", "id": "s3", "ans": "g" }
+              ],
+              "den": [
+                { "t": "slot", "id": "s4", "ans": "m₁" },
+                { "t": "text", "v": "<span>+</span>" },
+                { "t": "slot", "id": "s5", "ans": "m₂" }
+              ]
+            }
+          ],
+          "line2": [
+            { "t": "text", "v": "<span>a =</span>" },
+            {
+              "t": "frac",
+              "num": [
+                { "t": "text", "v": "<span>(</span>" },
+                { "t": "input", "id": "n1", "ans": [8] },
+                { "t": "text", "v": "<span>−</span>" },
+                { "t": "input", "id": "n2", "ans": [2] },
+                { "t": "text", "v": "<span>) ·</span>" },
+                { "t": "input", "id": "n3", "ans": [10, 9.8] }
+              ],
+              "den": [
+                { "t": "input", "id": "n4", "ans": [8] },
+                { "t": "text", "v": "<span>+</span>" },
+                { "t": "input", "id": "n5", "ans": [2] }
+              ]
+            }
+          ],
+          "line3": {
+            "label": "a =",
+            "ans": [6, 5.88],
+            "unit": "m/s²",
+            "units": ["m/s²", "m/s", "N", "kg", "m", "s"]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Section 3 — Visual Logic & Intuitive Reasoning",
+      "subtitle": "Observe carefully and deduce the logical physics outcome (4 pts each).",
+      "items": [
+        {
+          "type": "mcq",
+          "points": 4,
+          "prompt": "A locomotive accelerates 3 identical freight cars to the right along a flat track. By observing how many cars each coupling link must pull behind it, which link experiences the LARGEST tension force?",
+          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"130\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"15\" y1=\"102\" x2=\"405\" y2=\"102\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"25\" y=\"56\" width=\"62\" height=\"36\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\" rx=\"4\"/><text x=\"56\" y=\"79\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">Car 3</text><line x1=\"87\" y1=\"74\" x2=\"117\" y2=\"74\" stroke=\"#0f766e\" stroke-width=\"3.5\"/><text x=\"102\" y=\"64\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#0f766e\">Link C</text><rect x=\"117\" y=\"56\" width=\"62\" height=\"36\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\" rx=\"4\"/><text x=\"148\" y=\"79\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">Car 2</text><line x1=\"179\" y1=\"74\" x2=\"209\" y2=\"74\" stroke=\"#d97706\" stroke-width=\"3.5\"/><text x=\"194\" y=\"64\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#b45309\">Link B</text><rect x=\"209\" y=\"56\" width=\"62\" height=\"36\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\" rx=\"4\"/><text x=\"240\" y=\"79\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">Car 1</text><line x1=\"271\" y1=\"74\" x2=\"301\" y2=\"74\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><text x=\"286\" y=\"64\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#dc2626\">Link A</text><rect x=\"301\" y=\"46\" width=\"78\" height=\"46\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"2\" rx=\"6\"/><text x=\"340\" y=\"73\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e3a8a\">Engine</text><circle cx=\"42\" cy=\"96\" r=\"5\" fill=\"#334155\"/><circle cx=\"70\" cy=\"96\" r=\"5\" fill=\"#334155\"/><circle cx=\"134\" cy=\"96\" r=\"5\" fill=\"#334155\"/><circle cx=\"162\" cy=\"96\" r=\"5\" fill=\"#334155\"/><circle cx=\"226\" cy=\"96\" r=\"5\" fill=\"#334155\"/><circle cx=\"254\" cy=\"96\" r=\"5\" fill=\"#334155\"/><circle cx=\"320\" cy=\"96\" r=\"6\" fill=\"#334155\"/><circle cx=\"360\" cy=\"96\" r=\"6\" fill=\"#334155\"/><line x1=\"160\" y1=\"24\" x2=\"255\" y2=\"24\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"265,24 255,19 255,29\" fill=\"#2563eb\"/><text x=\"212\" y=\"16\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">Accelerating Right</text></svg>",
+          "options": [
+            "Link A (directly behind the engine, pulling all 3 cars)",
+            "Link B (in the middle, pulling 2 cars)",
+            "Link C (at the back, pulling only Car 3)",
+            "All three links experience the exact same tension"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "tf",
+          "points": 4,
+          "prompt": "True or False: Hanging a heavy steel counterweight on the opposite side of a skyscraper elevator pulley acts like an Atwood Machine, drastically reducing the net force the motor must supply.",
+          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"130\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"130\" y1=\"14\" x2=\"290\" y2=\"14\" stroke=\"#475569\" stroke-width=\"3\"/><circle cx=\"210\" cy=\"32\" r=\"16\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"210\" y=\"36\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"bold\" fill=\"#1e293b\">Motor</text><line x1=\"194\" y1=\"32\" x2=\"194\" y2=\"60\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"226\" y1=\"32\" x2=\"226\" y2=\"72\" stroke=\"#334155\" stroke-width=\"2\"/><rect x=\"148\" y=\"60\" width=\"64\" height=\"52\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"2\" rx=\"4\"/><text x=\"180\" y=\"83\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e3a8a\">Elevator</text><text x=\"180\" y=\"99\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1e3a8a\">1000 kg</text><rect x=\"214\" y=\"72\" width=\"58\" height=\"44\" fill=\"#94a3b8\" stroke=\"#334155\" stroke-width=\"2\" rx=\"3\"/><text x=\"243\" y=\"92\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#0f172a\">Counter-</text><text x=\"243\" y=\"106\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#0f172a\">weight</text><text x=\"330\" y=\"95\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0f766e\" font-weight=\"bold\">Weights Mostly</text><text x=\"330\" y=\"110\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0f766e\" font-weight=\"bold\">Balance!</text></svg>",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "points": 4,
+          "prompt": "In the Modified Atwood Machine shown, the hanging block weighs 40 N and accelerates DOWNWARD. By comparing the two vertical forces on the hanging block, how must the upward string tension T compare to 40 N?",
+          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"130\" fill=\"#f8fafc\" rx=\"8\"/><rect x=\"35\" y=\"58\" width=\"195\" height=\"60\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"85\" y=\"24\" width=\"68\" height=\"34\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"2\" rx=\"4\"/><text x=\"119\" y=\"46\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">Cart m₁</text><circle cx=\"240\" cy=\"50\" r=\"11\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"153\" y1=\"39\" x2=\"240\" y2=\"39\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"251\" y1=\"50\" x2=\"251\" y2=\"70\" stroke=\"#334155\" stroke-width=\"2\"/><rect x=\"226\" y=\"70\" width=\"50\" height=\"34\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\" rx=\"4\"/><text x=\"251\" y=\"91\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#78350f\">40 N</text><line x1=\"298\" y1=\"78\" x2=\"298\" y2=\"52\" stroke=\"#0f766e\" stroke-width=\"2.5\"/><polygon points=\"298,42 293,52 303,52\" fill=\"#0f766e\"/><text x=\"316\" y=\"62\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f766e\">T</text><line x1=\"298\" y1=\"86\" x2=\"298\" y2=\"114\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"298,124 293,114 303,114\" fill=\"#dc2626\"/><text x=\"344\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">W₂ = 40 N</text><text x=\"362\" y=\"38\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">Accelerates</text><text x=\"362\" y=\"52\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">DOWN</text></svg>",
+          "options": [
+            "T must be strictly LESS than 40 N (so the downward weight wins)",
+            "T must be strictly GREATER than 40 N",
+            "T must be exactly EQUAL to 40 N",
+            "T must be equal to 0 N"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "tf",
+          "points": 4,
+          "prompt": "True or False: Two skaters standing at rest on frictionless ice are enclosed inside one system boundary. When they push off each other, their push forces are internal Newton's Third Law pairs, so the system's center of mass stays at rest.",
+          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"130\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"25\" y1=\"104\" x2=\"395\" y2=\"104\" stroke=\"#38bdf8\" stroke-width=\"3\"/><rect x=\"80\" y=\"18\" width=\"260\" height=\"96\" rx=\"16\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/><text x=\"210\" y=\"13\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">Closed Two-Skater System</text><rect x=\"115\" y=\"46\" width=\"48\" height=\"56\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"2\" rx=\"6\"/><text x=\"139\" y=\"78\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e3a8a\">Skater 1</text><rect x=\"257\" y=\"46\" width=\"48\" height=\"56\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\" rx=\"6\"/><text x=\"281\" y=\"78\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#78350f\">Skater 2</text><line x1=\"205\" y1=\"64\" x2=\"175\" y2=\"64\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"165,64 175,59 175,69\" fill=\"#dc2626\"/><line x1=\"215\" y1=\"64\" x2=\"245\" y2=\"64\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"255,64 245,59 245,69\" fill=\"#dc2626\"/><circle cx=\"210\" cy=\"92\" r=\"5\" fill=\"#0f766e\"/><text x=\"210\" y=\"40\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">Equal &amp; Opposite Push</text><text x=\"210\" y=\"124\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f766e\">Center of Mass (CM) Remains Fixed</text></svg>",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "points": 4,
+          "prompt": "In this Standard Vertical Atwood Machine, the heavy 80 N block accelerates DOWNWARD while the lighter 20 N block accelerates UPWARD. Without solving for the exact number, where must the rope tension T lie?",
+          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"130\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"150\" y1=\"14\" x2=\"270\" y2=\"14\" stroke=\"#475569\" stroke-width=\"3\"/><line x1=\"210\" y1=\"14\" x2=\"210\" y2=\"34\" stroke=\"#475569\" stroke-width=\"2.5\"/><circle cx=\"210\" cy=\"36\" r=\"15\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"195\" y1=\"36\" x2=\"195\" y2=\"78\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"225\" y1=\"36\" x2=\"225\" y2=\"66\" stroke=\"#334155\" stroke-width=\"2\"/><rect x=\"158\" y=\"78\" width=\"64\" height=\"38\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"2\" rx=\"4\"/><text x=\"190\" y=\"102\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">80 N</text><rect x=\"212\" y=\"66\" width=\"56\" height=\"32\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\" rx=\"4\"/><text x=\"240\" y=\"87\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#78350f\">20 N</text><line x1=\"138\" y1=\"76\" x2=\"138\" y2=\"110\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"138,120 133,110 143,110\" fill=\"#dc2626\"/><text x=\"102\" y=\"100\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">Falls</text><line x1=\"288\" y1=\"102\" x2=\"288\" y2=\"68\" stroke=\"#0f766e\" stroke-width=\"2.5\"/><polygon points=\"288,58 283,68 293,68\" fill=\"#0f766e\"/><text x=\"324\" y=\"84\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f766e\">Rises</text><text x=\"210\" y=\"62\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#7c3aed\">T = ?</text></svg>",
+          "options": [
+            "Less than 20 N",
+            "Strictly between 20 N and 80 N",
+            "Equal to 80 N",
+            "Greater than 80 N"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "title": "Section 4 — Pattern Recognition & Physics Detective",
+      "subtitle": "Spot the pattern in the table, graph, or trend (6 pts each).",
+      "items": [
+        {
+          "type": "numeric",
+          "points": 6,
+          "prompt": "A student tests a two-cart horizontal system with a constant total mass of 10 kg on a frictionless track by increasing the external pulling force F. Spot the linear pattern in the table and graph to find the missing acceleration when F = 60 N.",
+          "tableHtml": "<table class=\"data-table\"><thead><tr><th>Trial</th><th>External Force F (N)</th><th>Total Mass (kg)</th><th>Acceleration a (m/s²)</th></tr></thead><tbody><tr><td>1</td><td>20</td><td>10</td><td>2</td></tr><tr><td>2</td><td>40</td><td>10</td><td>4</td></tr><tr><td>3</td><td>60</td><td>10</td><td>?</td></tr></tbody></table>",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"135\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"70\" y1=\"105\" x2=\"365\" y2=\"105\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"375,105 365,100 365,110\" fill=\"#334155\"/><line x1=\"70\" y1=\"105\" x2=\"70\" y2=\"24\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"70,14 65,24 75,24\" fill=\"#334155\"/><line x1=\"70\" y1=\"105\" x2=\"310\" y2=\"30\" stroke=\"#2563eb\" stroke-width=\"2.5\" stroke-dasharray=\"5,4\"/><circle cx=\"150\" cy=\"80\" r=\"5\" fill=\"#2563eb\"/><circle cx=\"230\" cy=\"55\" r=\"5\" fill=\"#2563eb\"/><circle cx=\"310\" cy=\"30\" r=\"6\" fill=\"#dc2626\"/><text x=\"325\" y=\"34\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">?</text><text x=\"150\" y=\"120\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">20</text><text x=\"230\" y=\"120\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">40</text><text x=\"310\" y=\"120\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">60</text><text x=\"385\" y=\"110\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">F (N)</text><text x=\"55\" y=\"84\" text-anchor=\"end\" font-size=\"11\" fill=\"#334155\">2</text><text x=\"55\" y=\"59\" text-anchor=\"end\" font-size=\"11\" fill=\"#334155\">4</text><text x=\"55\" y=\"34\" text-anchor=\"end\" font-size=\"11\" fill=\"#dc2626\">?</text><text x=\"42\" y=\"18\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">a (m/s²)</text></svg>",
+          "prefix": "a =",
+          "unit": "(m/s²)",
+          "answer": [6]
+        },
+        {
+          "type": "numeric",
+          "points": 6,
+          "prompt": "In a Vertical Atwood Machine lab (g = 10 m/s²), the total mass stays fixed at m₁ + m₂ = 10 kg while the mass difference (m₁ − m₂) increases. Follow the pattern in the table and graph to deduce the acceleration when m₁ = 8 kg and m₂ = 2 kg.",
+          "tableHtml": "<table class=\"data-table\"><thead><tr><th>Left Mass m₁ (kg)</th><th>Right Mass m₂ (kg)</th><th>Difference (m₁ − m₂)</th><th>Acceleration a (m/s²)</th></tr></thead><tbody><tr><td>5</td><td>5</td><td>0 kg</td><td>0</td></tr><tr><td>6</td><td>4</td><td>2 kg</td><td>2</td></tr><tr><td>7</td><td>3</td><td>4 kg</td><td>4</td></tr><tr><td>8</td><td>2</td><td>6 kg</td><td>?</td></tr></tbody></table>",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"135\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"70\" y1=\"105\" x2=\"365\" y2=\"105\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"375,105 365,100 365,110\" fill=\"#334155\"/><line x1=\"70\" y1=\"105\" x2=\"70\" y2=\"24\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"70,14 65,24 75,24\" fill=\"#334155\"/><rect x=\"125\" y=\"80\" width=\"36\" height=\"25\" fill=\"#93c5fd\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><text x=\"143\" y=\"75\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e3a8a\">2</text><rect x=\"195\" y=\"55\" width=\"36\" height=\"50\" fill=\"#60a5fa\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><text x=\"213\" y=\"50\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e3a8a\">4</text><rect x=\"265\" y=\"30\" width=\"36\" height=\"75\" fill=\"#fecaca\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/><text x=\"283\" y=\"68\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#dc2626\">?</text><text x=\"82\" y=\"120\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">0 kg</text><text x=\"143\" y=\"120\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">2 kg</text><text x=\"213\" y=\"120\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">4 kg</text><text x=\"283\" y=\"120\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">6 kg</text><text x=\"355\" y=\"123\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#334155\">m₁ − m₂</text><text x=\"42\" y=\"18\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">a (m/s²)</text></svg>",
+          "prefix": "a =",
+          "unit": "(m/s²)",
+          "answer": [6, 5.88]
+        },
+        {
+          "type": "mcq",
+          "points": 6,
+          "prompt": "A Modified Atwood cart starts from rest and accelerates steadily at a = 2 m/s² across a smooth table. Spot the quadratic pattern in the table and graph (d = 1/2 · a · t²) to predict the distance the cart slides at t = 4 s.",
+          "tableHtml": "<table class=\"data-table\"><thead><tr><th>Time t (s)</th><th>t² (s²)</th><th>Distance d (m)</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>2</td><td>4</td><td>4</td></tr><tr><td>3</td><td>9</td><td>9</td></tr><tr><td>4</td><td>16</td><td>?</td></tr></tbody></table>",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"135\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"70\" y1=\"105\" x2=\"365\" y2=\"105\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"375,105 365,100 365,110\" fill=\"#334155\"/><line x1=\"70\" y1=\"105\" x2=\"70\" y2=\"24\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"70,14 65,24 75,24\" fill=\"#334155\"/><path d=\"M 70 105 Q 190 102 310 25\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"2.5\"/><circle cx=\"130\" cy=\"100\" r=\"4.5\" fill=\"#0f766e\"/><circle cx=\"190\" cy=\"85\" r=\"4.5\" fill=\"#0f766e\"/><circle cx=\"250\" cy=\"60\" r=\"4.5\" fill=\"#0f766e\"/><circle cx=\"310\" cy=\"25\" r=\"6\" fill=\"#dc2626\"/><text x=\"325\" y=\"29\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">?</text><text x=\"130\" y=\"120\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">1 s</text><text x=\"190\" y=\"120\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">2 s</text><text x=\"250\" y=\"120\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">3 s</text><text x=\"310\" y=\"120\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">4 s</text><text x=\"55\" y=\"89\" text-anchor=\"end\" font-size=\"11\" fill=\"#334155\">4</text><text x=\"55\" y=\"64\" text-anchor=\"end\" font-size=\"11\" fill=\"#334155\">9</text><text x=\"55\" y=\"30\" text-anchor=\"end\" font-size=\"11\" fill=\"#dc2626\">?</text><text x=\"42\" y=\"18\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">d (m)</text><text x=\"382\" y=\"110\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">t (s)</text></svg>",
+          "options": [
+            "12 m",
+            "16 m",
+            "20 m",
+            "32 m"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

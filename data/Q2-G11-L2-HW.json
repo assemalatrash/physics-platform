@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "labCode": "Q2-G11-L2-HW",
+    "topic": "Impulse and Momentum Change",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Impulse and Momentum Change — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Linear Momentum",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">p = m · v</span></div>"
+      },
+      {
+        "name": "Constant-Force Impulse (Rectangle Area)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">J = F · t</span></div>"
+      },
+      {
+        "name": "Triangular F–t Graph Area",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">J =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· <span>F<sub>max</sub></span> · t</span></div>"
+      },
+      {
+        "name": "Impulse-Momentum Theorem",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">J = Δp = m · (<span>v<sub>f</sub></span> − <span>v<sub>i</sub></span>)</span></div>"
+      },
+      {
+        "name": "Average Impact Force",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">F =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">m · (<span>v<sub>f</sub></span> − <span>v<sub>i</sub></span>)</span></span><span class=\"frac-den\"><span class=\"math-token\">t</span></span></span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>Unit Equivalence:</strong> 1 N·s = 1 kg·m/s",
+      "<strong>Vector Sign Convention:</strong> Right / East is positive (+v, +p); Left / West is negative (−v, −p).",
+      "<strong>Rebounding Rule:</strong> Reversing velocity from +v to −v doubles Δp and impulse compared to stopping (<span>v<sub>f</sub></span> = 0)."
+    ],
+    "units": [
+      "<strong>Momentum (p) &amp; Momentum Change (Δp):</strong> kg·m/s • <strong>Impulse (J):</strong> N·s",
+      "<strong>Force (F, <span>F<sub>max</sub></span>):</strong> N • <strong>Mass (m):</strong> kg • <strong>Velocity (v):</strong> m/s • <strong>Time (t):</strong> s"
+    ],
+    "tips": [
+      "3-Line Method: Line 1 Formula → Line 2 Substitution → Line 3 Value + Unit.",
+      "Impulse equals the shaded area under a Force vs. Time (F–t) graph: Rectangle (F · t) or Triangle (1/2 · <span>F<sub>max</sub></span> · t).",
+      "Track + and − signs carefully during rebounds: <span>v<sub>f</sub></span> − <span>v<sub>i</sub></span> = (−v) − (+v) = −2v.",
+      "Airbags, carpets, and crumple zones keep Δp the same while increasing stopping time (t) to lower impact force (F)."
+    ]
+  },
+  "parts": [
+    {
+      "title": "Part 1 — Conceptual Foundations",
+      "items": [
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "What physical quantity is represented by the shaded area under a Force vs. Time (F–t) graph?",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"135\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"80\" y1=\"110\" x2=\"80\" y2=\"24\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"80,16 75,25 85,25\" fill=\"#334155\"/><line x1=\"80\" y1=\"110\" x2=\"346\" y2=\"110\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"354,110 345,105 345,115\" fill=\"#334155\"/><path d=\"M 105 110 Q 210 18 315 110 Z\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"210\" y=\"88\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e40af\" text-anchor=\"middle\">Area = ?</text><text x=\"46\" y=\"26\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">F (N)</text><text x=\"362\" y=\"114\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">t (s)</text></svg>",
+          "options": [
+            "Acceleration (a)",
+            "Displacement (d)",
+            "Impulse (J), which equals the change in momentum (Δp)",
+            "Average velocity (v)"
+          ],
+          "answer": 2,
+          "hint": "Multiply the vertical axis quantity (Force, F) by the horizontal axis quantity (Time, t).",
+          "explanation": "The area under a Force vs. Time graph equals force multiplied by time, which is Impulse (J). By the Impulse-Momentum Theorem, J equals the change in momentum (Δp)."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "Which SI unit is mathematically equivalent to 1 N·s?",
+          "options": [
+            "1 kg·m/s",
+            "1 kg·m/s²",
+            "1 J/s",
+            "1 m/s²"
+          ],
+          "answer": 0,
+          "hint": "Recall Newton's Second Law: 1 N = 1 kg·m/s². Multiply that expression by seconds (s).",
+          "explanation": "Since 1 N = 1 kg·m/s², multiplying by s cancels one power of s in the denominator: (kg·m/s²) · s = kg·m/s. Thus 1 N·s = 1 kg·m/s."
+        },
+        {
+          "type": "tf",
+          "points": 5,
+          "prompt": "True or False: When a bouncy rubber ball hits a wall at +6 m/s and rebounds backward at −6 m/s, it receives twice the impulse of an identical-mass clay ball that hits at +6 m/s and sticks to the wall.",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"135\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"210\" y1=\"10\" x2=\"210\" y2=\"125\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/><text x=\"105\" y=\"20\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\" text-anchor=\"middle\">Clay Ball (Stops)</text><rect x=\"176\" y=\"30\" width=\"16\" height=\"90\" fill=\"#64748b\" rx=\"2\"/><circle cx=\"60\" cy=\"58\" r=\"11\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"74\" y1=\"58\" x2=\"128\" y2=\"58\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"136,58 127,53 127,63\" fill=\"#2563eb\"/><text x=\"102\" y=\"44\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\" text-anchor=\"middle\">vi = +6 m/s</text><circle cx=\"165\" cy=\"98\" r=\"11\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"115\" y=\"102\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#475569\" text-anchor=\"middle\">vf = 0 m/s</text><text x=\"315\" y=\"20\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\" text-anchor=\"middle\">Rubber Ball (Rebounds)</text><rect x=\"384\" y=\"30\" width=\"16\" height=\"90\" fill=\"#64748b\" rx=\"2\"/><circle cx=\"252\" cy=\"58\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"266\" y1=\"58\" x2=\"322\" y2=\"58\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"330,58 321,53 321,63\" fill=\"#2563eb\"/><text x=\"296\" y=\"44\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\" text-anchor=\"middle\">vi = +6 m/s</text><circle cx=\"338\" cy=\"98\" r=\"11\" fill=\"#ef4444\" stroke=\"#b91c1c\" stroke-width=\"2\"/><line x1=\"324\" y1=\"98\" x2=\"268\" y2=\"98\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"260,98 269,93 269,103\" fill=\"#dc2626\"/><text x=\"296\" y=\"122\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#b91c1c\" text-anchor=\"middle\">vf = -6 m/s</text></svg>",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 0,
+          "hint": "Compare (vf − vi) for stopping (0 − 6) versus rebounding (−6 − 6).",
+          "explanation": "True. Stopping gives Δv = 0 − 6 = −6 m/s, while rebounding gives Δv = −6 − 6 = −12 m/s. Because the wall must stop the rubber ball and push it backward, the momentum change and impulse are doubled."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "Two identical smartphones fall from the same desk height. Phone A hits hard tile and shatters, while Phone B hits a thick carpet and survives. Which statement correctly compares their impacts?",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"135\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"210\" y1=\"10\" x2=\"210\" y2=\"125\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/><text x=\"105\" y=\"20\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\" text-anchor=\"middle\">Phone A: Hard Tile</text><rect x=\"92\" y=\"28\" width=\"26\" height=\"16\" rx=\"3\" fill=\"#1e293b\"/><line x1=\"105\" y1=\"48\" x2=\"105\" y2=\"74\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"105,82 100,73 110,73\" fill=\"#dc2626\"/><rect x=\"35\" y=\"90\" width=\"140\" height=\"12\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"1.5\"/><text x=\"105\" y=\"120\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\" text-anchor=\"middle\">Short stopping time (t)</text><text x=\"315\" y=\"20\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\" text-anchor=\"middle\">Phone B: Thick Carpet</text><rect x=\"302\" y=\"28\" width=\"26\" height=\"16\" rx=\"3\" fill=\"#1e293b\"/><line x1=\"315\" y1=\"48\" x2=\"315\" y2=\"74\" stroke=\"#0d9488\" stroke-width=\"2.5\"/><polygon points=\"315,82 310,73 320,73\" fill=\"#0d9488\"/><rect x=\"245\" y=\"86\" width=\"140\" height=\"18\" rx=\"4\" fill=\"#99f6e4\" stroke=\"#0d9488\" stroke-width=\"1.5\"/><text x=\"315\" y=\"120\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f766e\" text-anchor=\"middle\">Long stopping time (t)</text></svg>",
+          "options": [
+            "Both phones undergo the same change in momentum (Δp), but the carpet increases stopping time (t) to decrease the impact force (F).",
+            "Phone B undergoes zero change in momentum because the carpet absorbs all motion.",
+            "Phone A has a longer stopping time (t) than Phone B.",
+            "The carpet decreases stopping time (t) and doubles the impact force (F)."
+          ],
+          "answer": 0,
+          "hint": "Both phones have identical mass, hit at the same speed, and stop (vf = 0). Look at F = Δp / t.",
+          "explanation": "Both phones start with the same impact velocity and come to rest, so Δp is identical. Because F = Δp / t, the carpet stretches out the stopping time (t), which significantly reduces the average impact force (F)."
+        },
+        {
+          "type": "tf",
+          "points": 5,
+          "prompt": "True or False: In tennis and golf, following through with the swing decreases the contact time (t), which reduces the impulse delivered to the ball.",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"135\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"48\" y1=\"104\" x2=\"82\" y2=\"86\" stroke=\"#475569\" stroke-width=\"6\" stroke-linecap=\"round\"/><ellipse cx=\"104\" cy=\"70\" rx=\"20\" ry=\"28\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"3\"/><circle cx=\"142\" cy=\"70\" r=\"10\" fill=\"#bef264\" stroke=\"#65a30d\" stroke-width=\"2\"/><line x1=\"160\" y1=\"70\" x2=\"332\" y2=\"70\" stroke=\"#2563eb\" stroke-width=\"3\" stroke-dasharray=\"7,4\"/><polygon points=\"342,70 331,64 331,76\" fill=\"#2563eb\"/><text x=\"250\" y=\"46\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e40af\" text-anchor=\"middle\">Follow-Through Swing</text><text x=\"250\" y=\"96\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#475569\" text-anchor=\"middle\">Continued Push Direction</text></svg>",
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1,
+          "hint": "Think about what happens to J = F · t when a player keeps pushing the ball for a longer contact time.",
+          "explanation": "False. Following through increases the contact time (t) while applying a large force (F), which delivers a larger impulse (J = F · t) and launches the ball at a higher final speed."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "Why do hydroelectric engineers curve Pelton water-wheel paddles into cup shapes so high-speed water jets rebound backward instead of simply stopping?",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"135\" fill=\"#f8fafc\" rx=\"8\"/><path d=\"M 272 28 C 334 28, 334 108, 272 108\" fill=\"none\" stroke=\"#475569\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"55\" y1=\"48\" x2=\"274\" y2=\"48\" stroke=\"#0284c7\" stroke-width=\"3.5\"/><polygon points=\"284,48 273,42 273,54\" fill=\"#0284c7\"/><text x=\"165\" y=\"36\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#0369a1\" text-anchor=\"middle\">Incoming Water Jet (+v)</text><line x1=\"284\" y1=\"88\" x2=\"66\" y2=\"88\" stroke=\"#0ea5e9\" stroke-width=\"3.5\"/><polygon points=\"56,88 67,82 67,94\" fill=\"#0ea5e9\"/><text x=\"165\"
