@@ -22,76 +22,36 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
+      background: var(--bg); color: var(--text); line-height: 1.5;
     }
-    header {
-      border-bottom: 1.5px solid var(--border);
-      background: #0f172a;
-      color: #ffffff;
-      padding: 14px 20px;
-    }
+    header { border-bottom: 1.5px solid var(--border); background: #0f172a; color: #ffffff; padding: 14px 20px; }
     .head-wrap {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      max-width: 1280px; margin: 0 auto; display: flex;
+      justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
     }
     .head-wrap h1 { font-size: 1.15rem; font-weight: 800; }
     .head-wrap a { color: #93c5fd; text-decoration: none; font-weight: 700; font-size: 0.9rem; }
 
-    main {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 22px 20px 60px;
-    }
+    main { max-width: 1280px; margin: 0 auto; padding: 22px 20px 60px; }
     .card {
-      background: #ffffff;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 20px;
+      background: #ffffff; border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 20px; margin-bottom: 20px;
     }
     .controls-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-      align-items: end;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px; align-items: end;
     }
-    label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
     input, select {
-      width: 100%;
-      min-height: 44px;
-      padding: 8px 12px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 0.94rem;
-      background: #ffffff;
-      color: var(--text);
+      width: 100%; min-height: 44px; padding: 8px 12px;
+      border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 0.94rem;
+      background: #ffffff; color: var(--text);
     }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 44px;
-      padding: 8px 16px;
-      border-radius: 10px;
-      border: 1.5px solid transparent;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 44px; padding: 8px 16px; border-radius: 10px;
+      border: 1.5px solid transparent; font-weight: 700; font-size: 0.9rem;
+      cursor: pointer; transition: all 0.15s ease;
     }
     .btn-primary { background: var(--primary); color: #ffffff; }
     .btn-primary:hover { background: #1e40af; }
@@ -103,162 +63,71 @@
     .btn-outline:hover { background: var(--surface); }
 
     .session-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 20px;
-      margin-bottom: 20px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 14px; background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 16px 20px; margin-bottom: 20px;
     }
     .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.9rem;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: 0.9rem;
     }
     .status-live { background: #dcfce7; color: #166534; }
     .status-review { background: #fef3c7; color: #92400e; }
 
-    .slide-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .slide-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .slide-num-box {
-      font-size: 1.15rem;
-      font-weight: 800;
-      padding: 6px 14px;
-      background: #ffffff;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      min-width: 110px;
-      text-align: center;
+      font-size: 1.15rem; font-weight: 800; padding: 6px 14px;
+      background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 10px;
+      min-width: 110px; text-align: center;
     }
 
-    .board-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .board-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-    @media (max-width: 900px) {
-      .board-grid { grid-template-columns: 1fr; }
-    }
+    .board-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 900px) { .board-grid { grid-template-columns: 1fr; } }
     .col-box {
-      border-radius: 14px;
-      border: 1.5px solid var(--border);
-      overflow: hidden;
-      background: #ffffff;
-      display: flex;
-      flex-direction: column;
+      border-radius: 14px; border: 1.5px solid var(--border);
+      overflow: hidden; background: #ffffff; display: flex; flex-direction: column;
     }
     .col-head {
-      padding: 14px 16px;
-      font-weight: 800;
-      font-size: 1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      padding: 14px 16px; font-weight: 800; font-size: 1rem;
+      display: flex; justify-content: space-between; align-items: center;
     }
     .col-correct .col-head { background: var(--green-bg); color: #065f46; border-bottom: 1.5px solid #a7f3d0; }
     .col-try .col-head { background: var(--amber-bg); color: #92400e; border-bottom: 1.5px solid #fde68a; }
     .col-wait .col-head { background: var(--slate-bg); color: #334155; border-bottom: 1.5px solid #cbd5e1; }
 
     .col-note {
-      padding: 10px 14px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      background: #fffdf5;
-      color: #92400e;
-      border-bottom: 1px solid #fef3c7;
+      padding: 10px 14px; font-size: 0.84rem; font-weight: 600;
+      background: #fffdf5; color: #92400e; border-bottom: 1px solid #fef3c7;
     }
     .stu-list {
-      list-style: none;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 540px;
-      overflow-y: auto;
+      list-style: none; padding: 10px; display: flex; flex-direction: column;
+      gap: 8px; max-height: 540px; overflow-y: auto;
     }
     .stu-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-weight: 700;
-      font-size: 0.92rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 10px 12px; border-radius: 10px; background: var(--surface);
+      border: 1px solid var(--border); font-weight: 700; font-size: 0.92rem;
     }
     .rank-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 28px;
-      height: 28px;
-      border-radius: 999px;
-      background: #e2e8f0;
-      font-size: 0.82rem;
-      font-weight: 800;
-      margin-right: 8px;
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 28px; height: 28px; border-radius: 999px;
+      background: #e2e8f0; font-size: 0.82rem; font-weight: 800; margin-right: 8px;
     }
     .absent-btn {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      color: #64748b;
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
+      background: #ffffff; border: 1px solid #cbd5e1; color: #64748b;
+      border-radius: 6px; padding: 4px 8px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
     }
     .absent-btn:hover { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
 
     .phase-banner {
-      background: #eff6ff;
-      border: 1.5px solid #bfdbfe;
-      color: #1e40af;
-      padding: 12px 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      margin-bottom: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
+      background: #eff6ff; border: 1.5px solid #bfdbfe; color: #1e40af;
+      padding: 12px 16px; border-radius: 10px; font-weight: 700; margin-bottom: 16px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     }
     .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: #0f172a;
-      color: #ffffff;
-      padding: 12px 18px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      display: none;
-      z-index: 100;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: #ffffff;
+      padding: 12px 18px; border-radius: 10px; font-weight: 700; font-size: 0.9rem;
+      display: none; z-index: 100; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
     }
   </style>
 </head>
@@ -271,7 +140,6 @@
   </header>
 
   <main>
-    <!-- Setup Controls -->
     <section class="card">
       <div class="controls-grid">
         <div>
@@ -291,8 +159,8 @@
           </select>
         </div>
         <div>
-          <label for="labCodeInput">Lab Code (e.g. Q2-G12-L2-LESSON)</label>
-          <input type="text" id="labCodeInput" value="Q2-G12-L2-LESSON" />
+          <label for="labCodeInput">Lab Code (e.g. Q2-G9-L2-LESSON)</label>
+          <input type="text" id="labCodeInput" value="Q2-G9-L2-LESSON" />
         </div>
         <div>
           <label for="slideInput">Current Question / Slide #</label>
@@ -304,7 +172,6 @@
       </div>
     </section>
 
-    <!-- Live Slide Pacing & Mode Bar -->
     <section class="session-bar">
       <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
         <span class="status-pill status-live" id="modeBadge">🟢 LIVE — Accepting Answers</span>
@@ -319,19 +186,16 @@
       </div>
     </section>
 
-    <!-- Competition Board Header -->
     <div class="phase-banner">
       <span id="phaseText">⏳ Answering Phase: Correctness is hidden until you click "Reveal 3 Lists" (prevents answer sharing).</span>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn btn-primary" id="revealBtn" onclick="toggleReveal()">🏆 Reveal 3 Lists</button>
-        <button class="btn btn-outline" id="autoRefreshBtn" onclick="toggleAutoRefresh()">⏱️ Auto-Refresh: ON (5s)</button>
+        <button class="btn btn-outline" id="autoRefreshBtn" onclick="toggleAutoRefresh()">⏱️ Auto-Refresh: ON (6s)</button>
         <button class="btn btn-outline" onclick="clearAbsences()" id="absentCountBtn" style="display:none;">Restore Absent (0)</button>
       </div>
     </div>
 
-    <!-- 3-Column Live Board -->
     <section class="board-grid" id="boardGrid">
-      <!-- Column 1 -->
       <div class="col-box col-correct">
         <div class="col-head">
           <span id="col1Title">✅ Submitted Answers</span>
@@ -340,7 +204,6 @@
         <ul class="stu-list" id="col1List"></ul>
       </div>
 
-      <!-- Column 2 -->
       <div class="col-box col-try" id="col2Box">
         <div class="col-head">
           <span>💡 Great Try — Almost There!</span>
@@ -352,7 +215,6 @@
         <ul class="stu-list" id="col2List"></ul>
       </div>
 
-      <!-- Column 3 -->
       <div class="col-box col-wait">
         <div class="col-head">
           <span>⏳ Not Yet Participated</span>
@@ -367,22 +229,12 @@
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycby9mpCOTNpfOyrEfCMK82lNDtK-Vg9hjys14r4po6O7Qy7IWfB7BraprK5pCIGHIKxV3g/exec";
-    function escapeHtml(str) {
-      return String(str === null || str === undefined ? "" : str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
     let currentMode = "LIVE";
     let currentMaxSlide = 1;
     let revealMode = false;
     let autoRefresh = true;
     let refreshTimer = null;
     let absentIds = new Set();
-    try { absentIds = new Set(JSON.parse(sessionStorage.getItem("absentIds") || "[]")); } catch (e) {}
-    function persistAbsent() { try { sessionStorage.setItem("absentIds", JSON.stringify(Array.from(absentIds))); } catch (e) {} }
     let lastBoardData = null;
 
     function showToast(msg) {
@@ -390,7 +242,7 @@
       t.textContent = msg;
       t.style.display = "block";
       clearTimeout(t._timer);
-      t._timer = setTimeout(() => t.style.display = "none", 2600);
+      t._timer = setTimeout(function() { t.style.display = "none"; }, 2600);
     }
 
     function getParams() {
@@ -473,21 +325,18 @@
       fetchBoard(true);
     }
 
-    async function fetchBoard(showNotice = false) {
+    async function fetchBoard(showNotice) {
+      if (document.hidden && !showNotice) return;
       const p = getParams();
       if (!p.teacherPin || !p.labCode) return;
       try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "getLiveBoard",
-            teacherPin: p.teacherPin,
-            labCode: p.labCode,
-            className: p.className,
-            slide: p.slide
-          })
-        });
+        const url = API_URL
+          + "?action=getLiveBoard"
+          + "&teacherPin=" + encodeURIComponent(p.teacherPin)
+          + "&labCode=" + encodeURIComponent(p.labCode)
+          + "&className=" + encodeURIComponent(p.className)
+          + "&slide=" + encodeURIComponent(p.slide);
+        const res = await fetch(url);
         const data = await res.json();
         if (!data.ok) {
           if (showNotice) showToast("❌ " + (data.error || "Check Teacher PIN"));
@@ -506,33 +355,26 @@
       }
     }
 
-    function toggleReveal() {
-      revealMode = !revealMode;
-      renderBoard();
-    }
+    function toggleReveal() { revealMode = !revealMode; renderBoard(); }
+    function markAbsent(studentId) { absentIds.add(String(studentId)); renderBoard(); }
+    function clearAbsences() { absentIds.clear(); renderBoard(); }
+    function resetAbsences() { absentIds.clear(); }
 
-    function markAbsent(studentId) {
-      absentIds.add(studentId);
-      persistAbsent();
-      renderBoard();
-    }
-
-    function clearAbsences() {
-      absentIds.clear();
-      persistAbsent();
-      renderBoard();
-    }
-
-    function resetAbsences() {
-      absentIds.clear();
-      persistAbsent();
+    // Safe DOM builder (prevents XSS regardless of student input)
+    function makeEmptyItem(text, color) {
+      const li = document.createElement("li");
+      li.className = "stu-item";
+      li.style.color = color || "#64748b";
+      li.style.justifyContent = "center";
+      li.textContent = text;
+      return li;
     }
 
     function renderBoard() {
       if (!lastBoardData) return;
       const correct = lastBoardData.correct || [];
       const incorrect = lastBoardData.incorrect || [];
-      const pending = (lastBoardData.pending || []).filter(s => !absentIds.has(s.studentId));
+      const pending = (lastBoardData.pending || []).filter(function(s) { return !absentIds.has(String(s.studentId)); });
 
       const absBtn = document.getElementById("absentCountBtn");
       if (absentIds.size > 0) {
@@ -550,77 +392,122 @@
       const phaseText = document.getElementById("phaseText");
       const revealBtn = document.getElementById("revealBtn");
 
+      col1List.innerHTML = "";
+      col2List.innerHTML = "";
+      col3List.innerHTML = "";
+
       if (!revealMode) {
-        // Answering Phase: combine submitted without revealing right/wrong
-        const submitted = [...correct, ...incorrect].sort((a, b) => a.timeMs - b.timeMs);
+        const submitted = correct.concat(incorrect).sort(function(a, b) { return a.timeMs - b.timeMs; });
         col1Title.textContent = "✅ Submitted (Order of Arrival)";
         document.getElementById("col1Count").textContent = submitted.length;
-        col1List.innerHTML = submitted.map((s, idx) => `
-          <li class="stu-item">
-            <span><span class="rank-badge">${idx + 1}</span>${escapeHtml(s.studentName)}</span>
-            <span style="color:#059669; font-size:0.82rem;">Submitted</span>
-          </li>
-        `).join("") || '<li class="stu-item" style="color:#64748b; justify-content:center;">Waiting for first answer...</li>';
+        if (!submitted.length) {
+          col1List.appendChild(makeEmptyItem("Waiting for first answer..."));
+        } else {
+          submitted.forEach(function(s, idx) {
+            const li = document.createElement("li");
+            li.className = "stu-item";
+            const left = document.createElement("span");
+            const badge = document.createElement("span");
+            badge.className = "rank-badge";
+            badge.textContent = String(idx + 1);
+            left.appendChild(badge);
+            left.appendChild(document.createTextNode(String(s.studentName || "")));
+            const right = document.createElement("span");
+            right.style.color = "#059669";
+            right.style.fontSize = "0.82rem";
+            right.textContent = "Submitted";
+            li.appendChild(left);
+            li.appendChild(right);
+            col1List.appendChild(li);
+          });
+        }
 
         col2Box.style.opacity = "0.45";
         document.getElementById("col2Count").textContent = "—";
-        col2List.innerHTML = '<li class="stu-item" style="color:#64748b; justify-content:center;">Hidden until Reveal</li>';
+        col2List.appendChild(makeEmptyItem("Hidden until Reveal"));
 
-        phaseText.textContent = "⏳ Answering Phase: Correctness is hidden until you click \"Reveal 3 Lists\".";
+        phaseText.textContent = '⏳ Answering Phase: Correctness is hidden until you click "Reveal 3 Lists".';
         revealBtn.textContent = "🏆 Reveal 3 Lists";
       } else {
-        // Reveal Phase: 3 full lists
         col1Title.textContent = "🏆 Speed & Accuracy Champions";
         document.getElementById("col1Count").textContent = correct.length;
-        col1List.innerHTML = correct.map((s, idx) => {
-          const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : (idx + 1);
-          return `
-            <li class="stu-item" style="background:#f0fdf4; border-color:#bbf7d0;">
-              <span><span class="rank-badge" style="background:#dcfce7; color:#166534;">${medal}</span>${escapeHtml(s.studentName)}</span>
-            </li>
-          `;
-        }).join("") || '<li class="stu-item" style="color:#64748b; justify-content:center;">No correct answers yet</li>';
+        if (!correct.length) {
+          col1List.appendChild(makeEmptyItem("No correct answers yet"));
+        } else {
+          correct.forEach(function(s, idx) {
+            const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : String(idx + 1);
+            const li = document.createElement("li");
+            li.className = "stu-item";
+            li.style.background = "#f0fdf4";
+            li.style.borderColor = "#bbf7d0";
+            const span = document.createElement("span");
+            const badge = document.createElement("span");
+            badge.className = "rank-badge";
+            badge.style.background = "#dcfce7";
+            badge.style.color = "#166534";
+            badge.textContent = medal;
+            span.appendChild(badge);
+            span.appendChild(document.createTextNode(String(s.studentName || "")));
+            li.appendChild(span);
+            col1List.appendChild(li);
+          });
+        }
 
         col2Box.style.opacity = "1";
         document.getElementById("col2Count").textContent = incorrect.length;
-        col2List.innerHTML = incorrect.map(s => `
-          <li class="stu-item" style="background:#fffbeb; border-color:#fde68a;">
-            <span>💡 ${escapeHtml(s.studentName)}</span>
-          </li>
-        `).join("") || '<li class="stu-item" style="color:#64748b; justify-content:center;">Everyone who answered got it right!</li>';
+        if (!incorrect.length) {
+          col2List.appendChild(makeEmptyItem("Everyone who answered got it right!"));
+        } else {
+          incorrect.forEach(function(s) {
+            const li = document.createElement("li");
+            li.className = "stu-item";
+            li.style.background = "#fffbeb";
+            li.style.borderColor = "#fde68a";
+            const span = document.createElement("span");
+            span.textContent = "💡 " + String(s.studentName || "");
+            li.appendChild(span);
+            col2List.appendChild(li);
+          });
+        }
 
         phaseText.textContent = "🏆 Results Revealed! Celebrating fast & accurate thinkers and encouraging every participant.";
         revealBtn.textContent = "🙈 Hide Results (Next Question)";
       }
 
       document.getElementById("col3Count").textContent = pending.length;
-      col3List.innerHTML = pending.map(s => `
-        <li class="stu-item">
-          <span>${escapeHtml(s.studentName)}</span>
-          <button class="absent-btn" data-sid="${escapeHtml(s.studentId)}">Absent</button>
-        </li>
-      `).join("") || '<li class="stu-item" style="color:#059669; justify-content:center;">🎉 100% Class Participation!</li>';
+      if (!pending.length) {
+        col3List.appendChild(makeEmptyItem("🎉 100% Class Participation!", "#059669"));
+      } else {
+        pending.forEach(function(s) {
+          const li = document.createElement("li");
+          li.className = "stu-item";
+          const nameSpan = document.createElement("span");
+          nameSpan.textContent = String(s.studentName || "");
+          const btn = document.createElement("button");
+          btn.className = "absent-btn";
+          btn.textContent = "Absent";
+          btn.dataset.sid = String(s.studentId || "");
+          btn.addEventListener("click", function() { markAbsent(this.dataset.sid); });
+          li.appendChild(nameSpan);
+          li.appendChild(btn);
+          col3List.appendChild(li);
+        });
+      }
     }
 
-    document.addEventListener("click", function (ev) {
-      const btn = ev.target.closest && ev.target.closest(".absent-btn");
-      if (btn) markAbsent(btn.getAttribute("data-sid"));
-    });
     function toggleAutoRefresh() {
       autoRefresh = !autoRefresh;
-      document.getElementById("autoRefreshBtn").textContent = autoRefresh ? "⏱️ Auto-Refresh: ON (5s)" : "⏱️ Auto-Refresh: OFF";
+      document.getElementById("autoRefreshBtn").textContent = autoRefresh ? "⏱️ Auto-Refresh: ON (6s)" : "⏱️ Auto-Refresh: OFF";
       setupTimer();
     }
 
     function setupTimer() {
       if (refreshTimer) clearInterval(refreshTimer);
       if (autoRefresh) {
-        refreshTimer = setInterval(() => { if (!document.hidden) fetchBoard(false); }, 5000);
+        refreshTimer = setInterval(function() { fetchBoard(false); }, 6000);
       }
     }
 
-    document.addEventListener("visibilitychange", function () { if (!document.hidden && autoRefresh) fetchBoard(false); });
-    // Start polling on load
     fetchBoard(false);
     setupTimer();
   </script>

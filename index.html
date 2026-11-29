@@ -13,8 +13,6 @@
       --muted: #475569;
       --primary: #1d4ed8;
       --primary-hover: #1e40af;
-      --accent: #0f766e;
-      --amber: #b45309;
       --radius: 14px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -42,176 +40,88 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: #0f172a;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      font-weight: 700;
+      width: 40px; height: 40px; border-radius: 10px;
+      background: #0f172a; color: #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 700;
     }
-    .brand h1 {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-    .brand p {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-    .nav-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .brand h1 { font-size: 1.1rem; font-weight: 800; color: var(--text); }
+    .brand p { font-size: 0.82rem; color: var(--muted); }
+    .nav-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 44px;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1.5px solid transparent;
-      transition: all 0.15s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 10px 18px; border-radius: 10px;
+      font-weight: 700; font-size: 0.92rem; text-decoration: none;
+      cursor: pointer; border: 1.5px solid transparent; transition: all 0.15s ease;
     }
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-    }
+    .btn-primary { background: var(--primary); color: #ffffff; }
     .btn-primary:hover { background: var(--primary-hover); }
-    .btn-outline {
-      background: #ffffff;
-      color: var(--text);
-      border-color: var(--border);
-    }
+    .btn-outline { background: #ffffff; color: var(--text); border-color: var(--border); }
     .btn-outline:hover { background: var(--surface); border-color: #cbd5e1; }
 
-    main {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 36px 20px 60px;
-    }
+    main { max-width: 1100px; margin: 0 auto; padding: 32px 20px 60px; }
     .hero {
       background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
-      border: 1px solid #dbeafe;
-      border-radius: 18px;
-      padding: 32px 28px;
-      margin-bottom: 32px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 24px;
-      flex-wrap: wrap;
+      border: 1px solid #dbeafe; border-radius: 18px;
+      padding: 28px; margin-bottom: 28px;
     }
-    .hero-text { max-width: 640px; }
     .badge {
-      display: inline-block;
-      background: #dbeafe;
-      color: #1e40af;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
+      display: inline-block; background: #dbeafe; color: #1e40af;
+      font-size: 0.8rem; font-weight: 700; padding: 4px 12px;
+      border-radius: 999px; margin-bottom: 10px;
     }
-    .hero h2 {
-      font-size: clamp(1.5rem, 3vw, 2.1rem);
-      font-weight: 800;
-      margin-bottom: 10px;
-      letter-spacing: -0.02em;
-    }
-    .hero p {
-      color: var(--muted);
-      font-size: 1rem;
-    }
+    .hero h2 { font-size: clamp(1.45rem, 3vw, 2rem); font-weight: 800; margin-bottom: 8px; }
+    .hero p { color: var(--muted); font-size: 0.98rem; max-width: 720px; }
+
     .portal-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 18px;
-      margin-bottom: 40px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px; margin-bottom: 32px;
     }
     .portal-card {
-      background: #ffffff;
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      background: #ffffff; border: 1.5px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
     }
-    .portal-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+    .portal-card h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .portal-card p { color: var(--muted); font-size: 0.92rem; }
+
+    .link-gen-card {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: var(--radius); padding: 22px; margin-bottom: 32px;
     }
-    .portal-card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 6px;
+    .link-gen-card h3 { font-size: 1.12rem; margin-bottom: 6px; }
+    .gen-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px; margin-top: 14px; align-items: end;
     }
-    .portal-card p {
-      color: var(--muted);
-      font-size: 0.94rem;
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    select, input {
+      width: 100%; min-height: 44px; padding: 8px 12px;
+      border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 0.94rem;
+      background: #ffffff; color: var(--text);
     }
-    .section-title {
-      font-size: 1.25rem;
-      font-weight: 800;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .url-preview {
+      margin-top: 12px; padding: 10px 14px; background: #ffffff;
+      border: 1px solid #cbd5e1; border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86rem; word-break: break-all; color: #1e3a8a;
     }
+
+    .section-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 14px; }
     .classes-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 14px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px;
     }
     .class-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px;
     }
-    .class-card .code {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 4px;
-    }
-    .class-card .desc {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-    .class-card .folder-tag {
-      display: inline-block;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.78rem;
-      background: #e2e8f0;
-      color: #334155;
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
+    .class-card .code { font-size: 1.05rem; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+    .class-card .desc { font-size: 0.86rem; color: var(--muted); }
     footer {
-      border-top: 1px solid var(--border);
-      text-align: center;
-      padding: 22px 16px;
-      color: var(--muted);
-      font-size: 0.88rem;
+      border-top: 1px solid var(--border); text-align: center;
+      padding: 20px 16px; color: var(--muted); font-size: 0.86rem;
     }
   </style>
 </head>
@@ -234,24 +144,18 @@
 
   <main>
     <section class="hero">
-      <div class="hero-text">
-        <span class="badge">Grades 9 – 12 &amp; AP Physics</span>
-        <h2>Interactive Lessons, Guided Assignments &amp; Smart Quizzes</h2>
-        <p>
-          Welcome to our online physics learning hub. Students participate live during Microsoft Teams sessions,
-          complete guided assignments, and test mastery—while parents can track verified progress anytime.
-        </p>
-      </div>
+      <span class="badge">Grades 9 – 12 &amp; AP Physics</span>
+      <h2>Interactive Lessons, Guided Homework &amp; Smart Quizzes</h2>
+      <p>
+        Students participate live during Microsoft Teams sessions, complete scaffolded assignments, and test mastery—while parents track verified progress anytime.
+      </p>
     </section>
 
     <section class="portal-grid">
       <div class="portal-card">
         <div>
           <h3>👨‍👩‍👧 Parent Progress Portal</h3>
-          <p>
-            Parents can securely view their child's live class participation, online assignments, and quiz scores
-            using the student's official Classera ID.
-          </p>
+          <p>Parents securely view their child's live class participation, online homework, and quiz scores using the student's official Classera ID.</p>
           <p style="margin-top:8px; direction:rtl; text-align:right; color:#0f766e; font-weight:600;">
             بوابة أولياء الأمور لمتابعة تقارير المشاركة والواجبات والكويزات باستخدام الرقم التعريفي للطالب.
           </p>
@@ -262,42 +166,69 @@
       <div class="portal-card">
         <div>
           <h3>🖥️ Teacher Live Control Dashboard</h3>
-          <p>
-            Control slide pacing in real time (LIVE / REVIEW mode), lock or unlock slides synchronously for all
-            students, and display the live 3-tier participation leaderboard on Microsoft Teams.
-          </p>
+          <p>Control slide pacing in real time (LIVE / REVIEW mode), unlock slides synchronously, and display the live 3-tier participation board on Teams.</p>
         </div>
         <a class="btn btn-outline" href="teacher-dashboard.html">Open Teacher Dashboard →</a>
       </div>
     </section>
 
+    <section class="link-gen-card">
+      <h3>🔗 Quick Student Activity Link Builder</h3>
+      <p style="font-size:0.88rem; color:var(--muted);">Select the activity stage and enter the JSON filename (without <code>.json</code>) to copy the student link.</p>
+      <div class="gen-grid">
+        <div>
+          <label for="genStage">Activity Stage</label>
+          <select id="genStage" onchange="updateLinkPreview()">
+            <option value="lesson.html">Interactive Lesson (lesson.html)</option>
+            <option value="homework.html">Guided Homework (homework.html)</option>
+            <option value="quiz.html">Extended Quiz (quiz.html)</option>
+          </select>
+        </div>
+        <div>
+          <label for="genId">JSON File ID (inside /data/)</label>
+          <input type="text" id="genId" value="Q2-G9-L2-LESSON" oninput="updateLinkPreview()" placeholder="e.g. Q2-G9-L2-LESSON" />
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-primary" style="flex:1;" onclick="copyStudentLink()" id="copyBtn">📋 Copy Link</button>
+          <a class="btn btn-outline" id="openPreviewLink" href="lesson.html?id=Q2-G9-L2-LESSON" target="_blank">Open ↗</a>
+        </div>
+      </div>
+      <div class="url-preview" id="urlPreview"></div>
+    </section>
+
     <h3 class="section-title">📚 Active Physics Classes (2026–2027)</h3>
     <section class="classes-grid">
-      <div class="class-card">
-        <div class="code">G9A &amp; G9B</div>
-        <div class="desc">Grade 9 Physics — Interactive Labs, Assignments &amp; Quizzes</div>
-        <span class="folder-tag">/G9/</span>
-      </div>
-      <div class="class-card">
-        <div class="code">G10A &amp; G10B</div>
-        <div class="desc">Grade 10 Physics — Interactive Labs, Assignments &amp; Quizzes</div>
-        <span class="folder-tag">/G10/</span>
-      </div>
-      <div class="class-card">
-        <div class="code">G11A &amp; G11B</div>
-        <div class="desc">Grade 11 Physics — Interactive Labs, Assignments &amp; Quizzes</div>
-        <span class="folder-tag">/G11/</span>
-      </div>
-      <div class="class-card">
-        <div class="code">G12 Advanced Physics</div>
-        <div class="desc">Grade 12 AP Physics — Interactive Labs, Assignments &amp; Quizzes</div>
-        <span class="folder-tag">/G12/</span>
-      </div>
+      <div class="class-card"><div class="code">G9A &amp; G9B</div><div class="desc">Grade 9 Physics — Interactive Lessons, Homework &amp; Quizzes</div></div>
+      <div class="class-card"><div class="code">G10A &amp; G10B</div><div class="desc">Grade 10 Physics — Interactive Lessons, Homework &amp; Quizzes</div></div>
+      <div class="class-card"><div class="code">G11A &amp; G11B</div><div class="desc">Grade 11 Physics — Interactive Lessons, Homework &amp; Quizzes</div></div>
+      <div class="class-card"><div class="code">G12 Advanced Physics</div><div class="desc">Grade 12 AP Physics — Interactive Lessons, Homework &amp; Quizzes</div></div>
     </section>
   </main>
 
-  <footer>
-    © 2026–2027 Physics Interactive Platform — Teacher Assem Alatrash
-  </footer>
+  <footer>© 2026–2027 Physics Interactive Platform — Teacher Assem Alatrash</footer>
+
+  <script>
+    function buildFullUrl() {
+      const page = document.getElementById("genStage").value;
+      const id = (document.getElementById("genId").value || "").trim().replace(/\.json$/i, "");
+      const base = window.location.href.replace(/\/[^\/]*$/, "/");
+      return base + page + "?id=" + encodeURIComponent(id);
+    }
+    function updateLinkPreview() {
+      const url = buildFullUrl();
+      document.getElementById("urlPreview").textContent = url;
+      document.getElementById("openPreviewLink").href = url;
+    }
+    function copyStudentLink() {
+      const url = buildFullUrl();
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(url);
+      }
+      const btn = document.getElementById("copyBtn");
+      btn.textContent = "✅ Copied!";
+      setTimeout(function() { btn.textContent = "📋 Copy Link"; }, 2000);
+    }
+    updateLinkPreview();
+  </script>
 </body>
 </html>

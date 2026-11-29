@@ -26,208 +26,95 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
+      background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh;
     }
     body.rtl { direction: rtl; }
-    header {
-      border-bottom: 1px solid var(--border);
-      background: #ffffff;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
+    header { border-bottom: 1px solid var(--border); background: #ffffff; position: sticky; top: 0; z-index: 20; }
     .top-bar {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 12px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      max-width: 980px; margin: 0 auto; padding: 12px 18px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
     }
     .title-group h1 { font-size: 1.12rem; font-weight: 800; }
     .title-group p { font-size: 0.82rem; color: var(--muted); }
     .lang-btn {
-      min-height: 40px;
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1.5px solid var(--border);
-      background: #ffffff;
-      color: var(--text);
-      font-weight: 700;
-      cursor: pointer;
+      min-height: 40px; padding: 8px 14px; border-radius: 8px;
+      border: 1.5px solid var(--border); background: #ffffff; color: var(--text);
+      font-weight: 700; cursor: pointer;
     }
     .lang-btn:hover { background: var(--surface); }
 
-    main {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 28px 18px 60px;
-    }
+    main { max-width: 980px; margin: 0 auto; padding: 28px 18px 60px; }
     .card {
-      background: #ffffff;
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 22px;
+      background: #ffffff; border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 24px; margin-bottom: 22px;
     }
-    .card h2 {
-      font-size: 1.25rem;
-      margin-bottom: 6px;
-    }
-    .subtext {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 20px;
-    }
+    .card h2 { font-size: 1.25rem; margin-bottom: 6px; }
+    .subtext { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
     .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px; margin-bottom: 18px;
     }
-    label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
+    label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
     select, input {
-      width: 100%;
-      min-height: 46px;
-      padding: 10px 12px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 0.96rem;
-      background: #ffffff;
-      color: var(--text);
+      width: 100%; min-height: 46px; padding: 10px 12px;
+      border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 0.96rem;
+      background: #ffffff; color: var(--text);
     }
     select:focus, input:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+      outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
     }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 46px;
-      padding: 10px 22px;
-      border-radius: 10px;
-      border: none;
-      font-weight: 700;
-      font-size: 0.96rem;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 46px; padding: 10px 22px; border-radius: 10px; border: none;
+      font-weight: 700; font-size: 0.96rem; cursor: pointer; transition: all 0.15s ease;
     }
     .btn-primary { background: var(--primary); color: #ffffff; }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-outline {
-      background: #ffffff;
-      color: var(--text);
-      border: 1.5px solid var(--border);
-    }
+    .btn-outline { background: #ffffff; color: var(--text); border: 1.5px solid var(--border); }
     .btn-outline:hover { background: var(--surface); }
 
     .alert {
-      padding: 12px 16px;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      margin-top: 14px;
-      display: none;
+      padding: 12px 16px; border-radius: 10px; font-size: 0.92rem;
+      font-weight: 600; margin-top: 14px; display: none;
     }
     .alert-error { background: var(--red-bg); color: var(--red-text); border: 1px solid #fecaca; }
     .alert-info { background: var(--blue-bg); color: var(--blue-text); border: 1px solid #bfdbfe; }
 
     #reportSection { display: none; }
     .verified-banner {
-      background: var(--green-bg);
-      border: 1.5px solid var(--green-border);
-      color: var(--green-text);
-      border-radius: 14px;
-      padding: 16px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 20px;
+      background: var(--green-bg); border: 1.5px solid var(--green-border); color: var(--green-text);
+      border-radius: 14px; padding: 16px 20px; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;
     }
     .verified-banner h3 { font-size: 1.15rem; }
     .verified-meta { font-size: 0.9rem; opacity: 0.9; }
 
     .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
-      margin-bottom: 22px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px; margin-bottom: 22px;
     }
     .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      text-align: center;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px; text-align: center;
     }
-    .stat-val { font-size: 1.6rem; font-weight: 800; color: var(--primary); }
-    .stat-lbl { font-size: 0.84rem; color: var(--muted); font-weight: 600; }
-    .stat-sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; min-height: 1.1em; }
+    .stat-val { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 0.85rem; color: var(--text); font-weight: 700; margin-top: 2px; }
+    .stat-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
 
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
     .tab-btn {
-      min-height: 40px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border);
-      background: #ffffff;
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
+      min-height: 40px; padding: 8px 14px; border-radius: 999px;
+      border: 1.5px solid var(--border); background: #ffffff; color: var(--muted);
+      font-weight: 700; font-size: 0.88rem; cursor: pointer;
     }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
+    .tab-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
 
     .table-wrap { overflow-x: auto; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.92rem;
-    }
-    th, td {
-      padding: 12px 10px;
-      border-bottom: 1px solid var(--border);
-      text-align: start;
-    }
-    th {
-      background: var(--surface);
-      font-weight: 700;
-      color: var(--muted);
-      font-size: 0.84rem;
-    }
-    .pill {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 12px 10px; border-bottom: 1px solid var(--border); text-align: start; }
+    th { background: var(--surface); font-weight: 700; color: var(--muted); font-size: 0.84rem; }
+    .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
     .pill-lesson { background: #e0f2fe; color: #0369a1; }
     .pill-hw { background: #fef3c7; color: #92400e; }
     .pill-quiz { background: #ede9fe; color: #5b21b6; }
@@ -235,12 +122,8 @@
     .pill-try { background: var(--amber-bg); color: var(--amber-text); }
 
     .empty-state {
-      text-align: center;
-      padding: 28px 16px;
-      color: var(--muted);
-      background: var(--surface);
-      border-radius: 12px;
-      font-size: 0.94rem;
+      text-align: center; padding: 28px 16px; color: var(--muted);
+      background: var(--surface); border-radius: 12px; font-size: 0.94rem;
     }
 
     @media print {
@@ -265,7 +148,6 @@
   </header>
 
   <main>
-    <!-- Login Card -->
     <section class="card" id="loginCard">
       <h2 data-en="View Your Child's Official Report" data-ar="الاطلاع على التقرير الرسمي للطالب">View Your Child's Official Report</h2>
       <p class="subtext" data-en="Select the class and student name, then enter the student's official Classera ID to unlock private results." data-ar="اختر الصف واسم الطالب، ثم أدخل الرقم التعريفي الخاص بالطالب في منصة كلاسيرا لعرض درجاته بشكل خاص وآمن.">
@@ -312,7 +194,6 @@
       <div class="alert alert-info" id="infoBox"></div>
     </section>
 
-    <!-- Report Section -->
     <section id="reportSection">
       <div class="verified-banner">
         <div>
@@ -325,21 +206,22 @@
         </div>
       </div>
 
+      <!-- Separate Category Averages (Never mix Lesson, Homework, and Quiz) -->
       <div class="stats-grid">
         <div class="stat-box">
-          <div class="stat-val" id="statAvgLesson">—</div>
-          <div class="stat-lbl" data-en="Lesson Participation (average)" data-ar="مشاركة الدروس (المعدل)">Lesson Participation (average)</div>
-          <div class="stat-sub" id="subLesson"></div>
+          <div class="stat-val" id="statLessonAvg">—</div>
+          <div class="stat-lbl" data-en="Lesson Participation Avg" data-ar="معدل المشاركة بالدروس">Lesson Participation Avg</div>
+          <div class="stat-sub" id="statLessonCount">0 lessons</div>
         </div>
         <div class="stat-box">
-          <div class="stat-val" id="statAvgHW">—</div>
-          <div class="stat-lbl" data-en="Assignments (average)" data-ar="الواجبات (المعدل)">Assignments (average)</div>
-          <div class="stat-sub" id="subHW"></div>
+          <div class="stat-val" id="statHWAvg">—</div>
+          <div class="stat-lbl" data-en="Homework Average" data-ar="معدل الواجبات المنزلية">Homework Average</div>
+          <div class="stat-sub" id="statHWCount">0 assignments</div>
         </div>
         <div class="stat-box">
-          <div class="stat-val" id="statAvgQuiz">—</div>
-          <div class="stat-lbl" data-en="Quizzes (best attempt average)" data-ar="الكويزات (معدل أفضل محاولة)">Quizzes (best attempt average)</div>
-          <div class="stat-sub" id="subQuiz"></div>
+          <div class="stat-val" id="statQuizAvg">—</div>
+          <div class="stat-lbl" data-en="Quiz Average" data-ar="معدل الكويزات">Quiz Average</div>
+          <div class="stat-sub" id="statQuizCount">0 quizzes</div>
         </div>
       </div>
 
@@ -348,7 +230,7 @@
         <div class="tabs no-print" id="stageTabs">
           <button class="tab-btn active" onclick="filterStage('ALL', this)" data-en="All" data-ar="الكل">All</button>
           <button class="tab-btn" onclick="filterStage('LESSON', this)" data-en="Lessons (Participation)" data-ar="المشاركة (الدرس)">Lessons (Participation)</button>
-          <button class="tab-btn" onclick="filterStage('HW', this)" data-en="Assignments (HW)" data-ar="الواجبات">Assignments (HW)</button>
+          <button class="tab-btn" onclick="filterStage('HW', this)" data-en="Homework (HW)" data-ar="الواجبات">Homework (HW)</button>
           <button class="tab-btn" onclick="filterStage('QUIZ', this)" data-en="Quizzes" data-ar="الكويزات">Quizzes</button>
         </div>
         <div class="table-wrap" id="resultsTableWrap"></div>
@@ -366,6 +248,10 @@
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycby9mpCOTNpfOyrEfCMK82lNDtK-Vg9hjys14r4po6O7Qy7IWfB7BraprK5pCIGHIKxV3g/exec";
+    let currentLang = "en";
+    let allResults = [];
+    let currentFilter = "ALL";
+
     function escapeHtml(str) {
       return String(str === null || str === undefined ? "" : str)
         .replace(/&/g, "&amp;")
@@ -374,18 +260,16 @@
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
     }
+
     function cleanStudentId(val) {
       return String(val || "").trim().toUpperCase().replace(/\s+/g, "");
     }
-    let currentLang = "en";
-    let allResults = [];
-    let currentFilter = "ALL";
 
     function toggleLang() {
       currentLang = currentLang === "en" ? "ar" : "en";
       document.body.classList.toggle("rtl", currentLang === "ar");
       document.getElementById("langToggle").textContent = currentLang === "en" ? "العربية" : "English";
-      document.querySelectorAll("[data-en]").forEach(el => {
+      document.querySelectorAll("[data-en]").forEach(function(el) {
         el.textContent = el.getAttribute("data-" + currentLang);
       });
       renderResultsTable();
@@ -425,7 +309,7 @@
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || "Failed to load class roster");
         stuSelect.innerHTML = '<option value="">-- Select Student Name --</option>';
-        data.students.forEach(name => {
+        data.students.forEach(function(name) {
           const opt = document.createElement("option");
           opt.value = name;
           opt.textContent = name;
@@ -443,6 +327,7 @@
       const cls = document.getElementById("classSelect").value;
       const name = document.getElementById("studentSelect").value;
       const sid = cleanStudentId(document.getElementById("studentIdInput").value);
+      document.getElementById("studentIdInput").value = sid;
 
       if (!cls || !name || !sid) {
         showError(currentLang === "ar" ? "يرجى اختيار الصف واسم الطالب وإدخال الرقم التعريفي." : "Please select class, student name, and enter the Student ID.");
@@ -462,14 +347,10 @@
         const res = await fetch(url);
         const data = await res.json();
         if (!data.ok) {
-          const tooMany = String(data.error || "").indexOf("TOO_MANY_ATTEMPTS") === 0;
-          showError(currentLang === "ar"
-            ? (tooMany ? "تم تجاوز عدد المحاولات المسموح. يرجى المحاولة بعد 15 دقيقة." : "الاسم والرقم التعريفي غير متطابقين. يرجى التأكد والمحاولة مرة أخرى.")
-            : (data.error || "Verification failed.").replace(/^TOO_MANY_ATTEMPTS:\s*/, ""));
+          showError(currentLang === "ar" ? "الاسم والرقم التعريفي غير متطابقين أو تم تجاوز عدد المحاولات." : (data.error || "Verification failed."));
           btn.disabled = false;
           return;
         }
-
         hideAlerts();
         displayReport(data);
       } catch (err) {
@@ -481,58 +362,68 @@
 
     function parseNumericScore(scoreStr) {
       const m = String(scoreStr || "").match(/(\d+(\.\d+)?)/);
-      return m ? parseFloat(m[1]) : null;
+      if (!m) return null;
+      let val = parseFloat(m[1]);
+      // Handle legacy Sheets % formatting edge case if 1 was stored instead of 100%
+      if (val > 0 && val <= 1 && String(scoreStr).indexOf("%") === -1) val = val * 100;
+      return val;
     }
 
     function detectStageType(item) {
-      const st = String(item.stage || "").trim().toUpperCase();
-      if (st === "QUIZ" || st === "HW" || st === "LESSON") return st;
-      const s = (st + " " + String(item.labCode || "")).toUpperCase();
-      if (/(^|[-_ ])QUIZ($|[-_ ])/.test(s)) return "QUIZ";
-      if (/(^|[-_ ])(HW|ASSIGNMENT)($|[-_ ])/.test(s)) return "HW";
+      const s = (String(item.stage || "") + " " + String(item.labCode || "")).toUpperCase();
+      if (s.indexOf("QUIZ") !== -1) return "QUIZ";
+      if (s.indexOf("HW") !== -1 || s.indexOf("ASSIGNMENT") !== -1) return "HW";
       return "LESSON";
     }
 
     function formatDate(iso) {
       if (!iso) return "—";
       const d = new Date(iso);
-      if (isNaN(d.getTime())) return iso;
-      return d.toLocaleDateString() + " " + d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      if (isNaN(d.getTime())) return escapeHtml(iso);
+      return escapeHtml(d.toLocaleDateString() + " " + d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
     }
 
-    // Average per stage type. For every lab code the BEST attempt is used,
-    // so a retaken quiz is not penalised by an earlier weaker attempt.
-    function renderStats() {
-      const best = { LESSON: {}, HW: {}, QUIZ: {} };
-      allResults.forEach(function (r) {
-        const t = detectStageType(r);
-        const num = parseNumericScore(r.totalScore);
-        if (num === null) return;
-        const key = String(r.labCode || "");
-        if (best[t][key] === undefined || num > best[t][key]) best[t][key] = num;
-      });
-      function fill(type, valId, subId) {
-        const vals = Object.keys(best[type]).map(function (k) { return best[type][k]; });
-        document.getElementById(valId).textContent = vals.length
-          ? Math.round(vals.reduce(function (a, b) { return a + b; }, 0) / vals.length) + "%"
-          : "—";
-        document.getElementById(subId).textContent = vals.length
-          ? vals.length + (currentLang === "ar" ? " منجز" : " completed")
-          : (currentLang === "ar" ? "لا يوجد بعد" : "None yet");
-      }
-      fill("LESSON", "statAvgLesson", "subLesson");
-      fill("HW", "statAvgHW", "subHW");
-      fill("QUIZ", "statAvgQuiz", "subQuiz");
-    }
     function displayReport(data) {
       const stu = data.student;
       document.getElementById("repStudentName").textContent = "✅ " + stu.studentName;
       document.getElementById("repStudentMeta").textContent = stu.className + "  •  ID: " + stu.studentId;
 
       allResults = data.results || [];
-      renderStats();
+      // Separate official averages per category (using best score per unique labCode so multiple attempts don't skew average)
+      const bestByLab = {};
+      allResults.forEach(function(r) {
+        const type = detectStageType(r);
+        const key = type + "::" + String(r.labCode || "").toUpperCase();
+        const num = parseNumericScore(r.totalScore);
+        if (num !== null) {
+          if (!bestByLab[key] || num > bestByLab[key].score) {
+            bestByLab[key] = { type: type, score: num };
+          }
+        }
+      });
+
+      const stats = {
+        LESSON: { sum: 0, count: 0 },
+        HW: { sum: 0, count: 0 },
+        QUIZ: { sum: 0, count: 0 }
+      };
+      Object.keys(bestByLab).forEach(function(k) {
+        const entry = bestByLab[k];
+        stats[entry.type].sum += entry.score;
+        stats[entry.type].count += 1;
+      });
+
+      document.getElementById("statLessonAvg").textContent = stats.LESSON.count > 0 ? Math.round(stats.LESSON.sum / stats.LESSON.count) + "%" : "—";
+      document.getElementById("statLessonCount").textContent = stats.LESSON.count + " lessons";
+
+      document.getElementById("statHWAvg").textContent = stats.HW.count > 0 ? Math.round(stats.HW.sum / stats.HW.count) + "%" : "—";
+      document.getElementById("statHWCount").textContent = stats.HW.count + " assignments";
+
+      document.getElementById("statQuizAvg").textContent = stats.QUIZ.count > 0 ? Math.round(stats.QUIZ.sum / stats.QUIZ.count) + "%" : "—";
+      document.getElementById("statQuizCount").textContent = stats.QUIZ.count + " quizzes";
+
       currentFilter = "ALL";
-      document.querySelectorAll(".tab-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
+      document.querySelectorAll(".tab-btn").forEach(function(b, i) { b.classList.toggle("active", i === 0); });
       renderResultsTable();
       renderLiveTable(data.liveParticipation || []);
 
@@ -542,7 +433,7 @@
 
     function filterStage(stage, btnEl) {
       currentFilter = stage;
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(function(b) { b.classList.remove("active"); });
       btnEl.classList.add("active");
       renderResultsTable();
     }
@@ -551,77 +442,61 @@
       const wrap = document.getElementById("resultsTableWrap");
       const filtered = currentFilter === "ALL"
         ? allResults
-        : allResults.filter(r => detectStageType(r) === currentFilter);
+        : allResults.filter(function(r) { return detectStageType(r) === currentFilter; });
 
       if (!filtered.length) {
-        wrap.innerHTML = `<div class="empty-state">${currentLang === "ar" ? "لا توجد درجات مسجلة في هذا القسم بعد." : "No graded submissions recorded in this category yet."}</div>`;
+        wrap.innerHTML = '<div class="empty-state">' + (currentLang === "ar" ? "لا توجد درجات مسجلة في هذا القسم بعد." : "No graded submissions recorded in this category yet.") + '</div>';
         return;
       }
 
-      const rows = filtered.map(r => {
+      const rows = filtered.map(function(r) {
         const type = detectStageType(r);
         const pillClass = type === "QUIZ" ? "pill-quiz" : type === "HW" ? "pill-hw" : "pill-lesson";
         const typeLabel = type === "QUIZ" ? "Quiz" : type === "HW" ? "Homework" : "Lesson";
-        return `
-          <tr>
-            <td>${escapeHtml(formatDate(r.timestamp))}</td>
-            <td><strong>${escapeHtml(r.labCode)}</strong></td>
-            <td><span class="pill ${pillClass}">${typeLabel}</span></td>
-            <td><strong>${escapeHtml(r.totalScore)}</strong></td>
-            <td style="font-size:0.84rem; color:#475569;">${escapeHtml(r.breakdown || "—")}</td>
-            <td>${escapeHtml(r.tier || "—")}</td>
-          </tr>
-        `;
+        return '<tr>' +
+          '<td>' + formatDate(r.timestamp) + '</td>' +
+          '<td><strong>' + escapeHtml(r.labCode) + '</strong></td>' +
+          '<td><span class="pill ' + pillClass + '">' + typeLabel + '</span></td>' +
+          '<td><strong>' + escapeHtml(r.totalScore) + '</strong></td>' +
+          '<td style="font-size:0.84rem; color:#475569;">' + escapeHtml(r.breakdown || "—") + '</td>' +
+          '<td>' + escapeHtml(r.tier || "—") + '</td>' +
+          '</tr>';
       }).join("");
 
-      wrap.innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th>${currentLang === "ar" ? "التاريخ" : "Date"}</th>
-              <th>${currentLang === "ar" ? "الدرس" : "Lab Code"}</th>
-              <th>${currentLang === "ar" ? "النوع" : "Stage"}</th>
-              <th>${currentLang === "ar" ? "الدرجة" : "Score"}</th>
-              <th>${currentLang === "ar" ? "التفصيل" : "Breakdown"}</th>
-              <th>${currentLang === "ar" ? "المستوى" : "Tier"}</th>
-            </tr>
-          </thead>
-          <tbody>${rows}</tbody>
-        </table>
-      `;
+      wrap.innerHTML =
+        '<table><thead><tr>' +
+        '<th>' + (currentLang === "ar" ? "التاريخ" : "Date") + '</th>' +
+        '<th>' + (currentLang === "ar" ? "الدرس" : "Lab Code") + '</th>' +
+        '<th>' + (currentLang === "ar" ? "النوع" : "Stage") + '</th>' +
+        '<th>' + (currentLang === "ar" ? "الدرجة" : "Score") + '</th>' +
+        '<th>' + (currentLang === "ar" ? "التفصيل" : "Breakdown") + '</th>' +
+        '<th>' + (currentLang === "ar" ? "المستوى" : "Tier") + '</th>' +
+        '</tr></thead><tbody>' + rows + '</tbody></table>';
     }
 
     function renderLiveTable(logs) {
       const wrap = document.getElementById("liveTableWrap");
       if (!logs.length) {
-        wrap.innerHTML = `<div class="empty-state">${currentLang === "ar" ? "لا توجد مشاركات لحظية مسجلة بعد." : "No live in-class checkpoints recorded yet."}</div>`;
+        wrap.innerHTML = '<div class="empty-state">' + (currentLang === "ar" ? "لا توجد مشاركات لحظية مسجلة بعد." : "No live in-class checkpoints recorded yet.") + '</div>';
         return;
       }
-      const rows = logs.slice(0, 40).map(l => {
-        const isOk = String(l.status).toUpperCase() === "CORRECT";
-        return `
-          <tr>
-            <td>${escapeHtml(formatDate(l.timestamp))}</td>
-            <td><strong>${escapeHtml(l.labCode)}</strong></td>
-            <td>Slide ${escapeHtml(l.slide)}</td>
-            <td><span class="pill ${isOk ? 'pill-ok' : 'pill-try'}">${isOk ? '✅ Correct' : '💡 Participated'}</span></td>
-          </tr>
-        `;
+      const rows = logs.slice(0, 40).map(function(l) {
+        const isOk = String(l.status || "").toUpperCase() === "CORRECT";
+        return '<tr>' +
+          '<td>' + formatDate(l.timestamp) + '</td>' +
+          '<td><strong>' + escapeHtml(l.labCode) + '</strong></td>' +
+          '<td>Slide ' + escapeHtml(l.slide) + '</td>' +
+          '<td><span class="pill ' + (isOk ? "pill-ok" : "pill-try") + '">' + (isOk ? "✅ Correct" : "💡 Participated") + '</span></td>' +
+          '</tr>';
       }).join("");
 
-      wrap.innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th>${currentLang === "ar" ? "الوقت" : "Time"}</th>
-              <th>${currentLang === "ar" ? "الدرس" : "Lesson"}</th>
-              <th>${currentLang === "ar" ? "الشريحة" : "Slide"}</th>
-              <th>${currentLang === "ar" ? "الحالة" : "Status"}</th>
-            </tr>
-          </thead>
-          <tbody>${rows}</tbody>
-        </table>
-      `;
+      wrap.innerHTML =
+        '<table><thead><tr>' +
+        '<th>' + (currentLang === "ar" ? "الوقت" : "Time") + '</th>' +
+        '<th>' + (currentLang === "ar" ? "الدرس" : "Lesson") + '</th>' +
+        '<th>' + (currentLang === "ar" ? "الشريحة" : "Slide") + '</th>' +
+        '<th>' + (currentLang === "ar" ? "الحالة" : "Status") + '</th>' +
+        '</tr></thead><tbody>' + rows + '</tbody></table>';
     }
 
     function logout() {

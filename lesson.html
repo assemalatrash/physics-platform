@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Interactive Physics Lesson — Assem Alatrash</title>
   <style>
-
     :root {
       --bg: #f8fafc;
       --card: #ffffff;
@@ -28,218 +27,98 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      min-height: 100vh;
+      background: var(--bg); color: var(--text); line-height: 1.55; min-height: 100vh;
     }
-    /* Strict Superscript & Subscript Rules */
     sup { font-size: 0.72em; vertical-align: super; line-height: 0; margin-left: 1px; }
     sub { font-size: 0.72em; vertical-align: sub; line-height: 0; margin-left: 1px; }
 
-    /* Strict Full-Width Fraction CSS Rules */
     .math-line {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      font-size: 1.06rem;
-      font-weight: 700;
-      line-height: 1.8;
-      margin: 6px 0;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      font-size: 1.06rem; font-weight: 700; line-height: 1.8; margin: 6px 0;
     }
     .math-token { display: inline-block; }
     .frac {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: stretch;
-      vertical-align: middle;
-      text-align: center;
-      margin: 0 6px;
+      display: inline-flex; flex-direction: column; align-items: stretch;
+      vertical-align: middle; text-align: center; margin: 0 6px;
     }
     .frac-num {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 6px;
-      width: 100%;
-      box-sizing: border-box;
-      padding: 0 10px 5px;
+      display: flex; justify-content: center; align-items: center; gap: 6px;
+      width: 100%; box-sizing: border-box; padding: 0 10px 5px;
       border-bottom: 2.5px solid #0f172a;
     }
     .frac-den {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 6px;
-      width: 100%;
-      box-sizing: border-box;
-      padding: 6px 10px 0;
-      white-space: nowrap;
+      display: flex; justify-content: center; align-items: center; gap: 6px;
+      width: 100%; box-sizing: border-box; padding: 6px 10px 0; white-space: nowrap;
     }
 
-    /* Compact Single-Line Sticky Header (<= 46px) */
     .slim-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: #ffffff;
-      border-bottom: 1px solid var(--border);
-      padding: 6px 12px;
-      min-height: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: nowrap;
-      overflow-x: auto;
+      position: sticky; top: 0; z-index: 40; background: #ffffff;
+      border-bottom: 1px solid var(--border); padding: 6px 12px; min-height: 44px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: nowrap; overflow-x: auto;
     }
-    .slim-left, .slim-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      white-space: nowrap;
-    }
+    .slim-left, .slim-right { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
     .code-pill {
-      background: #1d4ed8;
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.78rem;
-      padding: 4px 9px;
-      border-radius: 7px;
-      letter-spacing: 0.02em;
+      background: #1d4ed8; color: #ffffff; font-weight: 800; font-size: 0.78rem;
+      padding: 4px 9px; border-radius: 7px; letter-spacing: 0.02em;
     }
     .status-chip {
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: #ecfdf5;
-      color: #065f46;
-      border: 1px solid #a7f3d0;
+      font-size: 0.76rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0;
     }
-    .status-chip.review {
-      background: #fffbeb;
-      color: #92400e;
-      border-color: #fde68a;
-    }
+    .status-chip.review { background: #fffbeb; color: #92400e; border-color: #fde68a; }
     .stu-chip {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--text);
-      background: #f1f5f9;
-      padding: 4px 10px;
-      border-radius: 999px;
-      max-width: 210px;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 0.8rem; font-weight: 700; color: var(--text);
+      background: #f1f5f9; padding: 4px 10px; border-radius: 999px;
+      max-width: 210px; overflow: hidden; text-overflow: ellipsis;
     }
     .edit-btn {
-      min-height: 32px;
-      padding: 4px 10px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: var(--text);
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
+      min-height: 32px; padding: 4px 10px; border-radius: 8px;
+      border: 1px solid #cbd5e1; background: #ffffff; color: var(--text);
+      font-size: 0.78rem; font-weight: 700; cursor: pointer;
     }
     .edit-btn:hover { background: #f1f5f9; }
 
-    /* Non-Sticky Collapsible Identity Drawer */
     .id-drawer {
-      background: #ffffff;
-      border-bottom: 1.5px solid #cbd5e1;
-      padding: 14px 16px;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      background: #ffffff; border-bottom: 1.5px solid #cbd5e1;
+      padding: 14px 16px; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
     }
     .id-drawer.collapsed { display: none; }
-    .id-drawer-inner {
-      max-width: 920px;
-      margin: 0 auto;
-    }
-    .id-drawer h2 {
-      font-size: 0.98rem;
-      font-weight: 800;
-      margin-bottom: 10px;
-      color: #1e3a8a;
-    }
+    .id-drawer-inner { max-width: 920px; margin: 0 auto; }
+    .id-drawer h2 { font-size: 0.98rem; font-weight: 800; margin-bottom: 10px; color: #1e3a8a; }
     .id-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px; margin-bottom: 12px;
     }
     .field-lbl {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 4px;
-      text-transform: uppercase;
+      display: block; font-size: 0.78rem; font-weight: 700;
+      color: var(--muted); margin-bottom: 4px; text-transform: uppercase;
     }
     .id-drawer select, .id-drawer input {
-      width: 100%;
-      min-height: 44px;
-      padding: 8px 11px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      background: #ffffff;
-      color: var(--text);
+      width: 100%; min-height: 44px; padding: 8px 11px;
+      border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 0.95rem;
+      background: #ffffff; color: var(--text);
     }
     .id-drawer select:focus, .id-drawer input:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+      outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
     }
-    .id-err {
-      color: var(--red);
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-top: 8px;
-      display: none;
-    }
+    .id-err { color: var(--red); font-size: 0.85rem; font-weight: 700; margin-top: 8px; display: none; }
 
-    main {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 16px 14px 48px;
-    }
-    .banner {
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
+    main { max-width: 920px; margin: 0 auto; padding: 16px 14px 48px; }
+    .banner { padding: 10px 14px; border-radius: 10px; font-size: 0.88rem; font-weight: 700; margin-bottom: 14px; }
     .banner-info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
     .banner-review { background: #fffbeb; color: #92400e; border: 1.5px solid #fde68a; }
-    .banner-warn { background: #fef2f2; color: #991b1b; border: 1.5px solid #fecaca; }
 
     .card {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 16px;
+      background: var(--card); border: 1.5px solid var(--border);
+      border-radius: var(--radius); padding: 18px; margin-bottom: 16px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
     }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      min-height: 44px;
-      padding: 10px 18px;
-      border-radius: 10px;
-      border: 1.5px solid transparent;
-      font-weight: 700;
-      font-size: 0.94rem;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 44px; padding: 10px 18px; border-radius: 10px;
+      border: 1.5px solid transparent; font-weight: 700; font-size: 0.94rem;
+      cursor: pointer; transition: all 0.15s ease; text-decoration: none;
     }
     .btn-primary { background: var(--primary); color: #ffffff; }
     .btn-primary:hover { background: var(--primary-hover); }
@@ -248,94 +127,43 @@
     .btn-green:hover { background: #047857; }
     .btn-outline { background: #ffffff; color: var(--text); border-color: #cbd5e1; }
     .btn-outline:hover { background: #f1f5f9; }
+    .btn-outline:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 0.84rem; }
 
     .svg-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin: 12px 0;
-      text-align: center;
-      overflow-x: auto;
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; margin: 12px 0; text-align: center; overflow-x: auto;
     }
-    .svg-box svg {
-      max-width: 100%;
-      height: auto;
-      display: block;
-      margin: 0 auto;
-    }
+    .svg-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
 
-    /* Choice buttons (MCQ / TF) */
     .opt-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
     .opt-btn {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-      min-height: 46px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1.5px solid #cbd5e1;
-      background: #ffffff;
-      color: var(--text);
-      font-size: 0.95rem;
-      font-weight: 600;
-      text-align: left;
-      cursor: pointer;
-      transition: all 0.12s ease;
+      display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px;
+      padding: 10px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1;
+      background: #ffffff; color: var(--text); font-size: 0.95rem; font-weight: 600;
+      text-align: left; cursor: pointer; transition: all 0.12s ease;
     }
     .opt-btn:hover { border-color: var(--primary); background: #f8fafc; }
     .opt-btn.selected { border-color: var(--primary); background: #eff6ff; color: #1e3a8a; }
     .opt-btn.correct { border-color: var(--green); background: var(--green-bg); color: #065f46; }
     .opt-btn.wrong { border-color: var(--red); background: var(--red-bg); color: #991b1b; }
     .opt-letter {
-      width: 26px;
-      height: 26px;
-      flex: 0 0 26px;
-      border-radius: 50%;
-      background: #e2e8f0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 0.82rem;
+      width: 26px; height: 26px; flex: 0 0 26px; border-radius: 50%;
+      background: #e2e8f0; display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.82rem;
     }
     .opt-btn.selected .opt-letter { background: var(--primary); color: #ffffff; }
 
-    /* 3-Line Problem Solving Controls */
-    .step-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin: 10px 0;
-    }
+    .step-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin: 10px 0; }
     .step-tag {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: #6d28d9;
-      background: #ede9fe;
-      padding: 2px 8px;
-      border-radius: 6px;
-      margin-bottom: 8px;
-      letter-spacing: 0.03em;
+      display: inline-block; font-size: 0.74rem; font-weight: 800; color: #6d28d9;
+      background: #ede9fe; padding: 2px 8px; border-radius: 6px; margin-bottom: 8px;
     }
     .drop-slot {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 68px;
-      min-height: 40px;
-      padding: 4px 10px;
-      border: 2px dashed #7c3aed;
-      border-radius: 8px;
-      background: #ffffff;
-      color: #4c1d95;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.12s ease;
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 68px; min-height: 40px; padding: 4px 10px;
+      border: 2px dashed #7c3aed; border-radius: 8px; background: #ffffff;
+      color: #4c1d95; font-weight: 800; cursor: pointer;
     }
     .drop-slot.filled { border-style: solid; background: #f5f3ff; }
     .drop-slot.active-target { box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25); }
@@ -343,270 +171,98 @@
     .drop-slot.bad { border-color: var(--red); background: var(--red-bg); color: #991b1b; }
 
     .tile-bank {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-      padding: 10px;
-      background: #ffffff;
-      border: 1px dashed #cbd5e1;
-      border-radius: 10px;
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding: 10px;
+      background: #ffffff; border: 1px dashed #cbd5e1; border-radius: 10px;
     }
     .tile-chip {
-      min-height: 40px;
-      min-width: 48px;
-      padding: 6px 14px;
-      border-radius: 8px;
-      border: 1.5px solid #94a3b8;
-      background: #f8fafc;
-      color: var(--text);
-      font-weight: 800;
-      font-size: 0.98rem;
-      cursor: grab;
-      user-select: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      min-height: 40px; min-width: 48px; padding: 6px 14px; border-radius: 8px;
+      border: 1.5px solid #94a3b8; background: #f8fafc; color: var(--text);
+      font-weight: 800; font-size: 0.98rem; cursor: grab; user-select: none;
+      display: inline-flex; align-items: center; justify-content: center;
     }
     .tile-chip.selected-tile {
-      border-color: #7c3aed;
-      background: #ede9fe;
-      color: #4c1d95;
+      border-color: #7c3aed; background: #ede9fe; color: #4c1d95;
       box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.22);
     }
 
     .num-input {
-      width: 94px;
-      min-height: 42px;
-      padding: 6px 8px;
-      border: 1.5px solid #94a3b8;
-      border-radius: 8px;
-      font-size: 1rem;
-      font-weight: 700;
-      text-align: center;
-      background: #ffffff;
-      color: var(--text);
+      width: 94px; min-height: 42px; padding: 6px 8px;
+      border: 1.5px solid #94a3b8; border-radius: 8px; font-size: 1rem;
+      font-weight: 700; text-align: center; background: #ffffff; color: var(--text);
     }
     .num-input:focus { outline: none; border-color: var(--primary); }
     .num-input.ok { border-color: var(--green); background: var(--green-bg); }
     .num-input.bad { border-color: var(--red); background: var(--red-bg); }
 
     .unit-select {
-      min-height: 42px;
-      padding: 6px 10px;
-      border: 1.5px solid #94a3b8;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      background: #ffffff;
-      color: var(--text);
+      min-height: 42px; padding: 6px 10px; border: 1.5px solid #94a3b8;
+      border-radius: 8px; font-size: 0.95rem; font-weight: 700; background: #ffffff; color: var(--text);
     }
     .unit-select.ok { border-color: var(--green); background: var(--green-bg); }
     .unit-select.bad { border-color: var(--red); background: var(--red-bg); }
 
-    .fb-box {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      display: none;
-    }
+    .fb-box { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 0.9rem; font-weight: 600; display: none; }
     .fb-ok { background: var(--green-bg); color: #065f46; border: 1px solid var(--green-border); }
     .fb-try { background: var(--amber-bg); color: #92400e; border: 1px solid var(--amber-border); }
     .fb-bad { background: var(--red-bg); color: #991b1b; border: 1px solid var(--red-border); }
 
     .hint-box {
-      margin-top: 8px;
-      padding: 9px 12px;
-      border-radius: 8px;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #92400e;
-      font-size: 0.88rem;
-      display: none;
+      margin-top: 8px; padding: 9px 12px; border-radius: 8px;
+      background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
+      font-size: 0.88rem; display: none;
     }
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 10px 0;
-      font-size: 0.92rem;
-    }
-    .data-table th, .data-table td {
-      border: 1px solid #cbd5e1;
-      padding: 8px 10px;
-      text-align: center;
-    }
+    .data-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.92rem; }
+    .data-table th, .data-table td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: center; }
     .data-table th { background: #f1f5f9; font-weight: 800; }
 
     .summary-card {
       background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%);
-      border: 2px solid #93c5fd;
-      border-radius: 16px;
-      padding: 20px;
-      margin-top: 20px;
+      border: 2px solid #93c5fd; border-radius: 16px; padding: 20px; margin-top: 20px;
     }
-    .score-big {
-      font-size: 1.65rem;
-      font-weight: 900;
-      color: #1e3a8a;
-      margin: 6px 0;
-    }
+    .score-big { font-size: 1.65rem; font-weight: 900; color: #1e3a8a; margin: 6px 0; }
     .cert-meta {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.84rem;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      padding: 8px 12px;
-      border-radius: 8px;
-      margin: 10px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84rem;
+      background: #ffffff; border: 1px solid #cbd5e1; padding: 8px 12px;
+      border-radius: 8px; margin: 10px 0;
     }
-    .loader-box {
-      text-align: center;
-      padding: 48px 20px;
-      color: var(--muted);
-      font-weight: 700;
-    }
+    .loader-box { text-align: center; padding: 48px 20px; color: var(--muted); font-weight: 700; }
 
     .slide-card { position: relative; min-height: 360px; }
-    .slide-meta-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-    .slide-badge {
-      background: #e0f2fe;
-      color: #0369a1;
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .slide-title {
-      font-size: clamp(1.2rem, 2.8vw, 1.55rem);
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-    .formula-box {
-      background: #eff6ff;
-      border: 1.5px solid #bfdbfe;
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin: 12px 0;
-    }
-    .pacing-cue {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #92400e;
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      margin: 10px 0;
-    }
-    .sim-box {
-      background: #f0fdf4;
-      border: 1.5px solid #bbf7d0;
-      border-radius: 12px;
-      padding: 14px;
-      margin: 14px 0;
-    }
+    .slide-meta-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .slide-badge { background: #e0f2fe; color: #0369a1; font-size: 0.78rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+    .slide-title { font-size: clamp(1.2rem, 2.8vw, 1.55rem); font-weight: 800; margin-bottom: 10px; }
+    .formula-box { background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 14px 16px; margin: 12px 0; }
+    .pacing-cue { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 8px 12px; border-radius: 10px; font-size: 0.88rem; font-weight: 700; margin: 10px 0; }
+    .sim-box { background: #f0fdf4; border: 1.5px solid #bbf7d0; border-radius: 12px; padding: 14px; margin: 14px 0; }
     .sim-box h4 { color: #065f46; font-size: 1rem; margin-bottom: 6px; }
     .sim-slider-row { margin: 10px 0; }
     .sim-slider-row label { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.88rem; margin-bottom: 4px; }
     .sim-slider-row input[type=range] { width: 100%; accent-color: #059669; height: 28px; }
-    .sim-outputs {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
-    }
-    .sim-out-card {
-      background: #ffffff;
-      border: 1px solid #a7f3d0;
-      border-radius: 10px;
-      padding: 10px;
-      text-align: center;
-    }
+    .sim-outputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 10px; }
+    .sim-out-card { background: #ffffff; border: 1px solid #a7f3d0; border-radius: 10px; padding: 10px; text-align: center; }
     .sim-out-val { font-size: 1.25rem; font-weight: 900; color: #065f46; }
     .sim-out-lbl { font-size: 0.78rem; color: #475569; font-weight: 700; }
     .sim-bar-track { height: 8px; background: #e2e8f0; border-radius: 999px; margin-top: 6px; overflow: hidden; }
     .sim-bar-fill { height: 100%; background: #10b981; transition: width 0.12s ease; }
-
-    .cp-box {
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 14px;
-      margin-top: 14px;
-    }
+    .cp-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 14px; margin-top: 14px; }
     .cp-title { font-size: 0.84rem; font-weight: 800; color: #1d4ed8; text-transform: uppercase; margin-bottom: 6px; }
-
-    .lock-overlay {
-      background: #f8fafc;
-      border: 2px dashed #94a3b8;
-      border-radius: 14px;
-      padding: 48px 20px;
-      text-align: center;
-    }
+    .lock-overlay { background: #f8fafc; border: 2px dashed #94a3b8; border-radius: 14px; padding: 48px 20px; text-align: center; }
     .lock-overlay h3 { font-size: 1.2rem; margin-bottom: 8px; color: #334155; }
     .lock-overlay p { color: var(--muted); font-size: 0.94rem; }
-
-    /* Crisp Fixed-Size Bottom Slide Navigation */
-    .nav-shell {
-      background: #ffffff;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-top: 14px;
-    }
-    .pill-strip {
-      display: flex;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      gap: 8px;
-      padding: 4px 2px 10px;
-      justify-content: safe center;
-      scrollbar-width: thin;
-    }
+    .nav-shell { background: #ffffff; border: 1.5px solid var(--border); border-radius: 14px; padding: 12px; margin-top: 14px; }
+    .pill-strip { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; padding: 4px 2px 10px; justify-content: safe center; scrollbar-width: thin; }
     .slide-pill {
-      width: 34px;
-      height: 34px;
-      min-width: 34px;
-      flex: 0 0 34px;
-      border-radius: 50%;
-      border: 1.5px solid #cbd5e1;
-      background: #f8fafc;
-      color: #334155;
-      font-size: 0.8rem;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      width: 34px; height: 34px; min-width: 34px; flex: 0 0 34px; border-radius: 50%;
+      border: 1.5px solid #cbd5e1; background: #f8fafc; color: #334155;
+      font-size: 0.8rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
     }
     .slide-pill.current { background: #1d4ed8; color: #ffffff; border-color: #1d4ed8; }
     .slide-pill.done { background: #dcfce7; color: #166534; border-color: #22c55e; }
     .slide-pill.current.done { background: #1d4ed8; color: #ffffff; border-color: #22c55e; box-shadow: 0 0 0 2px #86efac; }
     .slide-pill.locked { background: #f1f5f9; color: #94a3b8; border-color: #e2e8f0; }
+    .nav-arrows { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .slide-counter { font-size: 0.9rem; font-weight: 800; color: #334155; background: #f1f5f9; padding: 6px 14px; border-radius: 999px; }
 
-    .nav-arrows {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .slide-counter {
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: #334155;
-      background: #f1f5f9;
-      padding: 6px 14px;
-      border-radius: 999px;
-    }
   </style>
 </head>
 <body>
@@ -625,31 +281,18 @@
     <div class="id-drawer-inner">
       <h2>🎓 Student Sign-In (Teacher Assem Alatrash)</h2>
       <div class="id-grid">
-        <div>
-          <label class="field-lbl" for="idClass">Class</label>
-          <select id="idClass"></select>
-        </div>
-        <div>
-          <label class="field-lbl" for="idNameSelect">Student Name</label>
-          <select id="idNameSelect" disabled><option value="">-- Select Class First --</option></select>
-        </div>
-        <div id="newNameWrap" style="display:none;">
-          <label class="field-lbl" for="idNewName">Full Name (New Student)</label>
-          <input type="text" id="idNewName" placeholder="Type full name" />
-        </div>
-        <div>
-          <label class="field-lbl" for="idStudentId">Classera Student ID</label>
-          <input type="text" id="idStudentId" placeholder="e.g. SG27010649" />
-        </div>
+        <div><label class="field-lbl" for="idClass">Class</label><select id="idClass"></select></div>
+        <div><label class="field-lbl" for="idNameSelect">Student Name</label><select id="idNameSelect" disabled><option value="">-- Select Class First --</option></select></div>
+        <div id="newNameWrap" style="display:none;"><label class="field-lbl" for="idNewName">Full Name (New Student)</label><input type="text" id="idNewName" placeholder="Type full name" /></div>
+        <div><label class="field-lbl" for="idStudentId">Classera Student ID</label><input type="text" id="idStudentId" placeholder="e.g. SG27010649" /></div>
       </div>
       <button class="btn btn-primary" id="saveIdBtn">✅ Save &amp; Start Lesson</button>
       <div class="id-err" id="idErr"></div>
     </div>
   </section>
 
-  <main id="appRoot">
-    <div class="loader-box">⏳ Loading interactive physics lesson...</div>
-  </main>
+  <main id="appRoot"><div class="loader-box">⏳ Loading interactive physics lesson...</div></main>
+
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycby9mpCOTNpfOyrEfCMK82lNDtK-Vg9hjys14r4po6O7Qy7IWfB7BraprK5pCIGHIKxV3g/exec";
     const TEACHER_NAME = "Assem Alatrash";
@@ -668,35 +311,24 @@
       return String(val || "").trim().toUpperCase().replace(/\s+/g, "");
     }
 
-    // Same rule as the server: letters (any language), spaces, dot, apostrophe, hyphen.
-    const NAME_RE = /^[\p{L}\p{M}][\p{L}\p{M} .'\-]{1,59}$/u;
-
-    // Deterministic submission id: same student + same answers => same id, so a
-    // double-click or a network retry can never be counted as a second attempt.
-    function hashSig(str) {
-      let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
-      for (let i = 0; i < str.length; i++) {
-        const ch = str.charCodeAt(i);
-        h1 = Math.imul(h1 ^ ch, 2654435761);
-        h2 = Math.imul(h2 ^ ch, 1597334677);
-      }
-      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-      return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
-    }
-    function stableSig(obj) {
-      return Object.keys(obj || {}).sort().map(function (k) { return k + "=" + String(obj[k]); }).join("&");
-    }
-    function makeSubmissionId(stage, sig) {
-      return stage + "-" + hashSig(identity.studentId + "|" + LAB_CODE + "|" + sig);
-    }
-
     function escapeHtml(str) {
-      return String(str || "")
+      return String(str === null || str === undefined ? "" : str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function isSafeName(name) {
+      const s = String(name || "").trim();
+      if (s.length < 2 || s.length > 60) return false;
+      if (/[<>="'`@;{}()[\]\\/]/.test(s)) return false;
+      return true;
+    }
+
+    function makeSubmissionId() {
+      return "sub_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
     }
 
     async function loadJsonPayload(stageDefault) {
@@ -740,7 +372,7 @@
 
       try {
         const saved = JSON.parse(localStorage.getItem(ID_STORE_KEY) || "null");
-        if (saved && saved.className && saved.studentName && saved.studentId) {
+        if (saved && saved.className && saved.studentName && saved.studentId && isSafeName(saved.studentName)) {
           identity = saved;
         }
       } catch (e) {}
@@ -804,8 +436,7 @@
     }
 
     function toggleDrawer(open) {
-      const drawer = document.getElementById("idDrawer");
-      drawer.classList.toggle("collapsed", !open);
+      document.getElementById("idDrawer").classList.toggle("collapsed", !open);
     }
 
     function updateSlimIdentityChip() {
@@ -827,14 +458,13 @@
       const sid = cleanStudentId(document.getElementById("idStudentId").value);
       document.getElementById("idStudentId").value = sid;
 
-      if (isNew && !NAME_RE.test(name)) {
-        err.textContent = "Please type your full name using letters only (no numbers or symbols).";
+      if (!cls || !name || !sid || sid.length < 4) {
+        err.textContent = "Please select your Class, Name, and enter your valid Classera Student ID.";
         err.style.display = "block";
         return;
       }
-
-      if (!cls || !name || !sid || sid.length < 4) {
-        err.textContent = "Please select your Class, Name, and enter your valid Classera Student ID.";
+      if (!isSafeName(name)) {
+        err.textContent = "Please enter a valid full name (letters and spaces only, 2–60 characters).";
         err.style.display = "block";
         return;
       }
@@ -846,7 +476,7 @@
     }
 
     function ensureIdentity() {
-      if (identity.className && identity.studentName && identity.studentId) return true;
+      if (identity.className && identity.studentName && identity.studentId && isSafeName(identity.studentName)) return true;
       toggleDrawer(true);
       const err = document.getElementById("idErr");
       err.textContent = "Please complete your Class, Name, and Classera Student ID first.";
@@ -872,8 +502,7 @@
             errMsg.indexOf("IDENTITY_MISMATCH") !== -1 ||
             errMsg.indexOf("NAME_ID_MISMATCH") !== -1 ||
             errMsg.indexOf("SESSION_CLOSED_REVIEW") !== -1 ||
-            errMsg.indexOf("MAX_ATTEMPTS_REACHED") !== -1 ||
-            errMsg.indexOf("INVALID_") !== -1
+            errMsg.indexOf("MAX_ATTEMPTS_REACHED") !== -1
           ) {
             return data;
           }
@@ -1058,6 +687,8 @@
     let maxOpenSlide = 1;
     let pollTimeout = null;
     let cpState = {};
+    let lessonSubmissionId = "";
+    let lessonRecorded = false;
 
     function stateStoreKey() { return "phys_lesson_" + LAB_CODE; }
 
@@ -1202,15 +833,12 @@
       }
 
       let isCorrect = false;
-      if (cp.type === "mcq") {
-        isCorrect = Number(userAns) === Number(cp.answer);
-      } else if (cp.type === "tf") {
-        isCorrect = String(userAns) === String(cp.answer);
-      } else if (cp.type === "numeric") {
-        isCorrect = isNumMatch(userAns, cp.answer, cp.tolerance || 0.02);
-      }
+      if (cp.type === "mcq") isCorrect = Number(userAns) === Number(cp.answer);
+      else if (cp.type === "tf") isCorrect = String(userAns) === String(cp.answer);
+      else if (cp.type === "numeric") isCorrect = isNumMatch(userAns, cp.answer, cp.tolerance || 0.02);
 
       cpState[String(slideNum)] = { answer: userAns, submitted: true, correct: isCorrect, synced: false };
+      lessonRecorded = false;
       saveLessonProgress();
       renderCurrentSlide();
 
@@ -1244,11 +872,23 @@
       }
     }
 
-    async function finishLessonSubmission() {
+    async function finishLessonSubmission(isRetry) {
+      if (lessonRecorded) return;
       if (!ensureIdentity()) return;
       const stats = computeLessonStats();
-      if (sessionMode !== "REVIEW" && stats.answered < stats.totalCp &&
-          !confirm("You answered " + stats.answered + " of " + stats.totalCp + " live checkpoints.\n\nRecord your participation now anyway?")) return;
+      const unanswered = stats.totalCp - stats.answered;
+      if (!isRetry && unanswered > 0) {
+        const okGo = confirm(
+          "You still have " + unanswered + " unanswered checkpoint(s) out of " + stats.totalCp + ".\n\n" +
+          "Click OK to submit anyway, or Cancel to go back and finish them."
+        );
+        if (!okGo) return;
+      }
+
+      if (!isRetry || !lessonSubmissionId) {
+        lessonSubmissionId = makeSubmissionId();
+      }
+
       const scoreText = "Participation: " + stats.partPct + "% | Accuracy: " + stats.accPct + "%";
       const breakdown = "Participation: " + stats.answered + "/" + stats.totalCp + " (" + stats.partPct + "%) | Accuracy: " + stats.correct + "/" + stats.totalCp + " (" + stats.accPct + "%) | " + stats.detail;
       const tier = stats.partPct >= 90 && stats.accPct >= 80 ? "Star Participant"
@@ -1262,6 +902,7 @@
       stEl.textContent = "⏳ Recording official lesson participation...";
       const res = await postWithRetry({
         action: "submitResult",
+        submissionId: lessonSubmissionId,
         studentId: identity.studentId,
         studentName: identity.studentName,
         className: identity.className,
@@ -1269,15 +910,19 @@
         stage: "LESSON",
         totalScore: scoreText,
         breakdown: breakdown,
-        tier: tier,
-        submissionId: makeSubmissionId("LESSON", Object.keys(cpState).sort().map(function (k) { return k + ":" + cpState[k].answer + ":" + cpState[k].correct; }).join("|"))
+        tier: tier
       });
 
       if (res && res.ok) {
+        lessonRecorded = true;
         serverVerificationCode = res.verificationCode || "";
         serverAttemptNumber = res.attemptNumber || 1;
         stEl.textContent = "✅ Official participation recorded! Server Verification Code: " + serverVerificationCode;
+        const finBtn = document.getElementById("finLessonBtn");
+        const retBtn = document.getElementById("retLessonBtn");
         const certBtn = document.getElementById("certBtn");
+        if (finBtn) finBtn.disabled = true;
+        if (retBtn) retBtn.disabled = true;
         if (certBtn) certBtn.disabled = false;
         const vBox = document.getElementById("verifyCodeBox");
         if (vBox) vBox.textContent = "Server Verification Code: " + serverVerificationCode;
@@ -1313,6 +958,7 @@
           : stats.partPct >= 75 ? "Active Participant" : "Developing Participation";
         const scoreText = "Participation: " + stats.partPct + "% | Accuracy: " + stats.accPct + "%";
         const breakdown = "Participation: " + stats.answered + "/" + stats.totalCp + " (" + stats.partPct + "%) | Accuracy: " + stats.correct + "/" + stats.totalCp + " (" + stats.accPct + "%)";
+        const disableBtns = (sessionMode === "REVIEW" || lessonRecorded) ? "disabled" : "";
         bodyHtml =
           '<div class="card summary-card" style="margin-top:0;">' +
           '<span class="slide-badge">Lesson Complete</span>' +
@@ -1322,11 +968,11 @@
           '<p style="font-size:0.9rem; color:#475569; margin-top:6px;">Parents see both your <strong>Participation</strong> and <strong>Accuracy</strong> live on the Parent Portal.</p>' +
           '<div class="cert-meta" id="verifyCodeBox">Server Verification Code: ' + (serverVerificationCode || "Click Finish to generate") + '</div>' +
           '<div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">' +
-          '<button class="btn btn-primary" onclick="finishLessonSubmission()" ' + (sessionMode === "REVIEW" ? "disabled" : "") + '>✅ Finish Lesson &amp; Record Participation</button>' +
-          '<button class="btn btn-outline" onclick="finishLessonSubmission()" ' + (sessionMode === "REVIEW" ? "disabled" : "") + '>🚀 Retry Submit</button>' +
+          '<button class="btn btn-primary" id="finLessonBtn" onclick="finishLessonSubmission(false)" ' + disableBtns + '>✅ Finish Lesson &amp; Record Participation</button>' +
+          '<button class="btn btn-outline" id="retLessonBtn" onclick="finishLessonSubmission(true)" ' + disableBtns + '>🚀 Retry Submit</button>' +
           '<button class="btn btn-green" id="certBtn" onclick="downloadCertificatePNG(\'Interactive Lesson\', \'' + escapeHtml(scoreText) + '\', \'' + escapeHtml(breakdown) + '\', \'' + escapeHtml(tier) + '\')" ' + (serverVerificationCode ? "" : "disabled") + '>🏅 Download Certificate (PNG)</button>' +
           '</div>' +
-          '<div id="finalSubmitStatus" style="margin-top:12px; font-weight:700; color:#1e40af;"></div>' +
+          '<div id="finalSubmitStatus" style="margin-top:12px; font-weight:700; color:#1e40af;">' + (lessonRecorded ? "✅ Recorded on server." : "") + '</div>' +
           '</div>';
       } else {
         const s = LAB_DATA.slides[currentSlideIdx];

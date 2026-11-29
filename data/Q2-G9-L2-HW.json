@@ -12,6 +12,7 @@
           "type": "mcq",
           "points": 5,
           "prompt": "When is an object considered to be in free fall?",
+          "svg": "<svg viewBox=\"0 0 420 120\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"12\" y=\"10\" width=\"396\" height=\"100\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"140\" cy=\"46\" r=\"13\" fill=\"#1e293b\"/><line x1=\"140\" y1=\"61\" x2=\"140\" y2=\"92\" stroke=\"#dc2626\" stroke-width=\"2.6\"/><polygon points=\"140,99 135,89 145,89\" fill=\"#dc2626\"/><text x=\"156\" y=\"82\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">Gravity Only (g)</text><text x=\"285\" y=\"52\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">Air Resistance = 0</text><text x=\"285\" y=\"72\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">Sole influence of gravity</text></svg>",
           "options": [
             "When it slides horizontally across a smooth tabletop",
             "When gravity is the only force acting on it, ignoring air resistance",
@@ -41,6 +42,7 @@
           "type": "mcq",
           "points": 5,
           "prompt": "In free fall near Earth's surface (with <span>g = 10 m/s<sup>2</sup></span>), how much speed does a dropped object gain every second?",
+          "svg": "<svg viewBox=\"0 0 420 110\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"15\" y=\"12\" width=\"390\" height=\"86\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#fecaca\" stroke-width=\"1.5\"/><text x=\"75\" y=\"46\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">0 s: 0 m/s</text><text x=\"165\" y=\"46\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">1 s: 10 m/s</text><text x=\"255\" y=\"46\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">2 s: 20 m/s</text><text x=\"345\" y=\"46\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">3 s: 30 m/s</text><text x=\"210\" y=\"76\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#991b1b\">Constant Acceleration: g = 10 m/s² downward</text></svg>",
           "options": [
             "1 m/s every second",
             "5 m/s every second",
@@ -55,6 +57,7 @@
           "type": "tf",
           "points": 5,
           "prompt": "True or False: When a ball is thrown straight upward, its acceleration at the very top (peak) is zero.",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"210\" y1=\"116\" x2=\"210\" y2=\"40\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><circle cx=\"210\" cy=\"32\" r=\"8\" fill=\"#dc2626\"/><text x=\"226\" y=\"36\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">Peak: v = 0 m/s, a = ?</text><line x1=\"210\" y1=\"42\" x2=\"210\" y2=\"72\" stroke=\"#dc2626\" stroke-width=\"2.4\"/><polygon points=\"210,79 205,69 215,69\" fill=\"#dc2626\"/><text x=\"226\" y=\"68\" font-size=\"10\" font-weight=\"bold\" fill=\"#991b1b\">Gravity still pulls ↓</text><line x1=\"40\" y1=\"120\" x2=\"380\" y2=\"120\" stroke=\"#475569\" stroke-width=\"2\"/></svg>",
           "answer": "false",
           "hint": "Velocity becomes zero at the peak, but is gravity turned off at the peak?",
           "explanation": "False! Velocity is momentarily 0 m/s at the peak, while gravity still pulls downward at g."
@@ -63,6 +66,7 @@
           "type": "mcq",
           "points": 5,
           "prompt": "Why does a flat sheet of paper fall slower than a crumpled ball made from the exact same sheet of paper in air?",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"75\" y=\"56\" width=\"68\" height=\"8\" rx=\"2\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.5\"/><text x=\"109\" y=\"44\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">Flat Sheet</text><line x1=\"95\" y1=\"92\" x2=\"95\" y2=\"70\" stroke=\"#2563eb\" stroke-width=\"2\"/><polygon points=\"95,64 91,71 99,71\" fill=\"#2563eb\"/><line x1=\"123\" y1=\"92\" x2=\"123\" y2=\"70\" stroke=\"#2563eb\" stroke-width=\"2\"/><polygon points=\"123,64 119,71 127,71\" fill=\"#2563eb\"/><text x=\"109\" y=\"108\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#2563eb\">Large Air Drag</text><circle cx=\"305\" cy=\"60\" r=\"11\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"1.5\"/><text x=\"305\" y=\"40\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">Crumpled Ball</text><line x1=\"305\" y1=\"74\" x2=\"305\" y2=\"102\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><polygon points=\"305,109 301,100 309,100\" fill=\"#dc2626\"/></svg>",
           "options": [
             "Crumpling the paper increases its mass",
             "The flat sheet experiences greater upward air resistance relative to its weight",
@@ -77,6 +81,7 @@
           "type": "mcq",
           "points": 5,
           "prompt": "A stone is dropped from rest (<span>v<sub>i</sub> = 0</span>). Comparing the first second (<span>0–1 s</span>) with the second second (<span>1–2 s</span>), where does it travel farther?",
+          "svg": "<svg viewBox=\"0 0 420 120\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"40\" y1=\"55\" x2=\"380\" y2=\"55\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><circle cx=\"60\" cy=\"55\" r=\"6\" fill=\"#1d4ed8\"/><text x=\"60\" y=\"38\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">0 s</text><circle cx=\"140\" cy=\"55\" r=\"6\" fill=\"#1d4ed8\"/><text x=\"140\" y=\"38\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">1 s (5 m)</text><circle cx=\"340\" cy=\"55\" r=\"7\" fill=\"#dc2626\"/><text x=\"340\" y=\"38\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#dc2626\">2 s (20 m)</text><text x=\"100\" y=\"84\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">Δd₁ = 5 m</text><text x=\"240\" y=\"84\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#dc2626\">Δd₂ = 15 m</text></svg>",
           "options": [
             "It travels equal distances in every second",
             "It travels farther in the first second",
@@ -118,6 +123,7 @@
             45,
             44.1
           ],
+          "hint": "Use d = (1/2) · g · t² with t = 3 s.",
           "explanation": "d = (1/2) · g · t² = (1/2) · 10 · 3² = 45 m (or 44.1 m with g = 9.8 m/s²)."
         },
         {
@@ -150,6 +156,7 @@
             1
           ],
           "prompt": "A stone is dropped from rest (<span>v<sub>i</sub> = 0</span>) off a cliff and falls for <span>4 s</span>. Find the vertical distance <span>d</span> it falls.",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"20\" y=\"20\" width=\"110\" height=\"95\" fill=\"#94a3b8\"/><circle cx=\"145\" cy=\"28\" r=\"6\" fill=\"#1e293b\"/><line x1=\"145\" y1=\"36\" x2=\"145\" y2=\"106\" stroke=\"#2563eb\" stroke-width=\"2.2\" stroke-dasharray=\"4 3\"/><polygon points=\"145,113 140,104 150,104\" fill=\"#2563eb\"/><text x=\"162\" y=\"72\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e3a8a\">t = 4 s, d = ?</text><line x1=\"20\" y1=\"116\" x2=\"395\" y2=\"116\" stroke=\"#475569\" stroke-width=\"2.5\"/></svg>",
           "tiles": [
             "d",
             "1/2",
@@ -261,6 +268,7 @@
             1
           ],
           "prompt": "A ball is dropped from rest (<span>v<sub>i</sub> = 0</span>) and falls for <span>3.5 s</span>. Find its downward speed <span>v<sub>f</sub></span>.",
+          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"150\" cy=\"26\" r=\"7\" fill=\"#2563eb\"/><text x=\"166\" y=\"30\" font-size=\"10\" font-weight=\"bold\">v_i = 0</text><line x1=\"150\" y1=\"36\" x2=\"150\" y2=\"102\" stroke=\"#dc2626\" stroke-width=\"2.4\"/><polygon points=\"150,110 145,100 155,100\" fill=\"#dc2626\"/><text x=\"166\" y=\"76\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">t = 3.5 s → v_f = ?</text></svg>",
           "tiles": [
             "v<sub>f</sub>",
             "g",
@@ -343,6 +351,7 @@
             1
           ],
           "prompt": "A package is thrown straight downward with initial speed <span>v<sub>i</sub> = 6 m/s</span> and falls for <span>3 s</span>. Find its final downward speed <span>v<sub>f</sub></span>.",
+          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"140\" y=\"18\" width=\"20\" height=\"20\" rx=\"3\" fill=\"#d97706\"/><text x=\"170\" y=\"32\" font-size=\"10\" font-weight=\"bold\" fill=\"#b45309\">Thrown Down: v_i = 6 m/s</text><line x1=\"150\" y1=\"42\" x2=\"150\" y2=\"104\" stroke=\"#dc2626\" stroke-width=\"2.4\"/><polygon points=\"150,112 145,102 155,102\" fill=\"#dc2626\"/><text x=\"170\" y=\"82\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">t = 3 s → v_f = ?</text></svg>",
           "tiles": [
             "v<sub>f</sub>",
             "v<sub>i</sub>",
@@ -433,7 +442,7 @@
               "kg"
             ]
           },
-          "hint": "Because the stone already has an initial downward velocity v_i, add g · t to v_i.",
+          "hint": "Because the package already has an initial downward velocity v_i, add g · t to v_i.",
           "explanation": "v_f = 6 + 10 · 3 = 36 m/s (or 35.4 m/s using g = 9.8 m/s²)."
         },
         {
@@ -446,6 +455,7 @@
             1
           ],
           "prompt": "A marble is dropped from rest (<span>v<sub>i</sub> = 0</span>) and takes <span>2 s</span> to reach the floor. Find the height <span>d</span> from which it was dropped.",
+          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"150\" cy=\"24\" r=\"6\" fill=\"#059669\"/><line x1=\"150\" y1=\"34\" x2=\"150\" y2=\"100\" stroke=\"#059669\" stroke-width=\"2.2\" stroke-dasharray=\"4 3\"/><polygon points=\"150,108 145,98 155,98\" fill=\"#059669\"/><text x=\"166\" y=\"68\" font-size=\"11\" font-weight=\"bold\" fill=\"#065f46\">t = 2 s, d = ?</text><line x1=\"40\" y1=\"112\" x2=\"380\" y2=\"112\" stroke=\"#475569\" stroke-width=\"2.2\"/></svg>",
           "tiles": [
             "d",
             "1/2",

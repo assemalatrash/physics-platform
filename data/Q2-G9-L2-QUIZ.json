@@ -56,7 +56,8 @@
             "40 m/s",
             "80 m/s"
           ],
-          "answer": 2
+          "answer": 2,
+          "svg": "<svg viewBox=\"0 0 420 120\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"140\" cy=\"24\" r=\"7\" fill=\"#1d4ed8\"/><line x1=\"140\" y1=\"34\" x2=\"140\" y2=\"92\" stroke=\"#1d4ed8\" stroke-width=\"2.2\"/><polygon points=\"140,100 135,90 145,90\" fill=\"#1d4ed8\"/><text x=\"158\" y=\"66\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e3a8a\">Dropped (v_i = 0) • t = 4 s → v = ?</text></svg>"
         },
         {
           "type": "mcq",
@@ -80,7 +81,8 @@
             "Both have the same acceleration and hit at the same time",
             "Neither accelerates without air"
           ],
-          "answer": 2
+          "answer": 2,
+          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"45\" y=\"12\" width=\"330\" height=\"106\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#64748b\" stroke-width=\"1.6\"/><circle cx=\"145\" cy=\"42\" r=\"11\" fill=\"#334155\"/><text x=\"145\" y=\"68\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">Steel Sphere</text><circle cx=\"275\" cy=\"42\" r=\"8\" fill=\"#f59e0b\"/><text x=\"275\" y=\"68\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">Ping-Pong Ball</text><text x=\"210\" y=\"96\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">Vacuum Tube (No Air Resistance)</text></svg>"
         },
         {
           "type": "mcq",
@@ -128,7 +130,8 @@
             "It stays constant at 30 m/s and never reaches a peak",
             "It decreases by 5 m/s each second and reaches 0 m/s at t = 6 s"
           ],
-          "answer": 0
+          "answer": 0,
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"210\" y1=\"116\" x2=\"210\" y2=\"38\" stroke=\"#059669\" stroke-width=\"2.2\"/><polygon points=\"210,30 205,40 215,40\" fill=\"#059669\"/><text x=\"226\" y=\"36\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">Peak: v = ?</text><text x=\"226\" y=\"114\" font-size=\"11\" font-weight=\"bold\" fill=\"#059669\">Launch: v_i = 30 m/s ↑</text><line x1=\"40\" y1=\"122\" x2=\"380\" y2=\"122\" stroke=\"#475569\" stroke-width=\"2\"/></svg>"
         }
       ]
     },
@@ -243,7 +246,8 @@
               "m/s²",
               "kg"
             ]
-          }
+          },
+          "svg": "<svg viewBox=\"0 0 420 120\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"140\" cy=\"22\" r=\"6\" fill=\"#1d4ed8\"/><line x1=\"140\" y1=\"30\" x2=\"140\" y2=\"94\" stroke=\"#1d4ed8\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><polygon points=\"140,102 135,92 145,92\" fill=\"#1d4ed8\"/><text x=\"158\" y=\"66\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e3a8a\">t = 3 s, v_i = 0 → d = ?</text><line x1=\"40\" y1=\"106\" x2=\"380\" y2=\"106\" stroke=\"#475569\" stroke-width=\"2\"/></svg>"
         },
         {
           "type": "problem3line",
@@ -424,7 +428,8 @@
               "m/s²",
               "kg"
             ]
-          }
+          },
+          "svg": "<svg viewBox=\"0 0 420 120\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"140\" cy=\"24\" r=\"8\" fill=\"#475569\"/><line x1=\"140\" y1=\"34\" x2=\"140\" y2=\"96\" stroke=\"#dc2626\" stroke-width=\"2.4\"/><polygon points=\"140,104 135,94 145,94\" fill=\"#dc2626\"/><text x=\"158\" y=\"66\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">Thrown Down: v_i = 8 m/s, t = 2 s → v_f = ?</text></svg>"
         },
         {
           "type": "problem3line",
@@ -583,7 +588,8 @@
             "Ten times larger",
             "Zero"
           ],
-          "answer": 1
+          "answer": 1,
+          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"145\" y1=\"108\" x2=\"145\" y2=\"34\" stroke=\"#059669\" stroke-width=\"2.2\"/><polygon points=\"145,26 140,36 150,36\" fill=\"#059669\"/><text x=\"132\" y=\"72\" text-anchor=\"end\" font-size=\"10\" font-weight=\"bold\" fill=\"#059669\">Up: v_i</text><line x1=\"275\" y1=\"28\" x2=\"275\" y2=\"102\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><polygon points=\"275,110 270,100 280,100\" fill=\"#dc2626\"/><text x=\"290\" y=\"72\" font-size=\"10\" font-weight=\"bold\" fill=\"#dc2626\">Down: v_f = ?</text><line x1=\"40\" y1=\"114\" x2=\"380\" y2=\"114\" stroke=\"#475569\" stroke-width=\"2\"/></svg>"
         },
         {
           "type": "mcq",
