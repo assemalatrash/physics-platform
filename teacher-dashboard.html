@@ -147,8 +147,11 @@
     <section class="card">
       <div class="controls-grid">
         <div>
-          <label for="teacherPin">Teacher PIN</label>
-          <input type="password" id="teacherPin" value="" placeholder="Enter Teacher PIN" />
+          <label for="teacherPin" style="display:flex; justify-content:space-between; align-items:center;">
+            <span>Teacher PIN</span>
+            <button type="button" id="clearPinBtn" onclick="clearSavedPin()" style="display:none; background:none; border:none; color:#64748b; font-size:0.75rem; font-weight:700; cursor:pointer; text-decoration:underline;">Forget</button>
+          </label>
+          <input type="password" id="teacherPin" value="" placeholder="Enter Teacher PIN" oninput="saveTeacherPin(this.value)" autocomplete="current-password" />
         </div>
         <div>
           <label for="classSelect">Class / Section</label>
@@ -240,6 +243,40 @@
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycby9mpCOTNpfOyrEfCMK82lNDtK-Vg9hjys14r4po6O7Qy7IWfB7BraprK5pCIGHIKxV3g/exec";
+    const PIN_STORE_KEY = "phys_teacher_pin_v1";
+
+    function loadSavedPin() {
+      try {
+        const saved = localStorage.getItem(PIN_STORE_KEY) || "";
+        if (saved) {
+          document.getElementById("teacherPin").value = saved;
+          const btn = document.getElementById("clearPinBtn");
+          if (btn) btn.style.display = "inline";
+        }
+      } catch (e) {}
+    }
+
+    function saveTeacherPin(val) {
+      const clean = String(val || "").trim();
+      try {
+        if (clean) {
+          localStorage.setItem(PIN_STORE_KEY, clean);
+        } else {
+          localStorage.removeItem(PIN_STORE_KEY);
+        }
+      } catch (e) {}
+      const btn = document.getElementById("clearPinBtn");
+      if (btn) btn.style.display = clean ? "inline" : "none";
+    }
+
+    function clearSavedPin() {
+      try { localStorage.removeItem(PIN_STORE_KEY); } catch (e) {}
+      document.getElementById("teacherPin").value = "";
+      const btn = document.getElementById("clearPinBtn");
+      if (btn) btn.style.display = "none";
+      showToast("🗑️ Saved Teacher PIN cleared from this browser");
+    }
+
     const GITHUB_DATA_API = "https://api.github.com/repos/assemalatrash/physics-platform/contents/data";
     const ALL_CLASSES = ["G9A", "G9B", "G10A", "G10B", "G11A", "G11B", "G12 Advanced Physics"];
     const GRADE_CLASS_MAP = {
@@ -707,6 +744,7 @@
       }
     }
 
+    loadSavedPin();
     loadGitHubDataFiles();
     setupTimer();
   </script>
