@@ -167,7 +167,7 @@
           <select id="labCodeSelect" onchange="onLabCodeChange()">
             <option value="">⏳ Loading files from GitHub...</option>
           </select>
-          <input type="text" id="customLabInput" placeholder="Type custom Lab Code" style="display:none; margin-top:6px;" onchange="loadSlidesForCurrentLab(); fetchBoard(false);" />
+          <input type="text" id="customLabInput" placeholder="Type custom Lab Code" style="display:none; margin-top:6px;" onchange="syncClassDropdownForLabCode(getActiveLabCode()); loadSlidesForCurrentLab(); fetchBoard(false);" />
         </div>
         <div id="slideSelectWrap">
           <label for="slideSelect">Current Question / Slide #</label>
@@ -241,6 +241,36 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycby9mpCOTNpfOyrEfCMK82lNDtK-Vg9hjys14r4po6O7Qy7IWfB7BraprK5pCIGHIKxV3g/exec";
     const GITHUB_DATA_API = "https://api.github.com/repos/assemalatrash/physics-platform/contents/data";
+    const ALL_CLASSES = ["G9A", "G9B", "G10A", "G10B", "G11A", "G11B", "G12 Advanced Physics"];
+    const GRADE_CLASS_MAP = {
+      "9": ["G9A", "G9B"],
+      "10": ["G10A", "G10B"],
+      "11": ["G11A", "G11B"],
+      "12": ["G12 Advanced Physics"]
+    };
+
+    function syncClassDropdownForLabCode(code) {
+      const clsSel = document.getElementById("classSelect");
+      const prevVal = clsSel.value;
+      const m = String(code || "").toUpperCase().match(/(?:^|[^A-Z0-9])G(9|10|11|12)(?:[^0-9]|$)/);
+      const allowed = (m && GRADE_CLASS_MAP[m[1]]) ? GRADE_CLASS_MAP[m[1]] : ALL_CLASSES;
+
+      clsSel.innerHTML = "";
+      allowed.forEach(function(c) {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        clsSel.appendChild(opt);
+      });
+
+      if (allowed.indexOf(prevVal) !== -1) {
+        clsSel.value = prevVal;
+      } else {
+        clsSel.value = allowed[0];
+        resetAbsences();
+      }
+    }
+
     let currentMode = "LIVE";
     let currentMaxSlide = 1;
     let totalSlidesInLab = 20;
@@ -343,6 +373,7 @@
       customInp.style.display = selVal === "__CUSTOM__" ? "block" : "none";
 
       const code = getActiveLabCode();
+      syncClassDropdownForLabCode(code);
       const lesson = isLessonCode(code);
       document.getElementById("slideSelectWrap").style.display = lesson ? "block" : "none";
       document.getElementById("slidePacingControls").style.display = lesson ? "flex" : "none";
