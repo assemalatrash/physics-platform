@@ -87,17 +87,18 @@
     .portal-card h3 { font-size: 1.15rem; margin-bottom: 6px; }
     .portal-card p { color: var(--muted); font-size: 0.92rem; }
 
-    .link-gen-card {
+    .launcher-card {
       background: var(--surface); border: 1.5px solid var(--border);
       border-radius: var(--radius); padding: 22px; margin-bottom: 32px;
     }
-    .link-gen-card h3 { font-size: 1.12rem; margin-bottom: 6px; }
+    .launcher-card h3 { font-size: 1.15rem; margin-bottom: 4px; }
+    .launcher-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
     .gen-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px; margin-top: 14px; align-items: end;
+      gap: 12px; align-items: end;
     }
-    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
-    select, input {
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    select {
       width: 100%; min-height: 44px; padding: 8px 12px;
       border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 0.94rem;
       background: #ffffff; color: var(--text);
@@ -106,7 +107,7 @@
       margin-top: 12px; padding: 10px 14px; background: #ffffff;
       border: 1px solid #cbd5e1; border-radius: 10px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.86rem; word-break: break-all; color: #1e3a8a;
+      font-size: 0.84rem; word-break: break-all; color: #1e3a8a;
     }
 
     .section-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 14px; }
@@ -166,31 +167,44 @@
       <div class="portal-card">
         <div>
           <h3>🖥️ Teacher Live Control Dashboard</h3>
-          <p>Control slide pacing in real time (LIVE / REVIEW mode), unlock slides synchronously, and display the live 3-tier participation board on Teams.</p>
+          <p>Control slide pacing in real time (LOCKED / LIVE / REVIEW mode), unlock slides synchronously, and display the live 3-tier participation board on Teams.</p>
         </div>
         <a class="btn btn-outline" href="teacher-dashboard.html">Open Teacher Dashboard →</a>
       </div>
     </section>
 
-    <section class="link-gen-card">
-      <h3>🔗 Quick Student Activity Link Builder</h3>
-      <p style="font-size:0.88rem; color:var(--muted);">Select the activity stage and enter the JSON filename (without <code>.json</code>) to copy the student link.</p>
+    <section class="launcher-card">
+      <h3>🚀 Quick Student Activity Launcher</h3>
+      <p class="launcher-sub">Choose your grade and activity from the list—the right page opens automatically with no typing needed.</p>
       <div class="gen-grid">
         <div>
-          <label for="genStage">Activity Stage</label>
-          <select id="genStage" onchange="updateLinkPreview()">
-            <option value="lesson.html">Interactive Lesson (lesson.html)</option>
-            <option value="homework.html">Guided Homework (homework.html)</option>
-            <option value="quiz.html">Extended Quiz (quiz.html)</option>
+          <label for="gradeFilter">1. Grade / الصف</label>
+          <select id="gradeFilter" onchange="populateActivities()">
+            <option value="ALL">All Grades</option>
+            <option value="G9">Grade 9 (G9)</option>
+            <option value="G10">Grade 10 (G10)</option>
+            <option value="G11">Grade 11 (G11)</option>
+            <option value="G12">Grade 12 (G12)</option>
           </select>
         </div>
         <div>
-          <label for="genId">JSON File ID (inside /data/)</label>
-          <input type="text" id="genId" value="Q2-G9-L2-LESSON" oninput="updateLinkPreview()" placeholder="e.g. Q2-G9-L2-LESSON" />
+          <label for="stageFilter">2. Activity Type / النوع</label>
+          <select id="stageFilter" onchange="populateActivities()">
+            <option value="ALL">All Activities</option>
+            <option value="LESSON">📘 Interactive Lessons</option>
+            <option value="HW">📝 Guided Homework</option>
+            <option value="QUIZ">🎯 Mastery Quizzes</option>
+          </select>
+        </div>
+        <div>
+          <label for="activitySelect">3. Select Activity / اختر النشاط</label>
+          <select id="activitySelect" onchange="updateLinkPreview()">
+            <option value="">⏳ Loading activities...</option>
+          </select>
         </div>
         <div style="display:flex; gap:8px;">
-          <button class="btn btn-primary" style="flex:1;" onclick="copyStudentLink()" id="copyBtn">📋 Copy Link</button>
-          <a class="btn btn-outline" id="openPreviewLink" href="lesson.html?id=Q2-G9-L2-LESSON" target="_blank">Open ↗</a>
+          <a class="btn btn-primary" style="flex:1;" id="openActivityBtn" href="#">Open Activity ↗</a>
+          <button class="btn btn-outline" id="copyBtn" onclick="copyStudentLink()">📋 Copy</button>
         </div>
       </div>
       <div class="url-preview" id="urlPreview"></div>
@@ -208,27 +222,116 @@
   <footer>© 2026–2027 Physics Interactive Platform — Teacher Assem Alatrash</footer>
 
   <script>
-    function buildFullUrl() {
-      const page = document.getElementById("genStage").value;
-      const id = (document.getElementById("genId").value || "").trim().replace(/\.json$/i, "");
-      const base = window.location.href.replace(/\/[^\/]*$/, "/");
-      return base + page + "?id=" + encodeURIComponent(id);
+    const GITHUB_DATA_API = "https://api.github.com/repos/assemalatrash/physics-platform/contents/data";
+    let allActivityCodes = [];
+
+    function detectType(code) {
+      const c = String(code || "").toUpperCase();
+      if (/-QUIZ$/i.test(c)) return "QUIZ";
+      if (/-HW$/i.test(c) || /-HOMEWORK$/i.test(c)) return "HW";
+      return "LESSON";
     }
+
+    function pageForCode(code) {
+      const t = detectType(code);
+      if (t === "QUIZ") return "quiz.html";
+      if (t === "HW") return "homework.html";
+      return "lesson.html";
+    }
+
+    function matchesGrade(code, grade) {
+      if (grade === "ALL") return true;
+      const re = new RegExp("(?:^|[^A-Z0-9])" + grade + "(?:[^0-9]|$)", "i");
+      return re.test(code);
+    }
+
+    async function loadActivities() {
+      let files = [];
+      try {
+        const res = await fetch(GITHUB_DATA_API);
+        if (res.ok) {
+          const items = await res.json();
+          if (Array.isArray(items)) {
+            files = items
+              .filter(function(it) { return it.type === "file" && /\.json$/i.test(it.name); })
+              .map(function(it) { return it.name.replace(/\.json$/i, ""); })
+              .sort();
+          }
+        }
+      } catch (e) {}
+
+      if (!files.length) {
+        files = ["Q2-G9-L2-LESSON", "Q2-G9-L2-HW", "Q2-G9-L2-QUIZ"];
+      }
+      allActivityCodes = files;
+      populateActivities();
+    }
+
+    function populateActivities() {
+      const grade = document.getElementById("gradeFilter").value;
+      const stage = document.getElementById("stageFilter").value;
+      const sel = document.getElementById("activitySelect");
+
+      const filtered = allActivityCodes.filter(function(code) {
+        return matchesGrade(code, grade) && (stage === "ALL" || detectType(code) === stage);
+      });
+
+      sel.innerHTML = "";
+      if (!filtered.length) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "No activities found for this filter";
+        sel.appendChild(opt);
+        updateLinkPreview();
+        return;
+      }
+
+      filtered.forEach(function(code) {
+        const opt = document.createElement("option");
+        opt.value = code;
+        const t = detectType(code);
+        const icon = t === "QUIZ" ? "🎯 " : t === "HW" ? "📝 " : "📘 ";
+        opt.textContent = icon + code;
+        sel.appendChild(opt);
+      });
+      updateLinkPreview();
+    }
+
+    function buildFullUrl() {
+      const code = document.getElementById("activitySelect").value;
+      if (!code) return "";
+      const page = pageForCode(code);
+      const base = window.location.href.replace(/\/[^\/]*$/, "/");
+      return base + page + "?id=" + encodeURIComponent(code);
+    }
+
     function updateLinkPreview() {
       const url = buildFullUrl();
-      document.getElementById("urlPreview").textContent = url;
-      document.getElementById("openPreviewLink").href = url;
+      const preview = document.getElementById("urlPreview");
+      const openBtn = document.getElementById("openActivityBtn");
+      if (!url) {
+        preview.textContent = "Select an activity above to generate its direct link.";
+        openBtn.href = "#";
+        openBtn.style.opacity = "0.5";
+        openBtn.style.pointerEvents = "none";
+        return;
+      }
+      preview.textContent = url;
+      openBtn.href = url;
+      openBtn.style.opacity = "1";
+      openBtn.style.pointerEvents = "auto";
     }
+
     function copyStudentLink() {
       const url = buildFullUrl();
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(url);
-      }
+      if (!url) return;
+      if (navigator.clipboard) navigator.clipboard.writeText(url);
       const btn = document.getElementById("copyBtn");
       btn.textContent = "✅ Copied!";
-      setTimeout(function() { btn.textContent = "📋 Copy Link"; }, 2000);
+      setTimeout(function() { btn.textContent = "📋 Copy"; }, 2000);
     }
-    updateLinkPreview();
+
+    loadActivities();
   </script>
 </body>
 </html>
