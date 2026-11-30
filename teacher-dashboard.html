@@ -18,6 +18,7 @@
       --amber-bg: #fffbeb;
       --slate-bg: #f1f5f9;
       --red: #dc2626;
+      --red-bg: #fef2f2;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -26,19 +27,19 @@
     }
     header { border-bottom: 1.5px solid var(--border); background: #0f172a; color: #ffffff; padding: 14px 20px; }
     .head-wrap {
-      max-width: 1280px; margin: 0 auto; display: flex;
+      max-width: 1320px; margin: 0 auto; display: flex;
       justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
     }
     .head-wrap h1 { font-size: 1.15rem; font-weight: 800; }
     .head-wrap a { color: #93c5fd; text-decoration: none; font-weight: 700; font-size: 0.9rem; }
 
-    main { max-width: 1280px; margin: 0 auto; padding: 22px 20px 60px; }
+    main { max-width: 1320px; margin: 0 auto; padding: 22px 20px 60px; }
     .card {
       background: #ffffff; border: 1.5px solid var(--border);
       border-radius: 14px; padding: 20px; margin-bottom: 20px;
     }
     .controls-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px; align-items: end;
     }
     label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
@@ -59,6 +60,8 @@
     .btn-green:hover { background: #047857; }
     .btn-amber { background: var(--amber); color: #ffffff; }
     .btn-amber:hover { background: #b45309; }
+    .btn-red { background: var(--red); color: #ffffff; }
+    .btn-red:hover { background: #b91c1c; }
     .btn-outline { background: #ffffff; color: var(--text); border-color: #cbd5e1; }
     .btn-outline:hover { background: var(--surface); }
 
@@ -73,10 +76,11 @@
     }
     .status-live { background: #dcfce7; color: #166534; }
     .status-review { background: #fef3c7; color: #92400e; }
+    .status-locked { background: #fee2e2; color: #991b1b; }
 
     .slide-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .slide-num-box {
-      font-size: 1.15rem; font-weight: 800; padding: 6px 14px;
+      font-size: 1.05rem; font-weight: 800; padding: 6px 14px;
       background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 10px;
       min-width: 110px; text-align: center;
     }
@@ -148,45 +152,52 @@
         </div>
         <div>
           <label for="classSelect">Class / Section</label>
-          <select id="classSelect" onchange="resetAbsences(); fetchBoard();">
+          <select id="classSelect" onchange="resetAbsences(); fetchBoard(false);">
             <option value="G9A">G9A</option>
             <option value="G9B">G9B</option>
             <option value="G10A">G10A</option>
             <option value="G10B">G10B</option>
-            <option value="G11A">G11A</option>
+            <option value="G11A" selected>G11A</option>
             <option value="G11B">G11B</option>
-            <option value="G12 Advanced Physics" selected>G12 Advanced Physics</option>
+            <option value="G12 Advanced Physics">G12 Advanced Physics</option>
           </select>
         </div>
         <div>
-          <label for="labCodeInput">Lab Code (e.g. Q2-G9-L2-LESSON)</label>
-          <input type="text" id="labCodeInput" value="Q2-G9-L2-LESSON" />
+          <label for="labCodeSelect">Lab Code (Auto-loaded from GitHub <code>data/</code>)</label>
+          <select id="labCodeSelect" onchange="onLabCodeChange()">
+            <option value="">⏳ Loading files from GitHub...</option>
+          </select>
+          <input type="text" id="customLabInput" placeholder="Type custom Lab Code" style="display:none; margin-top:6px;" onchange="loadSlidesForCurrentLab(); fetchBoard(false);" />
         </div>
-        <div>
-          <label for="slideInput">Current Question / Slide #</label>
-          <input type="number" id="slideInput" value="1" min="1" max="50" onchange="fetchBoard()" />
+        <div id="slideSelectWrap">
+          <label for="slideSelect">Current Question / Slide #</label>
+          <select id="slideSelect" onchange="fetchBoard(false)">
+            <option value="1">Slide 1</option>
+          </select>
         </div>
-        <div style="display:flex; gap:8px;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-primary" style="flex:1;" onclick="connectSession()">🔄 Connect &amp; Sync</button>
+          <button class="btn btn-outline" id="copyLinkBtn" onclick="copyCurrentStudentLink()" title="Copy Student Link">📋 Copy Link</button>
         </div>
       </div>
     </section>
 
     <section class="session-bar">
-      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
         <span class="status-pill status-live" id="modeBadge">🟢 LIVE — Accepting Answers</span>
-        <button class="btn btn-green" onclick="setMode('LIVE')">🟢 Start LIVE</button>
-        <button class="btn btn-amber" onclick="setMode('REVIEW')">📖 End Lesson (REVIEW Mode)</button>
+        <button class="btn btn-red" onclick="setMode('LOCKED')">🔒 Lock (Hide)</button>
+        <button class="btn btn-green" onclick="setMode('LIVE')">🟢 Open LIVE</button>
+        <button class="btn btn-amber" onclick="setMode('REVIEW')">📖 End (REVIEW)</button>
       </div>
 
-      <div class="slide-controls">
+      <div class="slide-controls" id="slidePacingControls">
         <button class="btn btn-outline" onclick="changeMaxSlide(-1)">◀ Prev Slide</button>
         <div class="slide-num-box" id="maxSlideDisplay">Open: 1</div>
         <button class="btn btn-primary" onclick="changeMaxSlide(1)">Unlock Next Slide ▶</button>
       </div>
     </section>
 
-    <div class="phase-banner">
+    <div class="phase-banner" id="liveBoardBanner">
       <span id="phaseText">⏳ Answering Phase: Correctness is hidden until you click "Reveal 3 Lists" (prevents answer sharing).</span>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn btn-primary" id="revealBtn" onclick="toggleReveal()">🏆 Reveal 3 Lists</button>
@@ -229,8 +240,10 @@
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycby9mpCOTNpfOyrEfCMK82lNDtK-Vg9hjys14r4po6O7Qy7IWfB7BraprK5pCIGHIKxV3g/exec";
+    const GITHUB_DATA_API = "https://api.github.com/repos/assemalatrash/physics-platform/contents/data";
     let currentMode = "LIVE";
     let currentMaxSlide = 1;
+    let totalSlidesInLab = 20;
     let revealMode = false;
     let autoRefresh = true;
     let refreshTimer = null;
@@ -245,32 +258,175 @@
       t._timer = setTimeout(function() { t.style.display = "none"; }, 2600);
     }
 
+    function getActiveLabCode() {
+      const sel = document.getElementById("labCodeSelect").value;
+      if (sel === "__CUSTOM__") {
+        return document.getElementById("customLabInput").value.trim().replace(/\.json$/i, "");
+      }
+      return sel.trim();
+    }
+
+    function isLessonCode(code) {
+      return /-LESSON$/i.test(String(code || "").trim());
+    }
+
     function getParams() {
       return {
         teacherPin: document.getElementById("teacherPin").value.trim(),
         className: document.getElementById("classSelect").value,
-        labCode: document.getElementById("labCodeInput").value.trim(),
-        slide: document.getElementById("slideInput").value.trim() || "1"
+        labCode: getActiveLabCode(),
+        slide: document.getElementById("slideSelect").value || "1"
       };
+    }
+
+    // Automatically load all JSON files from GitHub data/ folder (all classes together)
+    async function loadGitHubDataFiles() {
+      const sel = document.getElementById("labCodeSelect");
+      let files = [];
+      try {
+        const res = await fetch(GITHUB_DATA_API);
+        if (res.ok) {
+          const items = await res.json();
+          if (Array.isArray(items)) {
+            files = items
+              .filter(function(it) { return it.type === "file" && /\.json$/i.test(it.name); })
+              .map(function(it) { return it.name.replace(/\.json$/i, ""); })
+              .sort();
+          }
+        }
+      } catch (e) {}
+
+      if (!files.length) {
+        files = ["Q2-G9-L2-LESSON", "Q2-G9-L2-HW", "Q2-G9-L2-QUIZ"];
+      }
+
+      const lessons = files.filter(function(f) { return /-LESSON$/i.test(f); });
+      const hws = files.filter(function(f) { return /-HW$/i.test(f) || /-HOMEWORK$/i.test(f); });
+      const quizzes = files.filter(function(f) { return /-QUIZ$/i.test(f); });
+      const others = files.filter(function(f) {
+        return lessons.indexOf(f) === -1 && hws.indexOf(f) === -1 && quizzes.indexOf(f) === -1;
+      });
+
+      sel.innerHTML = "";
+      function addGroup(label, arr) {
+        if (!arr.length) return;
+        const og = document.createElement("optgroup");
+        og.label = label;
+        arr.forEach(function(code) {
+          const opt = document.createElement("option");
+          opt.value = code;
+          opt.textContent = code;
+          og.appendChild(opt);
+        });
+        sel.appendChild(og);
+      }
+
+      addGroup("📘 Interactive Lessons", lessons);
+      addGroup("📝 Guided Homework", hws);
+      addGroup("🎯 Mastery Quizzes", quizzes);
+      addGroup("📂 Other Activities", others);
+
+      const customOpt = document.createElement("option");
+      customOpt.value = "__CUSTOM__";
+      customOpt.textContent = "+ Custom Lab Code...";
+      sel.appendChild(customOpt);
+
+      if (lessons.length) sel.value = lessons[0];
+      else if (files.length) sel.value = files[0];
+
+      await onLabCodeChange();
+    }
+
+    async function onLabCodeChange() {
+      const selVal = document.getElementById("labCodeSelect").value;
+      const customInp = document.getElementById("customLabInput");
+      customInp.style.display = selVal === "__CUSTOM__" ? "block" : "none";
+
+      const code = getActiveLabCode();
+      const lesson = isLessonCode(code);
+      document.getElementById("slideSelectWrap").style.display = lesson ? "block" : "none";
+      document.getElementById("slidePacingControls").style.display = lesson ? "flex" : "none";
+
+      if (lesson) {
+        await loadSlidesForCurrentLab();
+      }
+      fetchBoard(false);
+    }
+
+    // Automatically populate Slide # dropdown from data/<LabCode>.json
+    async function loadSlidesForCurrentLab() {
+      const code = getActiveLabCode();
+      const slideSel = document.getElementById("slideSelect");
+      slideSel.innerHTML = "";
+      if (!code || !isLessonCode(code)) return;
+
+      try {
+        const res = await fetch("data/" + encodeURIComponent(code) + ".json?v=" + Date.now());
+        if (res.ok) {
+          const json = await res.json();
+          const slides = Array.isArray(json.slides) ? json.slides : [];
+          totalSlidesInLab = slides.length + 1;
+          slides.forEach(function(s, idx) {
+            const num = idx + 1;
+            const opt = document.createElement("option");
+            opt.value = String(num);
+            const mark = s.checkpoint ? " ⚡" : "";
+            const title = s.title ? (" — " + String(s.title).slice(0, 34)) : "";
+            opt.textContent = "Slide " + num + title + mark;
+            slideSel.appendChild(opt);
+          });
+          const sumOpt = document.createElement("option");
+          sumOpt.value = String(slides.length + 1);
+          sumOpt.textContent = "Slide " + (slides.length + 1) + " — Final Summary ★";
+          slideSel.appendChild(sumOpt);
+          return;
+        }
+      } catch (e) {}
+
+      // Fallback 1..20 if JSON couldn't be fetched
+      totalSlidesInLab = 20;
+      for (let i = 1; i <= 20; i++) {
+        const opt = document.createElement("option");
+        opt.value = String(i);
+        opt.textContent = "Slide " + i;
+        slideSel.appendChild(opt);
+      }
+    }
+
+    function copyCurrentStudentLink() {
+      const code = getActiveLabCode();
+      if (!code) { showToast("⚠️ Select a Lab Code first."); return; }
+      let page = "lesson.html";
+      if (/-HW$/i.test(code) || /-HOMEWORK$/i.test(code)) page = "homework.html";
+      else if (/-QUIZ$/i.test(code)) page = "quiz.html";
+      const base = window.location.href.replace(/\/[^\/]*$/, "/");
+      const url = base + page + "?id=" + encodeURIComponent(code);
+      if (navigator.clipboard) navigator.clipboard.writeText(url);
+      showToast("📋 Copied: " + page + "?id=" + code);
     }
 
     function updateModeUI() {
       const badge = document.getElementById("modeBadge");
-      if (currentMode === "REVIEW") {
+      const maxBox = document.getElementById("maxSlideDisplay");
+      if (currentMode === "LOCKED") {
+        badge.className = "status-pill status-locked";
+        badge.textContent = "🔒 LOCKED — Hidden from Students";
+        maxBox.textContent = "Locked";
+      } else if (currentMode === "REVIEW") {
         badge.className = "status-pill status-review";
-        badge.textContent = "📖 REVIEW — All Slides Open, Submissions Closed";
-        document.getElementById("maxSlideDisplay").textContent = "Open: ALL";
+        badge.textContent = "📖 REVIEW — Open for Study, Submissions Closed";
+        maxBox.textContent = "Open: ALL";
       } else {
         badge.className = "status-pill status-live";
-        badge.textContent = "🟢 LIVE — Accepting Answers";
-        document.getElementById("maxSlideDisplay").textContent = "Open: " + currentMaxSlide;
+        badge.textContent = "🟢 LIVE — Open for Students";
+        maxBox.textContent = "Open: " + currentMaxSlide;
       }
     }
 
     async function pushSessionUpdate(newMode, newMaxSlide) {
       const p = getParams();
       if (!p.teacherPin || !p.labCode) {
-        showToast("⚠️ Enter Teacher PIN and Lab Code first.");
+        showToast("⚠️ Enter Teacher PIN and select a Lab Code first.");
         return;
       }
       try {
@@ -294,29 +450,42 @@
         }
         currentMode = data.mode;
         currentMaxSlide = data.maxSlide;
-        if (currentMode === "LIVE") {
-          document.getElementById("slideInput").value = currentMaxSlide;
+        if (currentMode === "LIVE" && isLessonCode(p.labCode)) {
+          const slideSel = document.getElementById("slideSelect");
+          if (slideSel.querySelector('option[value="' + currentMaxSlide + '"]')) {
+            slideSel.value = String(currentMaxSlide);
+          }
         }
         updateModeUI();
-        showToast(currentMode === "REVIEW" ? "📖 Switched to REVIEW mode (Submissions Closed)" : "✅ Unlocked Slide " + currentMaxSlide);
-        fetchBoard();
+        const msg = currentMode === "LOCKED"
+          ? "🔒 Activity LOCKED (Hidden from students)"
+          : currentMode === "REVIEW"
+            ? "📖 Switched to REVIEW mode (Submissions Closed)"
+            : isLessonCode(p.labCode)
+              ? ("✅ LIVE — Unlocked up to Slide " + currentMaxSlide)
+              : "✅ Activity OPENED (LIVE)";
+        showToast(msg);
+        fetchBoard(false);
       } catch (err) {
         showToast("❌ Network error updating session.");
       }
     }
 
     function setMode(mode) {
-      if (mode === "REVIEW") {
+      const code = getActiveLabCode();
+      if (mode === "LOCKED") {
+        pushSessionUpdate("LOCKED", 0);
+      } else if (mode === "REVIEW") {
         pushSessionUpdate("REVIEW", 99);
       } else {
-        const s = parseInt(document.getElementById("slideInput").value, 10) || 1;
+        const s = isLessonCode(code) ? (parseInt(document.getElementById("slideSelect").value, 10) || 1) : 99;
         revealMode = false;
         pushSessionUpdate("LIVE", s);
       }
     }
 
     function changeMaxSlide(delta) {
-      const next = Math.max(1, currentMaxSlide + delta);
+      const next = Math.max(1, Math.min(totalSlidesInLab, currentMaxSlide + delta));
       revealMode = false;
       pushSessionUpdate("LIVE", next);
     }
@@ -360,7 +529,6 @@
     function clearAbsences() { absentIds.clear(); renderBoard(); }
     function resetAbsences() { absentIds.clear(); }
 
-    // Safe DOM builder (prevents XSS regardless of student input)
     function makeEmptyItem(text, color) {
       const li = document.createElement("li");
       li.className = "stu-item";
@@ -508,7 +676,7 @@
       }
     }
 
-    fetchBoard(false);
+    loadGitHubDataFiles();
     setupTimer();
   </script>
 </body>

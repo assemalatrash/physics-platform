@@ -31,7 +31,7 @@
     body.rtl { direction: rtl; }
     header { border-bottom: 1px solid var(--border); background: #ffffff; position: sticky; top: 0; z-index: 20; }
     .top-bar {
-      max-width: 980px; margin: 0 auto; padding: 12px 18px;
+      max-width: 1040px; margin: 0 auto; padding: 12px 18px;
       display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
     }
     .title-group h1 { font-size: 1.12rem; font-weight: 800; }
@@ -43,13 +43,13 @@
     }
     .lang-btn:hover { background: var(--surface); }
 
-    main { max-width: 980px; margin: 0 auto; padding: 28px 18px 60px; }
+    main { max-width: 1040px; margin: 0 auto; padding: 28px 18px 60px; }
     .card {
       background: #ffffff; border: 1.5px solid var(--border);
       border-radius: 16px; padding: 24px; margin-bottom: 22px;
     }
     .card h2 { font-size: 1.25rem; margin-bottom: 6px; }
-    .subtext { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
+    .subtext { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
     .form-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px; margin-bottom: 18px;
@@ -91,24 +91,30 @@
     .verified-meta { font-size: 0.9rem; opacity: 0.9; }
 
     .stats-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px; margin-bottom: 22px;
     }
     .stat-box {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 12px; padding: 16px; text-align: center;
     }
-    .stat-val { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+    .stat-val { font-size: 1.45rem; font-weight: 800; color: var(--primary); }
     .stat-lbl { font-size: 0.85rem; color: var(--text); font-weight: 700; margin-top: 2px; }
-    .stat-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .stat-sub { font-size: 0.8rem; color: var(--muted); margin-top: 4px; font-weight: 600; }
 
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .tab-btn {
       min-height: 40px; padding: 8px 14px; border-radius: 999px;
       border: 1.5px solid var(--border); background: #ffffff; color: var(--muted);
       font-weight: 700; font-size: 0.88rem; cursor: pointer;
     }
     .tab-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+
+    .live-filter-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .live-filter-row select { max-width: 300px; min-height: 40px; padding: 6px 10px; }
 
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
@@ -206,11 +212,12 @@
         </div>
       </div>
 
-      <!-- Separate Category Averages (Never mix Lesson, Homework, and Quiz) -->
+      <!-- Separate Category Averages (Lesson Participation + Accuracy, Homework, Quizzes) -->
       <div class="stats-grid">
         <div class="stat-box">
           <div class="stat-val" id="statLessonAvg">—</div>
-          <div class="stat-lbl" data-en="Lesson Participation Avg" data-ar="معدل المشاركة بالدروس">Lesson Participation Avg</div>
+          <div class="stat-lbl" data-en="Lessons (Participation &amp; Accuracy)" data-ar="الدروس (المشاركة والدقة)">Lessons (Participation &amp; Accuracy)</div>
+          <div class="stat-sub" id="statLessonAcc">—</div>
           <div class="stat-sub" id="statLessonCount">0 lessons</div>
         </div>
         <div class="stat-box">
@@ -228,19 +235,26 @@
       <div class="card">
         <h2 data-en="📊 Official Graded Submissions" data-ar="📊 سجل الدرجات الرسمية">📊 Official Graded Submissions</h2>
         <div class="tabs no-print" id="stageTabs">
-          <button class="tab-btn active" onclick="filterStage('ALL', this)" data-en="All" data-ar="الكل">All</button>
-          <button class="tab-btn" onclick="filterStage('LESSON', this)" data-en="Lessons (Participation)" data-ar="المشاركة (الدرس)">Lessons (Participation)</button>
-          <button class="tab-btn" onclick="filterStage('HW', this)" data-en="Homework (HW)" data-ar="الواجبات">Homework (HW)</button>
-          <button class="tab-btn" onclick="filterStage('QUIZ', this)" data-en="Quizzes" data-ar="الكويزات">Quizzes</button>
+          <button class="tab-btn active" id="tabALL" onclick="filterStage('ALL', this)">All (0)</button>
+          <button class="tab-btn" id="tabLESSON" onclick="filterStage('LESSON', this)">Lessons (0)</button>
+          <button class="tab-btn" id="tabHW" onclick="filterStage('HW', this)">Homework (0)</button>
+          <button class="tab-btn" id="tabQUIZ" onclick="filterStage('QUIZ', this)">Quizzes (0)</button>
         </div>
         <div class="table-wrap" id="resultsTableWrap"></div>
       </div>
 
       <div class="card">
-        <h2 data-en="⚡ Live In-Class Participation Log" data-ar="⚡ سجل المشاركة اللحظية داخل الحصة">⚡ Live In-Class Participation Log</h2>
-        <p class="subtext" data-en="Individual checkpoint answers submitted live during Microsoft Teams lessons." data-ar="إجابات الطالب على الأسئلة اللحظية أثناء شرح الدرس المباشر على منصة Teams.">
-          Individual checkpoint answers submitted live during Microsoft Teams lessons.
-        </p>
+        <div class="live-filter-row">
+          <div>
+            <h2 data-en="⚡ Live In-Class Participation Log" data-ar="⚡ سجل المشاركة اللحظية داخل الحصة">⚡ Live In-Class Participation Log</h2>
+            <p class="subtext" style="margin-bottom:0;" data-en="Individual checkpoint answers submitted live during Microsoft Teams lessons." data-ar="إجابات الطالب على الأسئلة اللحظية أثناء شرح الدرس المباشر على منصة Teams.">
+              Individual checkpoint answers submitted live during Microsoft Teams lessons.
+            </p>
+          </div>
+          <select id="liveLabFilter" class="no-print" onchange="renderLiveTable()">
+            <option value="ALL">All Lessons</option>
+          </select>
+        </div>
         <div class="table-wrap" id="liveTableWrap"></div>
       </div>
     </section>
@@ -250,6 +264,7 @@
     const API_URL = "https://script.google.com/macros/s/AKfycby9mpCOTNpfOyrEfCMK82lNDtK-Vg9hjys14r4po6O7Qy7IWfB7BraprK5pCIGHIKxV3g/exec";
     let currentLang = "en";
     let allResults = [];
+    let allLiveLogs = [];
     let currentFilter = "ALL";
 
     function escapeHtml(str) {
@@ -272,7 +287,9 @@
       document.querySelectorAll("[data-en]").forEach(function(el) {
         el.textContent = el.getAttribute("data-" + currentLang);
       });
+      updateTabLabels();
       renderResultsTable();
+      renderLiveTable();
     }
 
     function showError(msg) {
@@ -360,20 +377,35 @@
       }
     }
 
+    // Prioritize explicit Stage column first, then fallback to Lab Code
+    function detectStageType(item) {
+      const stage = String(item.stage || "").trim().toUpperCase();
+      if (stage === "QUIZ") return "QUIZ";
+      if (stage === "HW" || stage === "HOMEWORK") return "HW";
+      if (stage === "LESSON") return "LESSON";
+
+      const code = String(item.labCode || "").trim().toUpperCase();
+      if (code.indexOf("QUIZ") !== -1) return "QUIZ";
+      if (code.indexOf("-HW") !== -1 || code.indexOf("HOMEWORK") !== -1 || code.indexOf("ASSIGNMENT") !== -1) return "HW";
+      return "LESSON";
+    }
+
     function parseNumericScore(scoreStr) {
       const m = String(scoreStr || "").match(/(\d+(\.\d+)?)/);
       if (!m) return null;
       let val = parseFloat(m[1]);
-      // Handle legacy Sheets % formatting edge case if 1 was stored instead of 100%
       if (val > 0 && val <= 1 && String(scoreStr).indexOf("%") === -1) val = val * 100;
       return val;
     }
 
-    function detectStageType(item) {
-      const s = (String(item.stage || "") + " " + String(item.labCode || "")).toUpperCase();
-      if (s.indexOf("QUIZ") !== -1) return "QUIZ";
-      if (s.indexOf("HW") !== -1 || s.indexOf("ASSIGNMENT") !== -1) return "HW";
-      return "LESSON";
+    function parseLessonScores(scoreStr) {
+      const s = String(scoreStr || "");
+      const pMatch = s.match(/Participation:\s*(\d+(\.\d+)?)%/i);
+      const aMatch = s.match(/Accuracy:\s*(\d+(\.\d+)?)%/i);
+      return {
+        part: pMatch ? parseFloat(pMatch[1]) : parseNumericScore(s),
+        acc: aMatch ? parseFloat(aMatch[1]) : null
+      };
     }
 
     function formatDate(iso) {
@@ -383,49 +415,92 @@
       return escapeHtml(d.toLocaleDateString() + " " + d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
     }
 
+    function updateTabLabels() {
+      const counts = { ALL: allResults.length, LESSON: 0, HW: 0, QUIZ: 0 };
+      allResults.forEach(function(r) { counts[detectStageType(r)]++; });
+
+      const ar = currentLang === "ar";
+      document.getElementById("tabALL").textContent = (ar ? "الكل" : "All") + " (" + counts.ALL + ")";
+      document.getElementById("tabLESSON").textContent = (ar ? "الدروس" : "Lessons") + " (" + counts.LESSON + ")";
+      document.getElementById("tabHW").textContent = (ar ? "الواجبات" : "Homework") + " (" + counts.HW + ")";
+      document.getElementById("tabQUIZ").textContent = (ar ? "الكويزات" : "Quizzes") + " (" + counts.QUIZ + ")";
+    }
+
     function displayReport(data) {
       const stu = data.student;
       document.getElementById("repStudentName").textContent = "✅ " + stu.studentName;
       document.getElementById("repStudentMeta").textContent = stu.className + "  •  ID: " + stu.studentId;
 
       allResults = data.results || [];
-      // Separate official averages per category (using best score per unique labCode so multiple attempts don't skew average)
+      allLiveLogs = data.liveParticipation || [];
+
       const bestByLab = {};
       allResults.forEach(function(r) {
         const type = detectStageType(r);
         const key = type + "::" + String(r.labCode || "").toUpperCase();
-        const num = parseNumericScore(r.totalScore);
-        if (num !== null) {
-          if (!bestByLab[key] || num > bestByLab[key].score) {
-            bestByLab[key] = { type: type, score: num };
+        if (type === "LESSON") {
+          const ls = parseLessonScores(r.totalScore);
+          if (ls.part !== null) {
+            if (!bestByLab[key] || ls.part > bestByLab[key].part) {
+              bestByLab[key] = { type: "LESSON", part: ls.part, acc: ls.acc };
+            }
+          }
+        } else {
+          const num = parseNumericScore(r.totalScore);
+          if (num !== null) {
+            if (!bestByLab[key] || num > bestByLab[key].score) {
+              bestByLab[key] = { type: type, score: num };
+            }
           }
         }
       });
 
-      const stats = {
-        LESSON: { sum: 0, count: 0 },
-        HW: { sum: 0, count: 0 },
-        QUIZ: { sum: 0, count: 0 }
-      };
+      let lPartSum = 0, lAccSum = 0, lAccCnt = 0, lCnt = 0;
+      let hwSum = 0, hwCnt = 0, qSum = 0, qCnt = 0;
+
       Object.keys(bestByLab).forEach(function(k) {
-        const entry = bestByLab[k];
-        stats[entry.type].sum += entry.score;
-        stats[entry.type].count += 1;
+        const e = bestByLab[k];
+        if (e.type === "LESSON") {
+          lPartSum += e.part;
+          lCnt++;
+          if (e.acc !== null) { lAccSum += e.acc; lAccCnt++; }
+        } else if (e.type === "HW") {
+          hwSum += e.score; hwCnt++;
+        } else if (e.type === "QUIZ") {
+          qSum += e.score; qCnt++;
+        }
       });
 
-      document.getElementById("statLessonAvg").textContent = stats.LESSON.count > 0 ? Math.round(stats.LESSON.sum / stats.LESSON.count) + "%" : "—";
-      document.getElementById("statLessonCount").textContent = stats.LESSON.count + " lessons";
+      document.getElementById("statLessonAvg").textContent = lCnt > 0 ? ("Part: " + Math.round(lPartSum / lCnt) + "%") : "—";
+      document.getElementById("statLessonAcc").textContent = lAccCnt > 0 ? ("Accuracy: " + Math.round(lAccSum / lAccCnt) + "%") : "";
+      document.getElementById("statLessonCount").textContent = lCnt + " lessons";
 
-      document.getElementById("statHWAvg").textContent = stats.HW.count > 0 ? Math.round(stats.HW.sum / stats.HW.count) + "%" : "—";
-      document.getElementById("statHWCount").textContent = stats.HW.count + " assignments";
+      document.getElementById("statHWAvg").textContent = hwCnt > 0 ? (Math.round(hwSum / hwCnt) + "%") : "—";
+      document.getElementById("statHWCount").textContent = hwCnt + " assignments";
 
-      document.getElementById("statQuizAvg").textContent = stats.QUIZ.count > 0 ? Math.round(stats.QUIZ.sum / stats.QUIZ.count) + "%" : "—";
-      document.getElementById("statQuizCount").textContent = stats.QUIZ.count + " quizzes";
+      document.getElementById("statQuizAvg").textContent = qCnt > 0 ? (Math.round(qSum / qCnt) + "%") : "—";
+      document.getElementById("statQuizCount").textContent = qCnt + " quizzes";
+
+      // Populate Live Participation Lab Code dropdown filter
+      const liveSel = document.getElementById("liveLabFilter");
+      const uniqueLabs = [];
+      allLiveLogs.forEach(function(l) {
+        const code = String(l.labCode || "").trim();
+        if (code && uniqueLabs.indexOf(code) === -1) uniqueLabs.push(code);
+      });
+      liveSel.innerHTML = '<option value="ALL">' + (currentLang === "ar" ? "كل الدروس" : "All Lessons") + ' (' + allLiveLogs.length + ')</option>';
+      uniqueLabs.forEach(function(code) {
+        const opt = document.createElement("option");
+        opt.value = code;
+        opt.textContent = code;
+        liveSel.appendChild(opt);
+      });
 
       currentFilter = "ALL";
       document.querySelectorAll(".tab-btn").forEach(function(b, i) { b.classList.toggle("active", i === 0); });
+      updateTabLabels();
       renderResultsTable();
-      renderLiveTable(data.liveParticipation || []);
+      renderLiveTable();
 
       document.getElementById("loginCard").style.display = "none";
       document.getElementById("reportSection").style.display = "block";
@@ -474,13 +549,18 @@
         '</tr></thead><tbody>' + rows + '</tbody></table>';
     }
 
-    function renderLiveTable(logs) {
+    function renderLiveTable() {
       const wrap = document.getElementById("liveTableWrap");
+      const selectedLab = document.getElementById("liveLabFilter").value || "ALL";
+      const logs = selectedLab === "ALL"
+        ? allLiveLogs
+        : allLiveLogs.filter(function(l) { return String(l.labCode || "").trim() === selectedLab; });
+
       if (!logs.length) {
         wrap.innerHTML = '<div class="empty-state">' + (currentLang === "ar" ? "لا توجد مشاركات لحظية مسجلة بعد." : "No live in-class checkpoints recorded yet.") + '</div>';
         return;
       }
-      const rows = logs.slice(0, 40).map(function(l) {
+      const rows = logs.slice(0, 60).map(function(l) {
         const isOk = String(l.status || "").toUpperCase() === "CORRECT";
         return '<tr>' +
           '<td>' + formatDate(l.timestamp) + '</td>' +

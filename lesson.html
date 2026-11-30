@@ -73,6 +73,7 @@
       background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0;
     }
     .status-chip.review { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .status-chip.locked { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
     .cs-open-btn {
       display: none;
       min-height: 32px; padding: 4px 11px; border-radius: 8px;
@@ -426,6 +427,82 @@
     let serverAttemptNumber = 0;
     let selectedTileValue = null;
     let selectedTileEl = null;
+    let isIdentityVerified = false;
+
+    function updateCheatSheetVisibility(canShow) {
+      const cb = document.getElementById("csOpenBtn");
+      if (!cb) return;
+      cb.style.display = (canShow && LAB_DATA && LAB_DATA.cheatSheet) ? "inline-flex" : "none";
+    }
+
+    function renderLoginGateScreen() {
+      updateCheatSheetVisibility(false);
+      document.getElementById("appRoot").innerHTML =
+        '<div class="card" style="text-align:center; padding:40px 20px; max-width:640px; margin:24px auto;">' +
+        '<h2 style="color:#1e3a8a; margin-bottom:8px;">🔐 Student Sign-In Required</h2>' +
+        '<p style="color:#475569; font-size:0.98rem;">Please select your <strong>Class</strong>, <strong>Student Name</strong>, and enter your official <strong>Classera Student ID</strong> above to unlock this activity.</p>' +
+        '</div>';
+    }
+
+    function renderLockedGateScreen() {
+      updateCheatSheetVisibility(false);
+      const chip = document.getElementById("sessionChip");
+      if (chip) { chip.className = "status-chip locked"; chip.textContent = "🔒 LOCKED"; }
+      document.getElementById("appRoot").innerHTML =
+        '<div class="card" style="text-align:center; padding:44px 20px; max-width:640px; margin:24px auto; border:2px dashed #fca5a5; background:#fffafa;">' +
+        '<h2 style="color:#991b1b; margin-bottom:8px;">🔒 Activity Currently Locked</h2>' +
+        '<p style="color:#475569; font-size:0.98rem; margin-bottom:16px;">This activity has not been opened yet by <strong>Teacher ' + escapeHtml(TEACHER_NAME) + '</strong>. Please wait for your teacher to unlock it.</p>' +
+        '<button class="btn btn-primary" onclick="recheckLockStatus()">🔄 Check Status</button>' +
+        '</div>';
+    }
+
+    async function verifyIdentityWithServer(onVerifiedCallback) {
+      const err = document.getElementById("idErr");
+      const btn = document.getElementById("saveIdBtn");
+      if (btn) btn.disabled = true;
+      if (err) { err.style.display = "none"; }
+      try {
+        const url = API_URL
+          + "?action=verifyStudent"
+          + "&studentId=" + encodeURIComponent(identity.studentId)
+          + "&studentName=" + encodeURIComponent(identity.studentName)
+          + "&className=" + encodeURIComponent(identity.className)
+          + "&labCode=" + encodeURIComponent(LAB_CODE);
+        const res = await fetch(url);
+        const data = await res.json();
+        if (!data || !data.ok) {
+          isIdentityVerified = false;
+          toggleDrawer(true);
+          if (err) {
+            err.textContent = (data && data.error) ? data.error : "Sign-in verification failed. Check your Name and Student ID.";
+            err.style.display = "block";
+          }
+          renderLoginGateScreen();
+          return false;
+        }
+        isIdentityVerified = true;
+        identity.studentName = data.officialName || identity.studentName;
+        identity.className = data.officialClass || identity.className;
+        identity.studentId = data.studentId || identity.studentId;
+        try { localStorage.setItem(ID_STORE_KEY, JSON.stringify(identity)); } catch (e) {}
+        updateSlimIdentityChip();
+        toggleDrawer(false);
+        if (onVerifiedCallback) onVerifiedCallback(data.session || null);
+        return true;
+      } catch (e) {
+        isIdentityVerified = false;
+        toggleDrawer(true);
+        if (err) {
+          err.textContent = "Connection error verifying your Student ID. Please try again.";
+          err.style.display = "block";
+        }
+        renderLoginGateScreen();
+        return false;
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
 
     function cleanStudentId(val) {
       return String(val || "").trim().toUpperCase().replace(/\s+/g, "");
@@ -522,7 +599,7 @@
             LAB_CODE = (json.meta && json.meta.labCode) ? json.meta.labCode : id;
             document.title = ((json.meta && json.meta.topic) || LAB_CODE) + " — " + TEACHER_NAME;
             document.getElementById("labCodePill").textContent = LAB_CODE;
-            if (json.cheatSheet) initCheatSheet(json.cheatSheet);
+            if (json.cheatSheet) { initCheatSheet(json.cheatSheet); const cb = document.getElementById("csOpenBtn"); if (cb) cb.style.display = "none"; }
             return json;
           }
         } catch (e) {}
@@ -560,10 +637,11 @@
         document.getElementById("idStudentId").value = identity.studentId;
         fetchRosterForDrawer(identity.className, identity.studentName);
         updateSlimIdentityChip();
-        toggleDrawer(false);
-        if (onSavedCallback) onSavedCallback(true);
+        renderLoginGateScreen();
+        verifyIdentityWithServer(onSavedCallback);
       } else {
         toggleDrawer(true);
+        renderLoginGateScreen();
       }
     }
 
@@ -639,14 +717,11 @@
         return;
       }
       identity = { className: cls, studentName: name, studentId: sid, isNew: isNew };
-      try { localStorage.setItem(ID_STORE_KEY, JSON.stringify(identity)); } catch (e) {}
-      updateSlimIdentityChip();
-      toggleDrawer(false);
-      if (onSavedCallback) onSavedCallback(false);
+      verifyIdentityWithServer(onSavedCallback);
     }
 
     function ensureIdentity() {
-      if (identity.className && identity.studentName && identity.studentId && isSafeName(identity.studentName)) return true;
+      if (isIdentityVerified && identity.className && identity.studentName && identity.studentId) return true;
       toggleDrawer(true);
       const err = document.getElementById("idErr");
       err.textContent = "Please complete your Class, Name, and Classera Student ID first.";
@@ -904,7 +979,10 @@
 
     function updateSessionBadge() {
       const chip = document.getElementById("sessionChip");
-      if (sessionMode === "REVIEW") {
+      if (sessionMode === "LOCKED") {
+        chip.className = "status-chip locked";
+        chip.textContent = "🔒 LOCKED";
+      } else if (sessionMode === "REVIEW") {
         chip.className = "status-chip review";
         chip.textContent = "📖 REVIEW • All Open";
       } else {
@@ -1103,6 +1181,9 @@
 
     function renderCurrentSlide() {
       if (!LAB_DATA) return;
+      if (!isIdentityVerified) { renderLoginGateScreen(); return; }
+      if (sessionMode === "LOCKED") { renderLockedGateScreen(); return; }
+      updateCheatSheetVisibility(true);
       const total = totalSlidesCount();
       const isSummary = currentSlideIdx === total - 1;
       const locked = isSlideLocked(currentSlideIdx);
@@ -1305,14 +1386,23 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    async function recheckLockStatus() {
+      await pollSessionOnce();
+    }
+
     (async function boot() {
       const data = await loadJsonPayload("LESSON");
       if (!data) return;
       loadLessonProgress();
-      initIdentityUI(function() {
-        pollSessionOnce().then(scheduleNextPoll);
+      initIdentityUI(function(sess) {
+        if (sess) {
+          sessionMode = (sess.mode || "LIVE").toUpperCase();
+          maxOpenSlide = Number(sess.maxSlide) || 1;
+          updateSessionBadge();
+        }
+        renderCurrentSlide();
+        scheduleNextPoll();
       });
-      renderCurrentSlide();
     })();
 
   </script>
