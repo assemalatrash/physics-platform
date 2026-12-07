@@ -74,6 +74,10 @@
     }
     .status-chip.review { background: #fffbeb; color: #92400e; border-color: #fde68a; }
     .status-chip.locked { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+    .status-chip.preview { background: #f5f3ff; color: #5b21b6; border-color: #c4b5fd; }
+    .banner-preview { background: #f5f3ff; color: #4c1d95; border: 1.5px solid #c4b5fd; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .ans-key-box { margin-top: 10px; padding: 9px 12px; border-radius: 8px; background: #f5f3ff; border: 1.5px dashed #8b5cf6; color: #4c1d95; font-size: 0.88rem; font-weight: 700; display: none; }
+    body.show-answer-key .ans-key-box { display: block; }
     .cs-open-btn {
       display: none;
       min-height: 32px; padding: 4px 11px; border-radius: 8px;
@@ -428,6 +432,135 @@
     let selectedTileValue = null;
     let selectedTileEl = null;
     let isIdentityVerified = false;
+    const TEACHER_PIN_KEY = "phys_teacher_pin_v1";
+    let isTeacherPreview = false;
+    let showAnswerKey = false;
+
+    function isPreviewRequested() {
+      const p = new URLSearchParams(window.location.search).get("preview");
+      return p === "1" || p === "true";
+    }
+
+    function toggleAnswerKey() {
+      showAnswerKey = !showAnswerKey;
+      document.body.classList.toggle("show-answer-key", showAnswerKey);
+      const btn = document.getElementById("ansKeyToggleBtn");
+      if (btn) btn.textContent = showAnswerKey ? "🙈 Hide Answer Key" : "🔑 Show Answer Key";
+    }
+
+    function formatAnswerKeyHtml(item) {
+      if (!item) return "";
+      if (item.type === "mcq") {
+        const letters = ["A", "B", "C", "D", "E"];
+        const idx = Number(item.answer);
+        const opt = (item.options && item.options[idx] !== undefined) ? item.options[idx] : "";
+        return "🔑 Answer Key: <strong>" + (letters[idx] || (idx + 1)) + "</strong> — " + opt +
+          (item.explanation ? ("<br><span style=\"font-weight:500;\">" + item.explanation + "</span>") : "");
+      }
+      if (item.type === "tf") {
+        return "🔑 Answer Key: <strong>" + (String(item.answer).toLowerCase() === "true" ? "True" : "False") + "</strong>" +
+          (item.explanation ? (" — <span style=\"font-weight:500;\">" + item.explanation + "</span>") : "");
+      }
+      if (item.type === "numeric") {
+        const ansStr = Array.isArray(item.answer) ? item.answer.join(" or ") : String(item.answer);
+        return "🔑 Answer Key: <strong>" + escapeHtml(ansStr) + " " + (item.unit || "") + "</strong>" +
+          (item.explanation ? (" — <span style=\"font-weight:500;\">" + item.explanation + "</span>") : "");
+      }
+      if (item.type === "problem3line") {
+        const l1 = [];
+        (function c1(arr) {
+          (arr || []).forEach(function(t) {
+            if (t.t === "slot") l1.push("[" + (Array.isArray(t.ans) ? t.ans.join("/") : t.ans) + "]");
+            if (t.t === "frac") { c1(t.num); c1(t.den); }
+          });
+        })(item.line1);
+        const l2 = [];
+        (function c2(arr) {
+          (arr || []).forEach(function(t) {
+            if (t.t === "input") l2.push("[" + (Array.isArray(t.ans) ? t.ans.join(" or ") : t.ans) + "]");
+            if (t.t === "frac") { c2(t.num); c2(t.den); }
+          });
+        })(item.line2);
+        const l3Num = Array.isArray(item.line3.ans) ? item.line3.ans.join(" or ") : String(item.line3.ans);
+        return "🔑 Answer Key:<br>" +
+          "• Line 1 Slots: <strong>" + l1.join(" , ") + "</strong><br>" +
+          "• Line 2 Inputs: <strong>" + escapeHtml(l2.join(" , ")) + "</strong><br>" +
+          "• Line 3 Final: <strong>" + escapeHtml(l3Num) + " " + escapeHtml(item.line3.unit || "") + "</strong>" +
+          (item.explanation ? ("<br><span style=\"font-weight:500;\">" + item.explanation + "</span>") : "");
+      }
+      return "";
+    }
+
+    function renderTeacherPinPrompt(errMsg, onUnlocked) {
+      updateCheatSheetVisibility(false);
+      toggleDrawer(false);
+      document.getElementById("appRoot").innerHTML =
+        '<div class="card" style="max-width:480px; margin:32px auto; text-align:center; border:2px solid #c4b5fd; background:#faf5ff;">' +
+        '<h2 style="color:#5b21b6; margin-bottom:8px;">👁️ Teacher Preview Verification</h2>' +
+        '<p style="color:#475569; font-size:0.92rem; margin-bottom:14px;">Enter your Teacher PIN to preview this activity without student sign-in or lock restrictions.</p>' +
+        '<input type="password" id="previewPinInp" placeholder="Enter Teacher PIN" style="width:100%; min-height:44px; padding:8px 12px; border:1.5px solid #cbd5e1; border-radius:10px; font-size:1rem; margin-bottom:10px;" />' +
+        '<div style="display:flex; gap:8px; justify-content:center;">' +
+        '<button class="btn btn-primary" style="background:#6d28d9;" onclick="submitPreviewPinPrompt()">🔓 Unlock Preview</button>' +
+        '<button class="btn btn-outline" onclick="window.location.search=\'?id=\' + encodeURIComponent(LAB_CODE)">Student View</button>' +
+        '</div>' +
+        '<div id="previewPinErr" style="color:#dc2626; font-size:0.86rem; font-weight:700; margin-top:10px;' + (errMsg ? "" : " display:none;") + '">' + escapeHtml(errMsg || "") + '</div>' +
+        '</div>';
+      window._pendingPreviewCallback = onUnlocked;
+      const inp = document.getElementById("previewPinInp");
+      if (inp) {
+        inp.focus();
+        inp.addEventListener("keydown", function(ev) { if (ev.key === "Enter") submitPreviewPinPrompt(); });
+      }
+    }
+
+    async function submitPreviewPinPrompt() {
+      const inp = document.getElementById("previewPinInp");
+      const pin = inp ? inp.value.trim() : "";
+      if (!pin) return;
+      await verifyTeacherPreviewWithServer(pin, window._pendingPreviewCallback);
+    }
+
+    async function verifyTeacherPreviewWithServer(pin, onUnlocked) {
+      document.getElementById("appRoot").innerHTML = '<div class="loader-box">⏳ Verifying Teacher Preview PIN...</div>';
+      try {
+        const res = await fetch(API_URL + "?action=verifyTeacherPreview&teacherPin=" + encodeURIComponent(pin));
+        const data = await res.json();
+        if (data && data.ok && data.preview) {
+          try { localStorage.setItem(TEACHER_PIN_KEY, pin); } catch (e) {}
+          isTeacherPreview = true;
+          isIdentityVerified = true;
+          identity = { className: "TEACHER PREVIEW", studentName: TEACHER_NAME + " (Preview)", studentId: "TEACHER", isNew: false };
+          toggleDrawer(false);
+          const stuChip = document.getElementById("studentChip");
+          if (stuChip) stuChip.textContent = "👨‍🏫 " + TEACHER_NAME + " (Preview)";
+          const editBtn = document.getElementById("editIdBtn");
+          if (editBtn) editBtn.style.display = "none";
+          const sessChip = document.getElementById("sessionChip");
+          if (sessChip) { sessChip.className = "status-chip preview"; sessChip.textContent = "👁️ PREVIEW"; }
+          updateCheatSheetVisibility(true);
+          if (onUnlocked) onUnlocked();
+          return true;
+        }
+        renderTeacherPinPrompt((data && data.error) ? data.error : "Invalid Teacher PIN.", onUnlocked);
+        return false;
+      } catch (e) {
+        renderTeacherPinPrompt("Connection error verifying Teacher PIN. Please try again.", onUnlocked);
+        return false;
+      }
+    }
+
+    async function tryStartTeacherPreview(onUnlocked) {
+      if (!isPreviewRequested()) return false;
+      let savedPin = "";
+      try { savedPin = localStorage.getItem(TEACHER_PIN_KEY) || ""; } catch (e) {}
+      if (savedPin) {
+        await verifyTeacherPreviewWithServer(savedPin, onUnlocked);
+      } else {
+        renderTeacherPinPrompt("", onUnlocked);
+      }
+      return true;
+    }
+
 
     function updateCheatSheetVisibility(canShow) {
       const cb = document.getElementById("csOpenBtn");
@@ -1031,7 +1164,7 @@
     }
 
     function isSlideLocked(idx) {
-      if (sessionMode === "REVIEW") return false;
+      if (isTeacherPreview || sessionMode === "REVIEW") return false;
       return (idx + 1) > maxOpenSlide;
     }
 
@@ -1090,6 +1223,7 @@
       saveLessonProgress();
       renderCurrentSlide();
 
+      if (isTeacherPreview) { const stEl = document.getElementById("cpSync_" + slideNum); if (stEl) stEl.textContent = "👁️ Preview Mode — not sent to Google Sheets"; return; }
       if (sessionMode === "REVIEW") return;
 
       const statusEl = document.getElementById("cpSync_" + slideNum);
@@ -1143,6 +1277,10 @@
         : stats.partPct >= 75 ? "Active Participant" : "Developing Participation";
 
       const stEl = document.getElementById("finalSubmitStatus");
+      if (isTeacherPreview) {
+        stEl.textContent = "👁️ Teacher Preview Mode — participation is NOT recorded to Google Sheets.";
+        return;
+      }
       if (sessionMode === "REVIEW") {
         stEl.textContent = "📖 Review Mode: Final submissions are closed by teacher.";
         return;
@@ -1189,7 +1327,9 @@
       const locked = isSlideLocked(currentSlideIdx);
 
       let bannerHtml = "";
-      if (sessionMode === "REVIEW") {
+      if (isTeacherPreview) {
+        bannerHtml = '<div class="banner banner-preview"><span>👁️ <strong>TEACHER PREVIEW MODE</strong> — All Slides Unlocked • No Data Sent to Google Sheets</span><button class="btn btn-outline btn-sm" id="ansKeyToggleBtn" onclick="toggleAnswerKey()">' + (showAnswerKey ? "🙈 Hide Answer Key" : "🔑 Show Answer Key") + '</button></div>';
+      } else if (sessionMode === "REVIEW") {
         bannerHtml = '<div class="banner banner-review">📖 Review Mode — All Slides Open for Study | Live Submissions Closed</div>';
       } else if (currentSlideIdx === 0) {
         bannerHtml = '<div class="banner banner-info">Interactive Lesson Mode — Follow along with Teacher ' + escapeHtml(TEACHER_NAME) + ' and submit each live checkpoint. Tip: Tap <strong>📋 Cheat Sheet</strong> anytime for formulas &amp; units!</div>';
@@ -1311,6 +1451,7 @@
             (st.synced ? "✅ Recorded live" : "") +
             '</span></div>' +
             '<div class="' + fbClass + '" style="display:' + (st.submitted ? "block" : "none") + ';">' + fbMsg + '</div>' +
+            (isTeacherPreview ? ('<div class="ans-key-box">' + formatAnswerKeyHtml(cp) + '</div>') : "") +
             '</div>';
         }
 
@@ -1394,6 +1535,12 @@
       const data = await loadJsonPayload("LESSON");
       if (!data) return;
       loadLessonProgress();
+      const handledPreview = await tryStartTeacherPreview(function() {
+        sessionMode = "LIVE";
+        maxOpenSlide = 999;
+        renderCurrentSlide();
+      });
+      if (handledPreview) return;
       initIdentityUI(function(sess) {
         if (sess) {
           sessionMode = (sess.mode || "LIVE").toUpperCase();

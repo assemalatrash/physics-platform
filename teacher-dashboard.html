@@ -62,6 +62,8 @@
     .btn-amber:hover { background: #b45309; }
     .btn-red { background: var(--red); color: #ffffff; }
     .btn-red:hover { background: #b91c1c; }
+    .btn-purple { background: #6d28d9; color: #ffffff; }
+    .btn-purple:hover { background: #5b21b6; }
     .btn-outline { background: #ffffff; color: var(--text); border-color: #cbd5e1; }
     .btn-outline:hover { background: var(--surface); }
 
@@ -180,6 +182,7 @@
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-primary" style="flex:1;" onclick="connectSession()">🔄 Connect &amp; Sync</button>
+          <button class="btn btn-purple" id="previewBtn" onclick="previewCurrentActivity()" title="Preview as Teacher (Bypasses Lock &amp; Sign-In)">👁️ Preview</button>
           <button class="btn btn-outline" id="copyLinkBtn" onclick="copyCurrentStudentLink()" title="Copy Student Link">📋 Copy Link</button>
         </div>
       </div>
@@ -472,6 +475,21 @@
       if (navigator.clipboard) navigator.clipboard.writeText(url);
       showToast("📋 Copied: " + page + "?id=" + code);
     }
+
+    function previewCurrentActivity() {
+      const code = getActiveLabCode();
+      const pin = document.getElementById("teacherPin").value.trim();
+      if (!code) { showToast("⚠️ Select a Lab Code first."); return; }
+      if (!pin) { showToast("⚠️ Enter Teacher PIN first to preview."); return; }
+      saveTeacherPin(pin);
+      let page = "lesson.html";
+      if (/-HW$/i.test(code) || /-HOMEWORK$/i.test(code)) page = "homework.html";
+      else if (/-QUIZ$/i.test(code)) page = "quiz.html";
+      const base = window.location.href.replace(/\/[^\/]*$/, "/");
+      const url = base + page + "?id=" + encodeURIComponent(code) + "&preview=1";
+      window.open(url, "_blank");
+    }
+
 
     function updateModeUI() {
       const badge = document.getElementById("modeBadge");
