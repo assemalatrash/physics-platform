@@ -1,42 +1,49 @@
 {
   "meta": {
     "labCode": "Q2-G11-L1-QUIZ",
-    "topic": "Reflection, Refraction, and Total Internal Reflection",
+    "topic": "Impulse and Momentum Change",
     "teacher": "Assem Alatrash"
   },
   "cheatSheet": {
-    "title": "Reflection, Refraction, and Total Internal Reflection — Official Reference Cheat Sheet",
+    "title": "Impulse and Momentum Change — Official Reference Cheat Sheet",
     "formulas": [
       {
-        "name": "Law of Reflection",
-        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>θ<sub>i</sub></span> = <span>θ<sub>r</sub></span></span></div>"
+        "name": "Linear Momentum",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">p = m · v</span></div>"
       },
       {
-        "name": "Index of Refraction & Light Speed",
-        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">n =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">c</span></span><span class=\"frac-den\"><span class=\"math-token\">v</span></span></span><span class=\"math-token\">&nbsp;&nbsp;|&nbsp;&nbsp;v =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">c</span></span><span class=\"frac-den\"><span class=\"math-token\">n</span></span></span></div>"
+        "name": "Constant-Force Impulse (Rectangle Area)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">J = F · t</span></div>"
       },
       {
-        "name": "Snell's Law of Refraction",
-        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>n<sub>1</sub></span> · sin<span>θ<sub>1</sub></span> = <span>n<sub>2</sub></span> · sin<span>θ<sub>2</sub></span></span></div>"
+        "name": "Triangular Force-Time Graph Area",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">J =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· <span>F<sub>max</sub></span> · t</span></div>"
       },
       {
-        "name": "Critical Angle (requires n₁ > n₂)",
-        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">sin<span>θ<sub>c</sub></span> =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>n<sub>2</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\"><span>n<sub>1</sub></span></span></span></span></div>"
+        "name": "Impulse-Momentum Theorem",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">J = Δp = m · (<span>v<sub>f</sub></span> - <span>v<sub>i</sub></span>)</span></div>"
+      },
+      {
+        "name": "Average Impact Force",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">F =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">Δp</span></span><span class=\"frac-den\"><span class=\"math-token\">t</span></span></span><span class=\"math-token\">=</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">m · (<span>v<sub>f</sub></span> - <span>v<sub>i</sub></span>)</span></span><span class=\"frac-den\"><span class=\"math-token\">t</span></span></span></div>"
+      },
+      {
+        "name": "Final Momentum",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>p<sub>f</sub></span> = <span>p<sub>i</sub></span> + J</span></div>"
       }
     ],
     "constants": [
-      "<strong>Speed of light in vacuum (c):</strong> 300,000 km/s",
-      "<strong>Index of refraction of air (<span>n<sub>air</sub></span>):</strong> 1",
-      "<strong>Exact sine values:</strong> sin(30°) = 1/2 • sin(90°) = 1"
+      "<strong>Sign Convention:</strong> Moving right / East is positive (<span>+v</span>); moving left / West is negative (<span>-v</span>)",
+      "<strong>Unit Equivalence:</strong> <span>1 N·s = 1 kg·m/s</span>"
     ],
     "units": [
-      "<strong>Speed (c, v):</strong> km/s • <strong>Angles (θ):</strong> degrees (°) • <strong>Sine (sinθ):</strong> pure ratio"
+      "<strong>Momentum (p, Δp):</strong> kg·m/s • <strong>Impulse (J):</strong> N·s • <strong>Force (F):</strong> N",
+      "<strong>Mass (m):</strong> kg • <strong>Velocity (v):</strong> m/s • <strong>Time (t):</strong> s"
     ],
     "tips": [
-      "Always draw the Normal Line perpendicular (90°) to the surface before measuring any angle.",
-      "Follow the 3-Line Math Rule: Line 1 Formula, Line 2 Substitution, Line 3 Final Answer + Unit.",
-      "Isolate the unknown variable on the left side of the equation before substituting numbers.",
-      "Double-check your unit selection on Line 3 of every 3-step problem."
+      "Always track + and - velocity signs carefully when an object rebounds backward.",
+      "The area under a Force vs. Time (F-t) graph equals the Impulse (J).",
+      "Double-check your SI unit selection on Line 3 of every problem."
     ]
   },
   "sections": [
@@ -47,107 +54,89 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "If the angle between an incoming light ray and a flat mirror surface is 25°, what is the angle of reflection (θᵣ) measured from the normal line?",
-          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"40\" y=\"105\" width=\"340\" height=\"12\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"1.5\"/><line x1=\"210\" y1=\"15\" x2=\"210\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/><line x1=\"90\" y1=\"49\" x2=\"210\" y2=\"105\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"150,77 140.1,76.8 143.5,69.6\" fill=\"#dc2626\"/><line x1=\"210\" y1=\"105\" x2=\"330\" y2=\"49\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"300,63 293.5,70.4 290.1,63.2\" fill=\"#2563eb\"/><path d=\"M 155 105 A 55 55 0 0 1 160 82\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><path d=\"M 210 62 A 43 43 0 0 1 249 87\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"216\" y=\"25\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#475569\">Normal (90°)</text><text x=\"122\" y=\"98\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">25°</text><text x=\"236\" y=\"68\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#2563eb\">θᵣ = ?</text><text x=\"185\" y=\"130\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#334155\">Flat Mirror</text></svg>",
-          "options": ["25°", "50°", "65°", "90°"],
+          "prompt": "A constant net force of F = 15 N acts on a box for t = 4 seconds (forming a rectangle on an F vs. t graph). What is the impulse (J = F · t) delivered to the box?",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"135\" fill=\"#f8fafc\" rx=\"8\"/><rect x=\"90\" y=\"35\" width=\"200\" height=\"70\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"90\" y1=\"105\" x2=\"345\" y2=\"105\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"345,100 355,105 345,110\" fill=\"#1e293b\"/><line x1=\"90\" y1=\"105\" x2=\"90\" y2=\"18\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"85,18 90,8 95,18\" fill=\"#1e293b\"/><text x=\"45\" y=\"40\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e40af\">15 N</text><text x=\"282\" y=\"122\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">4 s</text><text x=\"358\" y=\"109\" font-size=\"12\" fill=\"#1e293b\">t (s)</text><text x=\"98\" y=\"18\" font-size=\"12\" fill=\"#1e293b\">F (N)</text><text x=\"155\" y=\"75\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e3a8a\">Area = J = ?</text></svg>",
+          "options": ["19 N·s", "30 N·s", "60 N·s", "120 N·s"],
           "answer": 2
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "What is the unit of the Index of Refraction (n)?",
-          "options": [
-            "m/s",
-            "degrees",
-            "Newtons (N)",
-            "It is unitless (a pure ratio of speeds)"
-          ],
-          "answer": 3
+          "prompt": "A variable push creates a triangular Force vs. Time graph with <span>F<sub>max</sub></span> = 50 N over t = 2 seconds. Using J = 1/2 · <span>F<sub>max</sub></span> · t, what is the impulse (J)?",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"135\" fill=\"#f8fafc\" rx=\"8\"/><polygon points=\"90,105 190,25 290,105\" fill=\"#fde68a\" stroke=\"#d97706\" stroke-width=\"2\"/><line x1=\"90\" y1=\"25\" x2=\"190\" y2=\"25\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/><line x1=\"90\" y1=\"105\" x2=\"345\" y2=\"105\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"345,100 355,105 345,110\" fill=\"#1e293b\"/><line x1=\"90\" y1=\"105\" x2=\"90\" y2=\"18\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"85,18 90,8 95,18\" fill=\"#1e293b\"/><text x=\"36\" y=\"30\" font-size=\"12\" font-weight=\"bold\" fill=\"#b45309\">50 N</text><text x=\"282\" y=\"122\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">2 s</text><text x=\"358\" y=\"109\" font-size=\"12\" fill=\"#1e293b\">t (s)</text><text x=\"98\" y=\"18\" font-size=\"12\" fill=\"#1e293b\">F (N)</text><text x=\"162\" y=\"88\" font-size=\"13\" font-weight=\"bold\" fill=\"#92400e\">J = ?</text></svg>",
+          "options": ["25 N·s", "50 N·s", "100 N·s", "200 N·s"],
+          "answer": 1
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "If Material A has n = 2 and Material B has n = 3, in which material does light travel faster?",
+          "prompt": "A 3 kg ball starts from rest (<span>v<sub>i</sub></span> = 0 m/s) and receives an impulse of J = 24 N·s. Using <span>v<sub>f</sub></span> = J / m, what is the ball's final velocity?",
+          "svg": "<svg viewBox=\"0 0 420 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"125\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"30\" y1=\"95\" x2=\"390\" y2=\"95\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"73\" r=\"20\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"136\" y=\"78\" font-size=\"12\" font-weight=\"bold\" fill=\"#ffffff\">3 kg</text><line x1=\"55\" y1=\"73\" x2=\"118\" y2=\"73\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"118,67 128,73 118,79\" fill=\"#dc2626\"/><text x=\"42\" y=\"58\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">J = 24 N·s</text><line x1=\"185\" y1=\"73\" x2=\"265\" y2=\"73\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"265,67 275,73 265,79\" fill=\"#16a34a\"/><text x=\"285\" y=\"78\" font-size=\"13\" font-weight=\"bold\" fill=\"#15803d\">vf = ?</text><text x=\"118\" y=\"38\" font-size=\"11\" fill=\"#475569\">Starts at vi = 0 m/s</text></svg>",
+          "options": ["6 m/s", "8 m/s", "21 m/s", "72 m/s"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A 4 kg hockey puck slides right at <span>v<sub>i</sub></span> = +3 m/s, hits the boards, and bounces back left at <span>v<sub>f</sub></span> = -3 m/s. What is the puck's change in momentum (Δp = m · (<span>v<sub>f</sub></span> - <span>v<sub>i</sub></span>))?",
+          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"130\" fill=\"#f8fafc\" rx=\"8\"/><rect x=\"335\" y=\"18\" width=\"24\" height=\"92\" fill=\"#94a3b8\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"365\" y=\"68\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">Wall</text><rect x=\"125\" y=\"32\" width=\"44\" height=\"18\" rx=\"4\" fill=\"#1e293b\"/><text x=\"134\" y=\"45\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\">4 kg</text><line x1=\"178\" y1=\"41\" x2=\"270\" y2=\"41\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"270,35 280,41 270,47\" fill=\"#2563eb\"/><text x=\"185\" y=\"28\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">vi = +3 m/s</text><rect x=\"240\" y=\"78\" width=\"44\" height=\"18\" rx=\"4\" fill=\"#1e293b\"/><text x=\"249\" y=\"91\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\">4 kg</text><line x1=\"230\" y1=\"87\" x2=\"138\" y2=\"87\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"138,81 128,87 138,93\" fill=\"#dc2626\"/><text x=\"142\" y=\"112\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\">vf = -3 m/s</text></svg>",
+          "options": ["0 kg·m/s", "-12 kg·m/s", "-24 kg·m/s", "+24 kg·m/s"],
+          "answer": 2
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A 5 kg ball hits a brick wall at +4 m/s and sticks to the wall (<span>v<sub>f</sub></span> = 0 m/s). What is the magnitude of its change in momentum?",
+          "svg": "<svg viewBox=\"0 0 420 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"125\" fill=\"#f8fafc\" rx=\"8\"/><rect x=\"310\" y=\"16\" width=\"28\" height=\"92\" fill=\"#b45309\" stroke=\"#78350f\" stroke-width=\"2\"/><circle cx=\"115\" cy=\"64\" r=\"20\" fill=\"#64748b\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"101\" y=\"69\" font-size=\"12\" font-weight=\"bold\" fill=\"#ffffff\">5 kg</text><line x1=\"145\" y1=\"64\" x2=\"230\" y2=\"64\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"230,58 240,64 230,70\" fill=\"#2563eb\"/><text x=\"145\" y=\"48\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">vi = +4 m/s</text><ellipse cx=\"304\" cy=\"64\" rx=\"8\" ry=\"20\" fill=\"#64748b\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"246\" y=\"105\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">Sticks (vf = 0)</text></svg>",
+          "options": ["0 kg·m/s", "10 kg·m/s", "20 kg·m/s", "40 kg·m/s"],
+          "answer": 2
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "Why do car engineers build front \"crumple zones\" that crush slowly during a crash instead of making car frames completely rigid?",
+          "svg": "<svg viewBox=\"0 0 420 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"125\" fill=\"#f8fafc\" rx=\"8\"/><rect x=\"330\" y=\"20\" width=\"24\" height=\"82\" fill=\"#64748b\"/><rect x=\"100\" y=\"52\" width=\"130\" height=\"38\" rx=\"6\" fill=\"#3b82f6\"/><rect x=\"125\" y=\"32\" width=\"75\" height=\"24\" rx=\"4\" fill=\"#93c5fd\"/><rect x=\"230\" y=\"56\" width=\"42\" height=\"32\" rx=\"3\" fill=\"#f59e0b\" stroke=\"#b45309\" stroke-width=\"2\" stroke-dasharray=\"4,2\"/><circle cx=\"130\" cy=\"92\" r=\"11\" fill=\"#1e293b\"/><circle cx=\"245\" cy=\"92\" r=\"11\" fill=\"#1e293b\"/><text x=\"212\" y=\"44\" font-size=\"11\" font-weight=\"bold\" fill=\"#b45309\">Crumple Zone</text><text x=\"35\" y=\"26\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">Longer t → Smaller Impact F</text></svg>",
           "options": [
-            "Material A, because a lower index of refraction means less slowing down of light",
-            "Material B, because a higher index means faster light",
-            "Light travels at the exact same speed in both",
-            "Light stops completely in Material B"
+            "Crumple zones increase collision time (t), which reduces the average impact force (F = Δp / t) on passengers",
+            "Crumple zones make the car's mass equal to zero",
+            "Crumple zones shorten the collision time to zero",
+            "Crumple zones double the car's change in momentum"
           ],
           "answer": 0
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "When a light ray exits water (n₁ > 1) into air (n₂ = 1) at an angle, how does the ray bend?",
-          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"20\" y=\"65\" width=\"380\" height=\"62\" fill=\"#bae6fd\" opacity=\"0.65\"/><line x1=\"20\" y1=\"65\" x2=\"400\" y2=\"65\" stroke=\"#0284c7\" stroke-width=\"2\"/><line x1=\"210\" y1=\"10\" x2=\"210\" y2=\"125\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/><line x1=\"150\" y1=\"125\" x2=\"210\" y2=\"65\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"180,95 176.5,104.2 170.8,98.5\" fill=\"#dc2626\"/><line x1=\"210\" y1=\"65\" x2=\"255\" y2=\"20\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"3,3\"/><text x=\"32\" y=\"30\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">Air (n₂ = 1)</text><text x=\"32\" y=\"115\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#0369a1\">Water (n₁ &gt; 1)</text><text x=\"218\" y=\"22\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#64748b\">Normal</text><text x=\"268\" y=\"42\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"bold\" fill=\"#dc2626\">?</text></svg>",
+          "prompt": "In golf and baseball, why does \"following through\" with the swing launch the ball at a higher speed?",
           "options": [
-            "Toward the normal line",
-            "Away from the normal line",
-            "Straight back along its own path",
-            "In a complete circle"
-          ],
-          "answer": 1
-        },
-        {
-          "type": "mcq",
-          "points": 3,
-          "prompt": "Why does a straight straw in a glass of water look bent at the water's surface?",
-          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"150\" y=\"62\" width=\"120\" height=\"58\" fill=\"#bae6fd\" opacity=\"0.7\"/><path d=\"M 150 20 L 150 120 L 270 120 L 270 20\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2.5\"/><line x1=\"150\" y1=\"62\" x2=\"270\" y2=\"62\" stroke=\"#0284c7\" stroke-width=\"2\"/><line x1=\"252\" y1=\"12\" x2=\"214\" y2=\"62\" stroke=\"#f97316\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"224\" y1=\"62\" x2=\"192\" y2=\"114\" stroke=\"#ea580c\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\"0.85\"/><text x=\"285\" y=\"45\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#334155\">Air</text><text x=\"285\" y=\"92\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0369a1\">Water</text><text x=\"35\" y=\"67\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">Apparent shift</text><line x1=\"122\" y1=\"63\" x2=\"196\" y2=\"63\" stroke=\"#dc2626\" stroke-width=\"1.5\"/><polygon points=\"204,63 195,59 195,67\" fill=\"#dc2626\"/></svg>",
-          "options": [
-            "Because water dissolves the plastic straw",
-            "Because light rays coming from the underwater part of the straw refract (bend) as they exit the water into air",
-            "Because of Total Internal Reflection inside the straw",
-            "Because gravity pulls the light rays sideways"
-          ],
-          "answer": 1
-        },
-        {
-          "type": "mcq",
-          "points": 3,
-          "prompt": "A light ray travels from air (n₁ = 1) at an angle where sinθ₁ = 3/5 into a medium of index n₂ = 3. Using sinθ₂ = (n₁ · sinθ₁) / n₂, what is sinθ₂?",
-          "options": ["1/5", "3/5", "1", "9/5"],
-          "answer": 0
-        },
-        {
-          "type": "mcq",
-          "points": 3,
-          "prompt": "At the exact Critical Angle (θc), what is the angle of refraction (θ₂) in the second medium?",
-          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"20\" y=\"65\" width=\"380\" height=\"62\" fill=\"#cbd5e1\" opacity=\"0.6\"/><line x1=\"20\" y1=\"65\" x2=\"400\" y2=\"65\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"210\" y1=\"12\" x2=\"210\" y2=\"125\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/><line x1=\"165\" y1=\"125\" x2=\"210\" y2=\"65\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"189,93 186.8,102.6 180.4,97.8\" fill=\"#dc2626\"/><line x1=\"210\" y1=\"65\" x2=\"340\" y2=\"65\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"340,65 331,61 331,69\" fill=\"#2563eb\"/><path d=\"M 210 35 A 30 30 0 0 1 240 65\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"30\" y=\"30\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">Lower Index (n₂)</text><text x=\"30\" y=\"115\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">Higher Index (n₁)</text><text x=\"186\" y=\"116\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">θc</text><text x=\"246\" y=\"44\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#2563eb\">θ₂ = ?</text></svg>",
-          "options": ["0°", "30°", "45°", "90°"],
-          "answer": 3
-        },
-        {
-          "type": "mcq",
-          "points": 3,
-          "prompt": "Light inside a dense medium of index n₁ = 3 approaches a boundary with a medium of index n₂ = 3/2. Using sinθc = n₂ / n₁ (where sin(30°) = 1/2), what is the critical angle (θc)?",
-          "options": ["15°", "30°", "45°", "60°"],
-          "answer": 1
-        },
-        {
-          "type": "mcq",
-          "points": 3,
-          "prompt": "Suppose the critical angle for a glass-air boundary is θc = 30°. If a laser ray inside the glass hits the boundary at an angle of θ₁ = 45°, what happens to the ray?",
-          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"20\" y=\"60\" width=\"380\" height=\"68\" fill=\"#bfdbfe\" opacity=\"0.6\"/><line x1=\"20\" y1=\"60\" x2=\"400\" y2=\"60\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"210\" y1=\"10\" x2=\"210\" y2=\"125\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/><line x1=\"150\" y1=\"120\" x2=\"210\" y2=\"60\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"180,90 176.5,99.2 170.8,93.5\" fill=\"#dc2626\"/><text x=\"30\" y=\"32\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">Air (n₂ = 1)</text><text x=\"30\" y=\"112\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e40af\">Glass (θc = 30°)</text><text x=\"162\" y=\"123\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">θ₁ = 45°</text><text x=\"248\" y=\"88\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" fill=\"#dc2626\">?</text><text x=\"248\" y=\"38\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" fill=\"#94a3b8\">?</text></svg>",
-          "options": [
-            "It passes straight into the air without bending",
-            "It undergoes Total Internal Reflection (100% reflects back into the glass)",
-            "It bends toward the normal line",
-            "It slows down to 0 km/s"
-          ],
-          "answer": 1
-        },
-        {
-          "type": "mcq",
-          "points": 3,
-          "prompt": "In a fiber-optic cable, how does the index of refraction of the inner core (n₁) compare to the outer cladding (n₂)?",
-          "options": [
-            "The inner core must have a higher index of refraction than the cladding (n₁ > n₂)",
-            "The inner core must have a lower index of refraction than the cladding (n₁ < n₂)",
-            "Both must have n = 0",
-            "Both must be made of opaque metal"
+            "Pushing with a large force over a longer contact time (t) delivers a greater impulse (J = F · t) and larger momentum change",
+            "Following through decreases contact time to zero",
+            "Following through reduces the mass of the ball",
+            "Following through creates negative impulse"
           ],
           "answer": 0
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "An airbag brings a crash-test dummy to rest by applying an impulse magnitude of J = 360 N·s over a stopping time of t = 4 seconds (in a slow test). Using F = J / t, what is the average force exerted by the airbag?",
+          "options": ["45 N", "90 N", "180 N", "1440 N"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A 2 kg toy car speeds up from <span>v<sub>i</sub></span> = 5 m/s to <span>v<sub>f</sub></span> = 15 m/s in t = 5 seconds. Using F = (m · (<span>v<sub>f</sub></span> - <span>v<sub>i</sub></span>)) / t, what average net force pushed the car?",
+          "svg": "<svg viewBox=\"0 0 420 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"125\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"30\" y1=\"96\" x2=\"390\" y2=\"96\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"65\" y=\"60\" width=\"62\" height=\"26\" rx=\"5\" fill=\"#10b981\"/><circle cx=\"80\" cy=\"88\" r=\"8\" fill=\"#1e293b\"/><circle cx=\"112\" cy=\"88\" r=\"8\" fill=\"#1e293b\"/><text x=\"80\" y=\"77\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\">2 kg</text><text x=\"60\" y=\"46\" font-size=\"11\" font-weight=\"bold\" fill=\"#047857\">vi = 5 m/s</text><line x1=\"145\" y1=\"73\" x2=\"260\" y2=\"73\" stroke=\"#f97316\" stroke-width=\"3\"/><polygon points=\"260,67 270,73 260,79\" fill=\"#f97316\"/><text x=\"162\" y=\"62\" font-size=\"12\" font-weight=\"bold\" fill=\"#c2410c\">F = ? (t = 5 s)</text><rect x=\"290\" y=\"60\" width=\"62\" height=\"26\" rx=\"5\" fill=\"#10b981\"/><circle cx=\"305\" cy=\"88\" r=\"8\" fill=\"#1e293b\"/><circle cx=\"337\" cy=\"88\" r=\"8\" fill=\"#1e293b\"/><text x=\"305\" y=\"77\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\">2 kg</text><text x=\"282\" y=\"46\" font-size=\"11\" font-weight=\"bold\" fill=\"#047857\">vf = 15 m/s</text></svg>",
+          "options": ["2 N", "4 N", "10 N", "20 N"],
+          "answer": 1
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "If an object receives a net impulse of J = +18 N·s while its initial momentum is <span>p<sub>i</sub></span> = +12 kg·m/s, what is its final momentum (<span>p<sub>f</sub></span> = <span>p<sub>i</sub></span> + J)?",
+          "options": ["6 kg·m/s", "18 kg·m/s", "30 kg·m/s", "216 kg·m/s"],
+          "answer": 2
         }
       ]
     },
@@ -159,140 +148,145 @@
           "type": "problem3line",
           "points": 8,
           "stepPoints": [2, 2, 3, 1],
-          "prompt": "Light travels in a vacuum at c = 300,000 km/s and slows down to v = 150,000 km/s inside a transparent plastic block. Calculate the index of refraction (n) of the plastic block.",
-          "svg": "<svg viewBox=\"0 0 420 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"185\" y=\"22\" width=\"210\" height=\"82\" rx=\"4\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\"/><line x1=\"30\" y1=\"63\" x2=\"185\" y2=\"63\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"145,63 136,59 136,67\" fill=\"#dc2626\"/><line x1=\"185\" y1=\"63\" x2=\"365\" y2=\"63\" stroke=\"#ef4444\" stroke-width=\"3\" stroke-dasharray=\"7,4\"/><polygon points=\"325,63 316,59 316,67\" fill=\"#ef4444\"/><text x=\"42\" y=\"42\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">Vacuum</text><text x=\"32\" y=\"88\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#dc2626\">c = 300,000 km/s</text><text x=\"210\" y=\"42\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#0369a1\">Plastic Block (n = ?)</text><text x=\"215\" y=\"88\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#b91c1c\">v = 150,000 km/s</text></svg>",
-          "tiles": ["c", "v", "n", "θ", "·"],
+          "prompt": "A spring bumper collision produces a triangular Force vs. Time graph with a peak force of <span>F<sub>max</sub></span> = 30 N lasting for t = 6 seconds. Calculate the total impulse (J) delivered during the collision.",
+          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"130\" fill=\"#f8fafc\" rx=\"8\"/><polygon points=\"85,102 195,24 305,102\" fill=\"#bbf7d0\" stroke=\"#16a34a\" stroke-width=\"2\"/><line x1=\"85\" y1=\"24\" x2=\"195\" y2=\"24\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/><line x1=\"85\" y1=\"102\" x2=\"350\" y2=\"102\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"350,97 360,102 350,107\" fill=\"#1e293b\"/><line x1=\"85\" y1=\"102\" x2=\"85\" y2=\"16\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"80,16 85,6 90,16\" fill=\"#1e293b\"/><text x=\"32\" y=\"29\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">30 N</text><text x=\"296\" y=\"120\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">6 s</text><text x=\"364\" y=\"106\" font-size=\"12\" fill=\"#1e293b\">t (s)</text><text x=\"94\" y=\"16\" font-size=\"12\" fill=\"#1e293b\">F (N)</text><text x=\"164\" y=\"84\" font-size=\"13\" font-weight=\"bold\" fill=\"#166534\">Area = J</text></svg>",
+          "tiles": ["1/2", "·", "Fmax", "t", "m", "vf", "Δp"],
           "line1": [
-            { "t": "text", "v": "<span>n =</span>" },
-            {
-              "t": "frac",
-              "num": [{ "t": "slot", "id": "s1", "ans": "c" }],
-              "den": [{ "t": "slot", "id": "s2", "ans": "v" }]
-            }
+            { "t": "text", "v": "<span>J =</span>" },
+            { "t": "slot", "id": "s1", "ans": "1/2" },
+            { "t": "slot", "id": "s2", "ans": "·" },
+            { "t": "slot", "id": "s3", "ans": "Fmax" },
+            { "t": "slot", "id": "s4", "ans": "·" },
+            { "t": "slot", "id": "s5", "ans": "t" }
           ],
           "line2": [
-            { "t": "text", "v": "<span>n =</span>" },
-            {
-              "t": "frac",
-              "num": [{ "t": "input", "id": "n1", "ans": [300000] }],
-              "den": [{ "t": "input", "id": "n2", "ans": [150000] }]
-            }
+            { "t": "text", "v": "<span>J =</span>" },
+            { "t": "frac", "num": [{ "t": "text", "v": "1" }], "den": [{ "t": "text", "v": "2" }] },
+            { "t": "text", "v": "<span>·</span>" },
+            { "t": "input", "id": "n1", "ans": [30] },
+            { "t": "text", "v": "<span>·</span>" },
+            { "t": "input", "id": "n2", "ans": [6] }
           ],
           "line3": {
-            "label": "n =",
-            "ans": [2],
-            "unit": "unitless",
-            "units": ["unitless", "km/s", "degrees", "m", "s"]
+            "label": "J =",
+            "ans": [90],
+            "unit": "N·s",
+            "units": ["N·s", "N", "m/s", "s", "kg", "m/s²"]
           }
         },
         {
           "type": "problem3line",
           "points": 8,
           "stepPoints": [2, 2, 3, 1],
-          "prompt": "A transparent crystal has an index of refraction of n = 3. Using c = 300,000 km/s, calculate the speed of light (v) inside this crystal.",
-          "svg": "<svg viewBox=\"0 0 420 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"185\" y=\"22\" width=\"210\" height=\"82\" rx=\"4\" fill=\"#ede9fe\" stroke=\"#7c3aed\" stroke-width=\"2\"/><line x1=\"30\" y1=\"63\" x2=\"185\" y2=\"63\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"145,63 136,59 136,67\" fill=\"#dc2626\"/><line x1=\"185\" y1=\"63\" x2=\"365\" y2=\"63\" stroke=\"#ef4444\" stroke-width=\"3\" stroke-dasharray=\"7,4\"/><polygon points=\"325,63 316,59 316,67\" fill=\"#ef4444\"/><text x=\"42\" y=\"42\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">Vacuum</text><text x=\"32\" y=\"88\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#dc2626\">c = 300,000 km/s</text><text x=\"225\" y=\"42\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#5b21b6\">Crystal (n = 3)</text><text x=\"255\" y=\"88\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#b91c1c\">v = ?</text></svg>",
-          "tiles": ["c", "n", "v", "θ", "·"],
+          "prompt": "A 4 kg dynamics cart accelerates along a straight track from <span>v<sub>i</sub></span> = 5 m/s to <span>v<sub>f</sub></span> = 12 m/s. Calculate the cart's change in momentum (Δp).",
+          "svg": "<svg viewBox=\"0 0 420 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"125\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"30\" y1=\"96\" x2=\"390\" y2=\"96\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"62\" y=\"58\" width=\"66\" height=\"28\" rx=\"5\" fill=\"#2563eb\"/><circle cx=\"78\" cy=\"88\" r=\"8\" fill=\"#1e293b\"/><circle cx=\"112\" cy=\"88\" r=\"8\" fill=\"#1e293b\"/><text x=\"80\" y=\"76\" font-size=\"12\" font-weight=\"bold\" fill=\"#ffffff\">4 kg</text><text x=\"60\" y=\"45\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">vi = 5 m/s</text><line x1=\"148\" y1=\"72\" x2=\"262\" y2=\"72\" stroke=\"#475569\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><polygon points=\"262,66 272,72 262,78\" fill=\"#475569\"/><text x=\"184\" y=\"60\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">Δp = ?</text><rect x=\"290\" y=\"58\" width=\"66\" height=\"28\" rx=\"5\" fill=\"#2563eb\"/><circle cx=\"306\" cy=\"88\" r=\"8\" fill=\"#1e293b\"/><circle cx=\"340\" cy=\"88\" r=\"8\" fill=\"#1e293b\"/><text x=\"308\" y=\"76\" font-size=\"12\" font-weight=\"bold\" fill=\"#ffffff\">4 kg</text><text x=\"282\" y=\"45\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">vf = 12 m/s</text></svg>",
+          "tiles": ["m", "·", "vf", "vi", "t", "F", "1/2"],
           "line1": [
-            { "t": "text", "v": "<span>v =</span>" },
-            {
-              "t": "frac",
-              "num": [{ "t": "slot", "id": "s1", "ans": "c" }],
-              "den": [{ "t": "slot", "id": "s2", "ans": "n" }]
-            }
+            { "t": "text", "v": "<span>Δp =</span>" },
+            { "t": "slot", "id": "s1", "ans": "m" },
+            { "t": "slot", "id": "s2", "ans": "·" },
+            { "t": "text", "v": "<span>(</span>" },
+            { "t": "slot", "id": "s3", "ans": "vf" },
+            { "t": "text", "v": "<span>-</span>" },
+            { "t": "slot", "id": "s4", "ans": "vi" },
+            { "t": "text", "v": "<span>)</span>" }
           ],
           "line2": [
-            { "t": "text", "v": "<span>v =</span>" },
-            {
-              "t": "frac",
-              "num": [{ "t": "input", "id": "n1", "ans": [300000] }],
-              "den": [{ "t": "input", "id": "n2", "ans": [3] }]
-            }
+            { "t": "text", "v": "<span>Δp =</span>" },
+            { "t": "input", "id": "n1", "ans": [4] },
+            { "t": "text", "v": "<span>· (</span>" },
+            { "t": "input", "id": "n2", "ans": [12] },
+            { "t": "text", "v": "<span>-</span>" },
+            { "t": "input", "id": "n3", "ans": [5] },
+            { "t": "text", "v": "<span>)</span>" }
           ],
           "line3": {
-            "label": "v =",
-            "ans": [100000],
-            "unit": "km/s",
-            "units": ["km/s", "unitless", "degrees", "m", "s"]
+            "label": "Δp =",
+            "ans": [28],
+            "unit": "kg·m/s",
+            "units": ["kg·m/s", "N", "m/s", "s", "kg", "m/s²"]
           }
         },
         {
           "type": "problem3line",
           "points": 8,
           "stepPoints": [2, 2, 3, 1],
-          "prompt": "A light ray in air (n₁ = 1) enters a clear resin block at an angle where sinθ₁ = 4/5. Inside the block, the refracted angle satisfies sinθ₂ = 2/5. Calculate the index of refraction (n₂) of the resin block.",
-          "svg": "<svg viewBox=\"0 0 420 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"20\" y=\"62\" width=\"380\" height=\"58\" fill=\"#fef3c7\" opacity=\"0.75\"/><line x1=\"20\" y1=\"62\" x2=\"400\" y2=\"62\" stroke=\"#d97706\" stroke-width=\"2\"/><line x1=\"210\" y1=\"6\" x2=\"210\" y2=\"120\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/><line x1=\"138\" y1=\"8\" x2=\"210\" y2=\"62\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"174,35 164.4,32.8 169.2,26.4\" fill=\"#dc2626\"/><line x1=\"210\" y1=\"62\" x2=\"234\" y2=\"117\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"228,103.3 220.7,96.7 228.1,93.5\" fill=\"#2563eb\"/><text x=\"30\" y=\"26\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">Air (n₁ = 1)</text><text x=\"30\" y=\"46\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#dc2626\">sinθ₁ = 4/5</text><text x=\"30\" y=\"88\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#92400e\">Resin Block (n₂ = ?)</text><text x=\"246\" y=\"102\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1d4ed8\">sinθ₂ = 2/5</text></svg>",
-          "tiles": ["n₁", "·", "sinθ₁", "sinθ₂", "n₂", "c"],
+          "prompt": "A 3 kg rubber ball rolls to the right at <span>v<sub>i</sub></span> = +5 m/s, strikes a wall, and rebounds straight back to the left at <span>v<sub>f</sub></span> = -5 m/s. Calculate the change in momentum (Δp) of the ball.",
+          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"130\" fill=\"#f8fafc\" rx=\"8\"/><rect x=\"330\" y=\"16\" width=\"26\" height=\"96\" fill=\"#b45309\" stroke=\"#78350f\" stroke-width=\"2\"/><text x=\"362\" y=\"68\" font-size=\"11\" font-weight=\"bold\" fill=\"#78350f\">Wall</text><circle cx=\"130\" cy=\"42\" r=\"16\" fill=\"#ef4444\" stroke=\"#b91c1c\" stroke-width=\"2\"/><text x=\"118\" y=\"46\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\">3 kg</text><line x1=\"156\" y1=\"42\" x2=\"260\" y2=\"42\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"260,36 270,42 260,48\" fill=\"#2563eb\"/><text x=\"170\" y=\"28\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">vi = +5 m/s</text><circle cx=\"260\" cy=\"88\" r=\"16\" fill=\"#ef4444\" stroke=\"#b91c1c\" stroke-width=\"2\"/><text x=\"248\" y=\"92\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\">3 kg</text><line x1=\"234\" y1=\"88\" x2=\"130\" y2=\"88\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"130,82 120,88 130,94\" fill=\"#dc2626\"/><text x=\"136\" y=\"114\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\">vf = -5 m/s</text></svg>",
+          "tiles": ["m", "·", "vf", "vi", "t", "F", "1/2"],
           "line1": [
-            { "t": "text", "v": "<span>n<sub>2</sub> =</span>" },
+            { "t": "text", "v": "<span>Δp =</span>" },
+            { "t": "slot", "id": "s1", "ans": "m" },
+            { "t": "slot", "id": "s2", "ans": "·" },
+            { "t": "text", "v": "<span>(</span>" },
+            { "t": "slot", "id": "s3", "ans": "vf" },
+            { "t": "text", "v": "<span>-</span>" },
+            { "t": "slot", "id": "s4", "ans": "vi" },
+            { "t": "text", "v": "<span>)</span>" }
+          ],
+          "line2": [
+            { "t": "text", "v": "<span>Δp =</span>" },
+            { "t": "input", "id": "n1", "ans": [3] },
+            { "t": "text", "v": "<span>· (</span>" },
+            { "t": "input", "id": "n2", "ans": [-5] },
+            { "t": "text", "v": "<span>-</span>" },
+            { "t": "input", "id": "n3", "ans": [5] },
+            { "t": "text", "v": "<span>)</span>" }
+          ],
+          "line3": {
+            "label": "Δp =",
+            "ans": [-30],
+            "unit": "kg·m/s",
+            "units": ["kg·m/s", "N", "m/s", "s", "kg", "m/s²"]
+          }
+        },
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [2, 2, 3, 1],
+          "prompt": "A 6 kg test cart accelerates from <span>v<sub>i</sub></span> = 2 m/s to <span>v<sub>f</sub></span> = 14 m/s over a time interval of t = 4 seconds. Calculate the average net force (F) acting on the cart.",
+          "svg": "<svg viewBox=\"0 0 420 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"125\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"30\" y1=\"96\" x2=\"390\" y2=\"96\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"60\" y=\"58\" width=\"66\" height=\"28\" rx=\"5\" fill=\"#7c3aed\"/><circle cx=\"76\" cy=\"88\" r=\"8\" fill=\"#1e293b\"/><circle cx=\"110\" cy=\"88\" r=\"8\" fill=\"#1e293b\"/><text x=\"78\" y=\"76\" font-size=\"12\" font-weight=\"bold\" fill=\"#ffffff\">6 kg</text><text x=\"58\" y=\"45\" font-size=\"12\" font-weight=\"bold\" fill=\"#6d28d9\">vi = 2 m/s</text><line x1=\"142\" y1=\"72\" x2=\"260\" y2=\"72\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"260,66 270,72 260,78\" fill=\"#ea580c\"/><text x=\"162\" y=\"60\" font-size=\"12\" font-weight=\"bold\" fill=\"#c2410c\">F = ? (t = 4 s)</text><rect x=\"290\" y=\"58\" width=\"66\" height=\"28\" rx=\"5\" fill=\"#7c3aed\"/><circle cx=\"306\" cy=\"88\" r=\"8\" fill=\"#1e293b\"/><circle cx=\"340\" cy=\"88\" r=\"8\" fill=\"#1e293b\"/><text x=\"308\" y=\"76\" font-size=\"12\" font-weight=\"bold\" fill=\"#ffffff\">6 kg</text><text x=\"282\" y=\"45\" font-size=\"12\" font-weight=\"bold\" fill=\"#6d28d9\">vf = 14 m/s</text></svg>",
+          "tiles": ["m", "·", "vf", "vi", "t", "1/2", "J"],
+          "line1": [
+            { "t": "text", "v": "<span>F =</span>" },
             {
               "t": "frac",
               "num": [
-                { "t": "slot", "id": "s1", "ans": "n₁" },
+                { "t": "slot", "id": "s1", "ans": "m" },
                 { "t": "slot", "id": "s2", "ans": "·" },
-                { "t": "slot", "id": "s3", "ans": "sinθ₁" }
+                { "t": "text", "v": "<span>(</span>" },
+                { "t": "slot", "id": "s3", "ans": "vf" },
+                { "t": "text", "v": "<span>-</span>" },
+                { "t": "slot", "id": "s4", "ans": "vi" },
+                { "t": "text", "v": "<span>)</span>" }
               ],
               "den": [
-                { "t": "slot", "id": "s4", "ans": "sinθ₂" }
+                { "t": "slot", "id": "s5", "ans": "t" }
               ]
             }
           ],
           "line2": [
-            { "t": "text", "v": "<span>n<sub>2</sub> =</span>" },
+            { "t": "text", "v": "<span>F =</span>" },
             {
               "t": "frac",
               "num": [
-                { "t": "input", "id": "n1", "ans": [1] },
-                { "t": "text", "v": "<span>·</span>" },
-                {
-                  "t": "frac",
-                  "num": [{ "t": "input", "id": "n2", "ans": [4] }],
-                  "den": [{ "t": "input", "id": "n3", "ans": [5] }]
-                }
+                { "t": "input", "id": "n1", "ans": [6] },
+                { "t": "text", "v": "<span>· (</span>" },
+                { "t": "input", "id": "n2", "ans": [14] },
+                { "t": "text", "v": "<span>-</span>" },
+                { "t": "input", "id": "n3", "ans": [2] },
+                { "t": "text", "v": "<span>)</span>" }
               ],
               "den": [
-                {
-                  "t": "frac",
-                  "num": [{ "t": "input", "id": "n4", "ans": [2] }],
-                  "den": [{ "t": "input", "id": "n5", "ans": [5] }]
-                }
+                { "t": "input", "id": "n4", "ans": [4] }
               ]
             }
           ],
           "line3": {
-            "label": "n₂ =",
-            "ans": [2],
-            "unit": "unitless",
-            "units": ["unitless", "degrees", "km/s", "m", "s"]
-          }
-        },
-        {
-          "type": "problem3line",
-          "points": 8,
-          "stepPoints": [2, 2, 3, 1],
-          "prompt": "Light inside a glass prism with index n₁ = 2 approaches the boundary with air (n₂ = 1). Given that sin(30°) = 1/2, calculate the critical angle (θc) for Total Internal Reflection.",
-          "svg": "<svg viewBox=\"0 0 420 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"20\" y=\"60\" width=\"380\" height=\"60\" fill=\"#dbeafe\" opacity=\"0.8\"/><line x1=\"20\" y1=\"60\" x2=\"400\" y2=\"60\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"210\" y1=\"10\" x2=\"210\" y2=\"120\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/><line x1=\"175\" y1=\"120\" x2=\"210\" y2=\"60\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"192.5,90.3 191.5,100.1 184.5,96.1\" fill=\"#dc2626\"/><line x1=\"210\" y1=\"60\" x2=\"340\" y2=\"60\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"340,60 331,56 331,64\" fill=\"#2563eb\"/><text x=\"30\" y=\"32\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">Air (n₂ = 1)</text><text x=\"30\" y=\"102\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e40af\">Glass Prism (n₁ = 2)</text><text x=\"218\" y=\"110\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">θc = ?</text><text x=\"272\" y=\"48\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#2563eb\">θ₂ = 90°</text></svg>",
-          "tiles": ["n₂", "n₁", "c", "v", "·"],
-          "line1": [
-            { "t": "text", "v": "<span>sinθ<sub>c</sub> =</span>" },
-            {
-              "t": "frac",
-              "num": [{ "t": "slot", "id": "s1", "ans": "n₂" }],
-              "den": [{ "t": "slot", "id": "s2", "ans": "n₁" }]
-            }
-          ],
-          "line2": [
-            { "t": "text", "v": "<span>sinθ<sub>c</sub> =</span>" },
-            {
-              "t": "frac",
-              "num": [{ "t": "input", "id": "n1", "ans": [1] }],
-              "den": [{ "t": "input", "id": "n2", "ans": [2] }]
-            }
-          ],
-          "line3": {
-            "label": "θc =",
-            "ans": [30],
-            "unit": "degrees",
-            "units": ["degrees", "unitless", "km/s", "m", "s"]
+            "label": "F =",
+            "ans": [18],
+            "unit": "N",
+            "units": ["N", "N·s", "m/s", "s", "kg", "m/s²"]
           }
         }
       ]
@@ -304,54 +298,55 @@
         {
           "type": "mcq",
           "points": 4,
-          "prompt": "A horizontal laser beam enters a submarine periscope containing two flat mirrors tilted at 45° as shown. Following the Law of Reflection at the bottom mirror, which path will the exiting beam take?",
-          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"175\" y1=\"15\" x2=\"215\" y2=\"55\" stroke=\"#334155\" stroke-width=\"4\"/><line x1=\"175\" y1=\"75\" x2=\"215\" y2=\"115\" stroke=\"#334155\" stroke-width=\"4\"/><line x1=\"65\" y1=\"35\" x2=\"195\" y2=\"35\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"145,35 136,31 136,39\" fill=\"#dc2626\"/><line x1=\"195\" y1=\"35\" x2=\"195\" y2=\"95\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"195,72 191,63 199,63\" fill=\"#dc2626\"/><line x1=\"195\" y1=\"95\" x2=\"330\" y2=\"95\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/><polygon points=\"330,95 321,91 321,99\" fill=\"#2563eb\"/><line x1=\"195\" y1=\"95\" x2=\"285\" y2=\"35\" stroke=\"#64748b\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/><polygon points=\"285,35 279.7,43.3 275.3,36.7\" fill=\"#64748b\"/><line x1=\"195\" y1=\"95\" x2=\"285\" y2=\"125\" stroke=\"#64748b\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/><polygon points=\"285,125 275.2,125.9 277.7,118.4\" fill=\"#64748b\"/><text x=\"35\" y=\"24\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">Incoming Laser</text><text x=\"336\" y=\"99\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">Path A</text><text x=\"292\" y=\"38\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#475569\">Path B</text><text x=\"292\" y=\"128\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#475569\">Path C</text></svg>",
+          "prompt": "Two balls of identical mass hit a standing wooden block at the exact same speed. The clay ball sticks and stops, while the rubber ball bounces straight backward. Which ball knocks the block over more easily?",
+          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"130\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"210\" y1=\"12\" x2=\"210\" y2=\"118\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/><text x=\"42\" y=\"24\" font-size=\"12\" font-weight=\"bold\" fill=\"#475569\">Clay Ball (Sticks)</text><rect x=\"148\" y=\"42\" width=\"24\" height=\"68\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\"/><circle cx=\"72\" cy=\"72\" r=\"13\" fill=\"#64748b\"/><line x1=\"90\" y1=\"72\" x2=\"130\" y2=\"72\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"130,67 139,72 130,77\" fill=\"#2563eb\"/><text x=\"245\" y=\"24\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">Rubber Ball (Rebounds)</text><rect x=\"355\" y=\"42\" width=\"24\" height=\"68\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\" transform=\"rotate(18 367 110)\"/><circle cx=\"268\" cy=\"62\" r=\"13\" fill=\"#ef4444\"/><line x1=\"286\" y1=\"62\" x2=\"326\" y2=\"62\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"326,57 335,62 326,67\" fill=\"#2563eb\"/><line x1=\"326\" y1=\"86\" x2=\"286\" y2=\"86\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"286,81 277,86 286,91\" fill=\"#dc2626\"/></svg>",
           "options": [
-            "Path A (horizontally to the right)",
-            "Path B (diagonally upward to the right)",
-            "Path C (diagonally downward to the right)"
+            "The bouncy rubber ball, because bouncing backward delivers a larger impulse",
+            "The clay ball, because sticking delivers more impulse",
+            "Both balls deliver the exact same impulse",
+            "Neither ball exerts any force on the block"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "mcq",
+          "points": 4,
+          "prompt": "Two identical smartphones fall from the same desk height. Phone A hits hard tile and shatters, while Phone B lands on thick carpet and survives. Why does Phone B experience a smaller impact force?",
+          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"130\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"210\" y1=\"12\" x2=\"210\" y2=\"118\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/><text x=\"42\" y=\"24\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\">Phone A: Hard Tile</text><rect x=\"84\" y=\"62\" width=\"42\" height=\"24\" rx=\"4\" fill=\"#334155\"/><rect x=\"30\" y=\"90\" width=\"150\" height=\"18\" fill=\"#94a3b8\"/><text x=\"50\" y=\"48\" font-size=\"11\" fill=\"#dc2626\">Tiny t → Huge F!</text><text x=\"246\" y=\"24\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">Phone B: Thick Carpet</text><rect x=\"294\" y=\"66\" width=\"42\" height=\"24\" rx=\"4\" fill=\"#334155\"/><rect x=\"240\" y=\"88\" width=\"150\" height=\"22\" rx=\"6\" fill=\"#86efac\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"248\" y=\"48\" font-size=\"11\" fill=\"#15803d\">Longer t → Smaller F</text></svg>",
+          "options": [
+            "The carpet increases the stopping time (t), which reduces the impact force",
+            "The carpet makes the phone's mass smaller",
+            "Phone B has zero change in momentum",
+            "The carpet pulls upward before the phone touches it"
           ],
           "answer": 0
         },
         {
           "type": "tf",
           "points": 4,
-          "prompt": "True or False: When a light ray strikes a flat glass surface straight along the normal line (θ₁ = 0°) as shown, it passes straight into the glass without changing direction, even though it slows down.",
-          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"30\" y=\"65\" width=\"360\" height=\"58\" fill=\"#dbeafe\" opacity=\"0.8\"/><line x1=\"30\" y1=\"65\" x2=\"390\" y2=\"65\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"210\" y1=\"8\" x2=\"210\" y2=\"122\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/><line x1=\"210\" y1=\"12\" x2=\"210\" y2=\"116\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"210,48 206,39 214,39\" fill=\"#dc2626\"/><polygon points=\"210,116 206,107 214,107\" fill=\"#dc2626\"/><text x=\"45\" y=\"35\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">Air (n₁ = 1)</text><text x=\"45\" y=\"100\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e40af\">Glass (n₂ = 2)</text><text x=\"224\" y=\"34\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">θ₁ = 0°</text><text x=\"224\" y=\"100\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#334155\">Straight through</text></svg>",
+          "prompt": "True or False: Graph A (20 N for 2 s) and Graph B (10 N for 4 s) deliver the exact same total impulse (40 N·s) because both rectangles have the same area.",
+          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"130\" fill=\"#f8fafc\" rx=\"8\"/><text x=\"65\" y=\"20\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e40af\">Graph A</text><rect x=\"55\" y=\"34\" width=\"60\" height=\"66\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"55\" y1=\"100\" x2=\"175\" y2=\"100\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"55\" y1=\"100\" x2=\"55\" y2=\"26\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"22\" y=\"40\" font-size=\"11\" fill=\"#1e293b\">20 N</text><text x=\"108\" y=\"116\" font-size=\"11\" fill=\"#1e293b\">2 s</text><text x=\"285\" y=\"20\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">Graph B</text><rect x=\"250\" y=\"67\" width=\"120\" height=\"33\" fill=\"#bbf7d0\" stroke=\"#16a34a\" stroke-width=\"2\"/><line x1=\"250\" y1=\"100\" x2=\"390\" y2=\"100\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"250\" y1=\"100\" x2=\"250\" y2=\"26\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"218\" y=\"72\" font-size=\"11\" fill=\"#1e293b\">10 N</text><text x=\"362\" y=\"116\" font-size=\"11\" fill=\"#1e293b\">4 s</text></svg>",
           "options": ["True", "False"],
           "answer": 0
         },
         {
           "type": "mcq",
           "points": 4,
-          "prompt": "Two identical laser rays enter Block X and Block Y from air at the exact same angle (50°). Observe how much each ray bends toward the normal. Which block has the higher index of refraction (slower light speed)?",
-          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"20\" y=\"65\" width=\"175\" height=\"62\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><rect x=\"225\" y=\"65\" width=\"175\" height=\"62\" fill=\"#ede9fe\" stroke=\"#7c3aed\" stroke-width=\"1.5\"/><line x1=\"110\" y1=\"12\" x2=\"110\" y2=\"125\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,4\"/><line x1=\"315\" y1=\"12\" x2=\"315\" y2=\"125\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,4\"/><line x1=\"50\" y1=\"15\" x2=\"110\" y2=\"65\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"80,40 70.5,37.3 75.6,31.2\" fill=\"#dc2626\"/><line x1=\"110\" y1=\"65\" x2=\"148\" y2=\"119\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"148,119 139.5,113.9 146.1,109.3\" fill=\"#2563eb\"/><line x1=\"255\" y1=\"15\" x2=\"315\" y2=\"65\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"285,40 275.5,37.3 280.6,31.2\" fill=\"#dc2626\"/><line x1=\"315\" y1=\"65\" x2=\"335\" y2=\"119\" stroke=\"#7c3aed\" stroke-width=\"2.5\"/><polygon points=\"335,119 328.1,111.9 335.6,109.2\" fill=\"#7c3aed\"/><text x=\"28\" y=\"118\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#0369a1\">Block X</text><text x=\"122\" y=\"84\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">35°</text><text x=\"82\" y=\"26\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#dc2626\">50°</text><text x=\"233\" y=\"118\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#5b21b6\">Block Y</text><text x=\"326\" y=\"84\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#7c3aed\">20°</text><text x=\"287\" y=\"26\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#dc2626\">50°</text></svg>",
+          "prompt": "Hydroelectric water wheels use curved cup-shaped paddles so high-speed water jets bounce backward instead of just stopping against a flat board. What is the physics advantage of curving the paddles?",
+          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"130\" fill=\"#f8fafc\" rx=\"8\"/><text x=\"110\" y=\"24\" font-size=\"12\" font-weight=\"bold\" fill=\"#0369a1\">Pelton Curved Cup Paddle</text><path d=\"M 255 34 Q 305 68 255 102\" fill=\"none\" stroke=\"#334155\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"80\" y1=\"68\" x2=\"240\" y2=\"68\" stroke=\"#0284c7\" stroke-width=\"4\"/><polygon points=\"240,61 252,68 240,75\" fill=\"#0284c7\"/><text x=\"86\" y=\"56\" font-size=\"11\" font-weight=\"bold\" fill=\"#0369a1\">Water Jet In</text><line x1=\"250\" y1=\"42\" x2=\"175\" y2=\"42\" stroke=\"#38bdf8\" stroke-width=\"3\"/><polygon points=\"175,37 165,42 175,47\" fill=\"#38bdf8\"/><line x1=\"250\" y1=\"94\" x2=\"175\" y2=\"94\" stroke=\"#38bdf8\" stroke-width=\"3\"/><polygon points=\"175,89 165,94 175,99\" fill=\"#38bdf8\"/><text x=\"95\" y=\"112\" font-size=\"11\" font-weight=\"bold\" fill=\"#0284c7\">Water Rebounds Back</text></svg>",
           "options": [
-            "Block X, because the ray bends less",
-            "Block Y, because stronger bending toward the normal means light slowed down more",
-            "Both blocks have the exact same index of refraction",
-            "Neither block refracts light"
+            "Rebounding the water backward nearly doubles the impulse pushing the wheel",
+            "Flat paddles stop gravity from acting on the water",
+            "Curved paddles reduce the water's velocity change to zero",
+            "Curved paddles decrease the force on the wheel"
           ],
-          "answer": 1
-        },
-        {
-          "type": "mcq",
-          "points": 4,
-          "prompt": "Look at the laser beam zigzagging through the fiber-optic cable without leaking out. What optical phenomenon keeps the beam trapped inside the inner core?",
-          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"25\" y=\"20\" width=\"370\" height=\"88\" rx=\"6\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"1.5\"/><rect x=\"25\" y=\"38\" width=\"370\" height=\"52\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><polyline points=\"30,64 105,38 195,90 285,38 375,90\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"150,64 140.2,62.8 144.3,55.9\" fill=\"#dc2626\"/><polygon points=\"240,64 234.3,72.1 230.2,65.2\" fill=\"#dc2626\"/><polygon points=\"330,64 320.2,62.8 324.3,55.9\" fill=\"#dc2626\"/><text x=\"145\" y=\"33\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">Outer Cladding (lower n₂)</text><text x=\"148\" y=\"122\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#0369a1\">Inner Core (higher n₁)</text></svg>",
-          "options": [
-            "Refraction escaping into the air",
-            "Total Internal Reflection at the core-cladding boundary",
-            "Complete absorption by the outer cladding",
-            "Gravitational bending of light"
-          ],
-          "answer": 1
+          "answer": 0
         },
         {
           "type": "tf",
           "points": 4,
-          "prompt": "True or False: Even if you aim a laser in air (n₁ = 1) at a very steep angle onto a diamond (n₂ = 2.4), Total Internal Reflection can NEVER happen at this air-to-diamond boundary.",
-          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"20\" y=\"60\" width=\"380\" height=\"62\" fill=\"#f0f9ff\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><line x1=\"210\" y1=\"8\" x2=\"210\" y2=\"120\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-dasharray=\"5,4\"/><line x1=\"85\" y1=\"15\" x2=\"210\" y2=\"60\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"155,40.2 145.2,40.9 147.9,33.4\" fill=\"#dc2626\"/><line x1=\"210\" y1=\"60\" x2=\"233\" y2=\"118\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"233,118 226.0,111.1 233.4,108.2\" fill=\"#2563eb\"/><text x=\"30\" y=\"28\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">Air (n₁ = 1)</text><text x=\"30\" y=\"105\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#0369a1\">Diamond (n₂ = 2.4)</text><text x=\"162\" y=\"28\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">70°</text><text x=\"244\" y=\"102\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#2563eb\">Bends toward normal</text></svg>",
+          "prompt": "True or False: When you jump off a low wall and bend your knees as you land, you stretch out the stopping time (t), which reduces the average impact force on your legs.",
+          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"130\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"40\" y1=\"104\" x2=\"380\" y2=\"104\" stroke=\"#475569\" stroke-width=\"2.5\"/><circle cx=\"150\" cy=\"34\" r=\"10\" fill=\"#2563eb\"/><line x1=\"150\" y1=\"44\" x2=\"150\" y2=\"72\" stroke=\"#2563eb\" stroke-width=\"3\"/><line x1=\"150\" y1=\"72\" x2=\"170\" y2=\"86\" stroke=\"#2563eb\" stroke-width=\"3\"/><line x1=\"170\" y1=\"86\" x2=\"156\" y2=\"104\" stroke=\"#2563eb\" stroke-width=\"3\"/><line x1=\"150\" y1=\"72\" x2=\"134\" y2=\"86\" stroke=\"#2563eb\" stroke-width=\"3\"/><line x1=\"134\" y1=\"86\" x2=\"144\" y2=\"104\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"205\" y=\"52\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">Bending Knees:</text><text x=\"205\" y=\"72\" font-size=\"12\" fill=\"#1e293b\">• Longer stopping time (t)</text><text x=\"205\" y=\"92\" font-size=\"12\" fill=\"#1e293b\">• Lower impact force (F)</text></svg>",
           "options": ["True", "False"],
           "answer": 0
         }
@@ -364,31 +359,33 @@
         {
           "type": "numeric",
           "points": 6,
-          "prompt": "Inspect the pattern between the index of refraction (n) and the speed of light (v) in the table. Notice that n · v always equals 300,000 km/s. Predict the speed of light inside the Mystery Super-Lens where n = 4.",
-          "tableHtml": "<table class=\"data-table\"><thead><tr><th>Material</th><th>Index of Refraction (n)</th><th>Speed of Light v (km/s)</th></tr></thead><tbody><tr><td>Vacuum / Air</td><td>1</td><td>300,000</td></tr><tr><td>Transparent Plastic</td><td>2</td><td>150,000</td></tr><tr><td>Dense Crystal</td><td>3</td><td>100,000</td></tr><tr><td>Mystery Super-Lens</td><td>4</td><td>?</td></tr></tbody></table>",
-          "prefix": "v =",
-          "unit": "(km/s)",
-          "answer": [75000]
-        },
-        {
-          "type": "mcq",
-          "points": 6,
-          "prompt": "A student measured reflection angles off a flat mirror and plotted the graph shown. Using the linear pattern in the graph, what will the angle of reflection (θᵣ) be when the angle of incidence is 70°?",
-          "svg": "<svg viewBox=\"0 0 420 155\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"70\" y1=\"125\" x2=\"360\" y2=\"125\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"365,125 356,121 356,129\" fill=\"#334155\"/><line x1=\"70\" y1=\"125\" x2=\"70\" y2=\"15\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"70,10 66,19 74,19\" fill=\"#334155\"/><line x1=\"70\" y1=\"125\" x2=\"310\" y2=\"25\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><circle cx=\"130\" cy=\"100\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"190\" cy=\"75\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"250\" cy=\"50\" r=\"4\" fill=\"#2563eb\"/><line x1=\"280\" y1=\"125\" x2=\"280\" y2=\"37.5\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/><line x1=\"280\" y1=\"37.5\" x2=\"70\" y2=\"37.5\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/><circle cx=\"280\" cy=\"37.5\" r=\"4.5\" fill=\"#dc2626\"/><text x=\"123\" y=\"140\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#475569\">20</text><text x=\"183\" y=\"140\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#475569\">40</text><text x=\"243\" y=\"140\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#475569\">60</text><text x=\"273\" y=\"140\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">70</text><text x=\"303\" y=\"140\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#475569\">80</text><text x=\"155\" y=\"153\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">Angle of Incidence θi (°)</text><text x=\"46\" y=\"104\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#475569\">20</text><text x=\"46\" y=\"79\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#475569\">40</text><text x=\"46\" y=\"54\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#475569\">60</text><text x=\"50\" y=\"41\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">?</text><text x=\"46\" y=\"26\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#475569\">80</text><text x=\"12\" y=\"75\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\" transform=\"rotate(-90 18 75)\">θᵣ (°)</text></svg>",
-          "options": ["35°", "60°", "70°", "90°"],
-          "answer": 2
+          "prompt": "A constant net force of 10 N pushes a lab cart along a frictionless track. Spot the pattern in the table and find the missing impulse at t = 4 s.",
+          "tableHtml": "<table class=\"data-table\"><thead><tr><th>Time t (s)</th><th>Constant Force F (N)</th><th>Impulse J (N·s)</th></tr></thead><tbody><tr><td>1</td><td>10</td><td>10</td></tr><tr><td>2</td><td>10</td><td>20</td></tr><tr><td>3</td><td>10</td><td>30</td></tr><tr><td>4</td><td>10</td><td>?</td></tr></tbody></table>",
+          "svg": "<svg viewBox=\"0 0 420 120\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"120\" fill=\"#f8fafc\" rx=\"8\"/><rect x=\"80\" y=\"42\" width=\"240\" height=\"52\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"140\" y1=\"42\" x2=\"140\" y2=\"94\" stroke=\"#93c5fd\" stroke-width=\"1.5\" stroke-dasharray=\"3,3\"/><line x1=\"200\" y1=\"42\" x2=\"200\" y2=\"94\" stroke=\"#93c5fd\" stroke-width=\"1.5\" stroke-dasharray=\"3,3\"/><line x1=\"260\" y1=\"42\" x2=\"260\" y2=\"94\" stroke=\"#93c5fd\" stroke-width=\"1.5\" stroke-dasharray=\"3,3\"/><line x1=\"80\" y1=\"94\" x2=\"360\" y2=\"94\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"360,89 370,94 360,99\" fill=\"#1e293b\"/><line x1=\"80\" y1=\"94\" x2=\"80\" y2=\"18\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"75,18 80,8 85,18\" fill=\"#1e293b\"/><text x=\"36\" y=\"47\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e40af\">10 N</text><text x=\"136\" y=\"110\" font-size=\"11\" fill=\"#1e293b\">1</text><text x=\"196\" y=\"110\" font-size=\"11\" fill=\"#1e293b\">2</text><text x=\"256\" y=\"110\" font-size=\"11\" fill=\"#1e293b\">3</text><text x=\"316\" y=\"110\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\">4 s</text></svg>",
+          "prefix": "J =",
+          "unit": "(N·s)",
+          "answer": [40]
         },
         {
           "type": "numeric",
           "points": 6,
-          "prompt": "A student gradually tilted a laser beam inside a glass prism aimed toward air and recorded the observations below. Based on the pattern in the table and diagram, what is the exact critical angle (θc) of this glass-air boundary?",
-          "tableHtml": "<table class=\"data-table\"><thead><tr><th>Trial</th><th>Incident Angle θ₁ (°)</th><th>Refracted Angle θ₂ (°)</th><th>Observed Outcome</th></tr></thead><tbody><tr><td>1</td><td>10°</td><td>20°</td><td>Refracts into air</td></tr><tr><td>2</td><td>20°</td><td>43°</td><td>Refracts into air</td></tr><tr><td>3</td><td>30°</td><td>90°</td><td>Skims along surface</td></tr><tr><td>4</td><td>40°</td><td>None (100% reflected)</td><td>Total Internal Reflection</td></tr><tr><td>5</td><td>50°</td><td>None (100% reflected)</td><td>Total Internal Reflection</td></tr></tbody></table>",
-          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"15\" y=\"60\" width=\"120\" height=\"55\" fill=\"#dbeafe\"/><rect x=\"150\" y=\"60\" width=\"120\" height=\"55\" fill=\"#dbeafe\"/><rect x=\"285\" y=\"60\" width=\"120\" height=\"55\" fill=\"#dbeafe\"/><line x1=\"15\" y1=\"60\" x2=\"135\" y2=\"60\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/><line x1=\"150\" y1=\"60\" x2=\"270\" y2=\"60\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/><line x1=\"285\" y1=\"60\" x2=\"405\" y2=\"60\" stroke=\"#1d4ed8\" stroke-width=\"1.8\"/><line x1=\"75\" y1=\"16\" x2=\"75\" y2=\"112\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/><line x1=\"210\" y1=\"16\" x2=\"210\" y2=\"112\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/><line x1=\"345\" y1=\"16\" x2=\"345\" y2=\"112\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/><line x1=\"55\" y1=\"110\" x2=\"75\" y2=\"60\" stroke=\"#dc2626\" stroke-width=\"2\"/><polygon points=\"65,85 65.4,94.8 57.9,91.9\" fill=\"#dc2626\"/><line x1=\"75\" y1=\"60\" x2=\"115\" y2=\"25\" stroke=\"#2563eb\" stroke-width=\"2\"/><polygon points=\"115,25 110.9,33.9 105.6,27.9\" fill=\"#2563eb\"/><line x1=\"180\" y1=\"110\" x2=\"210\" y2=\"60\" stroke=\"#dc2626\" stroke-width=\"2\"/><polygon points=\"195,85 193.8,94.8 186.9,90.7\" fill=\"#dc2626\"/><line x1=\"210\" y1=\"60\" x2=\"262\" y2=\"60\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"262,60 253,56 253,64\" fill=\"#2563eb\"/><line x1=\"300\" y1=\"110\" x2=\"345\" y2=\"60\" stroke=\"#dc2626\" stroke-width=\"2\"/><polygon points=\"322.5,85 319.5,94.4 313.5,89.0\" fill=\"#dc2626\"/><line x1=\"345\" y1=\"60\" x2=\"390\" y2=\"110\" stroke=\"#dc2626\" stroke-width=\"2\"/><polygon points=\"390,110 381.0,106.0 387.0,100.6\" fill=\"#dc2626\"/><text x=\"48\" y=\"127\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">θ₁ &lt; θc</text><text x=\"182\" y=\"127\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">θ₁ = θc</text><text x=\"316\" y=\"127\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">θ₁ &gt; θc (TIR)</text></svg>",
-          "prefix": "θc =",
-          "unit": "(degrees)",
-          "answer": [30]
+          "prompt": "A test dummy undergoes the exact same momentum change (Δp = 60 kg·m/s) in four different crash-cushion tests. Follow the pattern in the table to determine the average impact force when the stopping time is t = 6 s.",
+          "tableHtml": "<table class=\"data-table\"><thead><tr><th>Stopping Time t (s)</th><th>Momentum Change Δp (kg·m/s)</th><th>Average Force F (N)</th></tr></thead><tbody><tr><td>1</td><td>60</td><td>60</td></tr><tr><td>2</td><td>60</td><td>30</td></tr><tr><td>3</td><td>60</td><td>20</td></tr><tr><td>6</td><td>60</td><td>?</td></tr></tbody></table>",
+          "prefix": "F =",
+          "unit": "(N)",
+          "answer": [10]
+        },
+        {
+          "type": "mcq",
+          "points": 6,
+          "prompt": "Study the table of triangular Force vs. Time pulses, all lasting t = 4 s. Based on the pattern, what is the impulse (J) when the peak force reaches <span>F<sub>max</sub></span> = 40 N?",
+          "tableHtml": "<table class=\"data-table\"><thead><tr><th>Peak Force <span>F<sub>max</sub></span> (N)</th><th>Duration t (s)</th><th>Triangle Area / Impulse J (N·s)</th></tr></thead><tbody><tr><td>10</td><td>4</td><td>20</td></tr><tr><td>20</td><td>4</td><td>40</td></tr><tr><td>30</td><td>4</td><td>60</td></tr><tr><td>40</td><td>4</td><td>?</td></tr></tbody></table>",
+          "svg": "<svg viewBox=\"0 0 420 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"125\" fill=\"#f8fafc\" rx=\"8\"/><polygon points=\"90,98 200,22 310,98\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><polygon points=\"90,98 200,41 310,98\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/><polygon points=\"90,98 200,60 310,98\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/><line x1=\"90\" y1=\"98\" x2=\"355\" y2=\"98\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"355,93 365,98 355,103\" fill=\"#1e293b\"/><line x1=\"90\" y1=\"98\" x2=\"90\" y2=\"16\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"85,16 90,6 95,16\" fill=\"#1e293b\"/><text x=\"36\" y=\"26\" font-size=\"12\" font-weight=\"bold\" fill=\"#b45309\">40 N</text><text x=\"302\" y=\"114\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">4 s</text><text x=\"172\" y=\"84\" font-size=\"12\" font-weight=\"bold\" fill=\"#92400e\">J = ?</text></svg>",
+          "options": ["40 N·s", "80 N·s", "120 N·s", "160 N·s"],
+          "answer": 1
         }
       ]
     }
   ]
 }
+```[cite: 1]
