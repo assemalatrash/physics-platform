@@ -3,358 +3,477 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Parent Portal — Physics Progress Report | Teacher Assem Alatrash</title>
+  <title>Parent Progress Portal — بوابة أولياء الأمور | Assem Alatrash</title>
   <style>
     :root {
-      --bg: #ffffff;
-      --surface: #f8fafc;
+      --bg: #f8fafc;
+      --card: #ffffff;
       --border: #e2e8f0;
       --text: #0f172a;
       --muted: #475569;
       --primary: #1d4ed8;
       --primary-hover: #1e40af;
+      --green: #059669;
       --green-bg: #ecfdf5;
-      --green-text: #065f46;
       --green-border: #a7f3d0;
-      --blue-bg: #eff6ff;
-      --blue-text: #1e40af;
+      --amber: #b45309;
       --amber-bg: #fffbeb;
-      --amber-text: #92400e;
+      --amber-border: #fde68a;
+      --red: #dc2626;
       --red-bg: #fef2f2;
-      --red-text: #991b1b;
+      --red-border: #fecaca;
+      --radius: 14px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh;
+      background: var(--bg); color: var(--text); line-height: 1.55; min-height: 100vh;
     }
-    body.rtl { direction: rtl; }
-    header { border-bottom: 1px solid var(--border); background: #ffffff; position: sticky; top: 0; z-index: 20; }
-    .top-bar {
-      max-width: 1040px; margin: 0 auto; padding: 12px 18px;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    header {
+      background: #0f172a; color: #ffffff; padding: 14px 20px;
+      border-bottom: 1.5px solid #1e293b;
     }
-    .title-group h1 { font-size: 1.12rem; font-weight: 800; }
-    .title-group p { font-size: 0.82rem; color: var(--muted); }
-    .lang-btn {
-      min-height: 40px; padding: 8px 14px; border-radius: 8px;
-      border: 1.5px solid var(--border); background: #ffffff; color: var(--text);
-      font-weight: 700; cursor: pointer;
+    .head-wrap {
+      max-width: 1120px; margin: 0 auto; display: flex;
+      justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
     }
-    .lang-btn:hover { background: var(--surface); }
+    .head-wrap h1 { font-size: 1.12rem; font-weight: 800; }
+    .head-wrap a { color: #93c5fd; text-decoration: none; font-weight: 700; font-size: 0.9rem; }
 
-    main { max-width: 1040px; margin: 0 auto; padding: 28px 18px 60px; }
+    main { max-width: 1120px; margin: 0 auto; padding: 22px 16px 60px; }
     .card {
-      background: #ffffff; border: 1.5px solid var(--border);
-      border-radius: 16px; padding: 24px; margin-bottom: 22px;
+      background: var(--card); border: 1.5px solid var(--border);
+      border-radius: var(--radius); padding: 20px; margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
     }
-    .card h2 { font-size: 1.25rem; margin-bottom: 6px; }
-    .subtext { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
+    .bilingual-sub {
+      color: var(--muted); font-size: 0.9rem; margin-top: 4px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    .ar { direction: rtl; font-family: Tahoma, "Segoe UI", Arial, sans-serif; }
+
     .form-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px; margin-bottom: 18px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px; align-items: end; margin-top: 14px;
     }
-    label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
-    select, input {
-      width: 100%; min-height: 46px; padding: 10px 12px;
-      border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 0.96rem;
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    input, select {
+      width: 100%; min-height: 44px; padding: 8px 12px;
+      border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 0.95rem;
       background: #ffffff; color: var(--text);
     }
-    select:focus, input:focus {
-      outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
-    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      min-height: 46px; padding: 10px 22px; border-radius: 10px; border: none;
-      font-weight: 700; font-size: 0.96rem; cursor: pointer; transition: all 0.15s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 44px; padding: 10px 18px; border-radius: 10px;
+      border: 1.5px solid transparent; font-weight: 700; font-size: 0.92rem;
+      cursor: pointer; transition: all 0.15s ease;
     }
     .btn-primary { background: var(--primary); color: #ffffff; }
     .btn-primary:hover { background: var(--primary-hover); }
-    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-outline { background: #ffffff; color: var(--text); border: 1.5px solid var(--border); }
-    .btn-outline:hover { background: var(--surface); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-outline { background: #ffffff; color: var(--text); border-color: #cbd5e1; }
+    .btn-outline:hover { background: #f1f5f9; }
 
-    .alert {
-      padding: 12px 16px; border-radius: 10px; font-size: 0.92rem;
-      font-weight: 600; margin-top: 14px; display: none;
+    .err-box {
+      margin-top: 12px; padding: 10px 14px; border-radius: 10px;
+      background: var(--red-bg); border: 1px solid var(--red-border);
+      color: #991b1b; font-weight: 700; font-size: 0.9rem; display: none;
     }
-    .alert-error { background: var(--red-bg); color: var(--red-text); border: 1px solid #fecaca; }
-    .alert-info { background: var(--blue-bg); color: var(--blue-text); border: 1px solid #bfdbfe; }
 
-    #reportSection { display: none; }
-    .verified-banner {
-      background: var(--green-bg); border: 1.5px solid var(--green-border); color: var(--green-text);
-      border-radius: 14px; padding: 16px 20px; display: flex; justify-content: space-between;
-      align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px; margin: 16px 0;
     }
-    .verified-banner h3 { font-size: 1.15rem; }
-    .verified-meta { font-size: 0.9rem; opacity: 0.9; }
+    .kpi-card {
+      background: #f8fafc; border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 14px; text-align: center;
+    }
+    .kpi-val { font-size: 1.55rem; font-weight: 900; color: #1e3a8a; }
+    .kpi-lbl { font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-top: 2px; }
 
-    .stats-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px; margin-bottom: 22px;
+    .filter-bar {
+      display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 18px;
     }
-    .stat-box {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 16px; text-align: center;
+    .filter-pill {
+      min-height: 38px; padding: 6px 14px; border-radius: 999px;
+      border: 1.5px solid #cbd5e1; background: #ffffff; color: #334155;
+      font-size: 0.86rem; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
     }
-    .stat-val { font-size: 1.45rem; font-weight: 800; color: var(--primary); }
-    .stat-lbl { font-size: 0.85rem; color: var(--text); font-weight: 700; margin-top: 2px; }
-    .stat-sub { font-size: 0.8rem; color: var(--muted); margin-top: 4px; font-weight: 600; }
+    .filter-pill.active { background: #1d4ed8; color: #ffffff; border-color: #1d4ed8; }
+    .filter-pill .cnt {
+      background: rgba(15, 23, 42, 0.1); padding: 1px 7px; border-radius: 999px; font-size: 0.78rem;
+    }
+    .filter-pill.active .cnt { background: rgba(255, 255, 255, 0.25); }
 
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    .tab-btn {
-      min-height: 40px; padding: 8px 14px; border-radius: 999px;
-      border: 1.5px solid var(--border); background: #ffffff; color: var(--muted);
-      font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    .item-list { display: flex; flex-direction: column; gap: 10px; }
+    .report-row {
+      background: #ffffff; border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 14px 16px;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 12px; flex-wrap: wrap;
     }
-    .tab-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    .report-row.missed {
+      background: #fffafa; border-color: #fecaca;
+    }
+    .row-main { flex: 1; min-width: 240px; }
+    .row-title { font-size: 1rem; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .row-meta { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+    .row-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 
-    .live-filter-row {
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800;
+      border: 1px solid transparent;
+    }
+    .pill-stage { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+    .pill-inclass { background: var(--green-bg); color: #065f46; border-color: var(--green-border); }
+    .pill-outside { background: var(--amber-bg); color: #92400e; border-color: var(--amber-border); }
+    .pill-delay { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+    .pill-missing { background: var(--red-bg); color: #991b1b; border-color: var(--red-border); }
+    .pill-correct { background: var(--green-bg); color: #065f46; border-color: var(--green-border); }
+    .pill-try { background: var(--amber-bg); color: #92400e; border-color: var(--amber-border); }
+
+    .score-box {
+      text-align: right; min-width: 140px;
+    }
+    .score-val { font-size: 1.12rem; font-weight: 900; color: #1e3a8a; }
+    .score-tier { font-size: 0.8rem; font-weight: 700; color: #059669; }
+    .vcode {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem; color: #64748b; margin-top: 4px;
+    }
+    .empty-box {
+      text-align: center; padding: 28px; color: var(--muted); font-weight: 700;
+      background: #f8fafc; border-radius: 12px; border: 1px dashed #cbd5e1;
+    }
+  
+    /* =========================================================================
+       v10 FEEDBACK & SUGGESTIONS MODAL (Bilingual, Accessible, Space-Compatible)
+       ========================================================================= */
+    .fbm-backdrop {
+      position: fixed; inset: 0; z-index: 140;
+      background: rgba(15, 23, 42, 0.58);
+      display: none; align-items: center; justify-content: center;
+      padding: 14px;
+    }
+    .fbm-backdrop.open { display: flex; }
+    .fbm-modal {
+      background: #ffffff; color: #0f172a;
+      width: 100%; max-width: 540px; max-height: 92vh;
+      border-radius: 14px; border: 2px solid #cbd5e1;
+      box-shadow: 0 22px 54px rgba(15, 23, 42, 0.3);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    body[data-theme="space"] .fbm-modal {
+      background: #0f172a; color: #f1f5f9; border-color: #334155;
+    }
+    .fbm-head {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+      color: #ffffff; padding: 13px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .fbm-head h3 { font-size: 1.02rem; font-weight: 800; }
+    .fbm-close {
+      min-width: 34px; min-height: 34px; border-radius: 8px; border: none;
+      background: rgba(255,255,255,0.18); color: #ffffff;
+      font-size: 1rem; font-weight: 800; cursor: pointer;
+    }
+    .fbm-close:hover { background: rgba(255,255,255,0.3); }
+    .fbm-body { padding: 16px 18px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 11px; }
+    .fbm-sub { font-size: 0.84rem; color: #475569; line-height: 1.45; }
+    body[data-theme="space"] .fbm-sub { color: #94a3b8; }
+    .fbm-ctx {
+      font-size: 0.8rem; font-weight: 800; color: #1e40af;
+      background: #eff6ff; border: 1px solid #bfdbfe;
+      padding: 6px 10px; border-radius: 8px;
+    }
+    body[data-theme="space"] .fbm-ctx { background: #0c4a6e; color: #e0f2fe; border-color: #0284c7; }
+    .fbm-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .fbm-row { grid-template-columns: 1fr; } }
+    .fbm-lbl { display: block; font-size: 0.78rem; font-weight: 800; color: #475569; margin-bottom: 4px; }
+    body[data-theme="space"] .fbm-lbl { color: #cbd5e1; }
+    .fbm-inp, .fbm-sel, .fbm-txt {
+      width: 100%; padding: 8px 11px; border-radius: 9px;
+      border: 1.5px solid #cbd5e1; font-size: 0.93rem;
+      font-family: inherit; background: #ffffff; color: #0f172a;
+    }
+    .fbm-inp, .fbm-sel { min-height: 42px; }
+    .fbm-txt { min-height: 105px; resize: vertical; }
+    body[data-theme="space"] .fbm-inp,
+    body[data-theme="space"] .fbm-sel,
+    body[data-theme="space"] .fbm-txt {
+      background: #1e293b; color: #f8fafc; border-color: #475569;
+    }
+    .fbm-count { font-size: 0.77rem; font-weight: 700; color: #64748b; text-align: right; margin-top: 3px; }
+    .fbm-status {
+      padding: 9px 12px; border-radius: 8px; font-size: 0.86rem; font-weight: 700; display: none;
+    }
+    .fbm-status.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .fbm-status.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    .fb-inline-card {
+      margin-top: 16px; padding: 14px 16px; border-radius: 12px;
+      border: 1.5px dashed #93c5fd; background: #eff6ff;
       display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+      gap: 12px; flex-wrap: wrap;
     }
-    .live-filter-row select { max-width: 300px; min-height: 40px; padding: 6px 10px; }
-
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-    th, td { padding: 12px 10px; border-bottom: 1px solid var(--border); text-align: start; }
-    th { background: var(--surface); font-weight: 700; color: var(--muted); font-size: 0.84rem; }
-    .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-    .pill-lesson { background: #e0f2fe; color: #0369a1; }
-    .pill-hw { background: #fef3c7; color: #92400e; }
-    .pill-quiz { background: #ede9fe; color: #5b21b6; }
-    .pill-ok { background: var(--green-bg); color: var(--green-text); }
-    .pill-try { background: var(--amber-bg); color: var(--amber-text); }
-
-    .empty-state {
-      text-align: center; padding: 28px 16px; color: var(--muted);
-      background: var(--surface); border-radius: 12px; font-size: 0.94rem;
+    body[data-theme="space"] .fb-inline-card {
+      background: #0c4a6e; border-color: #38bdf8;
     }
 
-    @media print {
-      header, #loginCard, .no-print { display: none !important; }
-      #reportSection { display: block !important; }
-      .card { border: 1px solid #cbd5e1; break-inside: avoid; }
-    }
   </style>
 </head>
 <body>
   <header>
-    <div class="top-bar">
-      <div class="title-group">
-        <h1 data-en="👨‍👩‍👧 Physics Parent Progress Portal" data-ar="👨‍👩‍👧 بوابة أولياء الأمور — تقارير الفيزياء">👨‍👩‍👧 Physics Parent Progress Portal</h1>
-        <p data-en="Teacher Assem Alatrash • Verified Student Reports" data-ar="الأستاذ عاصم الأطرش • تقارير موثّقة لمتابعة الأداء">Teacher Assem Alatrash • Verified Student Reports</p>
-      </div>
-      <div style="display:flex; gap:8px;">
-        <button class="lang-btn" id="langToggle" onclick="toggleLang()">العربية</button>
-        <a class="lang-btn" href="index.html" style="text-decoration:none; display:inline-flex; align-items:center;">🏠</a>
+    <div class="head-wrap">
+      <h1>👨‍👩‍👧 Parent Progress Portal — بوابة متابعة أولياء الأمور</h1>
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <button class="btn btn-outline" type="button" style="min-height:36px; padding:6px 12px; font-size:0.84rem;" onclick="openParentFeedback()">💬 Feedback / ملاحظات</button>
+        <a href="index.html">← Platform Home</a>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="card" id="loginCard">
-      <h2 data-en="View Your Child's Official Report" data-ar="الاطلاع على التقرير الرسمي للطالب">View Your Child's Official Report</h2>
-      <p class="subtext" data-en="Select the class and student name, then enter the student's official Classera ID to unlock private results." data-ar="اختر الصف واسم الطالب، ثم أدخل الرقم التعريفي الخاص بالطالب في منصة كلاسيرا لعرض درجاته بشكل خاص وآمن.">
-        Select the class and student name, then enter the student's official Classera ID to unlock private results.
-      </p>
-
+    <section class="card">
+      <h2 style="font-size:1.15rem; color:#1e3a8a;">🔐 Student Report Sign-In / تسجيل الدخول لتقرير الطالب</h2>
+      <div class="bilingual-sub">
+        <span>Select class, student name, and enter the official Classera Student ID.</span>
+        <span class="ar">اختر الصف واسم الطالب وأدخل الرقم التعريفي (Classera ID) للاطلاع على التقرير المباشر.</span>
+      </div>
       <div class="form-grid">
         <div>
-          <label for="classSelect" data-en="1. Class / Section" data-ar="1. الصف والشعبة">1. Class / Section</label>
-          <select id="classSelect" onchange="loadRoster()">
+          <label for="pClass">Class / الصف</label>
+          <select id="pClass" onchange="loadRoster()">
             <option value="">-- Select Class --</option>
-            <option value="G9A">G9A (Grade 9 - A)</option>
-            <option value="G9B">G9B (Grade 9 - B)</option>
-            <option value="G10A">G10A (Grade 10 - A)</option>
-            <option value="G10B">G10B (Grade 10 - B)</option>
-            <option value="G11A">G11A (Grade 11 - A)</option>
-            <option value="G11B">G11B (Grade 11 - B)</option>
+            <option value="G9A">G9A</option>
+            <option value="G9B">G9B</option>
+            <option value="G10A">G10A</option>
+            <option value="G10B">G10B</option>
+            <option value="G11A">G11A</option>
+            <option value="G11B">G11B</option>
             <option value="G12 Advanced Physics">G12 Advanced Physics</option>
           </select>
         </div>
-
         <div>
-          <label for="studentSelect" data-en="2. Student Name" data-ar="2. اسم الطالب">2. Student Name</label>
-          <select id="studentSelect" disabled>
+          <label for="pName">Student Name / اسم الطالب</label>
+          <select id="pName" disabled>
             <option value="">-- Select Class First --</option>
           </select>
         </div>
-
         <div>
-          <label for="studentIdInput" data-en="3. Student ID (Classera Number)" data-ar="3. الرقم التعريفي للطالب (كلاسيرا)">3. Student ID (Classera Number)</label>
-          <input type="password" id="studentIdInput" placeholder="e.g. SG27010649" autocomplete="off" />
+          <label for="pId">Classera Student ID / الرقم التعريفي</label>
+          <input type="text" id="pId" placeholder="e.g. SG27010649" />
+        </div>
+        <div>
+          <button class="btn btn-primary" style="width:100%;" id="loadBtn" onclick="fetchParentReport()">📊 View Report / عرض التقرير</button>
         </div>
       </div>
-
-      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-        <button class="btn btn-primary" id="viewBtn" onclick="fetchReport()" data-en="🔓 View Verified Report" data-ar="🔓 عرض التقرير الموثّق">🔓 View Verified Report</button>
-        <label style="display:inline-flex; align-items:center; gap:6px; margin:0; font-weight:600; font-size:0.86rem; cursor:pointer;">
-          <input type="checkbox" style="width:auto; min-height:auto;" onchange="document.getElementById('studentIdInput').type = this.checked ? 'text' : 'password'" />
-          <span data-en="Show ID" data-ar="إظهار الرقم">Show ID</span>
-        </label>
-      </div>
-
-      <div class="alert alert-error" id="errorBox"></div>
-      <div class="alert alert-info" id="infoBox"></div>
+      <div class="err-box" id="errBox"></div>
     </section>
 
-    <section id="reportSection">
-      <div class="verified-banner">
-        <div>
-          <h3 id="repStudentName">—</h3>
-          <div class="verified-meta" id="repStudentMeta">—</div>
-        </div>
-        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-outline" onclick="window.print()" data-en="🖨️ Print / Save PDF" data-ar="🖨️ طباعة / حفظ PDF">🖨️ Print / Save PDF</button>
-          <button class="btn btn-outline" onclick="logout()" data-en="🔄 Check Another Student" data-ar="🔄 طالب آخر">🔄 Check Another Student</button>
-        </div>
-      </div>
-
-      <!-- Separate Category Averages (Lesson Participation + Accuracy, Homework, Quizzes) -->
-      <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-val" id="statLessonAvg">—</div>
-          <div class="stat-lbl" data-en="Lessons (Participation &amp; Accuracy)" data-ar="الدروس (المشاركة والدقة)">Lessons (Participation &amp; Accuracy)</div>
-          <div class="stat-sub" id="statLessonAcc">—</div>
-          <div class="stat-sub" id="statLessonCount">0 lessons</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-val" id="statHWAvg">—</div>
-          <div class="stat-lbl" data-en="Homework Average" data-ar="معدل الواجبات المنزلية">Homework Average</div>
-          <div class="stat-sub" id="statHWCount">0 assignments</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-val" id="statQuizAvg">—</div>
-          <div class="stat-lbl" data-en="Quiz Average" data-ar="معدل الكويزات">Quiz Average</div>
-          <div class="stat-sub" id="statQuizCount">0 quizzes</div>
-        </div>
-      </div>
-
+    <section id="reportSection" style="display:none;">
       <div class="card">
-        <h2 data-en="📊 Official Graded Submissions" data-ar="📊 سجل الدرجات الرسمية">📊 Official Graded Submissions</h2>
-        <div class="tabs no-print" id="stageTabs">
-          <button class="tab-btn active" id="tabALL" onclick="filterStage('ALL', this)">All (0)</button>
-          <button class="tab-btn" id="tabLESSON" onclick="filterStage('LESSON', this)">Lessons (0)</button>
-          <button class="tab-btn" id="tabHW" onclick="filterStage('HW', this)">Homework (0)</button>
-          <button class="tab-btn" id="tabQUIZ" onclick="filterStage('QUIZ', this)">Quizzes (0)</button>
-        </div>
-        <div class="table-wrap" id="resultsTableWrap"></div>
-      </div>
-
-      <div class="card">
-        <div class="live-filter-row">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
           <div>
-            <h2 data-en="⚡ Live In-Class Participation Log" data-ar="⚡ سجل المشاركة اللحظية داخل الحصة">⚡ Live In-Class Participation Log</h2>
-            <p class="subtext" style="margin-bottom:0;" data-en="Individual checkpoint answers submitted live during Microsoft Teams lessons." data-ar="إجابات الطالب على الأسئلة اللحظية أثناء شرح الدرس المباشر على منصة Teams.">
-              Individual checkpoint answers submitted live during Microsoft Teams lessons.
-            </p>
+            <h2 id="stuHeader" style="font-size:1.25rem; color:#0f172a;"></h2>
+            <p id="stuSub" style="font-size:0.88rem; color:#475569;"></p>
           </div>
-          <select id="liveLabFilter" class="no-print" onchange="renderLiveTable()">
-            <option value="ALL">All Lessons</option>
+          <button class="btn btn-outline" onclick="fetchParentReport()">🔄 Refresh / تحديث</button>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="filter-bar" id="filterBar"></div>
+
+        <div class="item-list" id="reportList"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 style="font-size:1.05rem; color:#1e3a8a; margin-bottom:6px;">🏅 Verify Official Certificate Code / التحقق من رمز الشهادة</h3>
+      <div class="form-grid" style="margin-top:8px;">
+        <div style="grid-column: span 2;">
+          <label for="certCodeInp">Verification Code (VRF-...)</label>
+          <input type="text" id="certCodeInp" placeholder="e.g. VRF-A1B2C3D4E5" />
+        </div>
+        <div>
+          <button class="btn btn-outline" style="width:100%;" onclick="verifyCert()">✅ Verify / تحقق</button>
+        </div>
+      </div>
+      <div id="certResult" style="margin-top:10px; font-size:0.9rem; font-weight:700;"></div>
+    </section>
+      <div class="fb-inline-card">
+      <div>
+        <strong style="color:#1e3a8a;">💬 Parent Feedback &amp; Suggestions / ملاحظات واقتراحات أولياء الأمور</strong>
+        <div style="font-size:0.86rem; color:#475569;">Share any suggestion or comment directly with Teacher Assem Alatrash. / شارك أي ملاحظة أو اقتراح للمدرس مباشرة.</div>
+      </div>
+      <button class="btn btn-primary" type="button" onclick="openParentFeedback()">💬 Send Feedback / إرسال ملاحظة</button>
+    </div>
+  </main>
+  <!-- Feedback & Suggestions Modal (v10) -->
+  <div class="fbm-backdrop" id="fbmBackdrop" onclick="if(event.target===this) closeFeedbackModal()">
+    <div class="fbm-modal" role="dialog" aria-modal="true" aria-labelledby="fbmTitle">
+      <div class="fbm-head">
+        <h3 id="fbmTitle">💬 Feedback &amp; Suggestions / ملاحظات واقتراحات</h3>
+        <button class="fbm-close" type="button" onclick="closeFeedbackModal()" aria-label="Close">✕</button>
+      </div>
+      <div class="fbm-body">
+        <p class="fbm-sub">
+          Share a suggestion, edit, removal idea, or issue with Teacher Assem Alatrash (1 message every 6 hours, max 500 characters).
+          <br><span style="direction:rtl; display:inline-block;">شاركنا اقتراحك أو ملاحظتك (رسالة واحدة كل 6 ساعات، بحد أقصى 500 حرف).</span>
+        </p>
+        <div class="fbm-ctx" id="fbmContextBox" style="display:none;"></div>
+        <div class="fbm-row" id="fbmRoleRow">
+          <div>
+            <label class="fbm-lbl" for="fbmRole">I am a / الصفة</label>
+            <select class="fbm-sel" id="fbmRole">
+              <option value="Student">🎓 Student / طالب</option>
+              <option value="Parent">👨‍👩‍👧 Parent / ولي أمر</option>
+            </select>
+          </div>
+          <div>
+            <label class="fbm-lbl" for="fbmClass">Class / الصف</label>
+            <select class="fbm-sel" id="fbmClass">
+              <option value="General">General / عام</option>
+              <option value="G9A">G9A</option>
+              <option value="G9B">G9B</option>
+              <option value="G10A">G10A</option>
+              <option value="G10B">G10B</option>
+              <option value="G11A">G11A</option>
+              <option value="G11B">G11B</option>
+              <option value="G12 Advanced Physics">G12 Advanced Physics</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="fbm-lbl" for="fbmName">Name / الاسم (حروف فقط)</label>
+          <input class="fbm-inp" type="text" id="fbmName" maxlength="60" placeholder="Your full name / الاسم الكامل" />
+        </div>
+        <div>
+          <label class="fbm-lbl" for="fbmCategory">Category / نوع الملاحظة</label>
+          <select class="fbm-sel" id="fbmCategory">
+            <option value="💡 Add Suggestion / اقتراح إضافة">💡 Add Suggestion / اقتراح إضافة</option>
+            <option value="✏️ Edit Request / طلب تعديل">✏️ Edit Request / طلب تعديل</option>
+            <option value="🗑️ Remove Suggestion / اقتراح حذف">🗑️ Remove Suggestion / اقتراح حذف</option>
+            <option value="⚠️ Physics or Tech Error / خطأ علمي أو تقني">⚠️ Physics or Tech Error / خطأ علمي أو تقني</option>
+            <option value="💬 General Note / ملاحظة عامة">💬 General Note / ملاحظة عامة</option>
           </select>
         </div>
-        <div class="table-wrap" id="liveTableWrap"></div>
+        <div>
+          <label class="fbm-lbl" for="fbmMsg">Message / الرسالة</label>
+          <textarea class="fbm-txt" id="fbmMsg" maxlength="500" placeholder="Write your suggestion or feedback clearly... / اكتب ملاحظتك أو اقتراحك بوضوح..." oninput="updateFeedbackCharCount()"></textarea>
+          <div class="fbm-count" id="fbmCharCount">0 / 500</div>
+        </div>
+        <div class="fbm-status" id="fbmStatus"></div>
+        <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline" onclick="closeFeedbackModal()">Cancel / إلغاء</button>
+          <button type="button" class="btn btn-primary" id="fbmSubmitBtn" onclick="submitFeedbackModal()">📨 Send / إرسال</button>
+        </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </div>
+
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycby9mpCOTNpfOyrEfCMK82lNDtK-Vg9hjys14r4po6O7Qy7IWfB7BraprK5pCIGHIKxV3g/exec";
-    let currentLang = "en";
-    let allResults = [];
-    let allLiveLogs = [];
-    let currentFilter = "ALL";
+
+    let reportData = null;
+    let activeFilter = "ALL";
 
     function escapeHtml(str) {
       return String(str === null || str === undefined ? "" : str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
 
-    function cleanStudentId(val) {
-      return String(val || "").trim().toUpperCase().replace(/\s+/g, "");
+    // Human-readable Arabic duration formatter (أقل من دقيقة / دقيقتان / 3 دقائق / ساعتان / يومان...)
+    function formatDelayArabic(totalSec) {
+      if (totalSec === null || totalSec === undefined || isNaN(totalSec)) return "";
+      const sec = Math.max(0, Math.round(Number(totalSec)));
+      if (sec < 60) return "أقل من دقيقة";
+
+      const mins = Math.floor(sec / 60);
+      if (mins < 60) {
+        if (mins === 1) return "دقيقة واحدة";
+        if (mins === 2) return "دقيقتان";
+        if (mins <= 10) return mins + " دقائق";
+        return mins + " دقيقة";
+      }
+
+      const hrs = Math.floor(mins / 60);
+      const remMins = mins % 60;
+      if (hrs < 24) {
+        let hStr = hrs === 1 ? "ساعة واحدة"
+          : hrs === 2 ? "ساعتان"
+          : hrs <= 10 ? (hrs + " ساعات")
+          : (hrs + " ساعة");
+        if (remMins >= 5) {
+          const mStr = remMins === 1 ? "دقيقة" : remMins === 2 ? "دقيقتان" : remMins <= 10 ? (remMins + " دقائق") : (remMins + " دقيقة");
+          return hStr + " و " + mStr;
+        }
+        return hStr;
+      }
+
+      const days = Math.floor(hrs / 24);
+      const remHrs = hrs % 24;
+      let dStr = days === 1 ? "يوم واحد"
+        : days === 2 ? "يومان"
+        : days <= 10 ? (days + " أيام")
+        : (days + " يوم");
+      if (remHrs >= 1) {
+        const hStr = remHrs === 1 ? "ساعة" : remHrs === 2 ? "ساعتان" : remHrs <= 10 ? (remHrs + " ساعات") : (remHrs + " ساعة");
+        return dStr + " و " + hStr;
+      }
+      return dStr;
     }
 
-    function toggleLang() {
-      currentLang = currentLang === "en" ? "ar" : "en";
-      document.body.classList.toggle("rtl", currentLang === "ar");
-      document.getElementById("langToggle").textContent = currentLang === "en" ? "العربية" : "English";
-      document.querySelectorAll("[data-en]").forEach(function(el) {
-        el.textContent = el.getAttribute("data-" + currentLang);
-      });
-      updateTabLabels();
-      renderResultsTable();
-      renderLiveTable();
-    }
-
-    function showError(msg) {
-      const box = document.getElementById("errorBox");
-      box.textContent = msg;
-      box.style.display = "block";
-      document.getElementById("infoBox").style.display = "none";
-    }
-
-    function showInfo(msg) {
-      const box = document.getElementById("infoBox");
-      box.textContent = msg;
-      box.style.display = "block";
-      document.getElementById("errorBox").style.display = "none";
-    }
-
-    function hideAlerts() {
-      document.getElementById("errorBox").style.display = "none";
-      document.getElementById("infoBox").style.display = "none";
+    function formatShortDate(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso);
+      return d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
     }
 
     async function loadRoster() {
-      hideAlerts();
-      const cls = document.getElementById("classSelect").value;
-      const stuSelect = document.getElementById("studentSelect");
-      stuSelect.innerHTML = '<option value="">Loading students...</option>';
-      stuSelect.disabled = true;
+      const cls = document.getElementById("pClass").value;
+      const sel = document.getElementById("pName");
       if (!cls) {
-        stuSelect.innerHTML = '<option value="">-- Select Class First --</option>';
+        sel.innerHTML = '<option value="">-- Select Class First --</option>';
+        sel.disabled = true;
         return;
       }
+      sel.disabled = true;
+      sel.innerHTML = '<option value="">Loading students...</option>';
       try {
         const res = await fetch(API_URL + "?action=getClassRoster&className=" + encodeURIComponent(cls));
         const data = await res.json();
-        if (!data.ok) throw new Error(data.error || "Failed to load class roster");
-        stuSelect.innerHTML = '<option value="">-- Select Student Name --</option>';
-        data.students.forEach(function(name) {
-          const opt = document.createElement("option");
-          opt.value = name;
-          opt.textContent = name;
-          stuSelect.appendChild(opt);
-        });
-        stuSelect.disabled = false;
-      } catch (err) {
-        stuSelect.innerHTML = '<option value="">Error loading list</option>';
-        showError(currentLang === "ar" ? "تعذر تحميل قائمة الطلاب. تأكد من الاتصال بالإنترنت." : "Could not load student list. Please check your internet connection.");
+        const names = (data && data.ok && Array.isArray(data.students)) ? data.students : [];
+        sel.innerHTML = '<option value="">-- Select Student Name --</option>' +
+          names.map(function(n) { return '<option value="' + escapeHtml(n) + '">' + escapeHtml(n) + '</option>'; }).join("");
+        sel.disabled = false;
+      } catch (e) {
+        sel.innerHTML = '<option value="">Error loading class list</option>';
       }
     }
 
-    async function fetchReport() {
-      hideAlerts();
-      const cls = document.getElementById("classSelect").value;
-      const name = document.getElementById("studentSelect").value;
-      const sid = cleanStudentId(document.getElementById("studentIdInput").value);
-      document.getElementById("studentIdInput").value = sid;
+    async function fetchParentReport() {
+      const cls = document.getElementById("pClass").value;
+      const name = document.getElementById("pName").value;
+      const sid = document.getElementById("pId").value.trim().toUpperCase().replace(/\s+/g, "");
+      const errBox = document.getElementById("errBox");
+      const btn = document.getElementById("loadBtn");
 
+      errBox.style.display = "none";
       if (!cls || !name || !sid) {
-        showError(currentLang === "ar" ? "يرجى اختيار الصف واسم الطالب وإدخال الرقم التعريفي." : "Please select class, student name, and enter the Student ID.");
+        errBox.textContent = "Please select Class, Student Name, and enter Classera Student ID / يرجى اختيار الصف والاسم وإدخال الرقم التعريفي.";
+        errBox.style.display = "block";
         return;
       }
 
-      const btn = document.getElementById("viewBtn");
       btn.disabled = true;
-      showInfo(currentLang === "ar" ? "جاري التحقق وجلب التقرير..." : "Verifying credentials and loading report...");
-
+      btn.textContent = "⏳ Loading...";
       try {
         const url = API_URL
           + "?action=getParentReport"
@@ -363,227 +482,317 @@
           + "&studentId=" + encodeURIComponent(sid);
         const res = await fetch(url);
         const data = await res.json();
-        if (!data.ok) {
-          showError(currentLang === "ar" ? "الاسم والرقم التعريفي غير متطابقين أو تم تجاوز عدد المحاولات." : (data.error || "Verification failed."));
-          btn.disabled = false;
+        if (!data || !data.ok) {
+          errBox.textContent = (data && data.error) ? data.error : "Could not load student report.";
+          errBox.style.display = "block";
+          document.getElementById("reportSection").style.display = "none";
           return;
         }
-        hideAlerts();
-        displayReport(data);
-      } catch (err) {
-        showError(currentLang === "ar" ? "حدث خطأ في الاتصال بالخادم. حاول مجدداً." : "Connection error. Please try again.");
+        reportData = data;
+        renderReport();
+      } catch (e) {
+        errBox.textContent = "Connection error. Please try again.";
+        errBox.style.display = "block";
       } finally {
         btn.disabled = false;
+        btn.textContent = "📊 View Report / عرض التقرير";
       }
     }
 
-    // Prioritize explicit Stage column first, then fallback to Lab Code
-    function detectStageType(item) {
-      const stage = String(item.stage || "").trim().toUpperCase();
-      if (stage === "QUIZ") return "QUIZ";
-      if (stage === "HW" || stage === "HOMEWORK") return "HW";
-      if (stage === "LESSON") return "LESSON";
-
-      const code = String(item.labCode || "").trim().toUpperCase();
-      if (code.indexOf("QUIZ") !== -1) return "QUIZ";
-      if (code.indexOf("-HW") !== -1 || code.indexOf("HOMEWORK") !== -1 || code.indexOf("ASSIGNMENT") !== -1) return "HW";
-      return "LESSON";
+    function setFilter(f) {
+      activeFilter = f;
+      renderFilterBar();
+      renderList();
     }
 
-    function parseNumericScore(scoreStr) {
-      const m = String(scoreStr || "").match(/(\d+(\.\d+)?)/);
-      if (!m) return null;
-      let val = parseFloat(m[1]);
-      if (val > 0 && val <= 1 && String(scoreStr).indexOf("%") === -1) val = val * 100;
-      return val;
-    }
-
-    function parseLessonScores(scoreStr) {
-      const s = String(scoreStr || "");
-      const pMatch = s.match(/Participation:\s*(\d+(\.\d+)?)%/i);
-      const aMatch = s.match(/Accuracy:\s*(\d+(\.\d+)?)%/i);
-      return {
-        part: pMatch ? parseFloat(pMatch[1]) : parseNumericScore(s),
-        acc: aMatch ? parseFloat(aMatch[1]) : null
-      };
-    }
-
-    function formatDate(iso) {
-      if (!iso) return "—";
-      const d = new Date(iso);
-      if (isNaN(d.getTime())) return escapeHtml(iso);
-      return escapeHtml(d.toLocaleDateString() + " " + d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
-    }
-
-    function updateTabLabels() {
-      const counts = { ALL: allResults.length, LESSON: 0, HW: 0, QUIZ: 0 };
-      allResults.forEach(function(r) { counts[detectStageType(r)]++; });
-
-      const ar = currentLang === "ar";
-      document.getElementById("tabALL").textContent = (ar ? "الكل" : "All") + " (" + counts.ALL + ")";
-      document.getElementById("tabLESSON").textContent = (ar ? "الدروس" : "Lessons") + " (" + counts.LESSON + ")";
-      document.getElementById("tabHW").textContent = (ar ? "الواجبات" : "Homework") + " (" + counts.HW + ")";
-      document.getElementById("tabQUIZ").textContent = (ar ? "الكويزات" : "Quizzes") + " (" + counts.QUIZ + ")";
-    }
-
-    function displayReport(data) {
-      const stu = data.student;
-      document.getElementById("repStudentName").textContent = "✅ " + stu.studentName;
-      document.getElementById("repStudentMeta").textContent = stu.className + "  •  ID: " + stu.studentId;
-
-      allResults = data.results || [];
-      allLiveLogs = data.liveParticipation || [];
-
-      const bestByLab = {};
-      allResults.forEach(function(r) {
-        const type = detectStageType(r);
-        const key = type + "::" + String(r.labCode || "").toUpperCase();
-        if (type === "LESSON") {
-          const ls = parseLessonScores(r.totalScore);
-          if (ls.part !== null) {
-            if (!bestByLab[key] || ls.part > bestByLab[key].part) {
-              bestByLab[key] = { type: "LESSON", part: ls.part, acc: ls.acc };
-            }
-          }
-        } else {
-          const num = parseNumericScore(r.totalScore);
-          if (num !== null) {
-            if (!bestByLab[key] || num > bestByLab[key].score) {
-              bestByLab[key] = { type: type, score: num };
-            }
-          }
-        }
-      });
-
-      let lPartSum = 0, lAccSum = 0, lAccCnt = 0, lCnt = 0;
-      let hwSum = 0, hwCnt = 0, qSum = 0, qCnt = 0;
-
-      Object.keys(bestByLab).forEach(function(k) {
-        const e = bestByLab[k];
-        if (e.type === "LESSON") {
-          lPartSum += e.part;
-          lCnt++;
-          if (e.acc !== null) { lAccSum += e.acc; lAccCnt++; }
-        } else if (e.type === "HW") {
-          hwSum += e.score; hwCnt++;
-        } else if (e.type === "QUIZ") {
-          qSum += e.score; qCnt++;
-        }
-      });
-
-      document.getElementById("statLessonAvg").textContent = lCnt > 0 ? ("Part: " + Math.round(lPartSum / lCnt) + "%") : "—";
-      document.getElementById("statLessonAcc").textContent = lAccCnt > 0 ? ("Accuracy: " + Math.round(lAccSum / lAccCnt) + "%") : "";
-      document.getElementById("statLessonCount").textContent = lCnt + " lessons";
-
-      document.getElementById("statHWAvg").textContent = hwCnt > 0 ? (Math.round(hwSum / hwCnt) + "%") : "—";
-      document.getElementById("statHWCount").textContent = hwCnt + " assignments";
-
-      document.getElementById("statQuizAvg").textContent = qCnt > 0 ? (Math.round(qSum / qCnt) + "%") : "—";
-      document.getElementById("statQuizCount").textContent = qCnt + " quizzes";
-
-      // Populate Live Participation Lab Code dropdown filter
-      const liveSel = document.getElementById("liveLabFilter");
-      const uniqueLabs = [];
-      allLiveLogs.forEach(function(l) {
-        const code = String(l.labCode || "").trim();
-        if (code && uniqueLabs.indexOf(code) === -1) uniqueLabs.push(code);
-      });
-      liveSel.innerHTML = '<option value="ALL">' + (currentLang === "ar" ? "كل الدروس" : "All Lessons") + ' (' + allLiveLogs.length + ')</option>';
-      uniqueLabs.forEach(function(code) {
-        const opt = document.createElement("option");
-        opt.value = code;
-        opt.textContent = code;
-        liveSel.appendChild(opt);
-      });
-
-      currentFilter = "ALL";
-      document.querySelectorAll(".tab-btn").forEach(function(b, i) { b.classList.toggle("active", i === 0); });
-      updateTabLabels();
-      renderResultsTable();
-      renderLiveTable();
-
-      document.getElementById("loginCard").style.display = "none";
+    function renderReport() {
+      if (!reportData) return;
       document.getElementById("reportSection").style.display = "block";
+      const st = reportData.student || {};
+      document.getElementById("stuHeader").textContent = "🎓 " + (st.studentName || "");
+      document.getElementById("stuSub").textContent =
+        "Class: " + (st.className || "") + "  •  ID: " + (st.studentId || "");
+
+      const results = reportData.results || [];
+      const live = reportData.liveParticipation || [];
+      const liveAnswered = live.filter(function(x) { return x.answered !== false && x.status !== "MISSING"; });
+      const liveMissed = live.filter(function(x) { return x.answered === false || x.status === "MISSING"; });
+      const outsideCount = results.filter(function(r) { return r.timingStatus === "OUTSIDE_CLASS"; }).length +
+        liveAnswered.filter(function(x) { return x.timingStatus === "OUTSIDE_CLASS"; }).length;
+
+      document.getElementById("kpiGrid").innerHTML =
+        '<div class="kpi-card"><div class="kpi-val">' + results.length + '</div><div class="kpi-lbl">Official Scores / التقييمات</div></div>' +
+        '<div class="kpi-card"><div class="kpi-val" style="color:#059669;">' + liveAnswered.length + '</div><div class="kpi-lbl">Answered Slides / شرائح مجابة</div></div>' +
+        '<div class="kpi-card"><div class="kpi-val" style="color:#dc2626;">' + liveMissed.length + '</div><div class="kpi-lbl">Missed Slides / لم يشارك</div></div>' +
+        '<div class="kpi-card"><div class="kpi-val" style="color:#b45309;">' + outsideCount + '</div><div class="kpi-lbl">Outside Class / خارج الدرس</div></div>';
+
+      renderFilterBar();
+      renderList();
     }
 
-    function filterStage(stage, btnEl) {
-      currentFilter = stage;
-      document.querySelectorAll(".tab-btn").forEach(function(b) { b.classList.remove("active"); });
-      btnEl.classList.add("active");
-      renderResultsTable();
+    function renderFilterBar() {
+      const results = reportData.results || [];
+      const live = reportData.liveParticipation || [];
+      const lessonCnt = results.filter(function(r) { return r.stage === "LESSON"; }).length;
+      const hwCnt = results.filter(function(r) { return r.stage === "HW"; }).length;
+      const quizCnt = results.filter(function(r) { return r.stage === "QUIZ"; }).length;
+
+      const tabs = [
+        { id: "ALL", label: "All / الكل", count: results.length + live.length },
+        { id: "LIVE", label: "⚡ Live Slides / الشرائح المباشرة", count: live.length },
+        { id: "LESSON", label: "📘 Lessons / الدروس", count: lessonCnt },
+        { id: "HW", label: "📝 Homework / الواجبات", count: hwCnt },
+        { id: "QUIZ", label: "🎯 Quizzes / الكويزات", count: quizCnt }
+      ];
+
+      document.getElementById("filterBar").innerHTML = tabs.map(function(t) {
+        return '<button class="filter-pill ' + (activeFilter === t.id ? "active" : "") + '" onclick="setFilter(\'' + t.id + '\')">' +
+          t.label + ' <span class="cnt">' + t.count + '</span></button>';
+      }).join("");
     }
 
-    function renderResultsTable() {
-      const wrap = document.getElementById("resultsTableWrap");
-      const filtered = currentFilter === "ALL"
-        ? allResults
-        : allResults.filter(function(r) { return detectStageType(r) === currentFilter; });
+    function renderList() {
+      const results = reportData.results || [];
+      const live = reportData.liveParticipation || [];
+      const listEl = document.getElementById("reportList");
+      let rowsHtml = "";
 
-      if (!filtered.length) {
-        wrap.innerHTML = '<div class="empty-state">' + (currentLang === "ar" ? "لا توجد درجات مسجلة في هذا القسم بعد." : "No graded submissions recorded in this category yet.") + '</div>';
+      const showResults = activeFilter === "ALL" || activeFilter === "LESSON" || activeFilter === "HW" || activeFilter === "QUIZ";
+      const showLive = activeFilter === "ALL" || activeFilter === "LIVE";
+
+      if (showResults) {
+        const filteredRes = results.filter(function(r) {
+          return activeFilter === "ALL" || r.stage === activeFilter;
+        });
+        filteredRes.forEach(function(r) {
+          const stageIcon = r.stage === "QUIZ" ? "🎯 QUIZ" : r.stage === "HW" ? "📝 HW" : "📘 LESSON";
+          const timingBadge = r.timingStatus === "OUTSIDE_CLASS"
+            ? '<span class="pill pill-outside ar">🟠 أجاب خارج الدرس (Outside Class)</span>'
+            : '<span class="pill pill-inclass ar">🟢 أثناء الدرس (In-Class)</span>';
+          const delayText = formatDelayArabic(r.delaySeconds);
+          const delayBadge = delayText
+            ? '<span class="pill pill-delay ar">⏱️ بعد فتح النشاط بـ: ' + escapeHtml(delayText) + '</span>'
+            : '';
+
+          rowsHtml +=
+            '<div class="report-row">' +
+              '<div class="row-main">' +
+                '<div class="row-title"><span class="pill pill-stage">' + stageIcon + '</span> ' + escapeHtml(r.labCode) + '</div>' +
+                '<div class="row-meta">' + escapeHtml(r.breakdown || "") + (r.timestamp ? (' • ' + formatShortDate(r.timestamp)) : '') + '</div>' +
+                '<div class="row-badges">' + timingBadge + delayBadge + '</div>' +
+              '</div>' +
+              '<div class="score-box">' +
+                '<div class="score-val">' + escapeHtml(r.totalScore) + '</div>' +
+                '<div class="score-tier">' + escapeHtml(r.tier || "") + '</div>' +
+                (r.verificationCode ? ('<div class="vcode">' + escapeHtml(r.verificationCode) + '</div>') : '') +
+              '</div>' +
+            '</div>';
+        });
+      }
+
+      if (showLive) {
+        live.forEach(function(item) {
+          const isMissing = item.answered === false || item.status === "MISSING";
+          const delayText = formatDelayArabic(item.delaySeconds);
+          let badges = "";
+          if (isMissing) {
+            badges = '<span class="pill pill-missing ar">❌ لم يشارك — لم يُرسل حلاً (No Answer)</span>';
+          } else {
+            const accBadge = item.status === "CORRECT"
+              ? '<span class="pill pill-correct ar">✅ إجابة صحيحة (Correct)</span>'
+              : '<span class="pill pill-try ar">💡 حاول المشاركة (Attempted)</span>';
+            const timingBadge = item.timingStatus === "OUTSIDE_CLASS"
+              ? '<span class="pill pill-outside ar">🟠 أجاب خارج الدرس (Outside Class)</span>'
+              : '<span class="pill pill-inclass ar">🟢 أثناء الدرس (In-Class)</span>';
+            const delayBadge = delayText
+              ? '<span class="pill pill-delay ar">⏱️ الفرق عن فتح السؤال: ' + escapeHtml(delayText) + '</span>'
+              : '';
+            badges = accBadge + timingBadge + delayBadge;
+          }
+
+          rowsHtml +=
+            '<div class="report-row' + (isMissing ? ' missed' : '') + '">' +
+              '<div class="row-main">' +
+                '<div class="row-title"><span class="pill pill-stage">⚡ Slide ' + escapeHtml(item.slide) + '</span> ' + escapeHtml(item.labCode) + '</div>' +
+                '<div class="row-meta">' + formatShortDate(item.timestamp || item.openedAt) + '</div>' +
+                '<div class="row-badges">' + badges + '</div>' +
+              '</div>' +
+            '</div>';
+        });
+      }
+
+      listEl.innerHTML = rowsHtml || '<div class="empty-box">No records found for this filter / لا توجد سجلات في هذا القسم بعد.</div>';
+    }
+
+    async function verifyCert() {
+      const code = document.getElementById("certCodeInp").value.trim().toUpperCase();
+      const out = document.getElementById("certResult");
+      if (!code) return;
+      out.style.color = "#475569";
+      out.textContent = "⏳ Verifying...";
+      try {
+        const res = await fetch(API_URL + "?action=verifyCertificate&code=" + encodeURIComponent(code));
+        const data = await res.json();
+        if (data && data.ok && data.verified) {
+          out.style.color = "#059669";
+          out.textContent = "✅ Authentic Certificate: " + data.studentName + " (" + data.className + ") — " + data.labCode + " [" + data.stage + "] — Score: " + data.totalScore;
+        } else {
+          out.style.color = "#dc2626";
+          out.textContent = "❌ " + ((data && data.error) || "Certificate not found.");
+        }
+      } catch (e) {
+        out.style.color = "#dc2626";
+        out.textContent = "❌ Connection error.";
+      }
+    }
+
+    // =========================================================================
+    // v10 FEEDBACK MODAL CONTROLLER (parent-portal)
+    // =========================================================================
+    let _fbCtx = { sourcePage: "parent-portal", labCode: "", slide: "", studentId: "" };
+
+    function openFeedbackModal(opts) {
+      const o = opts || {};
+      _fbCtx = {
+        sourcePage: o.sourcePage || "parent-portal",
+        labCode: o.labCode || "",
+        slide: o.slide || "",
+        studentId: o.studentId || ""
+      };
+      const roleEl = document.getElementById("fbmRole");
+      const clsEl = document.getElementById("fbmClass");
+      const nameEl = document.getElementById("fbmName");
+      const msgEl = document.getElementById("fbmMsg");
+      const ctxEl = document.getElementById("fbmContextBox");
+      const stEl = document.getElementById("fbmStatus");
+      const btn = document.getElementById("fbmSubmitBtn");
+
+      if (stEl) { stEl.className = "fbm-status"; stEl.textContent = ""; }
+      if (btn) btn.disabled = false;
+      if (msgEl) msgEl.value = "";
+      updateFeedbackCharCount();
+
+      if (roleEl) {
+        roleEl.value = o.role || "Student";
+        roleEl.disabled = !!o.lockRole;
+      }
+      if (clsEl) {
+        if (o.className && clsEl.querySelector('option[value="' + o.className + '"]')) {
+          clsEl.value = o.className;
+        } else {
+          clsEl.value = "General";
+        }
+        clsEl.disabled = !!o.lockIdentity;
+      }
+      if (nameEl) {
+        nameEl.value = o.senderName || "";
+        nameEl.readOnly = !!o.lockIdentity;
+      }
+      if (ctxEl) {
+        const parts = [];
+        if (_fbCtx.labCode) parts.push("Activity: " + _fbCtx.labCode);
+        if (_fbCtx.slide) parts.push("Slide: " + _fbCtx.slide);
+        if (_fbCtx.studentId) parts.push("ID: " + _fbCtx.studentId);
+        if (parts.length) {
+          ctxEl.style.display = "block";
+          ctxEl.textContent = "📌 Auto-attached: " + parts.join("  •  ");
+        } else {
+          ctxEl.style.display = "none";
+        }
+      }
+      const bd = document.getElementById("fbmBackdrop");
+      if (bd) bd.classList.add("open");
+    }
+
+    function closeFeedbackModal() {
+      const bd = document.getElementById("fbmBackdrop");
+      if (bd) bd.classList.remove("open");
+    }
+
+    function updateFeedbackCharCount() {
+      const msgEl = document.getElementById("fbmMsg");
+      const cntEl = document.getElementById("fbmCharCount");
+      if (msgEl && cntEl) cntEl.textContent = msgEl.value.length + " / 500";
+    }
+
+    async function submitFeedbackModal() {
+      const role = document.getElementById("fbmRole").value;
+      const className = document.getElementById("fbmClass").value;
+      const senderName = document.getElementById("fbmName").value.trim();
+      const category = document.getElementById("fbmCategory").value;
+      const message = document.getElementById("fbmMsg").value.trim();
+      const stEl = document.getElementById("fbmStatus");
+      const btn = document.getElementById("fbmSubmitBtn");
+
+      stEl.className = "fbm-status";
+      if (senderName.length < 2) {
+        stEl.className = "fbm-status err";
+        stEl.textContent = "Please enter your name first. / يرجى كتابة الاسم أولاً.";
+        return;
+      }
+      if (message.length < 3) {
+        stEl.className = "fbm-status err";
+        stEl.textContent = "Please write your message first. / يرجى كتابة رسالتك أولاً.";
+        return;
+      }
+      if (message.length > 500) {
+        stEl.className = "fbm-status err";
+        stEl.textContent = "Maximum length is 500 characters. / الحد الأقصى 500 حرف.";
         return;
       }
 
-      const rows = filtered.map(function(r) {
-        const type = detectStageType(r);
-        const pillClass = type === "QUIZ" ? "pill-quiz" : type === "HW" ? "pill-hw" : "pill-lesson";
-        const typeLabel = type === "QUIZ" ? "Quiz" : type === "HW" ? "Homework" : "Lesson";
-        return '<tr>' +
-          '<td>' + formatDate(r.timestamp) + '</td>' +
-          '<td><strong>' + escapeHtml(r.labCode) + '</strong></td>' +
-          '<td><span class="pill ' + pillClass + '">' + typeLabel + '</span></td>' +
-          '<td><strong>' + escapeHtml(r.totalScore) + '</strong></td>' +
-          '<td style="font-size:0.84rem; color:#475569;">' + escapeHtml(r.breakdown || "—") + '</td>' +
-          '<td>' + escapeHtml(r.tier || "—") + '</td>' +
-          '</tr>';
-      }).join("");
-
-      wrap.innerHTML =
-        '<table><thead><tr>' +
-        '<th>' + (currentLang === "ar" ? "التاريخ" : "Date") + '</th>' +
-        '<th>' + (currentLang === "ar" ? "الدرس" : "Lab Code") + '</th>' +
-        '<th>' + (currentLang === "ar" ? "النوع" : "Stage") + '</th>' +
-        '<th>' + (currentLang === "ar" ? "الدرجة" : "Score") + '</th>' +
-        '<th>' + (currentLang === "ar" ? "التفصيل" : "Breakdown") + '</th>' +
-        '<th>' + (currentLang === "ar" ? "المستوى" : "Tier") + '</th>' +
-        '</tr></thead><tbody>' + rows + '</tbody></table>';
-    }
-
-    function renderLiveTable() {
-      const wrap = document.getElementById("liveTableWrap");
-      const selectedLab = document.getElementById("liveLabFilter").value || "ALL";
-      const logs = selectedLab === "ALL"
-        ? allLiveLogs
-        : allLiveLogs.filter(function(l) { return String(l.labCode || "").trim() === selectedLab; });
-
-      if (!logs.length) {
-        wrap.innerHTML = '<div class="empty-state">' + (currentLang === "ar" ? "لا توجد مشاركات لحظية مسجلة بعد." : "No live in-class checkpoints recorded yet.") + '</div>';
-        return;
+      btn.disabled = true;
+      btn.textContent = "⏳ Sending...";
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "submitFeedback",
+            role: role,
+            senderName: senderName,
+            studentId: _fbCtx.studentId || "",
+            className: className,
+            sourcePage: _fbCtx.sourcePage,
+            labCode: _fbCtx.labCode,
+            slide: _fbCtx.slide,
+            category: category,
+            message: message
+          })
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          stEl.className = "fbm-status ok";
+          stEl.textContent = "✅ Thank you! Your feedback was sent to Teacher Assem Alatrash. / شكراً لك! تم إرسال ملاحظتك للمدرس بنجاح.";
+          document.getElementById("fbmMsg").value = "";
+          updateFeedbackCharCount();
+        } else {
+          stEl.className = "fbm-status err";
+          stEl.textContent = "❌ " + ((data && data.error) ? data.error : "Could not send feedback.");
+          btn.disabled = false;
+        }
+      } catch (e) {
+        stEl.className = "fbm-status err";
+        stEl.textContent = "❌ Network error. Please try again. / خطأ في الاتصال، حاول مرة أخرى.";
+        btn.disabled = false;
+      } finally {
+        btn.textContent = "📨 Send / إرسال";
       }
-      const rows = logs.slice(0, 60).map(function(l) {
-        const isOk = String(l.status || "").toUpperCase() === "CORRECT";
-        return '<tr>' +
-          '<td>' + formatDate(l.timestamp) + '</td>' +
-          '<td><strong>' + escapeHtml(l.labCode) + '</strong></td>' +
-          '<td>Slide ' + escapeHtml(l.slide) + '</td>' +
-          '<td><span class="pill ' + (isOk ? "pill-ok" : "pill-try") + '">' + (isOk ? "✅ Correct" : "💡 Participated") + '</span></td>' +
-          '</tr>';
-      }).join("");
-
-      wrap.innerHTML =
-        '<table><thead><tr>' +
-        '<th>' + (currentLang === "ar" ? "الوقت" : "Time") + '</th>' +
-        '<th>' + (currentLang === "ar" ? "الدرس" : "Lesson") + '</th>' +
-        '<th>' + (currentLang === "ar" ? "الشريحة" : "Slide") + '</th>' +
-        '<th>' + (currentLang === "ar" ? "الحالة" : "Status") + '</th>' +
-        '</tr></thead><tbody>' + rows + '</tbody></table>';
     }
 
-    function logout() {
-      document.getElementById("studentIdInput").value = "";
-      document.getElementById("reportSection").style.display = "none";
-      document.getElementById("loginCard").style.display = "block";
+    function openParentFeedback() {
+      const st = (reportData && reportData.student) ? reportData.student : null;
+      const clsSel = document.getElementById("pClass") ? document.getElementById("pClass").value : "";
+      const nameSel = document.getElementById("pName") ? document.getElementById("pName").value : "";
+      openFeedbackModal({
+        sourcePage: "parent-portal",
+        role: "Parent",
+        className: (st && st.className) ? st.className : (clsSel || "General"),
+        senderName: (st && st.studentName) ? ("Parent of " + st.studentName) : (nameSel ? ("Parent of " + nameSel) : ""),
+        studentId: (st && st.studentId) ? st.studentId : ""
+      });
     }
+
   </script>
 </body>
 </html>

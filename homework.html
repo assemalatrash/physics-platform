@@ -351,6 +351,462 @@
       }
     }
 
+  
+    /* =========================================================================
+       v9 MINECRAFT EDUCATION / PORTAL LAB THEME + SPACE MISSION DARK MODE
+       ========================================================================= */
+    :root {
+      --lab-grid: rgba(14, 116, 144, 0.055);
+      --portal-cyan: #0284c7;
+      --portal-orange: #ea580c;
+      --mc-emerald: #059669;
+      --bevel-border: #cbd5e1;
+      --bevel-shadow: #94a3b8;
+      --card-shadow: 0 4px 0 #cbd5e1, 0 8px 20px rgba(15, 23, 42, 0.05);
+      --surface-alt: #f1f5f9;
+      --header-bg: #ffffff;
+    }
+
+    body[data-theme="space"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #263449;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #0ea5e9;
+      --primary-hover: #0284c7;
+      --green: #10b981;
+      --green-bg: #064e3b;
+      --green-border: #059669;
+      --amber: #f59e0b;
+      --amber-bg: #451a03;
+      --amber-border: #b45309;
+      --red: #f87171;
+      --red-bg: #450a0a;
+      --red-border: #b91c1c;
+      --purple: #a78bfa;
+      --purple-bg: #2e1065;
+      --purple-border: #6d28d9;
+      --lab-grid: rgba(56, 189, 248, 0.065);
+      --bevel-border: #334155;
+      --bevel-shadow: #020617;
+      --card-shadow: 0 4px 0 #020617, 0 10px 26px rgba(0, 0, 0, 0.45);
+      --surface-alt: #1e293b;
+      --header-bg: #0f172a;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--lab-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--lab-grid) 1px, transparent 1px);
+      background-size: 28px 28px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .slim-header {
+      background: var(--header-bg);
+      border-bottom: 3px solid var(--bevel-border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+    .code-pill {
+      background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%);
+      border-bottom: 3px solid #1e3a8a;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+    }
+    .card {
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      box-shadow: var(--card-shadow);
+      animation: slideInLab 0.22s ease-out;
+    }
+    @keyframes slideInLab {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tactile 3D Beveled Buttons (Minecraft Education / Portal Style) */
+    .btn {
+      border-radius: 8px;
+      border-width: 2px;
+      border-bottom-width: 4px;
+      letter-spacing: 0.01em;
+      transition: transform 0.08s ease, background-color 0.15s ease;
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: #1e40af;
+      border-bottom-color: #1e3a8a;
+    }
+    .btn-green {
+      background: var(--mc-emerald);
+      border-color: #047857;
+      border-bottom-color: #065f46;
+    }
+    .btn-portal {
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      color: #ffffff;
+      border-color: #c2410c;
+      border-bottom-color: #9a3412;
+    }
+    .btn-portal:hover { background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%); }
+    .btn-outline {
+      background: var(--card);
+      color: var(--text);
+      border-color: var(--bevel-border);
+      border-bottom-color: var(--bevel-shadow);
+    }
+    .btn-outline:hover { background: var(--surface-alt); }
+
+    /* Compact Gamification HUD & Theme/Audio Controls in Top Bar */
+    .hud-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      min-height: 32px; padding: 3px 10px; border-radius: 7px;
+      font-size: 0.77rem; font-weight: 800;
+      border: 1.5px solid var(--bevel-border);
+      border-bottom-width: 3px;
+      background: var(--surface-alt); color: var(--text);
+    }
+    .hud-xp {
+      background: linear-gradient(135deg, #ecfdf5 0%, #e0f2fe 100%);
+      border-color: #38bdf8; color: #0c4a6e;
+    }
+    body[data-theme="space"] .hud-xp {
+      background: linear-gradient(135deg, #0c4a6e 0%, #064e3b 100%);
+      border-color: #38bdf8; color: #e0f2fe;
+    }
+    .xp-mini-bar {
+      width: 44px; height: 7px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.14); overflow: hidden; display: inline-block;
+    }
+    body[data-theme="space"] .xp-mini-bar { background: rgba(255, 255, 255, 0.18); }
+    .xp-mini-fill {
+      height: 100%; background: linear-gradient(90deg, #10b981, #0ea5e9);
+      width: 4%; transition: width 0.35s ease;
+    }
+    .hud-streak {
+      background: #fff7ed; border-color: #fb923c; color: #9a3412;
+      display: none;
+    }
+    body[data-theme="space"] .hud-streak {
+      background: #431407; border-color: #fb923c; color: #ffedd5;
+    }
+    .hud-streak.pop { animation: streakPop 0.36s ease; }
+    @keyframes streakPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.18); }
+      100% { transform: scale(1); }
+    }
+    .hud-toggle-btn {
+      min-height: 32px; padding: 3px 9px; border-radius: 7px;
+      border: 1.5px solid var(--bevel-border); border-bottom-width: 3px;
+      background: var(--card); color: var(--text);
+      font-size: 0.77rem; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .hud-toggle-btn:hover { background: var(--surface-alt); }
+    .hud-toggle-btn:active { transform: translateY(1px); border-bottom-width: 2px; }
+
+    /* Floating XP Pop Toast */
+    .xp-toast {
+      position: fixed; top: 58px; right: 16px; z-index: 120;
+      background: linear-gradient(135deg, #059669, #0284c7);
+      color: #ffffff; font-weight: 900; font-size: 0.88rem;
+      padding: 8px 14px; border-radius: 9px;
+      border: 2px solid #a7f3d0; border-bottom-width: 4px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+      pointer-events: none; opacity: 0; transform: translateY(10px) scale(0.92);
+      transition: all 0.25s ease;
+    }
+    .xp-toast.show { opacity: 1; transform: translateY(0) scale(1); }
+
+    /* Space Mode High-Contrast Adjustments */
+    body[data-theme="space"] .id-drawer { background: #111827; border-bottom-color: #334155; }
+    body[data-theme="space"] .id-drawer h2 { color: #38bdf8; }
+    body[data-theme="space"] .id-drawer select,
+    body[data-theme="space"] .id-drawer input,
+    body[data-theme="space"] .num-input,
+    body[data-theme="space"] .unit-select {
+      background: #1e293b; color: #f8fafc; border-color: #475569;
+    }
+    body[data-theme="space"] .stu-chip { background: #1e293b; color: #e2e8f0; }
+    body[data-theme="space"] .edit-btn { background: #1e293b; color: #e2e8f0; border-color: #475569; }
+    body[data-theme="space"] .cs-open-btn { background: #1e1b4b; color: #c7d2fe; border-color: #6366f1; }
+    body[data-theme="space"] .cs-modal { background: #0f172a; border-color: #334155; }
+    body[data-theme="space"] .cs-box { background: #1e293b; border-color: #334155; }
+    body[data-theme="space"] .cs-box h4 { color: #38bdf8; border-bottom-color: #334155; }
+    body[data-theme="space"] .cs-list li { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+    body[data-theme="space"] .frac-num { border-bottom-color: #f1f5f9; }
+    body[data-theme="space"] .banner-info { background: #0c4a6e; color: #e0f2fe; border-color: #0284c7; }
+    body[data-theme="space"] .banner-review { background: #451a03; color: #fde68a; border-color: #b45309; }
+    body[data-theme="space"] .banner-preview { background: #2e1065; color: #ede9fe; border-color: #7c3aed; }
+    body[data-theme="space"] .formula-box { background: #0c4a6e; border-color: #0284c7; color: #f8fafc; }
+    body[data-theme="space"] .idea-card { background: #1e293b; border-color: #334155; }
+    body[data-theme="space"] .idea-card-head { color: #38bdf8; }
+    body[data-theme="space"] .idea-card-body { color: #e2e8f0; }
+    body[data-theme="space"] .idea-card.tone-green { background: #064e3b; border-color: #059669; }
+    body[data-theme="space"] .idea-card.tone-green .idea-card-head { color: #6ee7b7; }
+    body[data-theme="space"] .idea-card.tone-amber { background: #451a03; border-color: #b45309; }
+    body[data-theme="space"] .idea-card.tone-amber .idea-card-head { color: #fcd34d; }
+    body[data-theme="space"] .idea-card.tone-purple { background: #2e1065; border-color: #7c3aed; }
+    body[data-theme="space"] .idea-card.tone-purple .idea-card-head { color: #ddd6fe; }
+    body[data-theme="space"] .idea-card.tone-red { background: #450a0a; border-color: #b91c1c; }
+    body[data-theme="space"] .idea-card.tone-red .idea-card-head { color: #fca5a5; }
+    body[data-theme="space"] .opt-btn { background: #1e293b; border-color: #475569; color: #f1f5f9; }
+    body[data-theme="space"] .opt-btn:hover { background: #263449; border-color: #38bdf8; }
+    body[data-theme="space"] .opt-btn.selected { background: #0c4a6e; border-color: #38bdf8; color: #ffffff; }
+    body[data-theme="space"] .opt-btn.correct { background: #064e3b; border-color: #10b981; color: #ecfdf5; }
+    body[data-theme="space"] .opt-btn.wrong { background: #450a0a; border-color: #f87171; color: #fef2f2; }
+    body[data-theme="space"] .opt-letter { background: #334155; color: #f1f5f9; }
+    body[data-theme="space"] .cp-box,
+    body[data-theme="space"] .step-box { background: #1e293b; border-color: #334155; }
+    body[data-theme="space"] .cp-title { color: #38bdf8; }
+    body[data-theme="space"] .tile-bank { background: #0f172a; border-color: #475569; }
+    body[data-theme="space"] .tile-chip { background: #1e293b; color: #f8fafc; border-color: #64748b; }
+    body[data-theme="space"] .drop-slot { background: #0f172a; color: #c4b5fd; border-color: #a78bfa; }
+    body[data-theme="space"] .drop-slot.filled { background: #2e1065; }
+    body[data-theme="space"] .nav-shell { background: #111827; border-color: #334155; }
+    body[data-theme="space"] .slide-pill { background: #1e293b; color: #cbd5e1; border-color: #475569; }
+    body[data-theme="space"] .slide-pill.current { background: #0ea5e9; color: #0f172a; border-color: #38bdf8; }
+    body[data-theme="space"] .slide-pill.done { background: #064e3b; color: #6ee7b7; border-color: #10b981; }
+    body[data-theme="space"] .slide-counter { background: #1e293b; color: #e2e8f0; }
+    body[data-theme="space"] .lock-overlay { background: #111827; border-color: #475569; }
+    body[data-theme="space"] .lock-overlay h3 { color: #e2e8f0; }
+    body[data-theme="space"] .summary-card { background: linear-gradient(135deg, #064e3b 0%, #0c4a6e 100%); border-color: #38bdf8; }
+    body[data-theme="space"] .score-big { color: #f8fafc; }
+    body[data-theme="space"] .cert-meta { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+    body[data-theme="space"] .part-header h2,
+    body[data-theme="space"] .sec-header h2 { color: #38bdf8; }
+    body[data-theme="space"] .pts-badge { background: #1e293b; color: #cbd5e1; }
+    body[data-theme="space"] .hint-box { background: #451a03; border-color: #b45309; color: #fde68a; }
+    body[data-theme="space"] .pacing-cue { background: #451a03; border-color: #b45309; color: #fde68a; }
+    body[data-theme="space"] .ans-key-box { background: #2e1065; border-color: #a78bfa; color: #ede9fe; }
+    body[data-theme="space"] .sim-box { background: #064e3b; border-color: #10b981; }
+    body[data-theme="space"] .sim-box h4 { color: #6ee7b7; }
+    body[data-theme="space"] .sim-out-card { background: #0f172a; border-color: #059669; }
+    body[data-theme="space"] .sim-out-val { color: #34d399; }
+    body[data-theme="space"] .sim-out-lbl { color: #cbd5e1; }
+    body[data-theme="space"] .data-table th { background: #1e293b; color: #f8fafc; }
+    body[data-theme="space"] .data-table td { border-color: #334155; }
+    /* Keep inline SVG lab viewports bright & legible in Space Mode */
+    body[data-theme="space"] .svg-box {
+      background: #f8fafc; border: 2px solid #38bdf8;
+      box-shadow: inset 0 0 0 2px rgba(2, 132, 199, 0.15);
+    }
+
+    /* =========================================================================
+       INTERACTIVE LAB MODULES: liveSim Canvas, predictTest, compareLab
+       ========================================================================= */
+    .lab-chamber {
+      background: var(--card);
+      border: 2px solid var(--portal-cyan);
+      border-bottom: 5px solid #0369a1;
+      border-radius: 10px;
+      padding: 14px;
+      margin: 8px 0;
+    }
+    .lab-chamber-head {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 8px;
+      padding-bottom: 8px; border-bottom: 1.5px dashed var(--border);
+    }
+    .lab-chamber-title {
+      font-size: 1rem; font-weight: 900; color: var(--portal-cyan);
+      display: flex; align-items: center; gap: 6px;
+    }
+    body[data-theme="space"] .lab-chamber-title { color: #38bdf8; }
+    .lab-mission-text {
+      font-size: 0.88rem; font-weight: 600; color: var(--muted); margin-bottom: 10px;
+    }
+    .lab-canvas-wrap {
+      background: #0f172a;
+      border: 2px solid #334155;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .lab-canvas-wrap canvas {
+      display: block; width: 100%; height: 225px;
+    }
+    .lab-toolbar {
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+      margin-bottom: 10px;
+    }
+    .preset-chip {
+      min-height: 34px; padding: 4px 11px; border-radius: 7px;
+      border: 1.5px solid var(--bevel-border); border-bottom-width: 3px;
+      background: var(--surface-alt); color: var(--text);
+      font-size: 0.8rem; font-weight: 800; cursor: pointer;
+    }
+    .preset-chip:hover { border-color: var(--portal-cyan); }
+    .preset-chip:active { transform: translateY(1px); }
+
+    /* Predict & Test Module */
+    .pt-box {
+      background: var(--card);
+      border: 2px solid var(--portal-orange);
+      border-bottom: 5px solid #c2410c;
+      border-radius: 10px;
+      padding: 14px;
+      margin: 8px 0;
+    }
+    .pt-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #ffedd5; color: #9a3412; font-size: 0.75rem; font-weight: 900;
+      padding: 3px 10px; border-radius: 6px; text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    body[data-theme="space"] .pt-badge { background: #7c2d12; color: #ffedd5; }
+    .pt-result-panel {
+      margin-top: 12px; padding: 12px 14px; border-radius: 9px;
+      border: 2px solid var(--green-border); background: var(--green-bg);
+      color: #065f46;
+      animation: slideInLab 0.25s ease;
+    }
+    body[data-theme="space"] .pt-result-panel { color: #ecfdf5; }
+    .pt-result-panel.mismatch {
+      border-color: var(--amber-border); background: var(--amber-bg);
+      color: #92400e;
+    }
+    body[data-theme="space"] .pt-result-panel.mismatch { color: #fef3c7; }
+
+    /* Compare Lab Module */
+    .cmp-box {
+      background: var(--card);
+      border: 2px solid var(--mc-emerald);
+      border-bottom: 5px solid #047857;
+      border-radius: 10px;
+      padding: 14px;
+      margin: 8px 0;
+    }
+    .cmp-tabs {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .cmp-tab {
+      flex: 1; min-width: 120px; min-height: 42px; padding: 8px 12px;
+      border-radius: 8px; border: 2px solid var(--bevel-border); border-bottom-width: 4px;
+      background: var(--surface-alt); color: var(--text);
+      font-weight: 800; font-size: 0.88rem; cursor: pointer;
+    }
+    .cmp-tab.active {
+      background: var(--mc-emerald); color: #ffffff;
+      border-color: #047857; border-bottom-color: #065f46;
+    }
+    .cmp-metric-row {
+      margin: 8px 0; padding: 8px 10px; border-radius: 8px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+    }
+    .cmp-metric-top {
+      display: flex; justify-content: space-between; font-weight: 800; font-size: 0.88rem;
+      margin-bottom: 5px;
+    }
+    .cmp-bar-bg {
+      height: 10px; border-radius: 999px; background: rgba(148, 163, 184, 0.3); overflow: hidden;
+    }
+    .cmp-bar-val {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, #0ea5e9, #10b981);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cmp-insight {
+      margin-top: 12px; padding: 10px 12px; border-radius: 9px;
+      background: var(--green-bg); border: 1.5px solid var(--green-border);
+      color: #065f46; font-weight: 700; font-size: 0.9rem;
+    }
+    body[data-theme="space"] .cmp-insight { color: #d1fae5; }
+
+    /* Optional External Lab Slot (Only when explicitly approved by teacher) */
+    .ext-lab-box {
+      margin-top: 10px; border: 2px solid var(--purple); border-radius: 10px;
+      overflow: hidden; background: var(--card);
+    }
+    .ext-lab-head {
+      padding: 8px 12px; background: var(--purple-bg); color: var(--purple);
+      display: flex; justify-content: space-between; align-items: center;
+      font-weight: 800; font-size: 0.88rem;
+    }
+    .ext-lab-frame { width: 100%; height: 380px; border: 0; display: block; background: #ffffff; }
+
+  
+    /* =========================================================================
+       v10 FEEDBACK & SUGGESTIONS MODAL (Bilingual, Accessible, Space-Compatible)
+       ========================================================================= */
+    .fbm-backdrop {
+      position: fixed; inset: 0; z-index: 140;
+      background: rgba(15, 23, 42, 0.58);
+      display: none; align-items: center; justify-content: center;
+      padding: 14px;
+    }
+    .fbm-backdrop.open { display: flex; }
+    .fbm-modal {
+      background: #ffffff; color: #0f172a;
+      width: 100%; max-width: 540px; max-height: 92vh;
+      border-radius: 14px; border: 2px solid #cbd5e1;
+      box-shadow: 0 22px 54px rgba(15, 23, 42, 0.3);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    body[data-theme="space"] .fbm-modal {
+      background: #0f172a; color: #f1f5f9; border-color: #334155;
+    }
+    .fbm-head {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+      color: #ffffff; padding: 13px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .fbm-head h3 { font-size: 1.02rem; font-weight: 800; }
+    .fbm-close {
+      min-width: 34px; min-height: 34px; border-radius: 8px; border: none;
+      background: rgba(255,255,255,0.18); color: #ffffff;
+      font-size: 1rem; font-weight: 800; cursor: pointer;
+    }
+    .fbm-close:hover { background: rgba(255,255,255,0.3); }
+    .fbm-body { padding: 16px 18px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 11px; }
+    .fbm-sub { font-size: 0.84rem; color: #475569; line-height: 1.45; }
+    body[data-theme="space"] .fbm-sub { color: #94a3b8; }
+    .fbm-ctx {
+      font-size: 0.8rem; font-weight: 800; color: #1e40af;
+      background: #eff6ff; border: 1px solid #bfdbfe;
+      padding: 6px 10px; border-radius: 8px;
+    }
+    body[data-theme="space"] .fbm-ctx { background: #0c4a6e; color: #e0f2fe; border-color: #0284c7; }
+    .fbm-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .fbm-row { grid-template-columns: 1fr; } }
+    .fbm-lbl { display: block; font-size: 0.78rem; font-weight: 800; color: #475569; margin-bottom: 4px; }
+    body[data-theme="space"] .fbm-lbl { color: #cbd5e1; }
+    .fbm-inp, .fbm-sel, .fbm-txt {
+      width: 100%; padding: 8px 11px; border-radius: 9px;
+      border: 1.5px solid #cbd5e1; font-size: 0.93rem;
+      font-family: inherit; background: #ffffff; color: #0f172a;
+    }
+    .fbm-inp, .fbm-sel { min-height: 42px; }
+    .fbm-txt { min-height: 105px; resize: vertical; }
+    body[data-theme="space"] .fbm-inp,
+    body[data-theme="space"] .fbm-sel,
+    body[data-theme="space"] .fbm-txt {
+      background: #1e293b; color: #f8fafc; border-color: #475569;
+    }
+    .fbm-count { font-size: 0.77rem; font-weight: 700; color: #64748b; text-align: right; margin-top: 3px; }
+    .fbm-status {
+      padding: 9px 12px; border-radius: 8px; font-size: 0.86rem; font-weight: 700; display: none;
+    }
+    .fbm-status.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .fbm-status.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    .fb-inline-card {
+      margin-top: 16px; padding: 14px 16px; border-radius: 12px;
+      border: 1.5px dashed #93c5fd; background: #eff6ff;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+    }
+    body[data-theme="space"] .fb-inline-card {
+      background: #0c4a6e; border-color: #38bdf8;
+    }
+
   </style>
 </head>
 <body>
@@ -361,10 +817,15 @@
       <button class="cs-open-btn" id="csOpenBtn" onclick="toggleCheatSheet(true)">📋 Cheat Sheet</button>
     </div>
     <div class="slim-right">
+      <span class="hud-pill hud-xp" id="hudXpPill" title="Experience Points &amp; Scientific Rank">🎓 Cadet • 0 XP</span>
+      <span class="hud-pill hud-streak" id="hudStreakPill" title="Consecutive Correct Streak">🔥 0</span>
+      <button class="hud-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Switch Daylight Lab / Space Mission Mode">☀️ Lab</button>
+      <button class="hud-toggle-btn" id="sfxToggleBtn" onclick="SoundFX.toggle()" title="Toggle Sound Effects">🔊</button>
       <span class="stu-chip" id="studentChip">👤 Not Signed In</span>
       <button class="edit-btn" id="editIdBtn">✏️ Edit</button>
     </div>
   </header>
+  <div class="xp-toast" id="xpToast"></div>
 
   <!-- Concise & Comprehensive Cheat Sheet Modal -->
   <div class="cs-backdrop" id="csBackdrop" onclick="if(event.target===this) toggleCheatSheet(false)">
@@ -392,12 +853,331 @@
   </section>
 
   <main id="appRoot"><div class="loader-box">⏳ Loading guided physics homework...</div></main>
+  <!-- Feedback & Suggestions Modal (v10) -->
+  <div class="fbm-backdrop" id="fbmBackdrop" onclick="if(event.target===this) closeFeedbackModal()">
+    <div class="fbm-modal" role="dialog" aria-modal="true" aria-labelledby="fbmTitle">
+      <div class="fbm-head">
+        <h3 id="fbmTitle">💬 Feedback &amp; Suggestions / ملاحظات واقتراحات</h3>
+        <button class="fbm-close" type="button" onclick="closeFeedbackModal()" aria-label="Close">✕</button>
+      </div>
+      <div class="fbm-body">
+        <p class="fbm-sub">
+          Share a suggestion, edit, removal idea, or issue with Teacher Assem Alatrash (1 message every 6 hours, max 500 characters).
+          <br><span style="direction:rtl; display:inline-block;">شاركنا اقتراحك أو ملاحظتك (رسالة واحدة كل 6 ساعات، بحد أقصى 500 حرف).</span>
+        </p>
+        <div class="fbm-ctx" id="fbmContextBox" style="display:none;"></div>
+        <div class="fbm-row" id="fbmRoleRow">
+          <div>
+            <label class="fbm-lbl" for="fbmRole">I am a / الصفة</label>
+            <select class="fbm-sel" id="fbmRole">
+              <option value="Student">🎓 Student / طالب</option>
+              <option value="Parent">👨‍👩‍👧 Parent / ولي أمر</option>
+            </select>
+          </div>
+          <div>
+            <label class="fbm-lbl" for="fbmClass">Class / الصف</label>
+            <select class="fbm-sel" id="fbmClass">
+              <option value="General">General / عام</option>
+              <option value="G9A">G9A</option>
+              <option value="G9B">G9B</option>
+              <option value="G10A">G10A</option>
+              <option value="G10B">G10B</option>
+              <option value="G11A">G11A</option>
+              <option value="G11B">G11B</option>
+              <option value="G12 Advanced Physics">G12 Advanced Physics</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="fbm-lbl" for="fbmName">Name / الاسم (حروف فقط)</label>
+          <input class="fbm-inp" type="text" id="fbmName" maxlength="60" placeholder="Your full name / الاسم الكامل" />
+        </div>
+        <div>
+          <label class="fbm-lbl" for="fbmCategory">Category / نوع الملاحظة</label>
+          <select class="fbm-sel" id="fbmCategory">
+            <option value="💡 Add Suggestion / اقتراح إضافة">💡 Add Suggestion / اقتراح إضافة</option>
+            <option value="✏️ Edit Request / طلب تعديل">✏️ Edit Request / طلب تعديل</option>
+            <option value="🗑️ Remove Suggestion / اقتراح حذف">🗑️ Remove Suggestion / اقتراح حذف</option>
+            <option value="⚠️ Physics or Tech Error / خطأ علمي أو تقني">⚠️ Physics or Tech Error / خطأ علمي أو تقني</option>
+            <option value="💬 General Note / ملاحظة عامة">💬 General Note / ملاحظة عامة</option>
+          </select>
+        </div>
+        <div>
+          <label class="fbm-lbl" for="fbmMsg">Message / الرسالة</label>
+          <textarea class="fbm-txt" id="fbmMsg" maxlength="500" placeholder="Write your suggestion or feedback clearly... / اكتب ملاحظتك أو اقتراحك بوضوح..." oninput="updateFeedbackCharCount()"></textarea>
+          <div class="fbm-count" id="fbmCharCount">0 / 500</div>
+        </div>
+        <div class="fbm-status" id="fbmStatus"></div>
+        <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline" onclick="closeFeedbackModal()">Cancel / إلغاء</button>
+          <button type="button" class="btn btn-primary" id="fbmSubmitBtn" onclick="submitFeedbackModal()">📨 Send / إرسال</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycby9mpCOTNpfOyrEfCMK82lNDtK-Vg9hjys14r4po6O7Qy7IWfB7BraprK5pCIGHIKxV3g/exec";
     const TEACHER_NAME = "Assem Alatrash";
     const CLASSES = ["G9A", "G9B", "G10A", "G10B", "G11A", "G11B", "G12 Advanced Physics"];
     const ID_STORE_KEY = "phys_identity_v3";
+
+    // =========================================================================
+    // v9 ENGINE: Web Audio SoundFX (Default ON) + Theme Switcher + Gamification + Confetti
+    // =========================================================================
+    const SFX_KEY = "phys_sfx_v1";
+    const THEME_KEY = "phys_theme_v1";
+
+    const SoundFX = (function() {
+      let ctx = null;
+      let enabled = true;
+      let lastTickMs = 0;
+      try {
+        const saved = localStorage.getItem(SFX_KEY);
+        if (saved === "0") enabled = false;
+      } catch (e) {}
+
+      function getCtx() {
+        if (!enabled) return null;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!ctx) ctx = new AC();
+        if (ctx.state === "suspended") {
+          try { ctx.resume(); } catch (e) {}
+        }
+        return ctx;
+      }
+
+      function tone(freq, dur, type, vol, delay, endFreq) {
+        const c = getCtx();
+        if (!c) return;
+        const now = c.currentTime + (delay || 0);
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type || "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + dur);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(vol || 0.05, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      }
+
+      return {
+        isEnabled: function() { return enabled; },
+        toggle: function() {
+          enabled = !enabled;
+          try { localStorage.setItem(SFX_KEY, enabled ? "1" : "0"); } catch (e) {}
+          const btn = document.getElementById("sfxToggleBtn");
+          if (btn) btn.textContent = enabled ? "🔊" : "🔇";
+          if (enabled) this.click();
+        },
+        syncBtn: function() {
+          const btn = document.getElementById("sfxToggleBtn");
+          if (btn) btn.textContent = enabled ? "🔊" : "🔇";
+        },
+        click: function() { tone(620, 0.045, "triangle", 0.05, 0, 420); },
+        tick: function() {
+          const now = Date.now();
+          if (now - lastTickMs < 65) return;
+          lastTickMs = now;
+          tone(860, 0.018, "sine", 0.024, 0, 740);
+        },
+        correct: function() {
+          tone(523.25, 0.10, "sine", 0.07, 0);
+          tone(659.25, 0.11, "sine", 0.07, 0.08);
+          tone(783.99, 0.16, "triangle", 0.08, 0.16);
+        },
+        tryAgain: function() {
+          tone(330, 0.11, "triangle", 0.055, 0, 290);
+          tone(262, 0.15, "sine", 0.05, 0.10, 235);
+        },
+        runLab: function() {
+          tone(310, 0.18, "sine", 0.055, 0, 680);
+          tone(620, 0.14, "triangle", 0.04, 0.10, 880);
+        },
+        xp: function() {
+          tone(880, 0.08, "sine", 0.045, 0);
+          tone(1108.7, 0.12, "sine", 0.05, 0.06);
+        },
+        celebrate: function() {
+          tone(523.25, 0.12, "triangle", 0.08, 0);
+          tone(659.25, 0.12, "triangle", 0.08, 0.10);
+          tone(783.99, 0.14, "triangle", 0.08, 0.20);
+          tone(1046.5, 0.30, "sine", 0.09, 0.31);
+        }
+      };
+    })();
+
+    function applyTheme(mode) {
+      const m = mode === "space" ? "space" : "day";
+      document.body.setAttribute("data-theme", m);
+      try { localStorage.setItem(THEME_KEY, m); } catch (e) {}
+      const btn = document.getElementById("themeToggleBtn");
+      if (btn) btn.textContent = m === "space" ? "🚀 Space" : "☀️ Lab";
+    }
+
+    function toggleTheme() {
+      const cur = document.body.getAttribute("data-theme") === "space" ? "space" : "day";
+      applyTheme(cur === "space" ? "day" : "space");
+      SoundFX.click();
+    }
+
+    function initThemeAndSfx() {
+      let saved = "day";
+      try { saved = localStorage.getItem(THEME_KEY) || "day"; } catch (e) {}
+      applyTheme(saved);
+      SoundFX.syncBtn();
+    }
+
+    let gamifyState = { xp: 0, streak: 0, awardedKeys: {} };
+
+    function gamifyStoreKey() {
+      return "phys_gamify_v9_" + (LAB_CODE || "default");
+    }
+
+    function loadGamifyState() {
+      try {
+        const s = JSON.parse(localStorage.getItem(gamifyStoreKey()) || "null");
+        if (s && typeof s.xp === "number") {
+          gamifyState = { xp: s.xp || 0, streak: s.streak || 0, awardedKeys: s.awardedKeys || {} };
+        }
+      } catch (e) {}
+      renderGamifyHud();
+    }
+
+    function saveGamifyState() {
+      try { localStorage.setItem(gamifyStoreKey(), JSON.stringify(gamifyState)); } catch (e) {}
+    }
+
+    function getRankInfo(xp) {
+      if (xp >= 300) return { title: "Master", icon: "🏆", next: 300, pct: 100 };
+      if (xp >= 180) return { title: "Physicist", icon: "⚛️", next: 300, pct: Math.round(((xp - 180) / 120) * 100) };
+      if (xp >= 80)  return { title: "Explorer", icon: "🧭", next: 180, pct: Math.round(((xp - 80) / 100) * 100) };
+      return { title: "Cadet", icon: "🎓", next: 80, pct: Math.round((xp / 80) * 100) };
+    }
+
+    function renderGamifyHud() {
+      const xpEl = document.getElementById("hudXpPill");
+      const streakEl = document.getElementById("hudStreakPill");
+      if (xpEl) {
+        const r = getRankInfo(gamifyState.xp);
+        xpEl.innerHTML =
+          '<span>' + r.icon + ' ' + r.title + '</span>' +
+          '<span style="opacity:0.6;">•</span>' +
+          '<span>' + gamifyState.xp + ' XP</span>' +
+          '<span class="xp-mini-bar"><span class="xp-mini-fill" style="width:' + Math.min(100, Math.max(4, r.pct)) + '%"></span></span>';
+      }
+      if (streakEl) {
+        if (gamifyState.streak >= 1) {
+          streakEl.style.display = "inline-flex";
+          streakEl.textContent = "🔥 " + gamifyState.streak;
+        } else {
+          streakEl.style.display = "none";
+        }
+      }
+    }
+
+    function showXpToast(text) {
+      const el = document.getElementById("xpToast");
+      if (!el) return;
+      el.textContent = text;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(function() { el.classList.remove("show"); }, 1750);
+    }
+
+    function awardXpOnce(key, amount, label) {
+      if (gamifyState.awardedKeys[key]) return false;
+      const oldRank = getRankInfo(gamifyState.xp).title;
+      gamifyState.awardedKeys[key] = true;
+      gamifyState.xp += amount;
+      saveGamifyState();
+      renderGamifyHud();
+      const newRank = getRankInfo(gamifyState.xp);
+      if (newRank.title !== oldRank) {
+        showXpToast("🎉 Rank Up: " + newRank.icon + " " + newRank.title + " (+" + amount + " XP)");
+        SoundFX.celebrate();
+      } else {
+        showXpToast("+" + amount + " XP" + (label ? (" • " + label) : ""));
+      }
+      return true;
+    }
+
+    function recordAnswerStreak(isCorrect) {
+      if (isCorrect) {
+        gamifyState.streak = (gamifyState.streak || 0) + 1;
+        saveGamifyState();
+        renderGamifyHud();
+        const stEl = document.getElementById("hudStreakPill");
+        if (stEl) {
+          stEl.classList.remove("pop");
+          void stEl.offsetWidth;
+          stEl.classList.add("pop");
+        }
+      } else {
+        gamifyState.streak = 0;
+        saveGamifyState();
+        renderGamifyHud();
+      }
+    }
+
+    function launchConfetti() {
+      const old = document.getElementById("confettiCanvas");
+      if (old) old.remove();
+      const c = document.createElement("canvas");
+      c.id = "confettiCanvas";
+      c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:200;";
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+      document.body.appendChild(c);
+      const ctx = c.getContext("2d");
+      const colors = ["#0ea5e9", "#10b981", "#f97316", "#facc15", "#a78bfa", "#38bdf8"];
+      const parts = [];
+      for (let i = 0; i < 85; i++) {
+        parts.push({
+          x: Math.random() * c.width,
+          y: -20 - Math.random() * 160,
+          w: 7 + Math.random() * 6,
+          h: 6 + Math.random() * 6,
+          vx: (Math.random() - 0.5) * 3.5,
+          vy: 2.8 + Math.random() * 4.2,
+          rot: Math.random() * 6.28,
+          vr: (Math.random() - 0.5) * 0.2,
+          col: colors[i % colors.length]
+        });
+      }
+      const start = performance.now();
+      function step(now) {
+        const elapsed = now - start;
+        ctx.clearRect(0, 0, c.width, c.height);
+        const alpha = elapsed > 1900 ? Math.max(0, 1 - (elapsed - 1900) / 700) : 1;
+        ctx.globalAlpha = alpha;
+        parts.forEach(function(p) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.06;
+          p.rot += p.vr;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.col;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        if (elapsed < 2600) {
+          requestAnimationFrame(step);
+        } else {
+          c.remove();
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
 
     let LAB_DATA = null;
     let LAB_CODE = "";
@@ -854,7 +1634,7 @@
           if (
             errMsg.indexOf("IDENTITY_MISMATCH") !== -1 ||
             errMsg.indexOf("NAME_ID_MISMATCH") !== -1 ||
-            errMsg.indexOf("SESSION_CLOSED_REVIEW") !== -1 ||
+            errMsg.indexOf("SESSION_CLOSED") !== -1 ||
             errMsg.indexOf("MAX_ATTEMPTS_REACHED") !== -1
           ) {
             return data;
@@ -933,6 +1713,7 @@
         document.querySelectorAll(".drop-slot").forEach(function(s) { s.classList.remove("active-target"); });
         return;
       }
+      SoundFX.click();
       selectedTileEl = el;
       selectedTileValue = val;
       el.classList.add("selected-tile");
@@ -947,6 +1728,7 @@
       ev.preventDefault();
       const val = ev.dataTransfer.getData("text/plain");
       if (!val) return;
+      SoundFX.tick();
       slotEl.innerHTML = val;
       slotEl.classList.add("filled");
       if (saveFn) saveFn(key, val);
@@ -954,6 +1736,7 @@
 
     function handleSlotClick(slotEl, key, saveFn) {
       if (selectedTileValue !== null) {
+        SoundFX.tick();
         slotEl.innerHTML = selectedTileValue;
         slotEl.classList.add("filled");
         if (saveFn) saveFn(key, selectedTileValue);
@@ -1075,11 +1858,13 @@
     }
 
     function toggleHint(id) {
+      SoundFX.click();
       const el = document.getElementById("hint_" + id);
       if (el) el.style.display = el.style.display === "block" ? "none" : "block";
     }
 
     function selectChoice(qKey, val, btnEl) {
+      SoundFX.click();
       saveField(qKey, val);
       const wrap = btnEl.parentElement;
       wrap.querySelectorAll(".opt-btn").forEach(function(b) { b.classList.remove("selected"); });
@@ -1195,7 +1980,7 @@
       const meta = LAB_DATA.meta || {};
       let html =
         (isTeacherPreview ? ('<div class="banner banner-preview"><span>👁️ <strong>TEACHER PREVIEW MODE</strong> — Bypassing Lock &amp; Sign-In • No Scores Saved to Google Sheets</span><button class="btn btn-outline btn-sm" id="ansKeyToggleBtn" onclick="toggleAnswerKey()">' + (showAnswerKey ? "🙈 Hide Answer Key" : "🔑 Show Answer Key") + '</button></div>') : "") +
-        '<div class="banner banner-review" id="reviewBanner" style="display:none;">📖 Review Mode — Assignment Closed for Submissions (Practice Only)</div>' +
+        '<div class="banner banner-review" id="reviewBanner" style="display:none;">📖 Post-Class / Make-Up Mode — Submissions are still accepted for full credit (tagged as Outside Class for parents).</div>' +
         '<div class="banner banner-info"><strong>' + escapeHtml(meta.topic || LAB_CODE) + '</strong> — Guided Physics Homework (100 pts). Tap <strong>📋 Cheat Sheet</strong> in the top bar anytime for formulas &amp; units.</div>';
 
       (LAB_DATA.parts || []).forEach(function(part, pIdx) {
@@ -1347,6 +2132,19 @@
 
       const pct = totalPossible ? Math.round((totalEarned / totalPossible) * 100) : 0;
       const tier = pct >= 90 ? "Mastery" : pct >= 75 ? "Proficient" : pct >= 60 ? "Developing" : "Needs Review";
+      const earnedXp = Math.max(20, Math.round(pct * 2.5));
+      gamifyState.xp = Math.max(gamifyState.xp, earnedXp);
+      gamifyState.streak = pct >= 75 ? Math.max(1, (gamifyState.streak || 0) + 1) : 0;
+      saveGamifyState();
+      renderGamifyHud();
+      if (pct >= 75) {
+        SoundFX.celebrate();
+        launchConfetti();
+        showXpToast("🎉 " + tier + "! " + gamifyState.xp + " XP");
+      } else {
+        SoundFX.tryAgain();
+        showXpToast("💡 Keep practicing! " + gamifyState.xp + " XP");
+      }
       const breakdown = partSummaries.join(" | ");
 
       lastPayload = {
@@ -1372,6 +2170,7 @@
         '<div style="display:flex; gap:10px; flex-wrap:wrap;">' +
         '<button class="btn btn-outline" id="retryBtn" onclick="retrySubmitHW()">🚀 Retry / Submit Score</button>' +
         '<button class="btn btn-green" id="certBtn" disabled onclick="downloadCertificatePNG(\'Guided Homework\', \'' + totalEarned + '/' + totalPossible + ' (' + pct + '%)\', \'' + escapeHtml(breakdown) + '\', \'' + tier + '\')">🏅 Download Certificate (PNG)</button>' +
+        '<button class="btn btn-outline" type="button" onclick="openActivityFeedback()">💬 Feedback / ملاحظة عن الواجب</button>' +
         '</div></div>';
 
       document.getElementById("summaryWrap").scrollIntoView({ behavior: "smooth" });
@@ -1386,8 +2185,8 @@
         stEl.textContent = "👁️ Teacher Preview Mode — Score calculated locally only (not sent to Google Sheets).";
         return;
       }
-      if (sessionMode === "REVIEW") {
-        stEl.textContent = "📖 Review Mode: Submissions are closed.";
+      if (sessionMode === "CLOSED") {
+        stEl.textContent = "🔒 Submissions have been closed by teacher.";
         return;
       }
       if (retryBtn) retryBtn.disabled = true;
@@ -1397,7 +2196,7 @@
         submitSucceeded = true;
         serverVerificationCode = res.verificationCode || "";
         serverAttemptNumber = res.attemptNumber || 1;
-        stEl.textContent = "✅ Recorded Successfully! (Attempt #" + serverAttemptNumber + ")";
+        stEl.textContent = "✅ Recorded Successfully! (Attempt #" + serverAttemptNumber + (res.timingStatus === "OUTSIDE_CLASS" ? " — Outside Class" : "") + ")";
         document.getElementById("verifyCodeBox").textContent = "Server Verification Code: " + serverVerificationCode;
         document.getElementById("certBtn").disabled = false;
         if (retryBtn) retryBtn.disabled = true;
@@ -1432,9 +2231,11 @@
     }
 
     (async function boot() {
+      initThemeAndSfx();
       const data = await loadJsonPayload("HW");
       if (!data) return;
       loadProgress();
+      loadGamifyState();
       const handledPreview = await tryStartTeacherPreview(function() {
         sessionMode = "LIVE";
         renderHomework();
@@ -1445,6 +2246,154 @@
         applyHWSessionState();
       });
     })();
+
+
+    // =========================================================================
+    // v10 FEEDBACK MODAL CONTROLLER (homework)
+    // =========================================================================
+    let _fbCtx = { sourcePage: "homework", labCode: "", slide: "", studentId: "" };
+
+    function openFeedbackModal(opts) {
+      const o = opts || {};
+      _fbCtx = {
+        sourcePage: o.sourcePage || "homework",
+        labCode: o.labCode || "",
+        slide: o.slide || "",
+        studentId: o.studentId || ""
+      };
+      const roleEl = document.getElementById("fbmRole");
+      const clsEl = document.getElementById("fbmClass");
+      const nameEl = document.getElementById("fbmName");
+      const msgEl = document.getElementById("fbmMsg");
+      const ctxEl = document.getElementById("fbmContextBox");
+      const stEl = document.getElementById("fbmStatus");
+      const btn = document.getElementById("fbmSubmitBtn");
+
+      if (stEl) { stEl.className = "fbm-status"; stEl.textContent = ""; }
+      if (btn) btn.disabled = false;
+      if (msgEl) msgEl.value = "";
+      updateFeedbackCharCount();
+
+      if (roleEl) {
+        roleEl.value = o.role || "Student";
+        roleEl.disabled = !!o.lockRole;
+      }
+      if (clsEl) {
+        if (o.className && clsEl.querySelector('option[value="' + o.className + '"]')) {
+          clsEl.value = o.className;
+        } else {
+          clsEl.value = "General";
+        }
+        clsEl.disabled = !!o.lockIdentity;
+      }
+      if (nameEl) {
+        nameEl.value = o.senderName || "";
+        nameEl.readOnly = !!o.lockIdentity;
+      }
+      if (ctxEl) {
+        const parts = [];
+        if (_fbCtx.labCode) parts.push("Activity: " + _fbCtx.labCode);
+        if (_fbCtx.slide) parts.push("Slide: " + _fbCtx.slide);
+        if (_fbCtx.studentId) parts.push("ID: " + _fbCtx.studentId);
+        if (parts.length) {
+          ctxEl.style.display = "block";
+          ctxEl.textContent = "📌 Auto-attached: " + parts.join("  •  ");
+        } else {
+          ctxEl.style.display = "none";
+        }
+      }
+      const bd = document.getElementById("fbmBackdrop");
+      if (bd) bd.classList.add("open");
+    }
+
+    function closeFeedbackModal() {
+      const bd = document.getElementById("fbmBackdrop");
+      if (bd) bd.classList.remove("open");
+    }
+
+    function updateFeedbackCharCount() {
+      const msgEl = document.getElementById("fbmMsg");
+      const cntEl = document.getElementById("fbmCharCount");
+      if (msgEl && cntEl) cntEl.textContent = msgEl.value.length + " / 500";
+    }
+
+    async function submitFeedbackModal() {
+      const role = document.getElementById("fbmRole").value;
+      const className = document.getElementById("fbmClass").value;
+      const senderName = document.getElementById("fbmName").value.trim();
+      const category = document.getElementById("fbmCategory").value;
+      const message = document.getElementById("fbmMsg").value.trim();
+      const stEl = document.getElementById("fbmStatus");
+      const btn = document.getElementById("fbmSubmitBtn");
+
+      stEl.className = "fbm-status";
+      if (senderName.length < 2) {
+        stEl.className = "fbm-status err";
+        stEl.textContent = "Please enter your name first. / يرجى كتابة الاسم أولاً.";
+        return;
+      }
+      if (message.length < 3) {
+        stEl.className = "fbm-status err";
+        stEl.textContent = "Please write your message first. / يرجى كتابة رسالتك أولاً.";
+        return;
+      }
+      if (message.length > 500) {
+        stEl.className = "fbm-status err";
+        stEl.textContent = "Maximum length is 500 characters. / الحد الأقصى 500 حرف.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "⏳ Sending...";
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "submitFeedback",
+            role: role,
+            senderName: senderName,
+            studentId: _fbCtx.studentId || "",
+            className: className,
+            sourcePage: _fbCtx.sourcePage,
+            labCode: _fbCtx.labCode,
+            slide: _fbCtx.slide,
+            category: category,
+            message: message
+          })
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          stEl.className = "fbm-status ok";
+          stEl.textContent = "✅ Thank you! Your feedback was sent to Teacher Assem Alatrash. / شكراً لك! تم إرسال ملاحظتك للمدرس بنجاح.";
+          document.getElementById("fbmMsg").value = "";
+          updateFeedbackCharCount();
+        } else {
+          stEl.className = "fbm-status err";
+          stEl.textContent = "❌ " + ((data && data.error) ? data.error : "Could not send feedback.");
+          btn.disabled = false;
+        }
+      } catch (e) {
+        stEl.className = "fbm-status err";
+        stEl.textContent = "❌ Network error. Please try again. / خطأ في الاتصال، حاول مرة أخرى.";
+        btn.disabled = false;
+      } finally {
+        btn.textContent = "📨 Send / إرسال";
+      }
+    }
+
+    function openActivityFeedback() {
+      openFeedbackModal({
+        sourcePage: "homework",
+        role: "Student",
+        lockRole: true,
+        lockIdentity: !!(identity && identity.studentName && !isTeacherPreview),
+        senderName: (identity && identity.studentName) ? identity.studentName : "",
+        className: (identity && identity.className) ? identity.className : "General",
+        studentId: (identity && identity.studentId) ? identity.studentId : "",
+        labCode: LAB_CODE || ""
+      });
+    }
 
   </script>
 </body>

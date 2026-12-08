@@ -107,8 +107,22 @@
     }
     .stu-list {
       list-style: none; padding: 10px; display: flex; flex-direction: column;
-      gap: 8px; max-height: 540px; overflow-y: auto;
+      gap: 8px;
     }
+    .stats-strip {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      gap: 10px; background: #ffffff; border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 12px 16px; margin-bottom: 16px;
+    }
+    .stats-pills { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .stat-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px; font-weight: 800; font-size: 0.86rem;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    }
+    .stat-pill.ok { background: var(--green-bg); border-color: #a7f3d0; color: #065f46; }
+    .stat-pill.wait { background: var(--slate-bg); border-color: #cbd5e1; color: #334155; }
+    .stat-pill.abs { background: var(--red-bg); border-color: #fecaca; color: #991b1b; }
     .stu-item {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       padding: 10px 12px; border-radius: 10px; background: var(--surface);
@@ -135,13 +149,61 @@
       padding: 12px 18px; border-radius: 10px; font-weight: 700; font-size: 0.9rem;
       display: none; z-index: 100; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
     }
+  
+    /* v10 Teacher Feedback & Suggestions Inbox */
+    .fb-section {
+      margin-top: 26px; background: #ffffff; border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 20px;
+    }
+    .fb-head {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+      padding-bottom: 10px; border-bottom: 1.5px solid var(--border);
+    }
+    .fb-head h2 { font-size: 1.12rem; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px; }
+    .fb-new-badge {
+      background: #dc2626; color: #ffffff; font-size: 0.78rem; font-weight: 800;
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .fb-new-badge.zero { background: #e2e8f0; color: #475569; }
+    .fb-filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .fb-filter-btn {
+      min-height: 36px; padding: 5px 13px; border-radius: 999px;
+      border: 1.5px solid #cbd5e1; background: #ffffff; color: #334155;
+      font-weight: 700; font-size: 0.84rem; cursor: pointer;
+    }
+    .fb-filter-btn.active { background: #1d4ed8; color: #ffffff; border-color: #1d4ed8; }
+    .fb-list { display: flex; flex-direction: column; gap: 10px; }
+    .fb-item {
+      border: 1.5px solid var(--border); border-radius: 12px; padding: 14px 16px;
+      background: var(--surface); display: flex; justify-content: space-between;
+      align-items: flex-start; gap: 12px; flex-wrap: wrap;
+    }
+    .fb-item.is-new { background: #eff6ff; border-color: #93c5fd; }
+    .fb-meta-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
+    .fb-tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 800;
+    }
+    .fb-tag.student { background: #dbeafe; color: #1e40af; }
+    .fb-tag.parent { background: #fef3c7; color: #92400e; }
+    .fb-tag.cat { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+    .fb-tag.ctx { background: #ede9fe; color: #5b21b6; }
+    .fb-tag.new { background: #fee2e2; color: #991b1b; }
+    .fb-tag.rev { background: #dcfce7; color: #166534; }
+    .fb-msg { font-size: 0.95rem; color: #0f172a; white-space: pre-wrap; margin: 6px 0; line-height: 1.55; }
+    .fb-who { font-size: 0.82rem; color: #475569; font-weight: 700; }
+
   </style>
 </head>
 <body>
   <header>
     <div class="head-wrap">
       <h1>🖥️ Teacher Live Control &amp; Participation Board — Assem Alatrash</h1>
-      <a href="index.html">← Platform Home</a>
+      <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+        <a href="#feedbackInboxSection" id="headerFbJump" style="color:#fde68a;">💬 Feedback Inbox (0)</a>
+        <a href="index.html">← Platform Home</a>
+      </div>
     </div>
   </header>
 
@@ -207,10 +269,21 @@
       <span id="phaseText">⏳ Answering Phase: Correctness is hidden until you click "Reveal 3 Lists" (prevents answer sharing).</span>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn btn-primary" id="revealBtn" onclick="toggleReveal()">🏆 Reveal 3 Lists</button>
+        <button class="btn btn-outline" id="sortOrderBtn" onclick="toggleSortOrder()">⬇️ Newest First</button>
         <button class="btn btn-outline" id="autoRefreshBtn" onclick="toggleAutoRefresh()">⏱️ Auto-Refresh: ON (6s)</button>
         <button class="btn btn-outline" onclick="clearAbsences()" id="absentCountBtn" style="display:none;">Restore Absent (0)</button>
       </div>
     </div>
+
+    <section class="stats-strip" id="liveStatsBar">
+      <div class="stats-pills">
+        <span class="stat-pill" id="statPresent">👥 Present: —</span>
+        <span class="stat-pill ok" id="statSubmitted">✅ Submitted: 0 / — (0%)</span>
+        <span class="stat-pill wait" id="statPending">⏳ Pending: —</span>
+        <span class="stat-pill abs" id="statAbsent" style="display:none;">🚫 Absent: 0</span>
+      </div>
+      <span id="statFormulaHint" style="font-size:0.82rem; font-weight:700; color:#64748b;">Submitted + Pending = Present</span>
+    </section>
 
     <section class="board-grid" id="boardGrid">
       <div class="col-box col-correct">
@@ -238,6 +311,24 @@
           <span id="col3Count">0</span>
         </div>
         <ul class="stu-list" id="col3List"></ul>
+      </div>
+    </section>
+
+    <section class="fb-section" id="feedbackInboxSection">
+      <div class="fb-head">
+        <h2>
+          <span>💬 Feedback &amp; Suggestions Inbox — الملاحظات والاقتراحات</span>
+          <span class="fb-new-badge zero" id="fbNewBadge">0 New</span>
+        </h2>
+        <div class="fb-filters">
+          <button type="button" class="fb-filter-btn active" id="fbFiltAll" onclick="setFeedbackFilter('ALL')">All</button>
+          <button type="button" class="fb-filter-btn" id="fbFiltNew" onclick="setFeedbackFilter('NEW')">🆕 New Only</button>
+          <button type="button" class="fb-filter-btn" id="fbFiltRev" onclick="setFeedbackFilter('REVIEWED')">✅ Reviewed</button>
+          <button type="button" class="btn btn-outline" style="min-height:36px; padding:5px 12px; font-size:0.84rem;" onclick="fetchFeedbackInbox(true)">🔄 Refresh</button>
+        </div>
+      </div>
+      <div class="fb-list" id="fbInboxList">
+        <div class="stu-item" style="justify-content:center; color:#64748b;">Enter Teacher PIN and click Connect &amp; Sync (or Refresh) to load feedback.</div>
       </div>
     </section>
   </main>
@@ -314,7 +405,9 @@
     let currentMode = "LIVE";
     let currentMaxSlide = 1;
     let totalSlidesInLab = 20;
+    let checkpointSlidesInLab = [];
     let revealMode = false;
+    let newestFirst = true;
     let autoRefresh = true;
     let refreshTimer = null;
     let absentIds = new Set();
@@ -437,8 +530,10 @@
           const json = await res.json();
           const slides = Array.isArray(json.slides) ? json.slides : [];
           totalSlidesInLab = slides.length + 1;
+          checkpointSlidesInLab = [];
           slides.forEach(function(s, idx) {
             const num = idx + 1;
+            if (s.checkpoint) checkpointSlidesInLab.push(num);
             const opt = document.createElement("option");
             opt.value = String(num);
             const mark = s.checkpoint ? " ⚡" : "";
@@ -486,7 +581,8 @@
       if (/-HW$/i.test(code) || /-HOMEWORK$/i.test(code)) page = "homework.html";
       else if (/-QUIZ$/i.test(code)) page = "quiz.html";
       const base = window.location.href.replace(/\/[^\/]*$/, "/");
-      const url = base + page + "?id=" + encodeURIComponent(code) + "&preview=1";
+      const cls = document.getElementById("classSelect").value || "";
+      const url = base + page + "?id=" + encodeURIComponent(code) + "&preview=1" + (cls ? ("&class=" + encodeURIComponent(cls)) : "");
       window.open(url, "_blank");
     }
 
@@ -500,7 +596,7 @@
         maxBox.textContent = "Locked";
       } else if (currentMode === "REVIEW") {
         badge.className = "status-pill status-review";
-        badge.textContent = "📖 REVIEW — Open for Study, Submissions Closed";
+        badge.textContent = "📖 REVIEW — Open for Make-Up (Tagged Outside Class)";
         maxBox.textContent = "Open: ALL";
       } else {
         badge.className = "status-pill status-live";
@@ -526,6 +622,9 @@
             className: p.className,
             mode: newMode,
             maxSlide: newMaxSlide,
+            checkpointSlides: (newMode === "LIVE" && isLessonCode(p.labCode))
+              ? checkpointSlidesInLab.filter(function(n) { return n <= newMaxSlide; })
+              : [],
             gateCode: ""
           })
         });
@@ -546,7 +645,7 @@
         const msg = currentMode === "LOCKED"
           ? "🔒 Activity LOCKED (Hidden from students)"
           : currentMode === "REVIEW"
-            ? "📖 Switched to REVIEW mode (Submissions Closed)"
+            ? "📖 Switched to REVIEW mode (Make-up submissions tagged Outside Class)"
             : isLessonCode(p.labCode)
               ? ("✅ LIVE — Unlocked up to Slide " + currentMaxSlide)
               : "✅ Activity OPENED (LIVE)";
@@ -578,6 +677,7 @@
 
     function connectSession() {
       fetchBoard(true);
+      fetchFeedbackInbox(false);
     }
 
     async function fetchBoard(showNotice) {
@@ -611,6 +711,12 @@
     }
 
     function toggleReveal() { revealMode = !revealMode; renderBoard(); }
+    function toggleSortOrder() {
+      newestFirst = !newestFirst;
+      const btn = document.getElementById("sortOrderBtn");
+      if (btn) btn.textContent = newestFirst ? "⬇️ Newest First" : "⬆️ Oldest First";
+      renderBoard();
+    }
     function markAbsent(studentId) { absentIds.add(String(studentId)); renderBoard(); }
     function clearAbsences() { absentIds.clear(); renderBoard(); }
     function resetAbsences() { absentIds.clear(); }
@@ -630,6 +736,26 @@
       const incorrect = lastBoardData.incorrect || [];
       const pending = (lastBoardData.pending || []).filter(function(s) { return !absentIds.has(String(s.studentId)); });
 
+      const submittedCount = correct.length + incorrect.length;
+      const presentCount = submittedCount + pending.length;
+      const pct = presentCount > 0 ? Math.round((submittedCount / presentCount) * 100) : 0;
+
+      const statPresent = document.getElementById("statPresent");
+      const statSubmitted = document.getElementById("statSubmitted");
+      const statPending = document.getElementById("statPending");
+      const statAbsent = document.getElementById("statAbsent");
+      if (statPresent) statPresent.textContent = "👥 Present: " + presentCount;
+      if (statSubmitted) statSubmitted.textContent = "✅ Submitted: " + submittedCount + " / " + presentCount + " (" + pct + "%)";
+      if (statPending) statPending.textContent = "⏳ Pending: " + pending.length;
+      if (statAbsent) {
+        if (absentIds.size > 0) {
+          statAbsent.style.display = "inline-flex";
+          statAbsent.textContent = "🚫 Absent: " + absentIds.size;
+        } else {
+          statAbsent.style.display = "none";
+        }
+      }
+
       const absBtn = document.getElementById("absentCountBtn");
       if (absentIds.size > 0) {
         absBtn.style.display = "inline-flex";
@@ -637,6 +763,9 @@
       } else {
         absBtn.style.display = "none";
       }
+
+      const sortBtn = document.getElementById("sortOrderBtn");
+      if (sortBtn) sortBtn.style.display = revealMode ? "none" : "inline-flex";
 
       const col1Title = document.getElementById("col1Title");
       const col1List = document.getElementById("col1List");
@@ -651,25 +780,39 @@
       col3List.innerHTML = "";
 
       if (!revealMode) {
-        const submitted = correct.concat(incorrect).sort(function(a, b) { return a.timeMs - b.timeMs; });
-        col1Title.textContent = "✅ Submitted (Order of Arrival)";
-        document.getElementById("col1Count").textContent = submitted.length;
-        if (!submitted.length) {
+        const chronological = correct.concat(incorrect)
+          .sort(function(a, b) { return a.timeMs - b.timeMs; })
+          .map(function(s, idx) {
+            return { studentId: s.studentId, studentName: s.studentName, timeMs: s.timeMs, arrivalRank: idx + 1 };
+          });
+        const displayList = newestFirst ? chronological.slice().reverse() : chronological;
+        col1Title.textContent = newestFirst ? "✅ Submitted (Newest First)" : "✅ Submitted (Order of Arrival)";
+        document.getElementById("col1Count").textContent = chronological.length;
+        if (!displayList.length) {
           col1List.appendChild(makeEmptyItem("Waiting for first answer..."));
         } else {
-          submitted.forEach(function(s, idx) {
+          displayList.forEach(function(s, idx) {
             const li = document.createElement("li");
             li.className = "stu-item";
+            const isLatest = newestFirst && idx === 0;
+            if (isLatest) {
+              li.style.background = "#ecfdf5";
+              li.style.borderColor = "#6ee7b7";
+            }
             const left = document.createElement("span");
             const badge = document.createElement("span");
             badge.className = "rank-badge";
-            badge.textContent = String(idx + 1);
+            badge.textContent = "#" + String(s.arrivalRank);
+            if (isLatest) {
+              badge.style.background = "#059669";
+              badge.style.color = "#ffffff";
+            }
             left.appendChild(badge);
             left.appendChild(document.createTextNode(String(s.studentName || "")));
             const right = document.createElement("span");
             right.style.color = "#059669";
             right.style.fontSize = "0.82rem";
-            right.textContent = "Submitted";
+            right.textContent = isLatest ? "🆕 Latest" : "Submitted";
             li.appendChild(left);
             li.appendChild(right);
             col1List.appendChild(li);
@@ -762,8 +905,148 @@
       }
     }
 
+
+    // =========================================================================
+    // v10 FEEDBACK & SUGGESTIONS INBOX CONTROLLER
+    // =========================================================================
+    let fbItems = [];
+    let fbFilter = "ALL";
+
+    function escapeHtmlTd(str) {
+      return String(str === null || str === undefined ? "" : str)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function formatFbDate(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso);
+      return d.toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+    }
+
+    function setFeedbackFilter(f) {
+      fbFilter = f;
+      ["All", "New", "Rev"].forEach(function(k) {
+        const el = document.getElementById("fbFilt" + k);
+        if (el) el.classList.remove("active");
+      });
+      const activeId = f === "NEW" ? "fbFiltNew" : f === "REVIEWED" ? "fbFiltRev" : "fbFiltAll";
+      const aEl = document.getElementById(activeId);
+      if (aEl) aEl.classList.add("active");
+      renderFeedbackInbox();
+    }
+
+    async function fetchFeedbackInbox(showNotice) {
+      const pin = document.getElementById("teacherPin").value.trim();
+      if (!pin) return;
+      try {
+        const res = await fetch(API_URL + "?action=getFeedbackList&teacherPin=" + encodeURIComponent(pin));
+        const data = await res.json();
+        if (!data || !data.ok) {
+          if (showNotice) showToast("❌ " + ((data && data.error) || "Could not load feedback"));
+          return;
+        }
+        fbItems = Array.isArray(data.items) ? data.items : [];
+        renderFeedbackInbox();
+        if (showNotice) showToast("✅ Feedback Inbox refreshed (" + (data.newCount || 0) + " new)");
+      } catch (e) {
+        if (showNotice) showToast("❌ Network error loading feedback.");
+      }
+    }
+
+    async function toggleFeedbackStatus(feedbackId, nextStatus) {
+      const pin = document.getElementById("teacherPin").value.trim();
+      if (!pin || !feedbackId) return;
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "markFeedbackReviewed",
+            teacherPin: pin,
+            feedbackId: feedbackId,
+            status: nextStatus
+          })
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          fbItems.forEach(function(it) {
+            if (it.feedbackId === feedbackId) it.status = nextStatus;
+          });
+          renderFeedbackInbox();
+          showToast(nextStatus === "REVIEWED" ? "✅ Marked as Reviewed" : "↩️ Reopened as New");
+        } else {
+          showToast("❌ " + ((data && data.error) || "Update failed"));
+        }
+      } catch (e) {
+        showToast("❌ Network error updating feedback.");
+      }
+    }
+
+    function renderFeedbackInbox() {
+      const listEl = document.getElementById("fbInboxList");
+      const badgeEl = document.getElementById("fbNewBadge");
+      const jumpEl = document.getElementById("headerFbJump");
+      const newCount = fbItems.filter(function(it) { return it.status !== "REVIEWED"; }).length;
+
+      if (badgeEl) {
+        badgeEl.textContent = newCount + " New";
+        badgeEl.className = "fb-new-badge" + (newCount === 0 ? " zero" : "");
+      }
+      if (jumpEl) {
+        jumpEl.textContent = "💬 Feedback Inbox (" + newCount + " new)";
+      }
+
+      const filtered = fbItems.filter(function(it) {
+        if (fbFilter === "NEW") return it.status !== "REVIEWED";
+        if (fbFilter === "REVIEWED") return it.status === "REVIEWED";
+        return true;
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="stu-item" style="justify-content:center; color:#64748b;">No feedback messages in this view. / لا توجد ملاحظات في هذا القسم حالياً.</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(function(it) {
+        const isRev = it.status === "REVIEWED";
+        const roleCls = String(it.role).toLowerCase() === "parent" ? "parent" : "student";
+        const roleLbl = roleCls === "parent" ? "👨‍👩‍👧 Parent" : "🎓 Student";
+        const ctxParts = [];
+        if (it.sourcePage) ctxParts.push(it.sourcePage);
+        if (it.labCode) ctxParts.push(it.labCode);
+        if (it.slide) ctxParts.push(it.slide);
+        const ctxTag = ctxParts.length ? ('<span class="fb-tag ctx">📌 ' + escapeHtmlTd(ctxParts.join(" • ")) + '</span>') : "";
+        const nextSt = isRev ? "NEW" : "REVIEWED";
+        const btnLbl = isRev ? "↩️ Mark New" : "✅ Mark Reviewed";
+        const btnCls = isRev ? "btn btn-outline" : "btn btn-green";
+
+        return '<div class="fb-item' + (isRev ? "" : " is-new") + '">' +
+          '<div style="flex:1; min-width:240px;">' +
+            '<div class="fb-meta-row">' +
+              '<span class="fb-tag ' + (isRev ? "rev" : "new") + '">' + (isRev ? "✅ Reviewed" : "🆕 New") + '</span>' +
+              '<span class="fb-tag ' + roleCls + '">' + roleLbl + '</span>' +
+              '<span class="fb-tag cat">' + escapeHtmlTd(it.category || "Note") + '</span>' +
+              ctxTag +
+            '</div>' +
+            '<div class="fb-msg">' + escapeHtmlTd(it.message) + '</div>' +
+            '<div class="fb-who">👤 ' + escapeHtmlTd(it.senderName) +
+              (it.className ? (' • ' + escapeHtmlTd(it.className)) : '') +
+              (it.studentId ? (' • ID: ' + escapeHtmlTd(it.studentId)) : '') +
+              (it.timestamp ? (' • 🕒 ' + escapeHtmlTd(formatFbDate(it.timestamp))) : '') +
+            '</div>' +
+          '</div>' +
+          '<div>' +
+            '<button type="button" class="' + btnCls + '" style="min-height:38px; padding:6px 12px; font-size:0.84rem;" onclick="toggleFeedbackStatus(\'' + escapeHtmlTd(it.feedbackId) + '\', \'' + nextSt + '\')">' + btnLbl + '</button>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+    }
+
     loadSavedPin();
     loadGitHubDataFiles();
+    fetchFeedbackInbox(false);
     setupTimer();
   </script>
 </body>
