@@ -430,6 +430,7 @@
 <body>
   <header class="slim-header">
     <div class="slim-left">
+      <a class="edit-btn" id="backNavBtn" href="index.html" style="text-decoration:none; display:inline-flex; align-items:center;" title="Return to Platform Home">← Home</a>
       <span class="code-pill" id="labCodePill">QUIZ</span>
       <span class="status-chip" id="sessionChip">🎯 Open</span>
       <button class="cs-open-btn" id="csOpenBtn" onclick="toggleCheatSheet(true)">📋 Cheat Sheet</button>
@@ -649,6 +650,8 @@
           if (editBtn) editBtn.style.display = "none";
           const sessChip = document.getElementById("sessionChip");
           if (sessChip) { sessChip.className = "status-chip preview"; sessChip.textContent = "👁️ PREVIEW"; }
+          const backBtn = document.getElementById("backNavBtn");
+          if (backBtn) { backBtn.href = "teacher-dashboard.html"; backBtn.textContent = "← Dashboard"; backBtn.title = "Return to Teacher Dashboard"; }
           updateCheatSheetVisibility(true);
           if (onUnlocked) onUnlocked();
           return true;
@@ -1326,7 +1329,7 @@
     function renderQuiz() {
       const meta = LAB_DATA.meta || {};
       let html =
-        (isTeacherPreview ? ('<div class="banner banner-preview"><span>👁️ <strong>TEACHER PREVIEW MODE</strong> — Bypassing Lock &amp; Sign-In • No Scores Saved to Google Sheets</span><button class="btn btn-outline btn-sm" id="ansKeyToggleBtn" onclick="toggleAnswerKey()">' + (showAnswerKey ? "🙈 Hide Answer Key" : "🔑 Show Answer Key") + '</button></div>') : "") +
+        (isTeacherPreview ? ('<div class="banner banner-preview"><div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"><a class="btn btn-outline btn-sm" href="teacher-dashboard.html" title="Return to Teacher Dashboard">← Dashboard</a><span>👁️ <strong>TEACHER PREVIEW MODE</strong> — Bypassing Lock &amp; Sign-In • No Scores Saved to Google Sheets</span></div><button class="btn btn-outline btn-sm" id="ansKeyToggleBtn" onclick="toggleAnswerKey()">' + (showAnswerKey ? "🙈 Hide Answer Key" : "🔑 Show Answer Key") + '</button></div>') : "") +
         '<div class="banner banner-review" id="reviewBanner" style="display:none;">📖 Post-Class / Make-Up Mode — Submissions are still accepted for full credit (tagged as Outside Class for parents).</div>' +
         '<div class="banner banner-info"><strong>' + escapeHtml(meta.topic || LAB_CODE) + '</strong> — Official Extended Quiz (100 pts). Progress auto-saves. Tap <strong>📋 Cheat Sheet</strong> in the top bar anytime for formulas &amp; units.</div>';
 
