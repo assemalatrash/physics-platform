@@ -444,6 +444,8 @@
       border-radius: 10px;
       border: 2px solid var(--border);
       box-shadow: var(--card-shadow);
+    }
+    .slide-card.slide-animate {
       animation: slideInLab 0.22s ease-out;
     }
     @keyframes slideInLab {
@@ -880,6 +882,7 @@
 <body>
   <header class="slim-header">
     <div class="slim-left">
+      <a class="hud-toggle-btn" id="backNavBtn" href="index.html" style="text-decoration:none;" title="Return to Platform Home">← Home</a>
       <span class="code-pill" id="labCodePill">LESSON</span>
       <span class="status-chip" id="sessionChip">🟢 LIVE • S1</span>
       <button class="cs-open-btn" id="csOpenBtn" onclick="toggleCheatSheet(true)">📋 Cheat Sheet</button>
@@ -1997,7 +2000,7 @@
       return (idx + 1) <= previewClassMaxSlide;
     }
 
-    async function fetchPreviewClassSession(showToastMsg) {
+    async function fetchPreviewClassSession(showToastMsg, forceRender) {
       if (!isTeacherPreview || !LAB_CODE || !previewTargetClass) return;
       try {
         const res = await fetch(
@@ -2006,9 +2009,14 @@
         );
         const data = await res.json();
         if (data && data.ok) {
-          previewClassMode = (data.mode || "LIVE").toUpperCase();
-          previewClassMaxSlide = Number(data.maxSlide) || (previewClassMode === "LOCKED" ? 0 : 1);
-          renderCurrentSlide();
+          const newMode = (data.mode || "LIVE").toUpperCase();
+          const newMax = Number(data.maxSlide) || (newMode === "LOCKED" ? 0 : 1);
+          const changed = (newMode !== previewClassMode) || (newMax !== previewClassMaxSlide);
+          previewClassMode = newMode;
+          previewClassMaxSlide = newMax;
+          if (changed || forceRender) {
+            renderCurrentSlide(false);
+          }
           if (showToastMsg) showXpToast("🔄 Synced " + previewTargetClass + ": " + previewClassMode + " (S1–" + previewClassMaxSlide + ")");
         }
       } catch (e) {}
@@ -2017,7 +2025,8 @@
     function onPreviewClassChange(newCls) {
       previewTargetClass = newCls;
       SoundFX.click();
-      fetchPreviewClassSession(true);
+      renderCurrentSlide(false);
+      fetchPreviewClassSession(true, true);
     }
 
     function schedulePreviewSyncPoll() {
@@ -2081,6 +2090,11 @@
       previewUnlockToSlide(nextTarget);
     }
 
+    function previewLockPrevSlide() {
+      if (previewClassMode !== "LIVE" || previewClassMaxSlide <= 1) return;
+      previewUnlockToSlide(previewClassMaxSlide - 1);
+    }
+
     function buildTeacherPreviewBannerHtml() {
       const allowed = getPreviewAllowedClasses();
       const opts = allowed.map(function(c) {
@@ -2101,6 +2115,7 @@
         classStatusChip = '<span class="preview-slide-status open">🟢 ' + escapeHtml(previewTargetClass) + ': Open S1–' + previewClassMaxSlide + '</span>';
       }
 
+      const canLockBack = previewClassMode === "LIVE" && previewClassMaxSlide > 1;
       const canUnlockNext = previewClassMode !== "REVIEW" && previewClassMode !== "CLOSED" && (previewClassMode === "LOCKED" || previewClassMaxSlide < total);
       const nextNum = previewClassMode === "LOCKED" ? 1 : Math.min(total, previewClassMaxSlide + 1);
       const showOpenUpToHere = !curOpen && previewClassMode !== "REVIEW" && previewClassMode !== "CLOSED" && curNum > nextNum;
@@ -2108,11 +2123,13 @@
       return '<div class="banner banner-preview"><div class="preview-bar-wrap">' +
         '<div class="preview-bar-row">' +
           '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">' +
+            '<a class="btn btn-outline btn-sm" href="teacher-dashboard.html" title="Return to Teacher Dashboard">← Dashboard</a>' +
             '<span>👁️ <strong>TEACHER PREVIEW</strong></span>' +
             '<select class="preview-class-select" id="previewClassSelect" onchange="onPreviewClassChange(this.value)" title="Select class to view student lock status">' + opts + '</select>' +
             classStatusChip +
           '</div>' +
           '<div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">' +
+            (canLockBack ? ('<button class="btn btn-outline btn-sm" onclick="previewLockPrevSlide()" title="Step back and lock the last opened slide for students">◀ Lock S' + previewClassMaxSlide + '</button>') : '') +
             (canUnlockNext ? ('<button class="btn btn-green btn-sm" onclick="previewUnlockNextSlide()">🔓 Unlock Slide ' + nextNum + ' ▶</button>') : '') +
             (showOpenUpToHere ? ('<button class="btn btn-primary btn-sm" onclick="previewUnlockToSlide(' + curNum + ')">🔓 Open Up To S' + curNum + '</button>') : '') +
             '<button class="btn btn-outline btn-sm" onclick="fetchPreviewClassSession(true)" title="Refresh student lock status">🔄 Sync</button>' +
@@ -2224,6 +2241,8 @@
           if (editBtn) editBtn.style.display = "none";
           const sessChip = document.getElementById("sessionChip");
           if (sessChip) { sessChip.className = "status-chip preview"; sessChip.textContent = "👁️ PREVIEW"; }
+          const backBtn = document.getElementById("backNavBtn");
+          if (backBtn) { backBtn.href = "teacher-dashboard.html"; backBtn.textContent = "← Dashboard"; backBtn.title = "Return to Teacher Dashboard"; }
           updateCheatSheetVisibility(true);
           if (onUnlocked) onUnlocked();
           return true;
@@ -2766,26 +2785,58 @@
       try { localStorage.setItem(stateStoreKey(), JSON.stringify(cpState)); } catch (e) {}
     }
 
+    function updateNavPillsInPlace() {
+      const strip = document.querySelector(".pill-strip");
+      if (!strip || !LAB_DATA) return;
+      const total = totalSlidesCount();
+      strip.innerHTML = Array.from({ length: total }, function(_, i) {
+        const isLock = isSlideLocked(i);
+        const st = cpState[String(i + 1)];
+        const isDone = st && st.submitted;
+        let cls = "slide-pill";
+        if (i === currentSlideIdx) cls += " current";
+        if (isLock) cls += " locked";
+        else if (isDone) cls += " done";
+        const label = isLock ? "🔒" : (isDone ? "✓" : (i === total - 1 ? "★" : String(i + 1)));
+        return '<button class="' + cls + '" title="Slide ' + (i + 1) + '" onclick="goSlide(' + i + ')">' + label + '</button>';
+      }).join("");
+    }
+
     async function pollSessionOnce() {
+      if (isTeacherPreview) return;
       if (!LAB_CODE || !identity.className) return;
       try {
         const res = await fetch(API_URL + "?action=getSession&labCode=" + encodeURIComponent(LAB_CODE) + "&className=" + encodeURIComponent(identity.className));
         const data = await res.json();
         if (data && data.ok) {
-          sessionMode = (data.mode || "LIVE").toUpperCase();
-          maxOpenSlide = Number(data.maxSlide) || 1;
+          const prevMode = sessionMode;
+          const prevMax = maxOpenSlide;
+          const wasCurLocked = isSlideLocked(currentSlideIdx);
+          const newMode = (data.mode || "LIVE").toUpperCase();
+          const newMax = Number(data.maxSlide) || 1;
+          if (newMode === prevMode && newMax === prevMax) return;
+
+          sessionMode = newMode;
+          maxOpenSlide = newMax;
           updateSessionBadge();
-          renderCurrentSlide();
+
+          const isNowCurLocked = isSlideLocked(currentSlideIdx);
+          if (newMode !== prevMode || wasCurLocked !== isNowCurLocked) {
+            renderCurrentSlide(false);
+          } else {
+            updateNavPillsInPlace();
+          }
         }
       } catch (e) {}
     }
 
     function scheduleNextPoll() {
+      if (isTeacherPreview) return;
       if (pollTimeout) clearTimeout(pollTimeout);
       if (document.hidden) return;
       const delay = 10000 + Math.floor(Math.random() * 3000);
       pollTimeout = setTimeout(async function() {
-        if (!document.hidden) await pollSessionOnce();
+        if (!document.hidden && !isTeacherPreview) await pollSessionOnce();
         scheduleNextPoll();
       }, delay);
     }
@@ -2793,6 +2844,8 @@
     document.addEventListener("visibilitychange", function() {
       if (document.hidden) {
         if (pollTimeout) clearTimeout(pollTimeout);
+      } else if (isTeacherPreview) {
+        fetchPreviewClassSession(false, false);
       } else {
         pollSessionOnce().then(scheduleNextPoll);
       }
@@ -3032,7 +3085,7 @@
       }
     }
 
-    function renderCurrentSlide() {
+    function renderCurrentSlide(animateSlide) {
       if (!LAB_DATA) return;
       if (!isIdentityVerified) { renderLoginGateScreen(); return; }
       if (sessionMode === "LOCKED") { renderLockedGateScreen(); return; }
@@ -3210,7 +3263,7 @@
         const twoColClass = (leftCol && rightCol) ? " has-two-cols" : "";
 
         bodyHtml =
-          '<article class="card slide-card">' +
+          '<article class="card slide-card' + (animateSlide ? " slide-animate" : "") + '">' +
           '<div class="slide-meta-row">' +
           '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">' +
             '<span class="slide-badge">' + (s.badge || ("Slide " + slideNum)) + '</span>' +
@@ -3289,7 +3342,7 @@
       if (idx < 0 || idx >= total) return;
       currentSlideIdx = idx;
       SoundFX.click();
-      renderCurrentSlide();
+      renderCurrentSlide(true);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
