@@ -1,0 +1,539 @@
+{
+  "meta": {
+    "labCode": "Q2-G12-L5-QUIZ",
+    "topic": "Conservation of Rotational Momentum",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Conservation of Rotational Momentum — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Shape-Change Conservation",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>ω<sub>2</sub></span> =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>I<sub>1</sub></span> · <span>ω<sub>1</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\"><span>I<sub>2</sub></span></span></span></span></div>"
+      },
+      {
+        "name": "Coupled Disks Collision",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>ω<sub>f</sub></span> =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>I<sub>1</sub></span> · <span>ω<sub>1</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\"><span>I<sub>1</sub></span> + <span>I<sub>2</sub></span></span></span></span></div>"
+      },
+      {
+        "name": "Rotational Kinetic Energy",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>K<sub>rot</sub></span> =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· I · <span>ω<sup>2</sup></span></span></div>"
+      },
+      {
+        "name": "Central-Force Orbit Speed (m·v·r = const)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>v<sub>2</sub></span> =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>v<sub>1</sub></span> · <span>r<sub>1</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\"><span>r<sub>2</sub></span></span></span></span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>Zero External Torque:</strong> Total L conserved; however, <span>K<sub>rot</sub></span> CAN change (rises when pulling inward, drops when disks lock)!",
+      "<strong>Central String Pull:</strong> Pulls radially toward center → zero lever arm → zero torque → L = m · v · r conserved!"
+    ],
+    "units": [
+      "<strong>L:</strong> <span>kg · m<sup>2</sup>/s</span> • <strong><span>K<sub>rot</sub></span>:</strong> J • <strong>I:</strong> <span>kg · m<sup>2</sup></span> • <strong>ω:</strong> rad/s"
+    ],
+    "tips": [
+      "When a skater pulls arms in, L stays constant while rotational kinetic energy Krot INCREASES because her muscles do positive internal work!",
+      "For an orbiting puck pulled through a center hole, cutting radius r in half doubles linear speed v."
+    ]
+  },
+  "sections": [
+    {
+      "title": "Section 1: Core Concept Mastery (30 pts)",
+      "items": [
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "Which equation correctly relates Angular Impulse (Δ L) to net external torque (τnet) and time (t)?",
+          "options": [
+            "Δ · = τnet · t",
+            "Δ · = τnet · t",
+            "Δ · = 1/2 · τnet · t^2",
+            "Δ · = · / t"
+          ],
+          "answer": 1,
+          "explanation": "Correct choice: Δ · = τnet · t."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A constant external torque of τnet · 5 · . · acts on · wheel for · = · seconds. Using · L · τnet · t, what is the change in the wheel's angular momentum?",
+          "options": [
+            "9 kg · m^2/s",
+            "10 kg · m^2/s",
+            "²0 kg · m^2/s",
+            "40 kg · m^2/s"
+          ],
+          "answer": 2,
+          "explanation": "Correct choice: ²0 kg · m^2/s.",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I1·ω1 = I2·ω2</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Skater</text></svg>"
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A student sits on · frictionless swivel chair holding two heavy dumbbells outstretched while spinning. When the student pulls the dumbbells inward, what happens to the system's rotational kinetic energy (Krot)?",
+          "options": [
+            "Krot increases because the student's arms do positive internal work pulling the dumbbells inward",
+            "Krot decreases because friction stops the chair",
+            "Krot stays exactly the same",
+            "Krot drops to zero"
+          ],
+          "answer": 0,
+          "explanation": "Correct choice: Krot increases because the student's arms do positive internal work pulling the dumbbells inward."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "When · dying star collapses so its moment of inertia shrinks to 1/4 of its original value (with zero external torque), how does its angular velocity (\\omeg",
+          "options": [
+            "change? a) Its angular velocity drops to 1/4",
+            "Its angular velocity stays unchanged",
+            "Its angular velocity becomes · times faster",
+            "Its angular velocity becomes 16 times faster"
+          ],
+          "answer": 2,
+          "explanation": "Correct choice: Its angular velocity becomes · times faster."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A disk of moment of inertia I1 · 9 kg · m^2 spins at ω1 · 4 rad/s. · stationary disk of moment of inertia I2 · 3 kg · m^2 drops onto it and sticks. Using ωf · (I1 · ω1) · (I1 · I2), what is their shared final angular velocity?",
+          "options": [
+            "² rad/s",
+            "³ rad/s",
+            "4 rad/s",
+            "12 rad/s"
+          ],
+          "answer": 1,
+          "explanation": "Correct choice: ³ rad/s.",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I1 + I2</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Coupled Disks</text></svg>"
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A 10 kg child runs tangentially at · = · m/s and jumps onto the outer edge (r · 2 m) of · stationary merry-go-round. Using Li · m · v · r, what is the child's initial angular momentum about the axle?",
+          "options": [
+            "³0 kg · m^2/s",
+            "60 kg · m^2/s",
+            "120 kg · m^2/s",
+            "²40 kg · m^2/s"
+          ],
+          "answer": 2,
+          "explanation": "Correct choice: 120 kg · m^2/s."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "In Question · (Li · 120 kg · m^2/s), if the combined total moment of inertia of the child and merry-go-round is Itotal · 40 kg · m^2, what is their final angular velocity (ωf · Li · Itotal)?",
+          "options": [
+            "² rad/s",
+            "³ rad/s",
+            "4 rad/s",
+            "80 rad/s"
+          ],
+          "answer": 1,
+          "explanation": "Correct choice: ³ rad/s.",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Energy</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Krot = 1/2·I·ω²</text></svg>"
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A rotating flywheel has · moment of inertia of · = 10 kg · m^2 and spins at · = · rad/s. Using Krot · 1/2 · I · ω^2, what is its rotational kinetic energy?",
+          "options": [
+            "10 J",
+            "²0 J",
+            "40 J",
+            "80 J"
+          ],
+          "answer": 1,
+          "explanation": "Correct choice: ²0 J."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A comet orbits the Sun in an elliptical path. At its farthest point (r1 · 10 units), its speed is v1 · 3 km/s. When it swings closest to the Sun at r2 · 2 units, using v2 · (v1 · r1) · r2, what is its orbital speed?",
+          "options": [
+            "6 km/s",
+            "15 km/s",
+            "³0 km/s",
+            "60 km/s"
+          ],
+          "answer": 1,
+          "explanation": "Correct choice: 15 km/s.",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"140\" cy=\"74\" r=\"46\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><circle cx=\"140\" cy=\"74\" r=\"4\" fill=\"#0f172a\"/><circle cx=\"140\" cy=\"28\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"152.0\" y1=\"28.0\" x2=\"198.0\" y2=\"28.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"208.0,28.0 198.0,33.0 198.0,23.0\" fill=\"#16a34a\"/><line x1=\"140.0\" y1=\"40.0\" x2=\"140.0\" y2=\"58.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"140.0,68.0 135.0,58.0 145.0,58.0\" fill=\"#dc2626\"/><line x1=\"140\" y1=\"74\" x2=\"186\" y2=\"74\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"164\" y=\"90\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">v1·r1 = v2·r2</text><text x=\"315\" y=\"45\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Puck</text></svg>"
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A student sits stationary on · frictionless swivel chair holding · bicycle wheel spinning counterclockwise (upward angular momentum vector). If the student flips the spinning wheel completely upside down, what happens to the student and chair?",
+          "options": [
+            "The student remains completely motionless",
+            "The student and chair begin spinning counterclockwise to keep the total angular momentum of the system constant",
+            "The wheel stops spinning instantly",
+            "Both the wheel and student float upward"
+          ],
+          "answer": 1,
+          "explanation": "Correct choice: The student and chair begin spinning counterclockwise to keep the total angular momentum of the system constant."
+        }
+      ]
+    },
+    {
+      "title": "Section 2: 3-Line Structured Problems (32 pts)",
+      "items": [
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "A gymnast spins in mid-air with an initial moment of inertia I1 = 15 kg · m² and initial angular velocity ω1 = 4 rad/s. He tucks tightly so his final moment of inertia becomes I2 = 5 kg · m². Calculate his final angular velocity (ω2).",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I: 15 → 5</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Gymnast</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω1 = 4, ω2 = ?</text></svg>",
+          "tiles": [
+            "I1",
+            "ω1",
+            "I2",
+            "v1",
+            "r1"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "ω2 = (I1 · "
+            },
+            {
+              "t": "slot",
+              "ans": "ω1"
+            },
+            {
+              "t": "txt",
+              "v": ") / I2"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "ω2 = (15 · 4) / "
+            },
+            {
+              "t": "num",
+              "ans": [
+                5
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "ω2 =",
+            "ans": [
+              12
+            ],
+            "unit": "rad/s",
+            "units": [
+              "rad/s",
+              "kg·m²",
+              "J",
+              "m/s",
+              "kg·m²/s"
+            ]
+          },
+          "explanation": "ω2 = 60 / 5 = 12 rad/s."
+        },
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "A spinning lab turntable of moment of inertia I1 = 10 kg · m² rotates freely at ω1 = 9 rad/s. A stationary disk of moment of inertia I2 = 5 kg · m² is dropped onto it so both lock and rotate together. Calculate their shared final angular velocity (ωf).",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I1=10, I2=5</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Turntable</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω1=9, ωf=?</text></svg>",
+          "tiles": [
+            "I1",
+            "ω1",
+            "I2",
+            "v1",
+            "r1"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "ωf = (I1 · ω1) / (I1 + "
+            },
+            {
+              "t": "slot",
+              "ans": "I2"
+            },
+            {
+              "t": "txt",
+              "v": ")"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "ωf = (10 · 9) / (10 + "
+            },
+            {
+              "t": "num",
+              "ans": [
+                5
+              ]
+            },
+            {
+              "t": "txt",
+              "v": ")"
+            }
+          ],
+          "line3": {
+            "prefix": "ωf =",
+            "ans": [
+              6
+            ],
+            "unit": "rad/s",
+            "units": [
+              "rad/s",
+              "kg·m²",
+              "J",
+              "m/s",
+              "kg·m²/s"
+            ]
+          },
+          "explanation": "ωf = 90 / 15 = 6 rad/s."
+        },
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "A spinning turbine rotor has a moment of inertia of I = 8 kg · m² and rotates at an angular velocity of ω = 3 rad/s. Calculate its rotational kinetic energy (Krot).",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Rotor</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω = 3 rad/s</text><text x=\"305\" y=\"66\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">I = 8 kg·m², Krot = ?</text></svg>",
+          "tiles": [
+            "1/2",
+            "I",
+            "ω²",
+            "m",
+            "r"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "Krot = 1/2 · I · "
+            },
+            {
+              "t": "slot",
+              "ans": "ω²"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "Krot = 1/2 · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                8
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " · 3²"
+            }
+          ],
+          "line3": {
+            "prefix": "Krot =",
+            "ans": [
+              36
+            ],
+            "unit": "J",
+            "units": [
+              "J",
+              "kg·m²/s",
+              "rad/s",
+              "N·m",
+              "W"
+            ]
+          },
+          "explanation": "Krot = 1/2 · 8 · 9 = 36 J."
+        },
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "A puck moves in a circle of radius r1 = 5 m at speed v1 = 6 m/s on a frictionless table, tied to a string running through a center hole. The string is pulled straight down until the radius shrinks to r2 = 3 m. Calculate the puck's new linear speed (v2).",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"140\" cy=\"74\" r=\"46\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><circle cx=\"140\" cy=\"74\" r=\"4\" fill=\"#0f172a\"/><circle cx=\"140\" cy=\"28\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"152.0\" y1=\"28.0\" x2=\"198.0\" y2=\"28.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"208.0,28.0 198.0,33.0 198.0,23.0\" fill=\"#16a34a\"/><text x=\"182\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">v1 = 6, v2 = ?</text><line x1=\"140.0\" y1=\"40.0\" x2=\"140.0\" y2=\"58.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"140.0,68.0 135.0,58.0 145.0,58.0\" fill=\"#dc2626\"/><line x1=\"140\" y1=\"74\" x2=\"186\" y2=\"74\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"164\" y=\"90\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">r: 5 → 3 m</text><text x=\"315\" y=\"45\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Puck</text></svg>",
+          "tiles": [
+            "v1",
+            "r1",
+            "r2",
+            "I1",
+            "ω1"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "v2 = (v1 · "
+            },
+            {
+              "t": "slot",
+              "ans": "r1"
+            },
+            {
+              "t": "txt",
+              "v": ") / r2"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "v2 = (6 · 5) / "
+            },
+            {
+              "t": "num",
+              "ans": [
+                3
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "v2 =",
+            "ans": [
+              10
+            ],
+            "unit": "m/s",
+            "units": [
+              "m/s",
+              "rad/s",
+              "J",
+              "m",
+              "kg·m²/s"
+            ]
+          },
+          "explanation": "v2 = 30 / 3 = 10 m/s."
+        }
+      ]
+    },
+    {
+      "title": "Section 3: Visual & Intuitive Reasoning (20 pts)",
+      "items": [
+        {
+          "type": "mcq",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">Friction locks disks</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Dropped Disk</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">L vs Krot</text></svg>",
+          "prompt": "When a stationary disk drops onto a spinning turntable and locks by friction, what happens to L and Krot?",
+          "options": [
+            "Both L and Krot stay constant",
+            "L stays constant, Krot decreases (turned into heat)",
+            "L decreases, Krot increases",
+            "Both increase"
+          ],
+          "answer": 1,
+          "explanation": "Internal friction conserves total L while dissipating rotational kinetic energy as heat."
+        },
+        {
+          "type": "mcq",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"140\" cy=\"74\" r=\"46\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><circle cx=\"140\" cy=\"74\" r=\"4\" fill=\"#0f172a\"/><circle cx=\"140\" cy=\"28\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"152.0\" y1=\"28.0\" x2=\"198.0\" y2=\"28.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"208.0,28.0 198.0,33.0 198.0,23.0\" fill=\"#16a34a\"/><text x=\"182\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Fastest!</text><line x1=\"140.0\" y1=\"40.0\" x2=\"140.0\" y2=\"58.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"140.0,68.0 135.0,58.0 145.0,58.0\" fill=\"#dc2626\"/><line x1=\"140\" y1=\"74\" x2=\"186\" y2=\"74\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"164\" y=\"90\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Closest to Sun</text><text x=\"315\" y=\"45\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Comet Orbit</text></svg>",
+          "prompt": "Why does a comet move much faster when close to the Sun than when far away?",
+          "options": [
+            "Its mass shrinks",
+            "Solar gravity exerts zero torque, conserving L = m·v·r so smaller r means larger v",
+            "Space friction pushes it",
+            "Time speeds up"
+          ],
+          "answer": 1,
+          "explanation": "Conservation of angular momentum forces v to increase as r decreases."
+        },
+        {
+          "type": "tf",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Rotor</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω doubles</text><text x=\"305\" y=\"66\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Same I</text></svg>",
+          "prompt": "True or False: Doubling the angular velocity ω of a fixed flywheel quadruples its rotational kinetic energy Krot.",
+          "answer": "true",
+          "explanation": "True! Krot = 1/2 · I · ω² scales with ω², so 2² = 4."
+        },
+        {
+          "type": "mcq",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I doubles</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Skater Opens Arms</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω halves</text></svg>",
+          "prompt": "When a spinning skater opens her arms to double I (halving ω), what happens to her rotational kinetic energy Krot?",
+          "options": [
+            "Doubles",
+            "Drops to 1/2",
+            "Stays unchanged",
+            "Quadruples"
+          ],
+          "answer": 1,
+          "explanation": "1/2 · (2I) · (ω/2)² = 1/2 · Krot."
+        },
+        {
+          "type": "mcq",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"140\" cy=\"74\" r=\"46\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><circle cx=\"140\" cy=\"74\" r=\"4\" fill=\"#0f172a\"/><circle cx=\"140\" cy=\"28\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"152.0\" y1=\"28.0\" x2=\"198.0\" y2=\"28.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"208.0,28.0 198.0,33.0 198.0,23.0\" fill=\"#16a34a\"/><text x=\"182\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">v → ?</text><line x1=\"140.0\" y1=\"40.0\" x2=\"140.0\" y2=\"58.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"140.0,68.0 135.0,58.0 145.0,58.0\" fill=\"#dc2626\"/><line x1=\"140\" y1=\"74\" x2=\"186\" y2=\"74\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"164\" y=\"90\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">r → 1/3 · r</text><text x=\"315\" y=\"45\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Puck</text></svg>",
+          "prompt": "If a tethered orbiting puck's radius is pulled down to 1/3 of its initial value, its linear speed v becomes:",
+          "options": [
+            "1/3 as fast",
+            "Unchanged",
+            "3 times as fast",
+            "9 times as fast"
+          ],
+          "answer": 2,
+          "explanation": "To keep v · r constant, cutting r to 1/3 triples v."
+        }
+      ]
+    },
+    {
+      "title": "Section 4: Inductive Data & Pattern Deduction (18 pts)",
+      "items": [
+        {
+          "type": "numeric",
+          "points": 6,
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"140\" cy=\"74\" r=\"46\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><circle cx=\"140\" cy=\"74\" r=\"4\" fill=\"#0f172a\"/><circle cx=\"140\" cy=\"28\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"152.0\" y1=\"28.0\" x2=\"198.0\" y2=\"28.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"208.0,28.0 198.0,33.0 198.0,23.0\" fill=\"#16a34a\"/><line x1=\"140.0\" y1=\"40.0\" x2=\"140.0\" y2=\"58.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"140.0,68.0 135.0,58.0 145.0,58.0\" fill=\"#dc2626\"/><text x=\"315\" y=\"45\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Orbit Data: r=6→v=4, r=4→v=6, r=3→v=?</text><text x=\"315\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Conserved L</text></svg>",
+          "prompt": "A tethered puck has v = 4 m/s at r=6 m and 6 m/s at r=4 m. Predict v at r = 3 m.",
+          "prefix": "v =",
+          "unit": "(m/s)",
+          "answer": [
+            8
+          ],
+          "explanation": "v · r = 24 m²/s constant, so v = 24 / 3 = 8 m/s."
+        },
+        {
+          "type": "numeric",
+          "points": 6,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Data: ω=2→Krot=12, ω=4→Krot=48</text><line x1=\"65.0\" y1=\"112.0\" x2=\"359.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"367.0,112.0 359.0,116.0 359.0,108.0\" fill=\"#334155\"/><line x1=\"65.0\" y1=\"112.0\" x2=\"65.0\" y2=\"28.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"65.0,20.0 69.0,28.0 61.0,28.0\" fill=\"#334155\"/><text x=\"373\" y=\"116\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"start\">ω (rad/s)</text><text x=\"57\" y=\"24\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"end\">Krot (J)</text><polyline points=\"65.0,103.8 210.0,75.1 355.0,30.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"65.0\" cy=\"103.8\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"210.0\" cy=\"75.1\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"355.0\" cy=\"30.0\" r=\"4\" fill=\"#2563eb\"/></svg>",
+          "prompt": "A flywheel has Krot = 12 J at ω=2 rad/s and 48 J at ω=4 rad/s. Deduce its moment of inertia I.",
+          "prefix": "I =",
+          "unit": "(kg·m²)",
+          "answer": [
+            6
+          ],
+          "explanation": "1/2 · I · 2² = 12 → 2I = 12 → I = 6 kg·m²."
+        },
+        {
+          "type": "numeric",
+          "points": 6,
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Coupled: I1=6, ω1=10 → ωf=4</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Find I2</text></svg>",
+          "prompt": "A spinning disk (I1 = 6 kg·m², ω1 = 10 rad/s) slows to ωf = 4 rad/s when a stationary disk I2 locks onto it. Deduce I2.",
+          "prefix": "I2 =",
+          "unit": "(kg·m²)",
+          "answer": [
+            9
+          ],
+          "explanation": "60 = (6 + I2) · 4 → 6 + I2 = 15 → I2 = 9 kg·m²."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,536 @@
+{
+  "meta": {
+    "labCode": "Q2-G12-L4-QUIZ",
+    "topic": "Circular Motion",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Circular Motion — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Centripetal Acceleration",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>a<sub>c</sub></span> =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>v<sup>2</sup></span></span></span><span class=\"frac-den\"><span class=\"math-token\">r</span></span></span></div>"
+      },
+      {
+        "name": "Centripetal Force",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>F<sub>c</sub></span> =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">m · <span>v<sup>2</sup></span></span></span><span class=\"frac-den\"><span class=\"math-token\">r</span></span></span></div>"
+      },
+      {
+        "name": "Max Safe Flat-Turn Speed",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">v = √(<span>μ<sub>s</sub></span> · g · r)</span></div>"
+      },
+      {
+        "name": "Bottom of Vertical Loop Normal Force",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">N = W + <span>F<sub>c</sub></span></span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>Direction Rule:</strong> Velocity v is always TANGENT; <span>a<sub>c</sub></span> and <span>F<sub>c</sub></span> always point INWARD toward the center.",
+      "<strong>Earth Gravity:</strong> g = 10 <span>m/s<sup>2</sup></span> (or 9.8 <span>m/s<sup>2</sup></span>)"
+    ],
+    "units": [
+      "<strong><span>a<sub>c</sub></span>:</strong> <span>m/s<sup>2</sup></span> • <strong><span>F<sub>c</sub></span>, N, W:</strong> N • <strong>v:</strong> m/s • <strong>r:</strong> m"
+    ],
+    "tips": [
+      "Centripetal force is NOT a new mystery force — it is the net inward force supplied by tension, friction, gravity, or normal force.",
+      "At the bottom of a loop, the seat pushes harder than your weight (N = W + Fc), making you feel heavy!"
+    ]
+  },
+  "sections": [
+    {
+      "title": "Section 1: Core Concept Mastery (30 pts)",
+      "items": [
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A spinning turntable takes · period of · = 1/2 · to complete one full revolution. Using · = · / T, what is its frequency (f) in Hertz?",
+          "options": [
+            "1/2 Hz",
+            "1 Hz",
+            "² Hz",
+            "4 Hz"
+          ],
+          "answer": 2,
+          "explanation": "Correct choice: ² Hz."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "What is the angle between the instantaneous velocity vector (v) and the centripetal acceleration vector (ac) in Uniform Circular Motion?",
+          "options": [
+            "0 degrees",
+            "45 degrees",
+            "90 degrees (perpendicular)",
+            "180 degrees"
+          ],
+          "answer": 2,
+          "explanation": "Correct choice: 90 degrees (perpendicular).",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"140\" cy=\"74\" r=\"46\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><circle cx=\"140\" cy=\"74\" r=\"4\" fill=\"#0f172a\"/><circle cx=\"140\" cy=\"28\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"152.0\" y1=\"28.0\" x2=\"198.0\" y2=\"28.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"208.0,28.0 198.0,33.0 198.0,23.0\" fill=\"#16a34a\"/><text x=\"182\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Tangent v</text><line x1=\"140.0\" y1=\"40.0\" x2=\"140.0\" y2=\"58.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"140.0,68.0 135.0,58.0 145.0,58.0\" fill=\"#dc2626\"/><text x=\"128\" y=\"58\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"end\">Inward ac</text><text x=\"315\" y=\"45\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Uniform Circle</text></svg>"
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "If you double the speed (2 · v) of an object moving in · circle while keeping its mass (m) and radius (r) constant, how does the required centripetal force (Fc · (m · v^2) · r) change?",
+          "options": [
+            "It doubles (2 times larger)",
+            "It quadruples (4 times larger)",
+            "It is cut in half (1/2)",
+            "It stays unchanged"
+          ],
+          "answer": 1,
+          "explanation": "Correct choice: It quadruples (4 times larger)."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "If you double the radius (2 · r) of · circular turn while keeping mass (m) and speed (v) constant, how does the required centripetal force (Fc · (m · v^2) · r) change?",
+          "options": [
+            "It doubles (2 times larger)",
+            "It quadruples (4 times larger)",
+            "It is cut in half (1/2)",
+            "It becomes zero"
+          ],
+          "answer": 2,
+          "explanation": "Correct choice: It is cut in half (1/2)."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A · kg ball moves in · horizontal circle of radius · = · m at · speed of · = · m/s. What is the centripetal force (Fc · (m · v^2) · r) acting on the ball?",
+          "options": [
+            "12 N",
+            "³6 N",
+            "72 N",
+            "144 N"
+          ],
+          "answer": 2,
+          "explanation": "Correct choice: 72 N.",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"140\" cy=\"74\" r=\"46\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><circle cx=\"140\" cy=\"74\" r=\"4\" fill=\"#0f172a\"/><circle cx=\"140\" cy=\"28\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"152.0\" y1=\"28.0\" x2=\"198.0\" y2=\"28.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"208.0,28.0 198.0,33.0 198.0,23.0\" fill=\"#16a34a\"/><line x1=\"140.0\" y1=\"40.0\" x2=\"140.0\" y2=\"58.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"140.0,68.0 135.0,58.0 145.0,58.0\" fill=\"#dc2626\"/><text x=\"128\" y=\"58\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"end\">Fc = m·v²/r</text><text x=\"315\" y=\"45\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">String Tension</text></svg>"
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "Two cars with identical tires (same μs) drive around the exact same flat highway curve (same r). Car · has twice the mass of Car A. How does Car B's maximum safe turning speed compare to Car A's?",
+          "options": [
+            "Car · has twice the maximum safe speed",
+            "Car · has half the maximum safe speed",
+            "Both cars have the exact same maximum safe speed because mass cancels out in · = sqrt(μs · g · r)",
+            "Car · cannot turn at all"
+          ],
+          "answer": 2,
+          "explanation": "Correct choice: Both cars have the exact same maximum safe speed because mass cancels out in · = sqrt(μs · g · r)."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A car drives around · flat icy turn of radius · = 18 · where μs · 1/5 (use · = 10 m/s^2). Using · = sqrt(μs · g · r), what is its maximum safe speed?",
+          "options": [
+            "6 m/s",
+            "9 m/s",
+            "18 m/s",
+            "³6 m/s"
+          ],
+          "answer": 0,
+          "explanation": "Correct choice: 6 m/s.",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"140\" cy=\"74\" r=\"46\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><circle cx=\"140\" cy=\"74\" r=\"4\" fill=\"#0f172a\"/><circle cx=\"140\" cy=\"28\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"152.0\" y1=\"28.0\" x2=\"198.0\" y2=\"28.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"208.0,28.0 198.0,33.0 198.0,23.0\" fill=\"#16a34a\"/><line x1=\"140.0\" y1=\"40.0\" x2=\"140.0\" y2=\"58.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"140.0,68.0 135.0,58.0 145.0,58.0\" fill=\"#dc2626\"/><text x=\"315\" y=\"45\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Flat Turn</text><text x=\"315\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Friction provides Fc</text></svg>"
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "At the very top of · vertical circular loop, what is the direction of the Normal Force (N) from the track and the rider's Weight (W)?",
+          "options": [
+            "Both · and · point straight downward toward the center of the loop",
+            "N points upward and · points downward",
+            "Both · and · point straight upward",
+            "N points tangent to the track"
+          ],
+          "answer": 0,
+          "explanation": "Correct choice: Both · and · point straight downward toward the center of the loop."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A rider of weight · = 500 · passes over the top of · vertical loop where the required downward centripetal force is Fc · 800 N. Using · = Fc · W, what is the downward Normal Force (N) from the track?",
+          "options": [
+            "³00 N",
+            "500 N",
+            "800 N",
+            "1300 N"
+          ],
+          "answer": 0,
+          "explanation": "Correct choice: ³00 N.",
+          "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"172\" y=\"54\" width=\"76\" height=\"40\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"79.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Vertical Loop</text><line x1=\"210.0\" y1=\"52.0\" x2=\"210.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,14.0 215.0,24.0 205.0,24.0\" fill=\"#16a34a\"/><text x=\"222\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"start\">N</text><line x1=\"210.0\" y1=\"96.0\" x2=\"210.0\" y2=\"124.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,134.0 205.0,124.0 215.0,124.0\" fill=\"#dc2626\"/><text x=\"222\" y=\"126\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"start\">W</text></svg>"
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "Why do highway engineers tilt (bank) curved exit ramps inward toward the center of the turn?",
+          "options": [
+            "So an inward horizontal component of the Normal Force helps supply centripetal force even when friction is low",
+            "To make gravity point sideways",
+            "To decrease the radius of the turn to zero",
+            "To increase air resistance on the car"
+          ],
+          "answer": 0,
+          "explanation": "Correct choice: So an inward horizontal component of the Normal Force helps supply centripetal force even when friction is low."
+        }
+      ]
+    },
+    {
+      "title": "Section 2: 3-Line Structured Problems (32 pts)",
+      "items": [
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "A model race car drives around a circular track of radius r = 4 m at a constant speed of v = 8 m/s. Calculate the centripetal acceleration (ac) of the car.",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"140\" cy=\"74\" r=\"46\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><circle cx=\"140\" cy=\"74\" r=\"4\" fill=\"#0f172a\"/><circle cx=\"140\" cy=\"28\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"152.0\" y1=\"28.0\" x2=\"198.0\" y2=\"28.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"208.0,28.0 198.0,33.0 198.0,23.0\" fill=\"#16a34a\"/><text x=\"182\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">v = 8 m/s</text><line x1=\"140.0\" y1=\"40.0\" x2=\"140.0\" y2=\"58.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"140.0,68.0 135.0,58.0 145.0,58.0\" fill=\"#dc2626\"/><text x=\"128\" y=\"58\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"end\">ac = ?</text><line x1=\"140\" y1=\"74\" x2=\"186\" y2=\"74\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"164\" y=\"90\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">r = 4 m</text><text x=\"315\" y=\"45\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Race Car</text></svg>",
+          "tiles": [
+            "v²",
+            "r",
+            "m",
+            "g",
+            "μs"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "ac = "
+            },
+            {
+              "t": "slot",
+              "ans": "v²"
+            },
+            {
+              "t": "txt",
+              "v": " / r"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "ac = 8² / "
+            },
+            {
+              "t": "num",
+              "ans": [
+                4
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "ac =",
+            "ans": [
+              16
+            ],
+            "unit": "m/s²",
+            "units": [
+              "m/s²",
+              "N",
+              "m/s",
+              "m",
+              "kg"
+            ]
+          },
+          "explanation": "ac = 64 / 4 = 16 m/s²."
+        },
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "A 3 kg sphere is whirled in a horizontal circle of radius r = 5 m at a speed of v = 10 m/s. Calculate the net centripetal force (Fc) acting on the sphere.",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"140\" cy=\"74\" r=\"46\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><circle cx=\"140\" cy=\"74\" r=\"4\" fill=\"#0f172a\"/><circle cx=\"140\" cy=\"28\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"152.0\" y1=\"28.0\" x2=\"198.0\" y2=\"28.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"208.0,28.0 198.0,33.0 198.0,23.0\" fill=\"#16a34a\"/><text x=\"182\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">v = 10 m/s</text><line x1=\"140.0\" y1=\"40.0\" x2=\"140.0\" y2=\"58.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"140.0,68.0 135.0,58.0 145.0,58.0\" fill=\"#dc2626\"/><text x=\"128\" y=\"58\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"end\">Fc = ?</text><line x1=\"140\" y1=\"74\" x2=\"186\" y2=\"74\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"164\" y=\"90\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">r = 5 m</text><text x=\"315\" y=\"45\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">3 kg Sphere</text></svg>",
+          "tiles": [
+            "m",
+            "v²",
+            "r",
+            "W",
+            "g"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "Fc = (m · "
+            },
+            {
+              "t": "slot",
+              "ans": "v²"
+            },
+            {
+              "t": "txt",
+              "v": ") / r"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "Fc = (3 · 10²) / "
+            },
+            {
+              "t": "num",
+              "ans": [
+                5
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "Fc =",
+            "ans": [
+              60
+            ],
+            "unit": "N",
+            "units": [
+              "N",
+              "m/s²",
+              "m/s",
+              "kg",
+              "J"
+            ]
+          },
+          "explanation": "Fc = 300 / 5 = 60 N."
+        },
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "A go-kart drives around a flat circular turn of radius r = 5 m where the coefficient of static friction between the tires and pavement is μs = 1/2. Using g = 10 m/s², calculate the maximum safe speed (v) without skidding.",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"140\" cy=\"74\" r=\"46\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><circle cx=\"140\" cy=\"74\" r=\"4\" fill=\"#0f172a\"/><circle cx=\"140\" cy=\"28\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"152.0\" y1=\"28.0\" x2=\"198.0\" y2=\"28.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"208.0,28.0 198.0,33.0 198.0,23.0\" fill=\"#16a34a\"/><text x=\"182\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">v = ?</text><line x1=\"140.0\" y1=\"40.0\" x2=\"140.0\" y2=\"58.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"140.0,68.0 135.0,58.0 145.0,58.0\" fill=\"#dc2626\"/><line x1=\"140\" y1=\"74\" x2=\"186\" y2=\"74\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"164\" y=\"90\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">r = 5 m</text><text x=\"315\" y=\"45\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Go-Kart</text><text x=\"315\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">μs = 1/2</text></svg>",
+          "tiles": [
+            "μs",
+            "g",
+            "r",
+            "m",
+            "W"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "v = √(μs · g · "
+            },
+            {
+              "t": "slot",
+              "ans": "r"
+            },
+            {
+              "t": "txt",
+              "v": ")"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "v = √(1/2 · 10 · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                5
+              ]
+            },
+            {
+              "t": "txt",
+              "v": ")"
+            }
+          ],
+          "line3": {
+            "prefix": "v =",
+            "ans": [
+              5,
+              4.95
+            ],
+            "unit": "m/s",
+            "units": [
+              "m/s",
+              "m/s²",
+              "N",
+              "m",
+              "kg"
+            ]
+          },
+          "explanation": "v = √25 = 5 m/s (or 4.95 m/s with g = 9.8)."
+        },
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "A stunt pilot with a weight of W = 500 N pulls out at the very bottom of a vertical circular dive where the required net upward centripetal force is Fc = 300 N. Calculate the upward Normal Force (N) exerted by the cockpit seat.",
+          "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"172\" y=\"54\" width=\"76\" height=\"40\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"79.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Pilot</text><line x1=\"210.0\" y1=\"52.0\" x2=\"210.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,14.0 215.0,24.0 205.0,24.0\" fill=\"#16a34a\"/><text x=\"222\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"start\">N = ?</text><line x1=\"210.0\" y1=\"96.0\" x2=\"210.0\" y2=\"124.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,134.0 205.0,124.0 215.0,124.0\" fill=\"#dc2626\"/><text x=\"222\" y=\"126\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"start\">W = 500 N</text><text x=\"75\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Fc = 300 N</text></svg>",
+          "tiles": [
+            "W",
+            "Fc",
+            "m",
+            "v",
+            "r"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "N = W + "
+            },
+            {
+              "t": "slot",
+              "ans": "Fc"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "N = 500 + "
+            },
+            {
+              "t": "num",
+              "ans": [
+                300
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "N =",
+            "ans": [
+              800
+            ],
+            "unit": "N",
+            "units": [
+              "N",
+              "kg",
+              "m/s²",
+              "m/s",
+              "J"
+            ]
+          },
+          "explanation": "N = 500 + 300 = 800 N."
+        }
+      ]
+    },
+    {
+      "title": "Section 3: Visual & Intuitive Reasoning (20 pts)",
+      "items": [
+        {
+          "type": "mcq",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"140\" cy=\"74\" r=\"46\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><circle cx=\"140\" cy=\"74\" r=\"4\" fill=\"#0f172a\"/><circle cx=\"140\" cy=\"28\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"152.0\" y1=\"28.0\" x2=\"198.0\" y2=\"28.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"208.0,28.0 198.0,33.0 198.0,23.0\" fill=\"#16a34a\"/><text x=\"182\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">v tangent</text><line x1=\"140.0\" y1=\"40.0\" x2=\"140.0\" y2=\"58.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"140.0,68.0 135.0,58.0 145.0,58.0\" fill=\"#dc2626\"/><text x=\"128\" y=\"58\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"end\">Gravity Fc</text><text x=\"315\" y=\"45\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Orbiting Satellite</text></svg>",
+          "prompt": "What physical force provides the inward centripetal force that keeps a satellite orbiting Earth?",
+          "options": [
+            "Tension",
+            "Friction",
+            "Earth's Gravity",
+            "Normal force"
+          ],
+          "answer": 2,
+          "explanation": "Gravity continuously pulls the satellite inward toward Earth's center."
+        },
+        {
+          "type": "mcq",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"140\" cy=\"74\" r=\"46\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><circle cx=\"140\" cy=\"74\" r=\"4\" fill=\"#0f172a\"/><circle cx=\"140\" cy=\"28\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"152.0\" y1=\"28.0\" x2=\"198.0\" y2=\"28.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"208.0,28.0 198.0,33.0 198.0,23.0\" fill=\"#16a34a\"/><text x=\"182\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">v</text><line x1=\"140.0\" y1=\"40.0\" x2=\"140.0\" y2=\"58.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"140.0,68.0 135.0,58.0 145.0,58.0\" fill=\"#dc2626\"/><text x=\"128\" y=\"58\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"end\">ac</text><text x=\"315\" y=\"45\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Angle Between v &amp; ac</text></svg>",
+          "prompt": "What is the angle between the velocity vector (v) and the centripetal acceleration vector (ac) in uniform circular motion?",
+          "options": [
+            "0°",
+            "45°",
+            "90° (perpendicular)",
+            "180°"
+          ],
+          "answer": 2,
+          "explanation": "Tangent velocity and inward radial acceleration are always 90° perpendicular."
+        },
+        {
+          "type": "tf",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"140\" cy=\"74\" r=\"46\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><circle cx=\"140\" cy=\"74\" r=\"4\" fill=\"#0f172a\"/><circle cx=\"140\" cy=\"28\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"152.0\" y1=\"28.0\" x2=\"198.0\" y2=\"28.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"208.0,28.0 198.0,33.0 198.0,23.0\" fill=\"#16a34a\"/><line x1=\"140.0\" y1=\"40.0\" x2=\"140.0\" y2=\"58.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"140.0,68.0 135.0,58.0 145.0,58.0\" fill=\"#dc2626\"/><text x=\"315\" y=\"45\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Washing Machine Spin</text><text x=\"315\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Holes in drum</text></svg>",
+          "prompt": "True or False: Water exits the holes of a spinning washing machine drum because it moves in a straight tangent line when the drum wall stops supplying inward force.",
+          "answer": "true",
+          "explanation": "True! Without an inward normal force at the holes, inertia carries water droplets straight off tangentially."
+        },
+        {
+          "type": "mcq",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"140\" cy=\"74\" r=\"46\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><circle cx=\"140\" cy=\"74\" r=\"4\" fill=\"#0f172a\"/><circle cx=\"140\" cy=\"28\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"152.0\" y1=\"28.0\" x2=\"198.0\" y2=\"28.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"208.0,28.0 198.0,33.0 198.0,23.0\" fill=\"#16a34a\"/><text x=\"182\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">v → 3v</text><line x1=\"140.0\" y1=\"40.0\" x2=\"140.0\" y2=\"58.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"140.0,68.0 135.0,58.0 145.0,58.0\" fill=\"#dc2626\"/><text x=\"128\" y=\"58\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"end\">Fc = ?</text><line x1=\"140\" y1=\"74\" x2=\"186\" y2=\"74\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"164\" y=\"90\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Same r</text><text x=\"315\" y=\"45\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Speed Triples</text></svg>",
+          "prompt": "If a whirling ball's speed triples while radius r stays constant, string tension Fc becomes:",
+          "options": [
+            "3× larger",
+            "6× larger",
+            "9× larger",
+            "1/9 as large"
+          ],
+          "answer": 2,
+          "explanation": "3² = 9, so Fc multiplies by 9."
+        },
+        {
+          "type": "mcq",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"172\" y=\"54\" width=\"76\" height=\"40\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"79.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Top of Loop</text><line x1=\"210.0\" y1=\"96.0\" x2=\"210.0\" y2=\"124.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,134.0 205.0,124.0 215.0,124.0\" fill=\"#dc2626\"/><text x=\"222\" y=\"126\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"start\">W + N = Fc</text></svg>",
+          "prompt": "At the very TOP of a roller coaster loop (minimum speed to stay on track with N = 0), which force alone supplies Fc?",
+          "options": [
+            "Normal force",
+            "Weight (Gravity W)",
+            "Friction",
+            "Tension"
+          ],
+          "answer": 1,
+          "explanation": "At minimum loop-top speed, N = 0 and gravity W alone supplies Fc."
+        }
+      ]
+    },
+    {
+      "title": "Section 4: Inductive Data & Pattern Deduction (18 pts)",
+      "items": [
+        {
+          "type": "numeric",
+          "points": 6,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Data: v=2→ac=2, v=4→ac=8, v=6→ac=18</text><line x1=\"65.0\" y1=\"112.0\" x2=\"359.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"367.0,112.0 359.0,116.0 359.0,108.0\" fill=\"#334155\"/><line x1=\"65.0\" y1=\"112.0\" x2=\"65.0\" y2=\"28.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"65.0,20.0 69.0,28.0 61.0,28.0\" fill=\"#334155\"/><text x=\"373\" y=\"116\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"start\">v (m/s)</text><text x=\"57\" y=\"24\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"end\">ac (m/s²)</text><polyline points=\"65.0,103.8 210.0,75.1 355.0,30.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"65.0\" cy=\"103.8\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"210.0\" cy=\"75.1\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"355.0\" cy=\"30.0\" r=\"4\" fill=\"#2563eb\"/></svg>",
+          "prompt": "A track gives ac = 2 m/s² at v=2 m/s, 8 m/s² at v=4 m/s, and 18 m/s² at v=6 m/s. Deduce the circle's radius r.",
+          "prefix": "r =",
+          "unit": "(m)",
+          "answer": [
+            2
+          ],
+          "explanation": "r = v² / ac = 4 / 2 = 2 m."
+        },
+        {
+          "type": "numeric",
+          "points": 6,
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"140\" cy=\"74\" r=\"46\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><circle cx=\"140\" cy=\"74\" r=\"4\" fill=\"#0f172a\"/><circle cx=\"140\" cy=\"28\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"152.0\" y1=\"28.0\" x2=\"198.0\" y2=\"28.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"208.0,28.0 198.0,33.0 198.0,23.0\" fill=\"#16a34a\"/><line x1=\"140.0\" y1=\"40.0\" x2=\"140.0\" y2=\"58.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"140.0,68.0 135.0,58.0 145.0,58.0\" fill=\"#dc2626\"/><text x=\"315\" y=\"45\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Data: m=2→Fc=18, m=4→Fc=36</text><text x=\"315\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Predict m=7 kg</text></svg>",
+          "prompt": "At fixed speed and radius, Fc = 18 N for m=2 kg and 36 N for m=4 kg. Predict Fc for m = 7 kg.",
+          "prefix": "Fc =",
+          "unit": "(N)",
+          "answer": [
+            63
+          ],
+          "explanation": "ac = 9 m/s² constant, so Fc = 7 · 9 = 63 N."
+        },
+        {
+          "type": "numeric",
+          "points": 6,
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"140\" cy=\"74\" r=\"46\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><circle cx=\"140\" cy=\"74\" r=\"4\" fill=\"#0f172a\"/><circle cx=\"140\" cy=\"28\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"152.0\" y1=\"28.0\" x2=\"198.0\" y2=\"28.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"208.0,28.0 198.0,33.0 198.0,23.0\" fill=\"#16a34a\"/><line x1=\"140.0\" y1=\"40.0\" x2=\"140.0\" y2=\"58.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"140.0,68.0 135.0,58.0 145.0,58.0\" fill=\"#dc2626\"/><text x=\"315\" y=\"45\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Flat Turn: r=5→v=5, r=20→v=10</text><text x=\"315\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Predict r=45 m</text></svg>",
+          "prompt": "On a fixed pavement, max safe speed is 5 m/s at r=5 m and 10 m/s at r=20 m. Predict max safe speed at r = 45 m.",
+          "prefix": "v =",
+          "unit": "(m/s)",
+          "answer": [
+            15
+          ],
+          "explanation": "μs · g = 5, so v = √(5 · 45) = √225 = 15 m/s."
+        }
+      ]
+    }
+  ]
+}

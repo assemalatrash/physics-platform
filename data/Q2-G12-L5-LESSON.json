@@ -1,0 +1,401 @@
+{
+  "meta": {
+    "labCode": "Q2-G12-L5-LESSON",
+    "topic": "Conservation of Rotational Momentum",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Conservation of Rotational Momentum — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Shape-Change Conservation",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>ω<sub>2</sub></span> =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>I<sub>1</sub></span> · <span>ω<sub>1</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\"><span>I<sub>2</sub></span></span></span></span></div>"
+      },
+      {
+        "name": "Coupled Disks Collision",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>ω<sub>f</sub></span> =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>I<sub>1</sub></span> · <span>ω<sub>1</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\"><span>I<sub>1</sub></span> + <span>I<sub>2</sub></span></span></span></span></div>"
+      },
+      {
+        "name": "Rotational Kinetic Energy",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>K<sub>rot</sub></span> =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· I · <span>ω<sup>2</sup></span></span></div>"
+      },
+      {
+        "name": "Central-Force Orbit Speed (m·v·r = const)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>v<sub>2</sub></span> =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>v<sub>1</sub></span> · <span>r<sub>1</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\"><span>r<sub>2</sub></span></span></span></span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>Zero External Torque:</strong> Total L conserved; however, <span>K<sub>rot</sub></span> CAN change (rises when pulling inward, drops when disks lock)!",
+      "<strong>Central String Pull:</strong> Pulls radially toward center → zero lever arm → zero torque → L = m · v · r conserved!"
+    ],
+    "units": [
+      "<strong>L:</strong> <span>kg · m<sup>2</sup>/s</span> • <strong><span>K<sub>rot</sub></span>:</strong> J • <strong>I:</strong> <span>kg · m<sup>2</sup></span> • <strong>ω:</strong> rad/s"
+    ],
+    "tips": [
+      "When a skater pulls arms in, L stays constant while rotational kinetic energy Krot INCREASES because her muscles do positive internal work!",
+      "For an orbiting puck pulled through a center hole, cutting radius r in half doubles linear speed v."
+    ]
+  },
+  "slides": [
+    {
+      "badge": "Predict & Test",
+      "title": "Pulling an Orbiting Puck Through a Center Hole",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🌀",
+          "label": "Central Force",
+          "text": "Predict the puck's new linear speed when the string pulls its radius in half.",
+          "tone": "amber"
+        }
+      ],
+      "predictTest": {
+        "title": "Shrinking Orbit Speed Test",
+        "setup": "A puck orbits at r1 = 4 m with v1 = 5 m/s on a frictionless table. The string is pulled down until r2 = 2 m.",
+        "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"140\" cy=\"74\" r=\"46\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><circle cx=\"140\" cy=\"74\" r=\"4\" fill=\"#0f172a\"/><circle cx=\"140\" cy=\"28\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"152.0\" y1=\"28.0\" x2=\"198.0\" y2=\"28.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"208.0,28.0 198.0,33.0 198.0,23.0\" fill=\"#16a34a\"/><text x=\"182\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">v1 = 5, v2 = ?</text><line x1=\"140.0\" y1=\"40.0\" x2=\"140.0\" y2=\"58.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"140.0,68.0 135.0,58.0 145.0,58.0\" fill=\"#dc2626\"/><line x1=\"140\" y1=\"74\" x2=\"186\" y2=\"74\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"164\" y=\"90\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">r: 4 → 2 m</text><text x=\"315\" y=\"45\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Puck Orbit</text><text x=\"315\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Zero torque pull</text></svg>",
+        "question": "What happens to the puck's linear speed v2?",
+        "predictions": [
+          "Stays 5 m/s",
+          "Doubles to 10 m/s because v1 · r1 = v2 · r2",
+          "Drops to 2.5 m/s"
+        ],
+        "correctIndex": 1,
+        "runLabel": "▶ Pull String Downward",
+        "outcomeTitle": "Half Radius = Double Speed (10 m/s)!",
+        "takeaway": "A radial pull exerts zero torque, conserving L = m · v · r, so v2 = (5 · 4) / 2 = 10 m/s."
+      }
+    },
+    {
+      "badge": "Live Check",
+      "title": "Puck Orbit Speed Check",
+      "bodyHtml": "",
+      "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"140\" cy=\"74\" r=\"46\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><circle cx=\"140\" cy=\"74\" r=\"4\" fill=\"#0f172a\"/><circle cx=\"140\" cy=\"28\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"152.0\" y1=\"28.0\" x2=\"198.0\" y2=\"28.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"208.0,28.0 198.0,33.0 198.0,23.0\" fill=\"#16a34a\"/><text x=\"182\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">v1 = 6, v2 = ?</text><line x1=\"140.0\" y1=\"40.0\" x2=\"140.0\" y2=\"58.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"140.0,68.0 135.0,58.0 145.0,58.0\" fill=\"#dc2626\"/><line x1=\"140\" y1=\"74\" x2=\"186\" y2=\"74\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"164\" y=\"90\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">r: 5 → 3 m</text><text x=\"315\" y=\"45\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Puck</text></svg>",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A puck orbits at r1 = 5 m with v1 = 6 m/s. The string is pulled until r2 = 3 m. Find v2.",
+        "prefix": "v2 =",
+        "unit": "(m/s)",
+        "answer": [
+          10
+        ],
+        "explanation": "v2 = (v1 · r1) / r2 = (6 · 5) / 3 = 10 m/s."
+      }
+    },
+    {
+      "badge": "Live Lab",
+      "title": "L vs. Rotational Kinetic Energy Chamber",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "⚡",
+          "label": "Energy Paradox",
+          "text": "Shrink I2 while keeping L fixed and watch rotational kinetic energy Krot INCREASE!",
+          "tone": "blue"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\"><span>K<sub>rot</sub></span> =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· I · <span>ω<sup>2</sup></span></span></div>",
+      "externalLab": {
+        "title": "oPhysics: Rotation & Angular Momentum",
+        "url": "https://ophysics.com/r.html",
+        "note": "Optional external lab: explore angular momentum conservation and rotational energy."
+      },
+      "liveSim": {
+        "scene": "energy",
+        "title": "Skater Tuck Energy Audit",
+        "mission": "Keep L = I1 · ω1 fixed and shrink I2 to compare initial Krot1 vs. final Krot2.",
+        "sliders": [
+          {
+            "id": "i1",
+            "label": "Initial I1",
+            "unit": "kg·m²",
+            "min": 6,
+            "max": 18,
+            "step": 3,
+            "value": 15
+          },
+          {
+            "id": "w1",
+            "label": "Initial ω1",
+            "unit": "rad/s",
+            "min": 2,
+            "max": 8,
+            "step": 1,
+            "value": 4
+          },
+          {
+            "id": "i2",
+            "label": "Tucked I2",
+            "unit": "kg·m²",
+            "min": 3,
+            "max": 15,
+            "step": 1,
+            "value": 5
+          }
+        ],
+        "outputs": [
+          {
+            "label": "Final Spin ω2",
+            "unit": "rad/s",
+            "expr": "(i1 * w1) / i2",
+            "decimals": 1,
+            "maxBar": 40
+          },
+          {
+            "label": "Initial Krot1",
+            "unit": "J",
+            "expr": "(1 / 2) * i1 * w1 * w1",
+            "decimals": 1,
+            "maxBar": 600
+          },
+          {
+            "label": "Final Krot2",
+            "unit": "J",
+            "expr": "(1 / 2) * i2 * ((i1 * w1) / i2) * ((i1 * w1) / i2)",
+            "decimals": 1,
+            "maxBar": 600
+          }
+        ],
+        "presets": [
+          {
+            "label": "🤸 3× Tuck (Krot 3×!)",
+            "values": {
+              "i1": 15,
+              "w1": 4,
+              "i2": 5
+            }
+          },
+          {
+            "label": "🧍 No Tuck",
+            "values": {
+              "i1": 15,
+              "w1": 4,
+              "i2": 15
+            }
+          }
+        ]
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Rotational Kinetic Energy Check",
+      "bodyHtml": "",
+      "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Turbine Rotor</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω = 3 rad/s</text><text x=\"305\" y=\"66\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">I = 8 kg·m², Krot = ?</text></svg>",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A turbine rotor has I = 8 kg·m² and spins at ω = 3 rad/s. Calculate Krot.",
+        "prefix": "Krot =",
+        "unit": "(J)",
+        "answer": [
+          36
+        ],
+        "explanation": "Krot = 1/2 · 8 · 3² = 4 · 9 = 36 J."
+      }
+    },
+    {
+      "badge": "Compare Lab",
+      "title": "Why Krot Rises in a Tuck vs. Drops in a Disk Drop",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "⚖️",
+          "label": "Energy Audit",
+          "text": "Compare rotational energy changes in two L-conserving processes.",
+          "tone": "green"
+        }
+      ],
+      "compareLab": {
+        "title": "Same Conserved L, Opposite Energy Shifts",
+        "instruction": "Switch tabs to see where energy comes from or goes.",
+        "cases": [
+          {
+            "label": "🤸 Gymnast Tucks (Krot RISES)",
+            "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I: 15 → 5</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Gymnast</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω: 4 → 12 rad/s</text></svg>",
+            "metrics": [
+              {
+                "label": "Angular Momentum L",
+                "value": "60 kg·m²/s (Same)",
+                "pct": 100
+              },
+              {
+                "label": "Rotational KE",
+                "value": "120 J → 360 J (3×!)",
+                "pct": 100
+              }
+            ],
+            "note": "Muscles do positive work pulling arms inward against centrifugal tendency, tripling Krot."
+          },
+          {
+            "label": "💿 Disk Drops (Krot DROPS)",
+            "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I: 10 → 15</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Turntable</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω: 9 → 6 rad/s</text></svg>",
+            "metrics": [
+              {
+                "label": "Angular Momentum L",
+                "value": "90 kg·m²/s (Same)",
+                "pct": 100
+              },
+              {
+                "label": "Rotational KE",
+                "value": "405 J → 270 J (−135 J)",
+                "pct": 67
+              }
+            ],
+            "note": "Friction between the two disks turns 135 J of rotational KE into heat."
+          }
+        ],
+        "insight": "Zero external torque ALWAYS conserves L, but internal work (muscles or friction) changes Krot."
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Coupled Turntable Final Spin",
+      "bodyHtml": "",
+      "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I1=10, I2=5</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Lab Turntable</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω1=9, ωf=?</text></svg>",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A turntable (I1 = 10 kg·m², ω1 = 9 rad/s) locks with a stationary disk (I2 = 5 kg·m²). Find ωf.",
+        "prefix": "ωf =",
+        "unit": "(rad/s)",
+        "answer": [
+          6
+        ],
+        "explanation": "ωf = (10 · 9) / (10 + 5) = 90 / 15 = 6 rad/s."
+      }
+    },
+    {
+      "badge": "Live Lab",
+      "title": "Planetary Orbit & Puck Radius Simulator",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🪐",
+          "label": "Kepler's 2nd Law",
+          "text": "Explore why planets and tethered pucks speed up when closer to the center.",
+          "tone": "purple"
+        }
+      ],
+      "liveSim": {
+        "scene": "circular",
+        "title": "Central-Force Orbit Telemetry",
+        "mission": "Adjust initial radius r1, speed v1, and closer radius r2 to verify v2 = (v1 · r1) / r2.",
+        "sliders": [
+          {
+            "id": "r1",
+            "label": "Outer Radius (r1)",
+            "unit": "m",
+            "min": 3,
+            "max": 10,
+            "step": 1,
+            "value": 5
+          },
+          {
+            "id": "v1",
+            "label": "Outer Speed (v1)",
+            "unit": "m/s",
+            "min": 2,
+            "max": 10,
+            "step": 1,
+            "value": 6
+          },
+          {
+            "id": "r2",
+            "label": "Inner Radius (r2)",
+            "unit": "m",
+            "min": 1,
+            "max": 6,
+            "step": 1,
+            "value": 3
+          }
+        ],
+        "outputs": [
+          {
+            "label": "Specific L (v·r)",
+            "unit": "m²/s",
+            "expr": "v1 * r1",
+            "decimals": 1,
+            "maxBar": 100
+          },
+          {
+            "label": "Inner Speed (v2)",
+            "unit": "m/s",
+            "expr": "(v1 * r1) / r2",
+            "decimals": 1,
+            "maxBar": 50
+          }
+        ],
+        "presets": [
+          {
+            "label": "🌀 Half Radius",
+            "values": {
+              "r1": 4,
+              "v1": 5,
+              "r2": 2
+            }
+          },
+          {
+            "label": "🪐 Perihelion Pass",
+            "values": {
+              "r1": 5,
+              "v1": 6,
+              "r2": 3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Gymnast Tuck Spin Check",
+      "bodyHtml": "",
+      "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I: 15 → 5</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Gymnast</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω1 = 4, ω2 = ?</text></svg>",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A gymnast spins with I1 = 15 kg·m² at ω1 = 4 rad/s and tucks to I2 = 5 kg·m². Find ω2.",
+        "prefix": "ω2 =",
+        "unit": "(rad/s)",
+        "answer": [
+          12
+        ],
+        "explanation": "ω2 = (15 · 4) / 5 = 12 rad/s."
+      }
+    },
+    {
+      "badge": "Predict & Test",
+      "title": "Where Does the Extra Krot Come From When Tucking?",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "💪",
+          "label": "Internal Work",
+          "text": "Predict the source of the extra rotational kinetic energy when a skater pulls her arms inward.",
+          "tone": "amber"
+        }
+      ],
+      "predictTest": {
+        "title": "Skater Energy Source",
+        "setup": "A skater pulls her arms in, cutting I in half. Her angular velocity ω doubles, so Krot = 1/2 · I · ω² DOUBLES!",
+        "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I → 1/2·I</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Skater Tuck</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω → 2ω, Krot → 2K</text></svg>",
+        "question": "Where did the extra rotational kinetic energy come from?",
+        "predictions": [
+          "Created out of nothing",
+          "Positive internal work done by her arm muscles pulling inward",
+          "Earth's gravity"
+        ],
+        "correctIndex": 1,
+        "runLabel": "▶ Reveal Energy Source",
+        "outcomeTitle": "Chemical Energy → Muscle Work → Krot!",
+        "takeaway": "Pulling arms inward requires real inward force over distance — her muscles convert chemical energy into extra Krot."
+      }
+    },
+    {
+      "badge": "Live Check",
+      "title": "Central Force Torque Check",
+      "bodyHtml": "",
+      "checkpoint": {
+        "type": "tf",
+        "prompt": "True or False: A planet orbiting the Sun moves fastest at its closest point (perihelion) because solar gravity exerts zero torque about the Sun, conserving angular momentum.",
+        "answer": "true",
+        "explanation": "True! Gravity is a central force (zero torque), so smaller r requires larger orbital speed v."
+      }
+    }
+  ]
+}

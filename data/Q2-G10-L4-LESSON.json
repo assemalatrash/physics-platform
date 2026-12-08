@@ -1,0 +1,370 @@
+{
+  "meta": {
+    "labCode": "Q2-G10-L4-LESSON",
+    "topic": "Momentum and Impulse Concepts",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Momentum and Impulse Concepts — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Linear Momentum",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">p = m · v</span></div>"
+      },
+      {
+        "name": "Impulse",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">J = F · t</span></div>"
+      },
+      {
+        "name": "Velocity from Momentum",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">v =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">p</span></span><span class=\"frac-den\"><span class=\"math-token\">m</span></span></span></div>"
+      },
+      {
+        "name": "Average Force from Impulse",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">F =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">J</span></span><span class=\"frac-den\"><span class=\"math-token\">t</span></span></span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>Impulse-Momentum Theorem:</strong> J = Δp = <span>p<sub>f</sub></span> − <span>p<sub>i</sub></span>",
+      "<strong>Unit Equivalence:</strong> 1 N · s = 1 kg · m/s"
+    ],
+    "units": [
+      "<strong>p:</strong> kg · m/s • <strong>J:</strong> N · s • <strong>F:</strong> N • <strong>m:</strong> kg • <strong>v:</strong> m/s • <strong>t:</strong> s"
+    ],
+    "tips": [
+      "Airbags, mats, and bending your knees increase stopping time t to reduce impact force F = J / t.",
+      "Follow-through in sports increases contact time t to maximize impulse J = F · t."
+    ]
+  },
+  "slides": [
+    {
+      "badge": "Predict & Test",
+      "title": "Airbag vs. Hard Dashboard",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🛡️",
+          "label": "Safety Physics",
+          "text": "Predict why airbags save lives even though the total impulse J is identical.",
+          "tone": "amber"
+        }
+      ],
+      "predictTest": {
+        "title": "Stopping Time & Force Trade-Off",
+        "setup": "A crash dummy needs J = 120 N·s to stop. A hard surface stops it in 1 s; an airbag stops it in 4 s.",
+        "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"155\" y=\"58\" width=\"95\" height=\"47\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"202.5\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Dummy</text><line x1=\"55.0\" y1=\"81.0\" x2=\"140.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"150.0,81.0 140.0,86.0 140.0,76.0\" fill=\"#dc2626\"/><text x=\"100\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">F = J / t</text><line x1=\"255.0\" y1=\"81.0\" x2=\"350.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"360.0,81.0 350.0,86.0 350.0,76.0\" fill=\"#16a34a\"/><text x=\"310\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">J = 120 N·s</text><text x=\"210\" y=\"30\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">t = 1 s vs 4 s</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">J = F · t = Δp</text></svg>",
+        "question": "How does the airbag change the average impact force F?",
+        "predictions": [
+          "Force stays 120 N",
+          "Force drops to 1/4 (from 120 N to 30 N)",
+          "Force becomes 4 times larger (480 N)"
+        ],
+        "correctIndex": 1,
+        "runLabel": "▶ Deploy Airbag Test",
+        "outcomeTitle": "Longer Time = Much Lower Force!",
+        "takeaway": "For the same impulse J, extending stopping time t by 4× cuts average impact force F = J / t to 1/4."
+      }
+    },
+    {
+      "badge": "Live Check",
+      "title": "Landing Knee-Bend Check",
+      "bodyHtml": "",
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "Why do you bend your knees when landing from a jump?",
+        "options": [
+          "To decrease stopping time and increase force",
+          "To increase stopping time and decrease impact force",
+          "To increase your mass",
+          "To eliminate impulse"
+        ],
+        "answer": 1,
+        "explanation": "Bending your knees extends stopping time t, reducing the impact force F = J / t on your legs."
+      }
+    },
+    {
+      "badge": "Live Lab",
+      "title": "Momentum & Impulse Force Lab",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🎛️",
+          "label": "Explore",
+          "text": "Adjust force F and contact time t to observe impulse J and final speed.",
+          "tone": "blue"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\">J = F · t = Δp = m · v</span></div>",
+      "externalLab": {
+        "title": "oPhysics: Momentum Simulations",
+        "url": "https://ophysics.com/e2a.html",
+        "note": "Optional external lab: experiment with momentum and impulse interactions."
+      },
+      "liveSim": {
+        "scene": "motion1d",
+        "title": "Rocket Thruster Impulse Chamber",
+        "mission": "Change force F, burn time t, and mass m (starting from rest) to track impulse J and final velocity v.",
+        "sliders": [
+          {
+            "id": "f",
+            "label": "Force (F)",
+            "unit": "N",
+            "min": 10,
+            "max": 100,
+            "step": 10,
+            "value": 40
+          },
+          {
+            "id": "t",
+            "label": "Time (t)",
+            "unit": "s",
+            "min": 1,
+            "max": 6,
+            "step": 1,
+            "value": 3
+          },
+          {
+            "id": "m",
+            "label": "Mass (m)",
+            "unit": "kg",
+            "min": 2,
+            "max": 20,
+            "step": 2,
+            "value": 6
+          }
+        ],
+        "outputs": [
+          {
+            "label": "Impulse (J = F·t)",
+            "unit": "N·s",
+            "expr": "f * t",
+            "decimals": 1,
+            "maxBar": 600
+          },
+          {
+            "label": "Final Speed (v = J/m)",
+            "unit": "m/s",
+            "expr": "(f * t) / m",
+            "decimals": 1,
+            "maxBar": 100
+          }
+        ],
+        "presets": [
+          {
+            "label": "🏒 Hockey Push",
+            "values": {
+              "f": 30,
+              "t": 2,
+              "m": 6
+            }
+          },
+          {
+            "label": "🚀 Rocket Burn",
+            "values": {
+              "f": 80,
+              "t": 5,
+              "m": 20
+            }
+          }
+        ]
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Calculate Crate Impulse",
+      "bodyHtml": "",
+      "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"155\" y=\"58\" width=\"95\" height=\"47\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"202.5\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Crate</text><line x1=\"55.0\" y1=\"81.0\" x2=\"140.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"150.0,81.0 140.0,86.0 140.0,76.0\" fill=\"#dc2626\"/><text x=\"100\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">F = 45 N</text><line x1=\"255.0\" y1=\"81.0\" x2=\"350.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"360.0,81.0 350.0,86.0 350.0,76.0\" fill=\"#16a34a\"/><text x=\"310\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">J = ?</text><text x=\"210\" y=\"30\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">t = 3 s</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">J = F · t = Δp</text></svg>",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A worker pushes a crate with a constant net force of 45 N for 3 s. Calculate the impulse J.",
+        "prefix": "J =",
+        "unit": "(N·s)",
+        "answer": [
+          135
+        ],
+        "explanation": "J = F · t = 45 · 3 = 135 N·s."
+      }
+    },
+    {
+      "badge": "Compare Lab",
+      "title": "Same Momentum: Heavy Truck vs. Fast Ball",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "⚖️",
+          "label": "Compare",
+          "text": "See how two very different objects can share the exact same momentum p.",
+          "tone": "green"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\">p = m · v</span></div>",
+      "compareLab": {
+        "title": "Mass vs. Velocity Trade-Off",
+        "instruction": "Switch tabs to compare momentum p = m · v.",
+        "cases": [
+          {
+            "label": "🛷 Heavy Sled",
+            "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">15 kg</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">v = 4 m/s</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">p = 60 kg·m/s</text></svg>",
+            "metrics": [
+              {
+                "label": "Momentum (p)",
+                "value": "60 kg·m/s",
+                "pct": 75
+              }
+            ],
+            "note": "Large mass (15 kg) × modest speed (4 m/s) = 60 kg·m/s."
+          },
+          {
+            "label": "⚽ Fast Ball",
+            "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">3 kg</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">v = 20 m/s</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">p = 60 kg·m/s</text></svg>",
+            "metrics": [
+              {
+                "label": "Momentum (p)",
+                "value": "60 kg·m/s",
+                "pct": 75
+              }
+            ],
+            "note": "Small mass (3 kg) × high speed (20 m/s) = 60 kg·m/s."
+          }
+        ],
+        "insight": "A light object moving fast can carry the exact same momentum as a heavy object moving slowly."
+      }
+    },
+    {
+      "badge": "Live Check",
+      "title": "Unit Equivalence Check",
+      "bodyHtml": "",
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "Which unit is mathematically equivalent to 1 N·s?",
+        "options": [
+          "1 kg·m/s",
+          "1 kg·m²",
+          "1 m/s²",
+          "1 N/m"
+        ],
+        "answer": 0,
+        "explanation": "Since 1 N = 1 kg·m/s², multiplying by s gives 1 N·s = 1 kg·m/s."
+      }
+    },
+    {
+      "badge": "Live Lab",
+      "title": "Safety Net Force Reducer",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🎪",
+          "label": "Impact Lab",
+          "text": "Stretch stopping time t to watch average force F drop.",
+          "tone": "purple"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\">F =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">J</span></span><span class=\"frac-den\"><span class=\"math-token\">t</span></span></span></div>",
+      "liveSim": {
+        "scene": "custom",
+        "title": "Stunt Safety Net Telemetry",
+        "mission": "Keep impulse J fixed and increase stopping time t to minimize average force F.",
+        "sliders": [
+          {
+            "id": "j",
+            "label": "Required Impulse (J)",
+            "unit": "N·s",
+            "min": 60,
+            "max": 240,
+            "step": 20,
+            "value": 200
+          },
+          {
+            "id": "t",
+            "label": "Stopping Time (t)",
+            "unit": "s",
+            "min": 1,
+            "max": 5,
+            "step": 1,
+            "value": 4
+          }
+        ],
+        "outputs": [
+          {
+            "label": "Average Force (F)",
+            "unit": "N",
+            "expr": "j / t",
+            "decimals": 1,
+            "maxBar": 240
+          }
+        ],
+        "presets": [
+          {
+            "label": "🧱 Hard Floor (1 s)",
+            "values": {
+              "j": 200,
+              "t": 1
+            }
+          },
+          {
+            "label": "🕸️ Safety Net (4 s)",
+            "values": {
+              "j": 200,
+              "t": 4
+            }
+          }
+        ]
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Find Safety Net Force",
+      "bodyHtml": "",
+      "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"155\" y=\"58\" width=\"95\" height=\"47\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"202.5\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Safety Net</text><line x1=\"55.0\" y1=\"81.0\" x2=\"140.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"150.0,81.0 140.0,86.0 140.0,76.0\" fill=\"#dc2626\"/><text x=\"100\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">F = ?</text><line x1=\"255.0\" y1=\"81.0\" x2=\"350.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"360.0,81.0 350.0,86.0 350.0,76.0\" fill=\"#16a34a\"/><text x=\"310\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">J = 200 N·s</text><text x=\"210\" y=\"30\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">t = 4 s</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">J = F · t = Δp</text></svg>",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A safety net provides J = 200 N·s to stop a stuntperson in 4 s. Calculate the average stopping force F.",
+        "prefix": "F =",
+        "unit": "(N)",
+        "answer": [
+          50
+        ],
+        "explanation": "F = J / t = 200 / 4 = 50 N."
+      }
+    },
+    {
+      "badge": "Predict & Test",
+      "title": "Why Coaches Say 'Follow Through'",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "⚾",
+          "label": "Sports Physics",
+          "text": "Predict how longer bat-ball contact changes the ball's momentum.",
+          "tone": "amber"
+        }
+      ],
+      "predictTest": {
+        "title": "Baseball Swing Contact Time",
+        "setup": "A batter swings with the same force F, but follows through so bat-ball contact time t doubles.",
+        "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"155\" y=\"58\" width=\"95\" height=\"47\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"202.5\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Baseball</text><line x1=\"55.0\" y1=\"81.0\" x2=\"140.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"150.0,81.0 140.0,86.0 140.0,76.0\" fill=\"#dc2626\"/><text x=\"100\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">Same F</text><line x1=\"255.0\" y1=\"81.0\" x2=\"350.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"360.0,81.0 350.0,86.0 350.0,76.0\" fill=\"#16a34a\"/><text x=\"310\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Δp = ?</text><text x=\"210\" y=\"30\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">2× contact t</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">J = F · t = Δp</text></svg>",
+        "question": "How does doubling contact time t affect the impulse J given to the ball?",
+        "predictions": [
+          "Impulse stays the same",
+          "Impulse doubles, giving a much higher exit speed",
+          "Impulse drops in half"
+        ],
+        "correctIndex": 1,
+        "runLabel": "▶ Swing with Follow-Through",
+        "outcomeTitle": "Double Contact Time = Double Impulse!",
+        "takeaway": "From J = F · t, longer contact with the same force transfers more momentum to the ball."
+      }
+    },
+    {
+      "badge": "Live Check",
+      "title": "Vector Direction Check",
+      "bodyHtml": "",
+      "checkpoint": {
+        "type": "tf",
+        "prompt": "True or False: Linear momentum is a vector pointing in the exact same direction as velocity.",
+        "answer": "true",
+        "explanation": "True! Because mass is positive scalar, p = m · v points in the same direction as v."
+      }
+    }
+  ]
+}

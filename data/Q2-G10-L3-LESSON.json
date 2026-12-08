@@ -1,0 +1,375 @@
+{
+  "meta": {
+    "labCode": "Q2-G10-L3-LESSON",
+    "topic": "Angular Momentum",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Angular Momentum — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Point Mass Moment of Inertia",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">I = m · <span>r<sup>2</sup></span></span></div>"
+      },
+      {
+        "name": "Solid Disk / Cylinder Inertia",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">I =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· m · <span>r<sup>2</sup></span></span></div>"
+      },
+      {
+        "name": "Angular Momentum",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">L = I · ω</span></div>"
+      },
+      {
+        "name": "Conservation of Angular Momentum",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>I<sub>1</sub></span> · <span>ω<sub>1</sub></span> = <span>I<sub>2</sub></span> · <span>ω<sub>2</sub></span></span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>No external torque:</strong> Total angular momentum L stays constant",
+      "<strong>Point mass orbit:</strong> L = m · v · r"
+    ],
+    "units": [
+      "<strong>I:</strong> <span>kg · m<sup>2</sup></span> • <strong>ω:</strong> rad/s • <strong>L:</strong> <span>kg · m<sup>2</sup>/s</span>"
+    ],
+    "tips": [
+      "Pulling mass inward decreases I, which forces spin speed ω to increase so I · ω stays constant.",
+      "Always square the radius r first when computing I."
+    ]
+  },
+  "slides": [
+    {
+      "badge": "Predict & Test",
+      "title": "Ice Skater Spin-Up Mystery",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "⛸️",
+          "label": "Lab Mission",
+          "text": "Predict what happens when a spinning skater pulls her arms inward.",
+          "tone": "amber"
+        }
+      ],
+      "predictTest": {
+        "title": "Arms Out vs. Arms Tucked",
+        "setup": "A skater spins freely on frictionless ice with arms outstretched (I1 = 9 kg·m², ω1 = 4 rad/s), then pulls her arms in tightly (I2 = 3 kg·m²).",
+        "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I: 9 → 3</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Ice Skater</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω: 4 → ?</text><text x=\"305\" y=\"66\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">No external torque</text></svg>",
+        "question": "What happens to her angular velocity ω when she pulls her arms in?",
+        "predictions": [
+          "She slows down to 1/3 speed",
+          "She spins 3 times faster (12 rad/s)",
+          "Her spin speed stays 4 rad/s"
+        ],
+        "correctIndex": 1,
+        "runLabel": "▶ Pull Arms Inward",
+        "outcomeTitle": "3× Faster Spin!",
+        "takeaway": "Because <span>I<sub>1</sub></span> · <span>ω<sub>1</sub></span> = <span>I<sub>2</sub></span> · <span>ω<sub>2</sub></span>, cutting I to 1/3 triples ω."
+      }
+    },
+    {
+      "badge": "Live Check",
+      "title": "Diver Tuck Check",
+      "bodyHtml": "",
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "Why does a high diver tuck into a tight ball in mid-air?",
+        "options": [
+          "To increase I and spin slower",
+          "To decrease I and spin faster",
+          "To increase gravity",
+          "To increase mass"
+        ],
+        "answer": 1,
+        "explanation": "Tucking moves mass closer to the rotation axis, decreasing I and increasing ω."
+      }
+    },
+    {
+      "badge": "Live Lab",
+      "title": "Moment of Inertia Lab",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🎛️",
+          "label": "Explore",
+          "text": "See why radius r has a much bigger effect on I than mass m.",
+          "tone": "blue"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\">I = m · <span>r<sup>2</sup></span> &nbsp;&nbsp;|&nbsp;&nbsp; <span>I<sub>disk</sub></span> =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· m · <span>r<sup>2</sup></span></span></div>",
+      "externalLab": {
+        "title": "JavaLab: Moment of Inertia",
+        "url": "https://javalab.org/en/moment_of_inertia_en/",
+        "note": "Optional external lab: compare how mass distribution changes rotational inertia."
+      },
+      "liveSim": {
+        "scene": "circular",
+        "title": "Point Mass vs. Solid Disk Inertia",
+        "mission": "Adjust mass m and radius r to compare point-mass inertia and solid-disk inertia.",
+        "sliders": [
+          {
+            "id": "m",
+            "label": "Mass (m)",
+            "unit": "kg",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 4
+          },
+          {
+            "id": "r",
+            "label": "Radius (r)",
+            "unit": "m",
+            "min": 1,
+            "max": 5,
+            "step": 1,
+            "value": 3
+          }
+        ],
+        "outputs": [
+          {
+            "label": "Point Mass I (m·r²)",
+            "unit": "kg·m²",
+            "expr": "m * r * r",
+            "decimals": 1,
+            "maxBar": 250
+          },
+          {
+            "label": "Solid Disk I (1/2·m·r²)",
+            "unit": "kg·m²",
+            "expr": "(1 / 2) * m * r * r",
+            "decimals": 1,
+            "maxBar": 125
+          }
+        ],
+        "presets": [
+          {
+            "label": "⚫ Compact Mass",
+            "values": {
+              "m": 4,
+              "r": 2
+            }
+          },
+          {
+            "label": "⭕ Wide Rim Mass",
+            "values": {
+              "m": 4,
+              "r": 5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Solid Disk Moment of Inertia",
+      "bodyHtml": "",
+      "pacingCue": "Remember the 1/2 factor for a solid disk!",
+      "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">r = 5 m</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Solid Disk</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">m = 4 kg, I = ?</text></svg>",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A solid disk has mass m = 4 kg and radius r = 5 m. Using I = 1/2 · m · r², find I.",
+        "prefix": "I =",
+        "unit": "(kg·m²)",
+        "answer": [
+          50
+        ],
+        "explanation": "I = 1/2 · 4 · 5² = 2 · 25 = 50 kg·m²."
+      }
+    },
+    {
+      "badge": "Compare Lab",
+      "title": "Hoop vs. Solid Disk (Same Mass & Radius)",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "⚖️",
+          "label": "Mass Placement",
+          "text": "Compare two 4 kg wheels of radius 2 m with different mass distributions.",
+          "tone": "green"
+        }
+      ],
+      "compareLab": {
+        "title": "Mass Distribution Comparison",
+        "instruction": "Switch tabs to see why outer-rim mass is harder to spin.",
+        "cases": [
+          {
+            "label": "⭕ Thin Hoop (m·r²)",
+            "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">r = 2 m</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Thin Hoop</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">m = 4 kg, I = 16</text></svg>",
+            "metrics": [
+              {
+                "label": "Moment of Inertia (I)",
+                "value": "16 kg·m²",
+                "pct": 100
+              }
+            ],
+            "note": "All 4 kg sits at the outer rim, giving maximum inertia I = 16 kg·m²."
+          },
+          {
+            "label": "💿 Solid Disk (1/2·m·r²)",
+            "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">r = 2 m</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Solid Disk</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">m = 4 kg, I = 8</text></svg>",
+            "metrics": [
+              {
+                "label": "Moment of Inertia (I)",
+                "value": "8 kg·m²",
+                "pct": 50
+              }
+            ],
+            "note": "Mass is spread evenly from center to rim, cutting I in half to 8 kg·m²."
+          }
+        ],
+        "insight": "For the same mass and radius, placing mass farther from the axis always produces a larger Moment of Inertia."
+      }
+    },
+    {
+      "badge": "Live Check",
+      "title": "Angular Momentum Check",
+      "bodyHtml": "",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A heavy flywheel has I = 15 kg·m² and spins at ω = 4 rad/s. Calculate its angular momentum L.",
+        "prefix": "L =",
+        "unit": "(kg·m²/s)",
+        "answer": [
+          60
+        ],
+        "explanation": "L = I · ω = 15 · 4 = 60 kg·m²/s."
+      }
+    },
+    {
+      "badge": "Live Lab",
+      "title": "Conservation of Angular Momentum Chamber",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🌀",
+          "label": "Conserve L",
+          "text": "Keep L constant while shrinking I2 to watch ω2 skyrocket.",
+          "tone": "purple"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\"><span>ω<sub>2</sub></span> =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>I<sub>1</sub></span> · <span>ω<sub>1</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\"><span>I<sub>2</sub></span></span></span></span></div>",
+      "liveSim": {
+        "scene": "custom",
+        "title": "Gymnast Tuck Simulator",
+        "mission": "Adjust I1, ω1, and tucked inertia I2 to see conserved L and final spin ω2.",
+        "sliders": [
+          {
+            "id": "i1",
+            "label": "Initial I1",
+            "unit": "kg·m²",
+            "min": 4,
+            "max": 16,
+            "step": 2,
+            "value": 10
+          },
+          {
+            "id": "w1",
+            "label": "Initial ω1",
+            "unit": "rad/s",
+            "min": 2,
+            "max": 10,
+            "step": 1,
+            "value": 6
+          },
+          {
+            "id": "i2",
+            "label": "Final I2",
+            "unit": "kg·m²",
+            "min": 2,
+            "max": 12,
+            "step": 1,
+            "value": 3
+          }
+        ],
+        "outputs": [
+          {
+            "label": "Conserved L",
+            "unit": "kg·m²/s",
+            "expr": "i1 * w1",
+            "decimals": 1,
+            "maxBar": 160
+          },
+          {
+            "label": "Final Spin ω2",
+            "unit": "rad/s",
+            "expr": "(i1 * w1) / i2",
+            "decimals": 1,
+            "maxBar": 40
+          }
+        ],
+        "presets": [
+          {
+            "label": "🤸 Tight Tuck",
+            "values": {
+              "i1": 10,
+              "w1": 6,
+              "i2": 3
+            }
+          },
+          {
+            "label": "🏊 Water Entry Stretch",
+            "values": {
+              "i1": 4,
+              "w1": 10,
+              "i2": 8
+            }
+          }
+        ]
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Gymnast Final Spin",
+      "bodyHtml": "",
+      "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I: 10 → 3</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Gymnast Tuck</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω1 = 6, ω2 = ?</text></svg>",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A gymnast spins with I1 = 10 kg·m² at ω1 = 6 rad/s, then tucks to I2 = 3 kg·m². Calculate ω2.",
+        "prefix": "ω2 =",
+        "unit": "(rad/s)",
+        "answer": [
+          20
+        ],
+        "explanation": "ω2 = (I1 · ω1) / I2 = (10 · 6) / 3 = 20 rad/s."
+      }
+    },
+    {
+      "badge": "Predict & Test",
+      "title": "Stretching Out Before Entry",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🏊",
+          "label": "Water Entry",
+          "text": "Predict how stretching out straight prepares a diver for a splashless entry.",
+          "tone": "amber"
+        }
+      ],
+      "predictTest": {
+        "title": "Opening Up From a Tuck",
+        "setup": "A diver spins rapidly in a tight tuck, then extends arms and legs straight right before hitting the water.",
+        "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I increases</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Diver Opens Up</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω = ?</text></svg>",
+        "question": "What happens to the diver's spin speed ω?",
+        "predictions": [
+          "ω decreases sharply because I increased",
+          "ω increases sharply",
+          "ω stays unchanged"
+        ],
+        "correctIndex": 0,
+        "runLabel": "▶ Open Body Straight",
+        "outcomeTitle": "Smooth Slowdown for Clean Entry!",
+        "takeaway": "Increasing I slows ω down so the diver enters the water vertically."
+      }
+    },
+    {
+      "badge": "Live Check",
+      "title": "Conservation Condition Check",
+      "bodyHtml": "",
+      "checkpoint": {
+        "type": "tf",
+        "prompt": "True or False: Angular momentum L = I · ω is conserved whenever there is zero external torque acting on the system.",
+        "answer": "true",
+        "explanation": "True! Zero net external torque guarantees I1 · ω1 = I2 · ω2."
+      }
+    }
+  ]
+}

@@ -1,0 +1,521 @@
+{
+  "meta": {
+    "labCode": "Q2-G11-L5-QUIZ",
+    "topic": "Types of Forces",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Types of Forces — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Weight (Gravity)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">W = m · g</span></div>"
+      },
+      {
+        "name": "Equal Two-Cable Tension",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">T =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· W</span></div>"
+      },
+      {
+        "name": "Kinetic Friction",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">f = μ · N</span></div>"
+      },
+      {
+        "name": "Hooke's Law (Spring Force)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>F<sub>s</sub></span> = k · x</span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>Earth Gravity:</strong> g = 10 <span>m/s<sup>2</sup></span> (or 9.8 <span>m/s<sup>2</sup></span>)",
+      "<strong>Flat Surface at Rest:</strong> Normal force N = W = m · g"
+    ],
+    "units": [
+      "<strong>W, N, T, f, <span>F<sub>s</sub></span>:</strong> N • <strong>k:</strong> N/m • <strong>x:</strong> m • <strong>μ:</strong> unitless"
+    ],
+    "tips": [
+      "Normal force N is ALWAYS perpendicular to the contact surface; friction f is ALWAYS parallel to the surface.",
+      "Tension T always pulls along a rope or cable — ropes can only pull, never push!"
+    ]
+  },
+  "sections": [
+    {
+      "title": "Section 1: Core Concept Mastery (30 pts)",
+      "items": [
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "Which of the following lists contains ONLY contact forces?",
+          "options": [
+            "Normal Force, Tension, Friction, and Spring Force",
+            "Gravity, Electric Force, and Magnetic Force",
+            "Weight, Tension, and Gravity",
+            "Mass, Velocity, and Acceleration"
+          ],
+          "answer": 0,
+          "explanation": "Correct choice: Normal Force, Tension, Friction, and Spring Force."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A student presses · flat notebook horizontally to the left against · vertical wall. In which direction does the wall exert · Normal Force (N) on the notebook?",
+          "options": [
+            "Straight upward",
+            "Straight downward",
+            "Horizontally to the right (perpendicular outward from the wall)",
+            "Horizontally to the left"
+          ],
+          "answer": 2,
+          "explanation": "Correct choice: Horizontally to the right (perpendicular outward from the wall).",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"62\" width=\"90\" height=\"43\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"210.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Weight vs Mass</text><line x1=\"210.0\" y1=\"60.0\" x2=\"210.0\" y2=\"26.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,16.0 215.0,26.0 205.0,26.0\" fill=\"#16a34a\"/><text x=\"275\" y=\"36\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">N = ?</text><line x1=\"210.0\" y1=\"105.0\" x2=\"210.0\" y2=\"124.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,134.0 205.0,124.0 215.0,124.0\" fill=\"#dc2626\"/><text x=\"285\" y=\"126\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">W = m · g</text></svg>"
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A 60 · box rests on · flat floor. You pull straight UPWARD on the box with · rope tension of · = 20 · (not enough to lift it off the floor). Using · = · - T, what is the upward Normal Force (N) exerted by the floor?",
+          "options": [
+            "²0 N",
+            "40 N",
+            "60 N",
+            "80 N"
+          ],
+          "answer": 1,
+          "explanation": "Correct choice: 40 N."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "An · kg lamp hangs motionless from · single vertical rope attached to the ceiling (use · = 10 m/s^2). What is the upward tension (T) in the rope?",
+          "options": [
+            "8 N",
+            "40 N",
+            "80 N",
+            "160 N"
+          ],
+          "answer": 2,
+          "explanation": "Correct choice: 80 N."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "If the 80 · lamp in Question · is instead hung motionless from TWO identical vertical ropes sharing the load equally (T · 1/2 · W), what is the tension in each rope?",
+          "options": [
+            "²0 N",
+            "40 N",
+            "80 N",
+            "160 N"
+          ],
+          "answer": 1,
+          "explanation": "Correct choice: 40 N.",
+          "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"172\" y=\"54\" width=\"76\" height=\"40\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"79.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Surface</text><line x1=\"210.0\" y1=\"52.0\" x2=\"210.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,14.0 215.0,24.0 205.0,24.0\" fill=\"#16a34a\"/><text x=\"222\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"start\">N (90°)</text><line x1=\"170.0\" y1=\"74.0\" x2=\"85.0\" y2=\"74.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"75.0,74.0 85.0,69.0 85.0,79.0\" fill=\"#ea580c\"/><text x=\"120\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#c2410c\" text-anchor=\"middle\">f (parallel)</text></svg>"
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "Which type of friction prevents · parked car on · sloped driveway from starting to roll downhill?",
+          "options": [
+            "Kinetic friction",
+            "Static friction",
+            "Spring force",
+            "Tension force"
+          ],
+          "answer": 1,
+          "explanation": "Correct choice: Static friction."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A sled slides across · flat surface with an upward normal force of · = 100 · and · coefficient of kinetic friction of · = 1/5. Using · = · . N, what is the kinetic friction force (f)?",
+          "options": [
+            "²0 N",
+            "²5 N",
+            "50 N",
+            "500 N"
+          ],
+          "answer": 0,
+          "explanation": "Correct choice: ²0 N.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"35\" y=\"34\" width=\"14\" height=\"72\" fill=\"#64748b\"/><polyline points=\"49,70 68,52 84,88 100,52 116,88 132,52 148,88 162,70\" fill=\"none\" stroke=\"#334155\" stroke-width=\"3\" stroke-linejoin=\"round\"/><rect x=\"162\" y=\"48\" width=\"74\" height=\"44\" rx=\"6\" fill=\"#8b5cf6\" stroke=\"#6d28d9\" stroke-width=\"2\"/><text x=\"199.0\" y=\"75.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Hooke's Law</text><line x1=\"240.0\" y1=\"70.0\" x2=\"315.0\" y2=\"70.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"325.0,70.0 315.0,75.0 315.0,65.0\" fill=\"#16a34a\"/><text x=\"285\" y=\"58\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Fs = k · x</text><text x=\"105\" y=\"32\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">k</text><text x=\"210\" y=\"122\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">x</text></svg>"
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "Spring · has · spring constant of · = 30 N/m, and Spring · has · spring constant of · = 90 N/m. Which spring is stiffer (harder to stretch)?",
+          "options": [
+            "Spring A",
+            "Spring B",
+            "Both springs have the exact same stiffness",
+            "Neither spring can stretch"
+          ],
+          "answer": 1,
+          "explanation": "Correct choice: Spring B."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A coil spring with spring constant · = 25 N/m is stretched by · = · m. Using Fs · k · x, what is the magnitude of the spring restoring force?",
+          "options": [
+            "²9 N",
+            "50 N",
+            "100 N",
+            "²00 N"
+          ],
+          "answer": 2,
+          "explanation": "Correct choice: 100 N.",
+          "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"172\" y=\"54\" width=\"76\" height=\"40\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"79.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Two Cables</text><line x1=\"210.0\" y1=\"52.0\" x2=\"210.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,14.0 215.0,24.0 205.0,24.0\" fill=\"#16a34a\"/><text x=\"222\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"start\">T + T</text><line x1=\"210.0\" y1=\"96.0\" x2=\"210.0\" y2=\"124.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,134.0 205.0,124.0 215.0,124.0\" fill=\"#dc2626\"/><text x=\"222\" y=\"126\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"start\">W</text></svg>"
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A 60 · force stretches · laboratory spring by · = · m from its equilibrium length. Using · = Fs · x, what is the spring constant (k) of this spring?",
+          "options": [
+            "²0 N/m",
+            "57 N/m",
+            "63 N/m",
+            "180 N/m"
+          ],
+          "answer": 0,
+          "explanation": "Correct choice: ²0 N/m."
+        }
+      ]
+    },
+    {
+      "title": "Section 2: 3-Line Structured Problems (32 pts)",
+      "items": [
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "An 11 kg suitcase rests on a flat hotel floor on Earth. Using g = 10 m/s², calculate the downward weight (W) of the suitcase.",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"62\" width=\"90\" height=\"43\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"210.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">11 kg</text><line x1=\"210.0\" y1=\"60.0\" x2=\"210.0\" y2=\"26.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,16.0 215.0,26.0 205.0,26.0\" fill=\"#16a34a\"/><text x=\"275\" y=\"36\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">N</text><line x1=\"210.0\" y1=\"105.0\" x2=\"210.0\" y2=\"124.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,134.0 205.0,124.0 215.0,124.0\" fill=\"#dc2626\"/><text x=\"285\" y=\"126\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">W = ?</text></svg>",
+          "tiles": [
+            "m",
+            "g",
+            "k",
+            "x",
+            "μ"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "W = m · "
+            },
+            {
+              "t": "slot",
+              "ans": "g"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "W = 11 · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                10,
+                9.8
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "W =",
+            "ans": [
+              110,
+              107.8
+            ],
+            "unit": "N",
+            "units": [
+              "N",
+              "kg",
+              "N/m",
+              "m/s²",
+              "J"
+            ]
+          },
+          "explanation": "W = 11 · 10 = 110 N (or 107.8 N with g = 9.8 m/s²)."
+        },
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "A heavy scoreboard with a weight (W) of 160 N hangs motionless from two identical vertical steel cables that share the weight equally. Calculate the tension (T) in each cable.",
+          "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"172\" y=\"54\" width=\"76\" height=\"40\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"79.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">160 N</text><line x1=\"210.0\" y1=\"52.0\" x2=\"210.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,14.0 215.0,24.0 205.0,24.0\" fill=\"#16a34a\"/><text x=\"222\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"start\">T + T</text><line x1=\"210.0\" y1=\"96.0\" x2=\"210.0\" y2=\"124.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,134.0 205.0,124.0 215.0,124.0\" fill=\"#dc2626\"/><text x=\"222\" y=\"126\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"start\">W = 160 N</text></svg>",
+          "tiles": [
+            "1/2",
+            "W",
+            "m",
+            "g",
+            "k"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "T = 1/2 · "
+            },
+            {
+              "t": "slot",
+              "ans": "W"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "T = 1/2 · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                160
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "T =",
+            "ans": [
+              80
+            ],
+            "unit": "N",
+            "units": [
+              "N",
+              "kg",
+              "N/m",
+              "m",
+              "J"
+            ]
+          },
+          "explanation": "T = 1/2 · 160 = 80 N."
+        },
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "A wooden box slides across a tiled floor where the upward normal force (N) is 90 N. If the coefficient of kinetic friction (μ) is 1/2, calculate the kinetic friction force (f).",
+          "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"172\" y=\"54\" width=\"76\" height=\"40\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"79.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Box</text><line x1=\"210.0\" y1=\"52.0\" x2=\"210.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,14.0 215.0,24.0 205.0,24.0\" fill=\"#16a34a\"/><text x=\"222\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"start\">N = 90 N</text><line x1=\"170.0\" y1=\"74.0\" x2=\"85.0\" y2=\"74.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"75.0,74.0 85.0,69.0 85.0,79.0\" fill=\"#ea580c\"/><text x=\"120\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#c2410c\" text-anchor=\"middle\">f = ?</text><text x=\"75\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">μ = 1/2</text></svg>",
+          "tiles": [
+            "μ",
+            "N",
+            "m",
+            "k",
+            "x"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "f = μ · "
+            },
+            {
+              "t": "slot",
+              "ans": "N"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "f = 1/2 · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                90
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "f =",
+            "ans": [
+              45
+            ],
+            "unit": "N",
+            "units": [
+              "N",
+              "kg",
+              "N/m",
+              "m/s²",
+              "J"
+            ]
+          },
+          "explanation": "f = 1/2 · 90 = 45 N."
+        },
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "A heavy suspension spring has a spring constant (k) of 60 N/m and is compressed by a distance (x) of 1/2 m from its equilibrium length. Calculate the spring restoring force (Fs).",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"35\" y=\"34\" width=\"14\" height=\"72\" fill=\"#64748b\"/><polyline points=\"49,70 68,52 84,88 100,52 116,88 132,52 148,88 162,70\" fill=\"none\" stroke=\"#334155\" stroke-width=\"3\" stroke-linejoin=\"round\"/><rect x=\"162\" y=\"48\" width=\"74\" height=\"44\" rx=\"6\" fill=\"#8b5cf6\" stroke=\"#6d28d9\" stroke-width=\"2\"/><text x=\"199.0\" y=\"75.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Spring</text><line x1=\"240.0\" y1=\"70.0\" x2=\"315.0\" y2=\"70.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"325.0,70.0 315.0,75.0 315.0,65.0\" fill=\"#16a34a\"/><text x=\"285\" y=\"58\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Fs = ?</text><text x=\"105\" y=\"32\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">k = 60 N/m</text><text x=\"210\" y=\"122\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">x = 1/2 m</text></svg>",
+          "tiles": [
+            "k",
+            "x",
+            "m",
+            "g",
+            "μ"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "Fs = k · "
+            },
+            {
+              "t": "slot",
+              "ans": "x"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "Fs = 60 · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                0.5
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "Fs =",
+            "ans": [
+              30
+            ],
+            "unit": "N",
+            "units": [
+              "N",
+              "N/m",
+              "m",
+              "kg",
+              "J"
+            ]
+          },
+          "explanation": "Fs = 60 · (1/2) = 30 N."
+        }
+      ]
+    },
+    {
+      "title": "Section 3: Visual & Intuitive Reasoning (20 pts)",
+      "items": [
+        {
+          "type": "mcq",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"35\" y=\"34\" width=\"14\" height=\"72\" fill=\"#64748b\"/><polyline points=\"49,70 68,52 84,88 100,52 116,88 132,52 148,88 162,70\" fill=\"none\" stroke=\"#334155\" stroke-width=\"3\" stroke-linejoin=\"round\"/><rect x=\"162\" y=\"48\" width=\"74\" height=\"44\" rx=\"6\" fill=\"#8b5cf6\" stroke=\"#6d28d9\" stroke-width=\"2\"/><text x=\"199.0\" y=\"75.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Spring A vs B</text><text x=\"105\" y=\"32\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">kA &gt; kB</text><text x=\"210\" y=\"122\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Same x</text></svg>",
+          "prompt": "Spring A has a larger spring constant k than Spring B. If both are stretched the same distance x, which exerts a larger restoring force?",
+          "options": [
+            "Spring A",
+            "Spring B",
+            "Both equal",
+            "Neither"
+          ],
+          "answer": 0,
+          "explanation": "Larger k means stiffer spring, so Fs = k · x is larger."
+        },
+        {
+          "type": "mcq",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"172\" y=\"54\" width=\"76\" height=\"40\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"79.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">4 Cables</text><line x1=\"210.0\" y1=\"52.0\" x2=\"210.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,14.0 215.0,24.0 205.0,24.0\" fill=\"#16a34a\"/><text x=\"222\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"start\">4T</text><line x1=\"210.0\" y1=\"96.0\" x2=\"210.0\" y2=\"124.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,134.0 205.0,124.0 215.0,124.0\" fill=\"#dc2626\"/><text x=\"222\" y=\"126\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"start\">W = 200 N</text></svg>",
+          "prompt": "A 200 N stage light hangs evenly from 4 identical vertical cables. What is the tension in each cable?",
+          "options": [
+            "25 N",
+            "50 N",
+            "100 N",
+            "200 N"
+          ],
+          "answer": 1,
+          "explanation": "200 / 4 = 50 N per cable."
+        },
+        {
+          "type": "tf",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"62\" width=\"90\" height=\"43\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"210.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Earth vs Moon</text><line x1=\"210.0\" y1=\"60.0\" x2=\"210.0\" y2=\"26.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,16.0 215.0,26.0 205.0,26.0\" fill=\"#16a34a\"/><text x=\"275\" y=\"36\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">N = ?</text><line x1=\"210.0\" y1=\"105.0\" x2=\"210.0\" y2=\"124.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,134.0 205.0,124.0 215.0,124.0\" fill=\"#dc2626\"/><text x=\"285\" y=\"126\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">Same m, less g</text></svg>",
+          "prompt": "True or False: Taking a 10 kg rock to the Moon changes its weight W, but its mass m stays 10 kg.",
+          "answer": "true",
+          "explanation": "True! Mass is intrinsic; weight W = m · g depends on local gravity g."
+        },
+        {
+          "type": "mcq",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"172\" y=\"54\" width=\"76\" height=\"40\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"79.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Motion Right →</text><line x1=\"170.0\" y1=\"74.0\" x2=\"85.0\" y2=\"74.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"75.0,74.0 85.0,69.0 85.0,79.0\" fill=\"#ea580c\"/><text x=\"120\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#c2410c\" text-anchor=\"middle\">Friction f</text></svg>",
+          "prompt": "A crate slides to the right across a floor. Which way does kinetic friction act?",
+          "options": [
+            "Right",
+            "Left (opposing sliding)",
+            "Upward",
+            "Downward"
+          ],
+          "answer": 1,
+          "explanation": "Kinetic friction always opposes the direction of sliding motion."
+        },
+        {
+          "type": "mcq",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"35\" y=\"34\" width=\"14\" height=\"72\" fill=\"#64748b\"/><polyline points=\"49,70 68,52 84,88 100,52 116,88 132,52 148,88 162,70\" fill=\"none\" stroke=\"#334155\" stroke-width=\"3\" stroke-linejoin=\"round\"/><rect x=\"162\" y=\"48\" width=\"74\" height=\"44\" rx=\"6\" fill=\"#8b5cf6\" stroke=\"#6d28d9\" stroke-width=\"2\"/><text x=\"199.0\" y=\"75.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Compressed ←</text><line x1=\"240.0\" y1=\"70.0\" x2=\"315.0\" y2=\"70.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"325.0,70.0 315.0,75.0 315.0,65.0\" fill=\"#16a34a\"/><text x=\"285\" y=\"58\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Restoring →</text></svg>",
+          "prompt": "When you compress a horizontal spring to the left, which way does the spring restoring force push?",
+          "options": [
+            "Left",
+            "Right (back toward equilibrium)",
+            "Upward",
+            "Zero"
+          ],
+          "answer": 1,
+          "explanation": "A spring's restoring force always points back toward equilibrium."
+        }
+      ]
+    },
+    {
+      "title": "Section 4: Inductive Data & Pattern Deduction (18 pts)",
+      "items": [
+        {
+          "type": "numeric",
+          "points": 6,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Spring: x=1→F=25, x=2→F=50, x=3→F=75</text><line x1=\"65.0\" y1=\"112.0\" x2=\"359.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"367.0,112.0 359.0,116.0 359.0,108.0\" fill=\"#334155\"/><line x1=\"65.0\" y1=\"112.0\" x2=\"65.0\" y2=\"28.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"65.0,20.0 69.0,28.0 61.0,28.0\" fill=\"#334155\"/><text x=\"373\" y=\"116\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"start\">x (m)</text><text x=\"57\" y=\"24\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"end\">Fs (N)</text><polyline points=\"65.0,112.0 210.0,71.0 355.0,30.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"65.0\" cy=\"112.0\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"210.0\" cy=\"71.0\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"355.0\" cy=\"30.0\" r=\"4\" fill=\"#2563eb\"/></svg>",
+          "prompt": "A spring exerts 25 N at x=1 m, 50 N at x=2 m, and 75 N at x=3 m. Deduce its spring constant k.",
+          "prefix": "k =",
+          "unit": "(N/m)",
+          "answer": [
+            25
+          ],
+          "explanation": "k = Fs / x = 25 / 1 = 25 N/m."
+        },
+        {
+          "type": "numeric",
+          "points": 6,
+          "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"172\" y=\"54\" width=\"76\" height=\"40\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"79.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Friction: N=40→f=12, N=80→f=24</text><text x=\"75\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Predict N=100 N</text></svg>",
+          "prompt": "On a lab bench, N = 40 N gives f = 12 N and N = 80 N gives f = 24 N. Predict f when N = 100 N.",
+          "prefix": "f =",
+          "unit": "(N)",
+          "answer": [
+            30
+          ],
+          "explanation": "μ = 12 / 40 = 0.3, so f = 0.3 · 100 = 30 N."
+        },
+        {
+          "type": "numeric",
+          "points": 6,
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"62\" width=\"90\" height=\"43\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"210.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Alien Planet</text><line x1=\"210.0\" y1=\"60.0\" x2=\"210.0\" y2=\"26.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,16.0 215.0,26.0 205.0,26.0\" fill=\"#16a34a\"/><text x=\"275\" y=\"36\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Find g</text><line x1=\"210.0\" y1=\"105.0\" x2=\"210.0\" y2=\"124.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,134.0 205.0,124.0 215.0,124.0\" fill=\"#dc2626\"/><text x=\"285\" y=\"126\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">m=5→W=20, m=10→W=40</text></svg>",
+          "prompt": "On an exoplanet, a 5 kg mass weighs 20 N and a 10 kg mass weighs 40 N. Deduce local gravity g.",
+          "prefix": "g =",
+          "unit": "(m/s²)",
+          "answer": [
+            4
+          ],
+          "explanation": "g = W / m = 20 / 5 = 4 m/s²."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,619 @@
+{
+  "meta": {
+    "labCode": "Q2-G10-L3-QUIZ",
+    "topic": "Angular Momentum",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Angular Momentum — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Point Mass Moment of Inertia",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">I = m · <span>r<sup>2</sup></span></span></div>"
+      },
+      {
+        "name": "Solid Disk / Cylinder Inertia",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">I =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· m · <span>r<sup>2</sup></span></span></div>"
+      },
+      {
+        "name": "Angular Momentum",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">L = I · ω</span></div>"
+      },
+      {
+        "name": "Conservation of Angular Momentum",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>I<sub>1</sub></span> · <span>ω<sub>1</sub></span> = <span>I<sub>2</sub></span> · <span>ω<sub>2</sub></span></span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>No external torque:</strong> Total angular momentum L stays constant",
+      "<strong>Point mass orbit:</strong> L = m · v · r"
+    ],
+    "units": [
+      "<strong>I:</strong> <span>kg · m<sup>2</sup></span> • <strong>ω:</strong> rad/s • <strong>L:</strong> <span>kg · m<sup>2</sup>/s</span>"
+    ],
+    "tips": [
+      "Pulling mass inward decreases I, which forces spin speed ω to increase so I · ω stays constant.",
+      "Always square the radius r first when computing I."
+    ]
+  },
+  "sections": [
+    {
+      "title": "Section 1: Core Concept Mastery (30 pts)",
+      "items": [
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "What two factors determine the Moment of Inertia (I) of an object?",
+          "options": [
+            "Its temperature and color",
+            "Its total mass (m) and how far that mass is distributed from the axis of rotation (r)",
+            "Its linear speed and time of travel",
+            "Gravity and air resistance only"
+          ],
+          "answer": 1,
+          "explanation": "Correct choice: Its total mass (m) and how far that mass is distributed from the axis of rotation (r)."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "If you move the mass of · spinning wheel twice as far from the center hub, what happens to its Moment of Inertia (I)?",
+          "options": [
+            "It decreases to zero",
+            "It increases because mass is farther from the axis of rotation",
+            "It stays exactly the same",
+            "It becomes negative"
+          ],
+          "answer": 1,
+          "explanation": "Correct choice: It increases because mass is farther from the axis of rotation."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "Which equation represents the Law of Conservation of Angular Momentum when no external torque acts on · system?",
+          "options": [
+            "I1 · ω1 · I2 · ω2",
+            "I1 · ω1 · I2 · ω2",
+            "I1 · ω1 · I2 · ω2",
+            "m1 · a1 · m2 · a2"
+          ],
+          "answer": 1,
+          "explanation": "Correct choice: I1 · ω1 · I2 · ω2."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A bicycle wheel has · moment of inertia of · = · kg · m^2 and spins at · = · rad/s. What is its angular momentum (L)?",
+          "options": [
+            "4.5 kg · m^2/s",
+            "11 kg · m^2/s",
+            "18 kg · m^2/s",
+            "³6 kg · m^2/s"
+          ],
+          "answer": 2,
+          "explanation": "Correct choice: 18 kg · m^2/s.",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Bike Wheel</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω = 9 rad/s</text><text x=\"305\" y=\"66\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">I = 2 kg·m², L = ?</text></svg>"
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "Why does · high diver tuck into · tight ball in mid-air when performing somersaults?",
+          "options": [
+            "To increase Moment of Inertia (I) and spin slower",
+            "To decrease Moment of Inertia (I) and spin with · faster angular velocity (ω)",
+            "To turn off Earth's gravity",
+            "To increase air resistance"
+          ],
+          "answer": 1,
+          "explanation": "Correct choice: To decrease Moment of Inertia (I) and spin with · faster angular velocity (ω)."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "Just before entering the water, the diver stretches their body out straight again. How does this affect their spin speed (\\omeg",
+          "options": [
+            "?a) Stretching out increases I, which slows down their spin speed (ω)",
+            "Stretching out decreases I, which makes them spin faster",
+            "Their spin speed becomes infinite",
+            "Stretching out destroys their mass"
+          ],
+          "answer": 0,
+          "explanation": "Correct choice: ?a) Stretching out increases I, which slows down their spin speed (ω)."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A · kg point mass moves in · circle of radius · = · m at · linear speed of · = · m/s. Using · = · . · . r, what is its angular momentum?",
+          "options": [
+            "9 kg · m^2/s",
+            "12 kg · m^2/s",
+            "²4 kg · m^2/s",
+            "48 kg · m^2/s"
+          ],
+          "answer": 2,
+          "explanation": "Correct choice: ²4 kg · m^2/s.",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">r = 4 m</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Point Mass</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">m = 3 kg, v = 2 m/s</text></svg>"
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "If · spinning turntable's Moment of Inertia (I) is cut to 1/3 of its original value with no outside torque, what happens to its angular velocity (\\omeg",
+          "options": [
+            "?a) Its angular velocity becomes · times as large",
+            "Its angular velocity is cut to 1/3",
+            "Its angular velocity stays the same",
+            "Its angular velocity becomes · rad/s"
+          ],
+          "answer": 0,
+          "explanation": "Correct choice: ?a) Its angular velocity becomes · times as large."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A solid disk has · = · kg and · = · m. Using · = 1/2 · m · r^2, what is its moment of inertia?",
+          "options": [
+            "4 kg · m^2",
+            "8 kg · m^2",
+            "16 kg · m^2",
+            "³2 kg · m^2"
+          ],
+          "answer": 2,
+          "explanation": "Correct choice: 16 kg · m^2.",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">r = 4 m</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Solid Disk</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">m = 2 kg, I = ?</text></svg>"
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A merry-go-round has an angular momentum of · = 120 kg · m^2/s and · moment of inertia of · = 30 kg · m^2. Using · = · / I, what is its angular velocity?",
+          "options": [
+            "² rad/s",
+            "4 rad/s",
+            "90 rad/s",
+            "³600 rad/s"
+          ],
+          "answer": 1,
+          "explanation": "Correct choice: 4 rad/s.",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Merry-Go-Round</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω = ?</text><text x=\"305\" y=\"66\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">L = 120, I = 30</text></svg>"
+        }
+      ]
+    },
+    {
+      "title": "Section 2: 3-Line Structured Problems (32 pts)",
+      "items": [
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "A 5 kg ball on the end of a light rod rotates in a circle of radius (r) 3 m. Using I = m · r², calculate its moment of inertia (I).",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">r = 3 m</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Ball on Rod</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">m = 5 kg, I = ?</text></svg>",
+          "tiles": [
+            "m",
+            "r²",
+            "1/2",
+            "ω",
+            "L"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "I = "
+            },
+            {
+              "t": "slot",
+              "ans": "m"
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "slot",
+              "ans": "r²"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "I = "
+            },
+            {
+              "t": "num",
+              "ans": [
+                5
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                9,
+                3
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "I =",
+            "ans": [
+              45
+            ],
+            "unit": "kg·m²",
+            "units": [
+              "kg·m²",
+              "kg·m²/s",
+              "rad/s",
+              "N·m",
+              "kg"
+            ]
+          },
+          "explanation": "I = 5 · 3² = 45 kg·m²."
+        },
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "A solid disk has a mass (m) of 4 kg and a radius (r) of 5 m. Using I = 1/2 · m · r², calculate the moment of inertia (I) of the disk.",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">r = 5 m</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Solid Disk</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">m = 4 kg, I = ?</text></svg>",
+          "tiles": [
+            "1/2",
+            "m",
+            "r²",
+            "ω",
+            "L"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "I = "
+            },
+            {
+              "t": "slot",
+              "ans": "1/2"
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "slot",
+              "ans": "m"
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "slot",
+              "ans": "r²"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "I = 1/2 · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                4
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                25,
+                5
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "I =",
+            "ans": [
+              50
+            ],
+            "unit": "kg·m²",
+            "units": [
+              "kg·m²",
+              "kg·m²/s",
+              "rad/s",
+              "N·m",
+              "kg"
+            ]
+          },
+          "explanation": "I = 1/2 · 4 · 5² = 50 kg·m²."
+        },
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "A heavy flywheel has a moment of inertia (I) of 15 kg · m² and spins with an angular velocity (ω) of 4 rad/s. Calculate its angular momentum (L).",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Flywheel</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω = 4 rad/s</text><text x=\"305\" y=\"66\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">I = 15 kg·m², L = ?</text></svg>",
+          "tiles": [
+            "I",
+            "ω",
+            "m",
+            "r",
+            "t"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "L = "
+            },
+            {
+              "t": "slot",
+              "ans": "I"
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "slot",
+              "ans": "ω"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "L = "
+            },
+            {
+              "t": "num",
+              "ans": [
+                15
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                4
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "L =",
+            "ans": [
+              60
+            ],
+            "unit": "kg·m²/s",
+            "units": [
+              "kg·m²/s",
+              "kg·m²",
+              "rad/s",
+              "N·s",
+              "kg·m/s"
+            ]
+          },
+          "explanation": "L = 15 · 4 = 60 kg·m²/s."
+        },
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "A gymnast spins with an initial moment of inertia (I1) of 10 kg · m² and an initial angular velocity (ω1) of 6 rad/s. He tucks into a tight ball so his final moment of inertia (I2) is 3 kg · m². Calculate his final angular velocity (ω2).",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I: 10 → 3</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Gymnast</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω1 = 6, ω2 = ?</text></svg>",
+          "tiles": [
+            "I1",
+            "ω1",
+            "I2",
+            "m",
+            "r"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "ω2 = ("
+            },
+            {
+              "t": "slot",
+              "ans": "I1"
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "slot",
+              "ans": "ω1"
+            },
+            {
+              "t": "txt",
+              "v": ") / "
+            },
+            {
+              "t": "slot",
+              "ans": "I2"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "ω2 = ("
+            },
+            {
+              "t": "num",
+              "ans": [
+                10
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                6
+              ]
+            },
+            {
+              "t": "txt",
+              "v": ") / "
+            },
+            {
+              "t": "num",
+              "ans": [
+                3
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "ω2 =",
+            "ans": [
+              20
+            ],
+            "unit": "rad/s",
+            "units": [
+              "rad/s",
+              "kg·m²",
+              "kg·m²/s",
+              "rad",
+              "m/s"
+            ]
+          },
+          "explanation": "ω2 = (10 · 6) / 3 = 20 rad/s."
+        }
+      ]
+    },
+    {
+      "title": "Section 3: Visual & Intuitive Reasoning (20 pts)",
+      "items": [
+        {
+          "type": "mcq",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Hoop vs Solid Disk</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Same m, Same r</text></svg>",
+          "prompt": "A hollow hoop and a solid disk have the same mass and radius. Which one has the larger moment of inertia I?",
+          "options": [
+            "Solid disk",
+            "Hollow hoop",
+            "They are equal",
+            "Neither has inertia"
+          ],
+          "answer": 1,
+          "explanation": "The hollow hoop has all its mass at the maximum radius r, so I_hoop = m·r² > 1/2·m·r²."
+        },
+        {
+          "type": "mcq",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I doubles</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Skater Opens Arms</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω = ?</text></svg>",
+          "prompt": "A spinning skater extends her arms, doubling her moment of inertia I. What happens to her spin speed ω?",
+          "options": [
+            "Doubles",
+            "Drops to 1/2",
+            "Stays the same",
+            "Drops to 1/4"
+          ],
+          "answer": 1,
+          "explanation": "To keep I · ω constant, doubling I cuts ω to 1/2."
+        },
+        {
+          "type": "tf",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Isolated Planet/Star</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Radius shrinks</text></svg>",
+          "prompt": "True or False: When a spinning star collapses to a much smaller radius with no external torque, its spin rate ω increases dramatically.",
+          "answer": "true",
+          "explanation": "True! Shrinking r sharply decreases I, so conservation of L drives ω up."
+        },
+        {
+          "type": "mcq",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">r triples</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Point Mass</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Same m</text></svg>",
+          "prompt": "If a point mass is moved 3 times farther from the axis of rotation, its moment of inertia I = m · r² becomes:",
+          "options": [
+            "3 times larger",
+            "6 times larger",
+            "9 times larger",
+            "1/9 as large"
+          ],
+          "answer": 2,
+          "explanation": "3² = 9, so tripling r multiplies I by 9."
+        },
+        {
+          "type": "mcq",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Wheel</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω = 0 rad/s</text><text x=\"305\" y=\"66\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">I = 10 kg·m²</text></svg>",
+          "prompt": "A heavy wheel with I = 10 kg·m² is at rest (ω = 0). What is its angular momentum L?",
+          "options": [
+            "10 kg·m²/s",
+            "0 kg·m²/s",
+            "5 kg·m²/s",
+            "100 kg·m²/s"
+          ],
+          "answer": 1,
+          "explanation": "L = I · ω = 10 · 0 = 0 kg·m²/s."
+        }
+      ]
+    },
+    {
+      "title": "Section 4: Inductive Data & Pattern Deduction (18 pts)",
+      "items": [
+        {
+          "type": "numeric",
+          "points": 6,
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Table: I=12→ω=4, I=8→ω=6, I=6→ω=?</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Conserved L</text></svg>",
+          "prompt": "For an isolated spinning skater: at I = 12 kg·m², ω = 4 rad/s; at I = 8 kg·m², ω = 6 rad/s. Predict ω when I = 6 kg·m².",
+          "prefix": "ω =",
+          "unit": "(rad/s)",
+          "answer": [
+            8
+          ],
+          "explanation": "L = I · ω = 48 kg·m²/s constant, so ω = 48 / 6 = 8 rad/s."
+        },
+        {
+          "type": "numeric",
+          "points": 6,
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Point Mass: r=1→I=3, r=2→I=12, r=3→I=27</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Predict at r=4 m</text></svg>",
+          "prompt": "A point mass gives I = 3 kg·m² at r = 1 m, 12 kg·m² at r = 2 m, and 27 kg·m² at r = 3 m. Predict I at r = 4 m.",
+          "prefix": "I =",
+          "unit": "(kg·m²)",
+          "answer": [
+            48
+          ],
+          "explanation": "m = 3 kg and I = 3 · r², so at r = 4 m, I = 3 · 16 = 48 kg·m²."
+        },
+        {
+          "type": "numeric",
+          "points": 6,
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Constant I: ω=2→L=14, ω=5→L=35</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Find I</text></svg>",
+          "prompt": "A rotor has L = 14 kg·m²/s at ω = 2 rad/s and L = 35 kg·m²/s at ω = 5 rad/s. Deduce the rotor's moment of inertia I.",
+          "prefix": "I =",
+          "unit": "(kg·m²)",
+          "answer": [
+            7
+          ],
+          "explanation": "I = L / ω = 14 / 2 = 7 kg·m²."
+        }
+      ]
+    }
+  ]
+}

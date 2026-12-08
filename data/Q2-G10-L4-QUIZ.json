@@ -1,0 +1,591 @@
+{
+  "meta": {
+    "labCode": "Q2-G10-L4-QUIZ",
+    "topic": "Momentum and Impulse Concepts",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Momentum and Impulse Concepts — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Linear Momentum",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">p = m · v</span></div>"
+      },
+      {
+        "name": "Impulse",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">J = F · t</span></div>"
+      },
+      {
+        "name": "Velocity from Momentum",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">v =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">p</span></span><span class=\"frac-den\"><span class=\"math-token\">m</span></span></span></div>"
+      },
+      {
+        "name": "Average Force from Impulse",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">F =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">J</span></span><span class=\"frac-den\"><span class=\"math-token\">t</span></span></span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>Impulse-Momentum Theorem:</strong> J = Δp = <span>p<sub>f</sub></span> − <span>p<sub>i</sub></span>",
+      "<strong>Unit Equivalence:</strong> 1 N · s = 1 kg · m/s"
+    ],
+    "units": [
+      "<strong>p:</strong> kg · m/s • <strong>J:</strong> N · s • <strong>F:</strong> N • <strong>m:</strong> kg • <strong>v:</strong> m/s • <strong>t:</strong> s"
+    ],
+    "tips": [
+      "Airbags, mats, and bending your knees increase stopping time t to reduce impact force F = J / t.",
+      "Follow-through in sports increases contact time t to maximize impulse J = F · t."
+    ]
+  },
+  "sections": [
+    {
+      "title": "Section 1: Core Concept Mastery (30 pts)",
+      "items": [
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "Is linear momentum · scalar or · vector quantity?",
+          "options": [
+            "Scalar, because it has no direction",
+            "Vector, pointing in the exact same direction as velocity",
+            "Vector, pointing opposite to velocity",
+            "Scalar, measured in seconds"
+          ],
+          "answer": 1,
+          "explanation": "Correct choice: Vector, pointing in the exact same direction as velocity."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "If you double the velocity (v) of · moving car while its mass (m) stays constant, what happens to its linear momentum (p · m · v)?",
+          "options": [
+            "Its momentum stays the same",
+            "Its momentum doubles",
+            "Its momentum is cut in half",
+            "Its momentum becomes zero"
+          ],
+          "answer": 1,
+          "explanation": "Correct choice: Its momentum doubles."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A · kg ball rolls to the right at · m/s. What is its momentum?",
+          "options": [
+            "4.5 kg · m/s",
+            "11 kg · m/s",
+            "18 kg · m/s",
+            "³6 kg · m/s"
+          ],
+          "answer": 2,
+          "explanation": "Correct choice: 18 kg · m/s.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">2 kg Ball</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">v = 9 m/s</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">p = ?</text></svg>"
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A runner has · mass of 50 kg and · momentum of 300 kg · m/s. Using · = · / m, what is the runner's velocity?",
+          "options": [
+            "5 m/s",
+            "6 m/s",
+            "15 m/s",
+            "²50 m/s"
+          ],
+          "answer": 1,
+          "explanation": "Correct choice: 6 m/s.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">50 kg Runner</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">v = ?</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">p = 300 kg·m/s</text></svg>"
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "Which combination of units is mathematically equivalent to · N · s?",
+          "options": [
+            "1 kg · m/s",
+            "1 kg · m^2",
+            "1 m/s^2",
+            "1 · / m"
+          ],
+          "answer": 0,
+          "explanation": "Correct choice: 1 kg · m/s."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A rocket thruster fires with · constant force of 80 · for · seconds. What impulse (J · F · t) does the thruster produce?",
+          "options": [
+            "16 · . s",
+            "85 · . s",
+            "²00 · . s",
+            "400 · . s"
+          ],
+          "answer": 3,
+          "explanation": "Correct choice: 400 · . s.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"155\" y=\"58\" width=\"95\" height=\"47\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"202.5\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Thruster</text><line x1=\"55.0\" y1=\"81.0\" x2=\"140.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"150.0,81.0 140.0,86.0 140.0,76.0\" fill=\"#dc2626\"/><text x=\"100\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">F = 80 N</text><line x1=\"255.0\" y1=\"81.0\" x2=\"350.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"360.0,81.0 350.0,86.0 350.0,76.0\" fill=\"#16a34a\"/><text x=\"310\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">J = ?</text><text x=\"210\" y=\"30\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">t = 5 s</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">J = F · t = Δp</text></svg>"
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A cart starts from rest (pi · 0 kg · m/s) and receives an impulse of · = 35 · . s. What is the cart's final momentum (pf)?",
+          "options": [
+            "0 kg · m/s",
+            "17.5 kg · m/s",
+            "³5 kg · m/s",
+            "70 kg · m/s"
+          ],
+          "answer": 2,
+          "explanation": "Correct choice: ³5 kg · m/s."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "Why do you bend your knees when landing on the ground after jumping off · wall?",
+          "options": [
+            "To decrease the stopping time and increase the force on your legs",
+            "To increase the stopping time and decrease the impact force on your legs",
+            "To increase your mass during landing",
+            "To make gravity pull upward"
+          ],
+          "answer": 1,
+          "explanation": "Correct choice: To increase the stopping time and decrease the impact force on your legs."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "In baseball and tennis, why are players coached to \"follow through\" with their swing so the bat or racket stays in contact with the ball longer?",
+          "options": [
+            "Increasing contact time (t) increases the impulse (J · F · t) and gives the ball · greater change in momentum",
+            "Increasing contact time makes the ball heavier",
+            "Following through reduces the ball's final velocity to zero",
+            "Following through turns off friction"
+          ],
+          "answer": 0,
+          "explanation": "Correct choice: Increasing contact time (t) increases the impulse (J · F · t) and gives the ball · greater change in momentum."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "An object needs an impulse of · = 120 · . · to stop. If padded cushioning increases the stopping time from · second to · seconds, the average stopping force (F · J · t) drops from 120 · to:",
+          "options": [
+            "15 N",
+            "³0 N",
+            "60 N",
+            "480 N"
+          ],
+          "answer": 1,
+          "explanation": "Correct choice: ³0 N.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"155\" y=\"58\" width=\"95\" height=\"47\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"202.5\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Cushion</text><line x1=\"55.0\" y1=\"81.0\" x2=\"140.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"150.0,81.0 140.0,86.0 140.0,76.0\" fill=\"#dc2626\"/><text x=\"100\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">F = ?</text><line x1=\"255.0\" y1=\"81.0\" x2=\"350.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"360.0,81.0 350.0,86.0 350.0,76.0\" fill=\"#16a34a\"/><text x=\"310\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">J = 120 N·s</text><text x=\"210\" y=\"30\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">t = 4 s</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">J = F · t = Δp</text></svg>"
+        }
+      ]
+    },
+    {
+      "title": "Section 2: 3-Line Structured Problems (32 pts)",
+      "items": [
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "A 15 kg sled glides across flat snow at a velocity (v) of 4 m/s. Calculate the linear momentum (p) of the sled.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">15 kg Sled</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">v = 4 m/s</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">p = ?</text></svg>",
+          "tiles": [
+            "m",
+            "v",
+            "F",
+            "t",
+            "J"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "p = "
+            },
+            {
+              "t": "slot",
+              "ans": "m"
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "slot",
+              "ans": "v"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "p = "
+            },
+            {
+              "t": "num",
+              "ans": [
+                15
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                4
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "p =",
+            "ans": [
+              60
+            ],
+            "unit": "kg·m/s",
+            "units": [
+              "kg·m/s",
+              "N",
+              "m/s",
+              "kg",
+              "m/s²"
+            ]
+          },
+          "explanation": "p = 15 · 4 = 60 kg·m/s."
+        },
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "A worker pushes a crate with a constant net force (F) of 45 N for a time (t) of 3 seconds. Calculate the impulse (J) applied to the crate.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"155\" y=\"58\" width=\"95\" height=\"47\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"202.5\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Crate</text><line x1=\"55.0\" y1=\"81.0\" x2=\"140.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"150.0,81.0 140.0,86.0 140.0,76.0\" fill=\"#dc2626\"/><text x=\"100\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">F = 45 N</text><line x1=\"255.0\" y1=\"81.0\" x2=\"350.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"360.0,81.0 350.0,86.0 350.0,76.0\" fill=\"#16a34a\"/><text x=\"310\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">J = ?</text><text x=\"210\" y=\"30\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">t = 3 s</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">J = F · t = Δp</text></svg>",
+          "tiles": [
+            "F",
+            "t",
+            "m",
+            "v",
+            "p"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "J = "
+            },
+            {
+              "t": "slot",
+              "ans": "F"
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "slot",
+              "ans": "t"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "J = "
+            },
+            {
+              "t": "num",
+              "ans": [
+                45
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                3
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "J =",
+            "ans": [
+              135
+            ],
+            "unit": "N·s",
+            "units": [
+              "N·s",
+              "N",
+              "m/s",
+              "kg",
+              "s"
+            ]
+          },
+          "explanation": "J = 45 · 3 = 135 N·s."
+        },
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "An 8 kg bowling ball has a linear momentum (p) of 48 kg · m/s. Calculate the velocity (v) of the bowling ball.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">8 kg Ball</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">v = ?</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">p = 48 kg·m/s</text></svg>",
+          "tiles": [
+            "p",
+            "m",
+            "F",
+            "t",
+            "J"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "v = "
+            },
+            {
+              "t": "slot",
+              "ans": "p"
+            },
+            {
+              "t": "txt",
+              "v": " / "
+            },
+            {
+              "t": "slot",
+              "ans": "m"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "v = "
+            },
+            {
+              "t": "num",
+              "ans": [
+                48
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " / "
+            },
+            {
+              "t": "num",
+              "ans": [
+                8
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "v =",
+            "ans": [
+              6
+            ],
+            "unit": "m/s",
+            "units": [
+              "m/s",
+              "kg·m/s",
+              "N",
+              "kg",
+              "m/s²"
+            ]
+          },
+          "explanation": "v = 48 / 8 = 6 m/s."
+        },
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "A safety net provides an impulse magnitude (J) of 200 N · s to stop a falling stuntperson in a time (t) of 4 seconds. Calculate the average stopping force (F) exerted by the net.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"155\" y=\"58\" width=\"95\" height=\"47\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"202.5\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Safety Net</text><line x1=\"55.0\" y1=\"81.0\" x2=\"140.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"150.0,81.0 140.0,86.0 140.0,76.0\" fill=\"#dc2626\"/><text x=\"100\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">F = ?</text><line x1=\"255.0\" y1=\"81.0\" x2=\"350.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"360.0,81.0 350.0,86.0 350.0,76.0\" fill=\"#16a34a\"/><text x=\"310\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">J = 200 N·s</text><text x=\"210\" y=\"30\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">t = 4 s</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">J = F · t = Δp</text></svg>",
+          "tiles": [
+            "J",
+            "t",
+            "m",
+            "v",
+            "p"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "F = "
+            },
+            {
+              "t": "slot",
+              "ans": "J"
+            },
+            {
+              "t": "txt",
+              "v": " / "
+            },
+            {
+              "t": "slot",
+              "ans": "t"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "F = "
+            },
+            {
+              "t": "num",
+              "ans": [
+                200
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " / "
+            },
+            {
+              "t": "num",
+              "ans": [
+                4
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "F =",
+            "ans": [
+              50
+            ],
+            "unit": "N",
+            "units": [
+              "N",
+              "N·s",
+              "kg·m/s",
+              "m/s",
+              "s"
+            ]
+          },
+          "explanation": "F = 200 / 4 = 50 N."
+        }
+      ]
+    },
+    {
+      "title": "Section 3: Visual & Intuitive Reasoning (20 pts)",
+      "items": [
+        {
+          "type": "mcq",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Constant Force F vs Time t</text><line x1=\"65.0\" y1=\"112.0\" x2=\"359.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"367.0,112.0 359.0,116.0 359.0,108.0\" fill=\"#334155\"/><line x1=\"65.0\" y1=\"112.0\" x2=\"65.0\" y2=\"28.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"65.0,20.0 69.0,28.0 61.0,28.0\" fill=\"#334155\"/><text x=\"373\" y=\"116\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"start\">t (s)</text><text x=\"57\" y=\"24\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"end\">F (N)</text><polyline points=\"65.0,54.6 355.0,54.6\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"65.0\" cy=\"54.6\" r=\"4\" fill=\"#16a34a\"/><circle cx=\"355.0\" cy=\"54.6\" r=\"4\" fill=\"#16a34a\"/></svg>",
+          "prompt": "What physical quantity equals the area under a Force vs. Time (F-t) graph?",
+          "options": [
+            "Acceleration",
+            "Impulse (J)",
+            "Mass",
+            "Power"
+          ],
+          "answer": 1,
+          "explanation": "Area = F · t = Impulse J."
+        },
+        {
+          "type": "mcq",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Truck vs Bike</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">Same v</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">m_truck = 10 · m_bike</text></svg>",
+          "prompt": "A truck has 10 times the mass of a motorcycle and both move at the same speed. How do their momenta compare?",
+          "options": [
+            "Equal",
+            "Truck has 10× more momentum",
+            "Motorcycle has 10× more",
+            "Truck has 100× more"
+          ],
+          "answer": 1,
+          "explanation": "With equal v, p = m · v scales directly with mass m."
+        },
+        {
+          "type": "tf",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"155\" y=\"58\" width=\"95\" height=\"47\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"202.5\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Egg Drop</text><line x1=\"55.0\" y1=\"81.0\" x2=\"140.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"150.0,81.0 140.0,86.0 140.0,76.0\" fill=\"#dc2626\"/><text x=\"100\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">Pillow vs Tile</text><text x=\"210\" y=\"30\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Same Δp</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">J = F · t = Δp</text></svg>",
+          "prompt": "True or False: Dropping an egg onto a pillow vs. a tile floor from the same height involves the same total impulse J to bring the egg to rest.",
+          "answer": "true",
+          "explanation": "True! Both stop the egg from the same speed to zero, so Δp = J is identical; only time t and force F differ."
+        },
+        {
+          "type": "mcq",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Reversal</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">+5 m/s → −5 m/s</text></svg>",
+          "prompt": "A 2 kg ball moving right at +5 m/s bounces straight back left at −5 m/s. What is the magnitude of its momentum change |Δp|?",
+          "options": [
+            "0 kg·m/s",
+            "10 kg·m/s",
+            "20 kg·m/s",
+            "50 kg·m/s"
+          ],
+          "answer": 2,
+          "explanation": "Δp = (−10) − (+10) = −20 kg·m/s, so |Δp| = 20 kg·m/s."
+        },
+        {
+          "type": "mcq",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"155\" y=\"58\" width=\"95\" height=\"47\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"202.5\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Same Force</text><line x1=\"55.0\" y1=\"81.0\" x2=\"140.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"150.0,81.0 140.0,86.0 140.0,76.0\" fill=\"#dc2626\"/><text x=\"100\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">F = 20 N</text><text x=\"210\" y=\"30\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">t triples</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">J = F · t = Δp</text></svg>",
+          "prompt": "If you apply the same constant force for 3 times longer, the impulse J becomes:",
+          "options": [
+            "1/3 as large",
+            "Unchanged",
+            "3 times larger",
+            "9 times larger"
+          ],
+          "answer": 2,
+          "explanation": "From J = F · t, tripling t triples J."
+        }
+      ]
+    },
+    {
+      "title": "Section 4: Inductive Data & Pattern Deduction (18 pts)",
+      "items": [
+        {
+          "type": "numeric",
+          "points": 6,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Data: v=2→p=14, v=4→p=28, v=6→p=42</text><line x1=\"65.0\" y1=\"112.0\" x2=\"359.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"367.0,112.0 359.0,116.0 359.0,108.0\" fill=\"#334155\"/><line x1=\"65.0\" y1=\"112.0\" x2=\"65.0\" y2=\"28.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"65.0,20.0 69.0,28.0 61.0,28.0\" fill=\"#334155\"/><text x=\"373\" y=\"116\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"start\">v (m/s)</text><text x=\"57\" y=\"24\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"end\">p (kg·m/s)</text><polyline points=\"65.0,95.6 210.0,66.9 355.0,38.2\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"65.0\" cy=\"95.6\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"210.0\" cy=\"66.9\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"355.0\" cy=\"38.2\" r=\"4\" fill=\"#2563eb\"/></svg>",
+          "prompt": "A cart's momentum is measured as: v=2 m/s (p=14), v=4 m/s (p=28), v=6 m/s (p=42). Deduce the cart's mass m.",
+          "prefix": "m =",
+          "unit": "(kg)",
+          "answer": [
+            7
+          ],
+          "explanation": "m = p / v = 14 / 2 = 7 kg."
+        },
+        {
+          "type": "numeric",
+          "points": 6,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"155\" y=\"58\" width=\"95\" height=\"47\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"202.5\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Same J: t=1→F=180, t=2→F=90, t=3→F=60</text><text x=\"210\" y=\"30\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Predict F at t=6 s</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">J = F · t = Δp</text></svg>",
+          "prompt": "For a fixed impulse J: stopping in 1 s needs 180 N, 2 s needs 90 N, and 3 s needs 60 N. Predict the force F for a 6 s stop.",
+          "prefix": "F =",
+          "unit": "(N)",
+          "answer": [
+            30
+          ],
+          "explanation": "J = F · t = 180 N·s constant, so at t = 6 s, F = 180 / 6 = 30 N."
+        },
+        {
+          "type": "numeric",
+          "points": 6,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Constant F=15 N: t=2→J=30, t=4→J=60</text><line x1=\"65.0\" y1=\"112.0\" x2=\"359.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"367.0,112.0 359.0,116.0 359.0,108.0\" fill=\"#334155\"/><line x1=\"65.0\" y1=\"112.0\" x2=\"65.0\" y2=\"28.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"65.0,20.0 69.0,28.0 61.0,28.0\" fill=\"#334155\"/><text x=\"373\" y=\"116\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"start\">t (s)</text><text x=\"57\" y=\"24\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"end\">J (N·s)</text><polyline points=\"65.0,112.0 210.0,71.0 355.0,30.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"65.0\" cy=\"112.0\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"210.0\" cy=\"71.0\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"355.0\" cy=\"30.0\" r=\"4\" fill=\"#2563eb\"/></svg>",
+          "prompt": "A thruster produces J = 30 N·s in 2 s and 60 N·s in 4 s. Predict the impulse J produced in 7 s.",
+          "prefix": "J =",
+          "unit": "(N·s)",
+          "answer": [
+            105
+          ],
+          "explanation": "F = 15 N constant, so J = 15 · 7 = 105 N·s."
+        }
+      ]
+    }
+  ]
+}

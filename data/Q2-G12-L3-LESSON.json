@@ -1,0 +1,386 @@
+{
+  "meta": {
+    "labCode": "Q2-G12-L3-LESSON",
+    "topic": "Friction Concepts",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Friction Concepts — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Maximum Static Friction",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>f<sub>s,max</sub></span> = <span>μ<sub>s</sub></span> · N</span></div>"
+      },
+      {
+        "name": "Flat Skid Deceleration",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">a = <span>μ<sub>k</sub></span> · g</span></div>"
+      },
+      {
+        "name": "Kinetic Friction on a Ramp",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>f<sub>k</sub></span> = <span>μ<sub>k</sub></span> · W · cos θ</span></div>"
+      },
+      {
+        "name": "Rough Floor Acceleration",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">a =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>F<sub>app</sub></span> − <span>f<sub>k</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\">m</span></span></span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>Static vs. Kinetic:</strong> Always <span>μ<sub>s</sub></span> > <span>μ<sub>k</sub></span> (harder to start sliding than to keep sliding!)",
+      "<strong>Earth Gravity:</strong> g = 10 <span>m/s<sup>2</sup></span> (or 9.8 <span>m/s<sup>2</sup></span>)"
+    ],
+    "units": [
+      "<strong><span>f<sub>s,max</sub></span>, <span>f<sub>k</sub></span>, N, W:</strong> N • <strong><span>μ<sub>s</sub></span>, <span>μ<sub>k</sub></span>:</strong> unitless • <strong>a:</strong> <span>m/s<sup>2</sup></span>"
+    ],
+    "tips": [
+      "Static friction adjusts to match your push up to fs,max = μs · N; once you exceed fs,max, the object breaks free and kinetic friction takes over.",
+      "Notice mass cancels in flat-road skidding: a = μk · g is independent of vehicle mass!"
+    ]
+  },
+  "slides": [
+    {
+      "badge": "Predict & Test",
+      "title": "Will the Heavy Steel Cabinet Budge?",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🗄️",
+          "label": "Static Threshold",
+          "text": "Predict the exact static friction force when you push gently vs. above fs,max.",
+          "tone": "amber"
+        }
+      ],
+      "predictTest": {
+        "title": "Push Below Threshold Test",
+        "setup": "A cabinet has fs,max = 90 N. You push horizontally with only 50 N, so it does not move.",
+        "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"172\" y=\"54\" width=\"76\" height=\"40\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"79.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Cabinet</text><line x1=\"210.0\" y1=\"52.0\" x2=\"210.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,14.0 215.0,24.0 205.0,24.0\" fill=\"#16a34a\"/><text x=\"222\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"start\">N = 180 N</text><line x1=\"250.0\" y1=\"74.0\" x2=\"335.0\" y2=\"74.0\" stroke=\"#2563eb\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"345.0,74.0 335.0,79.0 335.0,69.0\" fill=\"#2563eb\"/><text x=\"300\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#1d4ed8\" text-anchor=\"middle\">Push = 50 N</text><line x1=\"170.0\" y1=\"74.0\" x2=\"85.0\" y2=\"74.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"75.0,74.0 85.0,69.0 85.0,79.0\" fill=\"#ea580c\"/><text x=\"120\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#c2410c\" text-anchor=\"middle\">fs = ?</text><text x=\"75\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">fs,max = 90 N</text></svg>",
+        "question": "What is the actual static friction force fs right now?",
+        "predictions": [
+          "90 N (pushing the cabinet backward)",
+          "50 N (matches your push exactly so Fnet = 0)",
+          "0 N"
+        ],
+        "correctIndex": 1,
+        "runLabel": "▶ Measure Static Friction",
+        "outcomeTitle": "Static Friction Matches Your Push (50 N)!",
+        "takeaway": "Static friction is self-adjusting (fs ≤ fs,max): below 90 N, it simply matches your 50 N push."
+      }
+    },
+    {
+      "badge": "Live Check",
+      "title": "Max Static Friction Check",
+      "bodyHtml": "",
+      "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"172\" y=\"54\" width=\"76\" height=\"40\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"79.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Cabinet</text><line x1=\"210.0\" y1=\"52.0\" x2=\"210.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,14.0 215.0,24.0 205.0,24.0\" fill=\"#16a34a\"/><text x=\"222\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"start\">N = 180 N</text><line x1=\"170.0\" y1=\"74.0\" x2=\"85.0\" y2=\"74.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"75.0,74.0 85.0,69.0 85.0,79.0\" fill=\"#ea580c\"/><text x=\"120\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#c2410c\" text-anchor=\"middle\">fs,max = ?</text><text x=\"75\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">μs = 1/2</text></svg>",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A steel cabinet has N = 180 N and μs = 1/2. Calculate fs,max required to start it moving.",
+        "prefix": "fs,max =",
+        "unit": "(N)",
+        "answer": [
+          90
+        ],
+        "explanation": "fs,max = μs · N = (1/2) · 180 = 90 N."
+      }
+    },
+    {
+      "badge": "Live Lab",
+      "title": "Inclined Plane Kinetic Friction Lab",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🎛️",
+          "label": "Explore",
+          "text": "Adjust weight W, ramp angle θ, and μk to see how Normal Force and fk drop on steeper ramps.",
+          "tone": "blue"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\"><span>f<sub>k</sub></span> = <span>μ<sub>k</sub></span> · W · cos θ</span></div>",
+      "externalLab": {
+        "title": "oPhysics: Static & Kinetic Friction on a Ramp",
+        "url": "https://ophysics.com/f2.html",
+        "note": "Optional external lab: vary ramp angle and friction coefficients to watch the block break free."
+      },
+      "liveSim": {
+        "scene": "ramp",
+        "title": "Ramp Friction Telemetry",
+        "mission": "Change W, μk, and ramp angle θ to compare normal force N and kinetic friction fk.",
+        "sliders": [
+          {
+            "id": "w",
+            "label": "Weight (W)",
+            "unit": "N",
+            "min": 50,
+            "max": 200,
+            "step": 10,
+            "value": 100
+          },
+          {
+            "id": "muk",
+            "label": "Kinetic μk",
+            "unit": "",
+            "min": 0.1,
+            "max": 0.6,
+            "step": 0.1,
+            "value": 0.4
+          },
+          {
+            "id": "deg",
+            "label": "Ramp Angle (θ)",
+            "unit": "°",
+            "min": 0,
+            "max": 60,
+            "step": 5,
+            "value": 37
+          }
+        ],
+        "outputs": [
+          {
+            "label": "Normal Force (N)",
+            "unit": "N",
+            "expr": "w * Math.cos(deg * Math.PI / 180)",
+            "decimals": 1,
+            "maxBar": 200
+          },
+          {
+            "label": "Kinetic Friction (fk)",
+            "unit": "N",
+            "expr": "muk * w * Math.cos(deg * Math.PI / 180)",
+            "decimals": 1,
+            "maxBar": 120
+          }
+        ],
+        "presets": [
+          {
+            "label": "📐 3-4-5 Ramp (37°)",
+            "values": {
+              "w": 100,
+              "muk": 0.5,
+              "deg": 37
+            }
+          },
+          {
+            "label": "➖ Flat Floor (0°)",
+            "values": {
+              "w": 100,
+              "muk": 0.5,
+              "deg": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Ramp Kinetic Friction Check",
+      "bodyHtml": "",
+      "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><polygon points=\"60,122 330,122 330,36\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"115\" y=\"114\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">cos θ = 4/5</text><g transform=\"translate(195,74) rotate(-17.7)\"><rect x=\"-28\" y=\"-20\" width=\"56\" height=\"32\" rx=\"4\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"0\" y=\"0\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">100 N</text></g><line x1=\"224.0\" y1=\"65.0\" x2=\"266.5\" y2=\"51.1\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"276.0,48.0 268.0,55.9 264.9,46.4\" fill=\"#16a34a\"/><text x=\"270\" y=\"32\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">fk = ?</text><text x=\"210\" y=\"138\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">μk = 1/2</text></svg>",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A 100 N crate slides down a 3-4-5 ramp (cos θ = 4/5) with μk = 1/2. Find kinetic friction fk.",
+        "prefix": "fk =",
+        "unit": "(N)",
+        "answer": [
+          40
+        ],
+        "explanation": "fk = μk · W · cos θ = (1/2) · 100 · (4/5) = 40 N."
+      }
+    },
+    {
+      "badge": "Compare Lab",
+      "title": "Dry Asphalt vs. Icy Road Skid Deceleration",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "⚖️",
+          "label": "Skid Physics",
+          "text": "Compare braking deceleration a = μk · g on dry asphalt vs. ice.",
+          "tone": "green"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\">a = <span>μ<sub>k</sub></span> · g</span></div>",
+      "compareLab": {
+        "title": "Road Surface Skid Comparison",
+        "instruction": "Switch tabs to compare deceleration when wheels lock up.",
+        "cases": [
+          {
+            "label": "🛣️ Dry Asphalt (μk = 1/2)",
+            "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Car</text><line x1=\"162.0\" y1=\"81.0\" x2=\"75.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"65.0,81.0 75.0,76.0 75.0,86.0\" fill=\"#dc2626\"/><text x=\"108\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">fk = 1/2·m·g</text><line x1=\"175.0\" y1=\"28.0\" x2=\"235.0\" y2=\"28.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"245.0,28.0 235.0,33.0 235.0,23.0\" fill=\"#ea580c\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = 5 m/s²</text></svg>",
+            "metrics": [
+              {
+                "label": "Deceleration (a)",
+                "value": "5 m/s²",
+                "pct": 100
+              }
+            ],
+            "note": "High grip gives strong deceleration a = (1/2) · 10 = 5 m/s²."
+          },
+          {
+            "label": "🧊 Icy Road (μk = 1/5)",
+            "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Truck</text><line x1=\"162.0\" y1=\"81.0\" x2=\"75.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"65.0,81.0 75.0,76.0 75.0,86.0\" fill=\"#dc2626\"/><text x=\"108\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">fk = 1/5·m·g</text><line x1=\"175.0\" y1=\"28.0\" x2=\"235.0\" y2=\"28.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"245.0,28.0 235.0,33.0 235.0,23.0\" fill=\"#ea580c\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = 2 m/s²</text></svg>",
+            "metrics": [
+              {
+                "label": "Deceleration (a)",
+                "value": "2 m/s²",
+                "pct": 40
+              }
+            ],
+            "note": "Low grip cuts deceleration to a = (1/5) · 10 = 2 m/s², needing 2.5× longer stopping distance!"
+          }
+        ],
+        "insight": "Because both friction and inertia scale with mass m, flat-road skid deceleration a = μk · g depends ONLY on μk and g."
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Icy Road Skid Deceleration",
+      "bodyHtml": "",
+      "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Truck</text><line x1=\"162.0\" y1=\"81.0\" x2=\"75.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"65.0,81.0 75.0,76.0 75.0,86.0\" fill=\"#dc2626\"/><text x=\"108\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">Icy Skid</text><line x1=\"175.0\" y1=\"28.0\" x2=\"235.0\" y2=\"28.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"245.0,28.0 235.0,33.0 235.0,23.0\" fill=\"#ea580c\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = ?</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">μk = 1/5, g = 10 m/s²</text></svg>",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A truck skids to a stop on flat ice with μk = 1/5 (g = 10 m/s²). Calculate deceleration magnitude a.",
+        "prefix": "a =",
+        "unit": "(m/s²)",
+        "answer": [
+          2,
+          1.96
+        ],
+        "explanation": "a = μk · g = (1/5) · 10 = 2 m/s² (or 1.96 m/s² with g = 9.8)."
+      }
+    },
+    {
+      "badge": "Live Lab",
+      "title": "Rough Floor Net Acceleration Chamber",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "📦",
+          "label": "Push vs Friction",
+          "text": "Explore how Fapp and fk compete to determine crate acceleration a.",
+          "tone": "purple"
+        }
+      ],
+      "liveSim": {
+        "scene": "motion1d",
+        "title": "Rough Surface Dynamics",
+        "mission": "Vary applied force Fapp, kinetic friction fk, and mass m to calculate acceleration a.",
+        "sliders": [
+          {
+            "id": "fa",
+            "label": "Applied Force (Fapp)",
+            "unit": "N",
+            "min": 30,
+            "max": 120,
+            "step": 5,
+            "value": 95
+          },
+          {
+            "id": "fk",
+            "label": "Kinetic Friction (fk)",
+            "unit": "N",
+            "min": 10,
+            "max": 60,
+            "step": 5,
+            "value": 35
+          },
+          {
+            "id": "m",
+            "label": "Mass (m)",
+            "unit": "kg",
+            "min": 5,
+            "max": 25,
+            "step": 5,
+            "value": 15
+          }
+        ],
+        "outputs": [
+          {
+            "label": "Net Force (Fapp − fk)",
+            "unit": "N",
+            "expr": "fa - fk",
+            "decimals": 1,
+            "maxBar": 110
+          },
+          {
+            "label": "Acceleration (a)",
+            "unit": "m/s²",
+            "expr": "(fa - fk) / m",
+            "decimals": 2,
+            "maxBar": 12
+          }
+        ],
+        "presets": [
+          {
+            "label": "📦 15 kg Crate",
+            "values": {
+              "fa": 95,
+              "fk": 35,
+              "m": 15
+            }
+          },
+          {
+            "label": "⚖️ Steady Slide",
+            "values": {
+              "fa": 35,
+              "fk": 35,
+              "m": 15
+            }
+          }
+        ]
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Rough Floor Crate Acceleration",
+      "bodyHtml": "",
+      "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">15 kg Crate</text><line x1=\"258.0\" y1=\"81.0\" x2=\"345.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"355.0,81.0 345.0,86.0 345.0,76.0\" fill=\"#16a34a\"/><text x=\"312\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">95 N</text><line x1=\"162.0\" y1=\"81.0\" x2=\"75.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"65.0,81.0 75.0,76.0 75.0,86.0\" fill=\"#dc2626\"/><text x=\"108\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">fk = 35 N</text><line x1=\"175.0\" y1=\"28.0\" x2=\"235.0\" y2=\"28.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"245.0,28.0 235.0,33.0 235.0,23.0\" fill=\"#ea580c\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = ?</text></svg>",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A 15 kg crate is pushed with 95 N while kinetic friction opposes with 35 N. Find acceleration a.",
+        "prefix": "a =",
+        "unit": "(m/s²)",
+        "answer": [
+          4
+        ],
+        "explanation": "a = (95 − 35) / 15 = 60 / 15 = 4 m/s²."
+      }
+    },
+    {
+      "badge": "Predict & Test",
+      "title": "Why Anti-Lock Brakes (ABS) Stop Faster",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🚗",
+          "label": "μs > μk",
+          "text": "Predict why rolling without skidding stops a car faster than locked skidding wheels.",
+          "tone": "amber"
+        }
+      ],
+      "predictTest": {
+        "title": "ABS Rolling vs. Locked Skid",
+        "setup": "Tires on dry road have μs = 0.8 (static grip) and μk = 0.6 (skidding). ABS keeps tires right on the edge of static grip.",
+        "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">ABS Braking</text><line x1=\"162.0\" y1=\"81.0\" x2=\"75.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"65.0,81.0 75.0,76.0 75.0,86.0\" fill=\"#dc2626\"/><text x=\"108\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">μs = 0.8 vs μk = 0.6</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Which gives larger braking force?</text></svg>",
+        "question": "Why does ABS stop the car in a shorter distance than locked skidding tires?",
+        "predictions": [
+          "Kinetic friction is stronger than static friction",
+          "Static friction (μs) is greater than kinetic friction (μk), giving larger braking deceleration",
+          "ABS eliminates gravity"
+        ],
+        "correctIndex": 1,
+        "runLabel": "▶ Engage ABS Brakes",
+        "outcomeTitle": "Static Grip Beats Skidding!",
+        "takeaway": "Because μs > μk, keeping tires rolling without skidding maximizes braking force and keeps steering control."
+      }
+    },
+    {
+      "badge": "Live Check",
+      "title": "Static vs. Kinetic Inequality Check",
+      "bodyHtml": "",
+      "checkpoint": {
+        "type": "tf",
+        "prompt": "True or False: For almost all surface pairs, the coefficient of static friction μs is greater than the coefficient of kinetic friction μk.",
+        "answer": "true",
+        "explanation": "True! It takes more force to break microscopic surface bonds from rest than to maintain sliding."
+      }
+    }
+  ]
+}

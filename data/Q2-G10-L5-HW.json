@@ -1,0 +1,450 @@
+{
+  "meta": {
+    "labCode": "Q2-G10-L5-HW",
+    "topic": "Conservation of Linear Momentum",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Conservation of Linear Momentum — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Conservation Law",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>m<sub>1</sub></span>·<span>v<sub>1i</sub></span> + <span>m<sub>2</sub></span>·<span>v<sub>2i</sub></span> = <span>m<sub>1</sub></span>·<span>v<sub>1f</sub></span> + <span>m<sub>2</sub></span>·<span>v<sub>2f</sub></span></span></div>"
+      },
+      {
+        "name": "Perfectly Inelastic (Stick Together)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>v<sub>f</sub></span> =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>m<sub>1</sub></span>·<span>v<sub>1i</sub></span> + <span>m<sub>2</sub></span>·<span>v<sub>2i</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\"><span>m<sub>1</sub></span> + <span>m<sub>2</sub></span></span></span></span></div>"
+      },
+      {
+        "name": "Recoil from Rest",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">0 = <span>m<sub>1</sub></span>·<span>v<sub>1f</sub></span> + <span>m<sub>2</sub></span>·<span>v<sub>2f</sub></span></span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>Isolated System:</strong> Zero net external force → total momentum before = total momentum after",
+      "<strong>Sign Rule:</strong> Right = positive (+), Left = negative (−)"
+    ],
+    "units": [
+      "<strong>m:</strong> kg • <strong>v:</strong> m/s • <strong>p:</strong> kg · m/s"
+    ],
+    "tips": [
+      "Momentum is conserved in BOTH elastic and inelastic collisions; kinetic energy is conserved ONLY in elastic collisions.",
+      "In head-on collisions, always give the leftward velocity a negative (−) sign!"
+    ]
+  },
+  "parts": [
+    {
+      "title": "Part 1: Concept & Quick Recognition (30 pts)",
+      "items": [
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "Momentum is conserved whenever a system is:",
+          "options": [
+            "Isolated (zero net external force)",
+            "Accelerating downhill",
+            "Pushed by a strong external motor",
+            "Heated up"
+          ],
+          "answer": 0,
+          "hint": "Check the condition in the Law of Conservation of Momentum.",
+          "explanation": "An isolated system has no net external force, so total momentum remains constant."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">2 kg</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">5 m/s</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">3 kg</text><text x=\"324\" y=\"50\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">0 m/s</text><text x=\"210\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Stick Together</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>",
+          "prompt": "A 2 kg cart at 5 m/s sticks to a stationary 3 kg cart. What is their combined speed?",
+          "options": [
+            "1 m/s",
+            "2 m/s",
+            "3 m/s",
+            "5 m/s"
+          ],
+          "answer": 1,
+          "hint": "Divide total momentum (10) by total mass (5).",
+          "explanation": "vf = (2 · 5) / (2 + 3) = 10 / 5 = 2 m/s."
+        },
+        {
+          "type": "tf",
+          "points": 5,
+          "prompt": "True or False: In a perfectly elastic collision, both momentum and kinetic energy are conserved.",
+          "answer": "true",
+          "hint": "Recall the key difference between elastic and inelastic collisions.",
+          "explanation": "True! Elastic collisions conserve both p and KE."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">4 kg</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">+3 m/s</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">2 kg</text><line x1=\"280.0\" y1=\"83.0\" x2=\"228.0\" y2=\"83.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"218.0,83.0 228.0,78.0 228.0,88.0\" fill=\"#dc2626\"/><text x=\"249\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">−3 m/s</text><text x=\"210\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Head-On</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>",
+          "prompt": "A 4 kg cart moves right (+3 m/s) and a 2 kg cart moves left (−3 m/s). What is their total momentum?",
+          "options": [
+            "+6 kg·m/s",
+            "+18 kg·m/s",
+            "0 kg·m/s",
+            "−6 kg·m/s"
+          ],
+          "answer": 0,
+          "hint": "Add (+12) + (−6).",
+          "explanation": "p = 4(3) + 2(−3) = 12 − 6 = +6 kg·m/s."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Cannon</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Recoil</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Ball</text><text x=\"324\" y=\"50\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Forward</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>",
+          "prompt": "Before firing, a cannon and ball sit at rest (p = 0). After firing, the ball has +500 kg·m/s. The cannon's momentum is:",
+          "options": [
+            "+500 kg·m/s",
+            "−500 kg·m/s",
+            "0 kg·m/s",
+            "−250 kg·m/s"
+          ],
+          "answer": 1,
+          "hint": "Total momentum after must still equal 0.",
+          "explanation": "+500 + (−500) = 0 kg·m/s."
+        },
+        {
+          "type": "tf",
+          "points": 5,
+          "prompt": "True or False: When two carts of equal mass move toward each other at equal speeds and stick together, their final velocity is 0 m/s.",
+          "answer": "true",
+          "hint": "Sum their initial momenta: (+mv) + (−mv).",
+          "explanation": "True! Total initial momentum is 0, so the combined carts stop dead."
+        }
+      ]
+    },
+    {
+      "title": "Part 2: Visual & Quantitative Analysis (30 pts)",
+      "items": [
+        {
+          "type": "numeric",
+          "points": 10,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">5 kg</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">6 m/s</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">5 kg</text><text x=\"324\" y=\"50\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">0 m/s</text><text x=\"210\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Elastic: v1f = 0, v2f = ?</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>",
+          "prompt": "A 5 kg ball at 6 m/s hits a stationary 5 kg ball elastically and stops completely. Find v2f.",
+          "prefix": "v2f =",
+          "unit": "(m/s)",
+          "answer": [
+            6
+          ],
+          "hint": "All initial momentum (30 kg·m/s) transfers to the 5 kg ball.",
+          "explanation": "v2f = 30 / 5 = 6 m/s."
+        },
+        {
+          "type": "numeric",
+          "points": 10,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">60 kg</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">v1f = ?</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">20 kg</text><text x=\"324\" y=\"50\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">+3 m/s</text><text x=\"210\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Push-off from rest</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>",
+          "prompt": "A 60 kg astronaut pushes a 20 kg satellite at +3 m/s from rest. Find the astronaut's recoil velocity v1f.",
+          "prefix": "v1f =",
+          "unit": "(m/s)",
+          "answer": [
+            -1
+          ],
+          "hint": "0 = 60 · v1f + 20 · 3.",
+          "explanation": "v1f = −60 / 60 = −1 m/s."
+        },
+        {
+          "type": "mcq",
+          "points": 10,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">80 kg</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">+6 m/s</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">40 kg</text><line x1=\"280.0\" y1=\"83.0\" x2=\"228.0\" y2=\"83.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"218.0,83.0 228.0,78.0 228.0,88.0\" fill=\"#dc2626\"/><text x=\"249\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">−3 m/s</text><text x=\"210\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Lock Together</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>",
+          "prompt": "An 80 kg skater at +6 m/s locks with a 40 kg skater coming at −3 m/s. Find their shared velocity vf.",
+          "options": [
+            "+2 m/s",
+            "+3 m/s",
+            "+4 m/s",
+            "+5 m/s"
+          ],
+          "answer": 1,
+          "hint": "Total p = 480 − 120 = 360; total mass = 120 kg.",
+          "explanation": "vf = 360 / 120 = +3 m/s."
+        }
+      ]
+    },
+    {
+      "title": "Part 3: Guided 3-Line Problem Solving (40 pts)",
+      "items": [
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A 3 kg cart moving at 4 m/s collides and locks with a stationary 5 kg cart. Calculate their combined final velocity (vf).",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">3 kg</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">4 m/s</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">5 kg</text><text x=\"324\" y=\"50\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">0 m/s</text><text x=\"210\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Lock Together → vf = ?</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>",
+          "tiles": [
+            "m1",
+            "v1i",
+            "m2",
+            "v2i",
+            "vf"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "m1 · v1i + m2 · v2i = (m1 + m2) · "
+            },
+            {
+              "t": "slot",
+              "ans": "vf"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "3 · 4 + 5 · 0 = (3 + 5) · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                1.5
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "vf =",
+            "ans": [
+              1.5
+            ],
+            "unit": "m/s",
+            "units": [
+              "m/s",
+              "kg·m/s",
+              "N·s",
+              "kg",
+              "m/s²"
+            ]
+          },
+          "explanation": "12 = 8 · vf → vf = 1.5 m/s.",
+          "hint": "Total momentum is 12 kg·m/s; divide by total mass 8 kg."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A 60 kg astronaut and 20 kg satellite float at rest. She pushes the satellite at v2f = 3 m/s. Calculate her recoil velocity (v1f).",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">60 kg</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">v1f = ?</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">20 kg</text><text x=\"324\" y=\"50\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">+3 m/s</text><text x=\"210\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Recoil from rest</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>",
+          "tiles": [
+            "m1",
+            "v1f",
+            "m2",
+            "v2f",
+            "vf"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "0 = m1 · "
+            },
+            {
+              "t": "slot",
+              "ans": "v1f"
+            },
+            {
+              "t": "txt",
+              "v": " + m2 · "
+            },
+            {
+              "t": "slot",
+              "ans": "v2f"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "0 = 60 · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                -1
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " + 20 · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                3
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "v1f =",
+            "ans": [
+              -1
+            ],
+            "unit": "m/s",
+            "units": [
+              "m/s",
+              "kg·m/s",
+              "N",
+              "kg",
+              "m/s²"
+            ]
+          },
+          "explanation": "0 = 60 · v1f + 60 → v1f = −1 m/s.",
+          "hint": "Use 0 = m1 · v1f + m2 · v2f."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A 5 kg ball at 6 m/s hits a stationary 5 kg ball elastically and stops (v1f = 0). Calculate v2f.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">5 kg</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">6 m/s</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">5 kg</text><text x=\"324\" y=\"50\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">0 m/s</text><text x=\"210\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Elastic: v1f = 0</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>",
+          "tiles": [
+            "v1i",
+            "v2i",
+            "v1f",
+            "v2f",
+            "vf"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "m1 · v1i + m2 · v2i = m1 · "
+            },
+            {
+              "t": "slot",
+              "ans": "v1f"
+            },
+            {
+              "t": "txt",
+              "v": " + m2 · "
+            },
+            {
+              "t": "slot",
+              "ans": "v2f"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "5 · 6 + 5 · 0 = 5 · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                0
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " + 5 · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                6
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "v2f =",
+            "ans": [
+              6
+            ],
+            "unit": "m/s",
+            "units": [
+              "m/s",
+              "kg·m/s",
+              "N·s",
+              "kg",
+              "m/s²"
+            ]
+          },
+          "explanation": "30 = 5 · v2f → v2f = 6 m/s.",
+          "hint": "Initial momentum 30 kg·m/s all goes to ball 2."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A 6000 kg railway car at 3 m/s couples with a stationary 4000 kg car. Calculate vf.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">6000 kg</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">3 m/s</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">4000 kg</text><text x=\"324\" y=\"50\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">0 m/s</text><text x=\"210\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Couple → vf = ?</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>",
+          "tiles": [
+            "m1",
+            "m2",
+            "v1i",
+            "v2i",
+            "vf"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "m1 · v1i + m2 · v2i = (m1 + "
+            },
+            {
+              "t": "slot",
+              "ans": "m2"
+            },
+            {
+              "t": "txt",
+              "v": ") · "
+            },
+            {
+              "t": "slot",
+              "ans": "vf"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "6000 · 3 + 4000 · 0 = (6000 + "
+            },
+            {
+              "t": "num",
+              "ans": [
+                4000
+              ]
+            },
+            {
+              "t": "txt",
+              "v": ") · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                1.8
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "vf =",
+            "ans": [
+              1.8
+            ],
+            "unit": "m/s",
+            "units": [
+              "m/s",
+              "kg·m/s",
+              "N",
+              "kg",
+              "m/s²"
+            ]
+          },
+          "explanation": "18000 = 10000 · vf → vf = 1.8 m/s.",
+          "hint": "Divide 18000 by 10000."
+        }
+      ]
+    }
+  ]
+}

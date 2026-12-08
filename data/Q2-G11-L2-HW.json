@@ -1,125 +1,525 @@
 {
   "meta": {
     "labCode": "Q2-G11-L2-HW",
-    "topic": "Impulse and Momentum Change",
+    "topic": "Angular Momentum and Conservation of Rotational Momentum",
     "teacher": "Assem Alatrash"
   },
   "cheatSheet": {
-    "title": "Impulse and Momentum Change — Complete Quick Cheat Sheet",
+    "title": "Angular Momentum & Conservation — Complete Quick Cheat Sheet",
     "formulas": [
       {
-        "name": "Linear Momentum",
-        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">p = m · v</span></div>"
+        "name": "Solid Disk / Flywheel Inertia",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">I =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· m · <span>r<sup>2</sup></span></span></div>"
       },
       {
-        "name": "Constant-Force Impulse (Rectangle Area)",
-        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">J = F · t</span></div>"
+        "name": "Angular Momentum",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">L = I · ω</span></div>"
       },
       {
-        "name": "Triangular F–t Graph Area",
-        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">J =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· <span>F<sub>max</sub></span> · t</span></div>"
+        "name": "Shape-Change Conservation",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>ω<sub>2</sub></span> =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>I<sub>1</sub></span> · <span>ω<sub>1</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\"><span>I<sub>2</sub></span></span></span></span></div>"
       },
       {
-        "name": "Impulse-Momentum Theorem",
-        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">J = Δp = m · (<span>v<sub>f</sub></span> − <span>v<sub>i</sub></span>)</span></div>"
-      },
-      {
-        "name": "Average Impact Force",
-        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">F =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">m · (<span>v<sub>f</sub></span> − <span>v<sub>i</sub></span>)</span></span><span class=\"frac-den\"><span class=\"math-token\">t</span></span></span></div>"
+        "name": "Rotational Collision (Dropped Disk)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>ω<sub>f</sub></span> =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>I<sub>1</sub></span> · <span>ω<sub>1</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\"><span>I<sub>1</sub></span> + <span>I<sub>2</sub></span></span></span></span></div>"
       }
     ],
     "constants": [
-      "<strong>Unit Equivalence:</strong> 1 N·s = 1 kg·m/s",
-      "<strong>Vector Sign Convention:</strong> Right / East is positive (+v, +p); Left / West is negative (−v, −p).",
-      "<strong>Rebounding Rule:</strong> Reversing velocity from +v to −v doubles Δp and impulse compared to stopping (<span>v<sub>f</sub></span> = 0)."
+      "<strong>Zero Net External Torque:</strong> Total L before = Total L after",
+      "<strong>Dropped Stationary Disk:</strong> Adds inertia (<span>I<sub>1</sub></span> + <span>I<sub>2</sub></span>) without adding angular momentum!"
     ],
     "units": [
-      "<strong>Momentum (p) &amp; Momentum Change (Δp):</strong> kg·m/s • <strong>Impulse (J):</strong> N·s",
-      "<strong>Force (F, <span>F<sub>max</sub></span>):</strong> N • <strong>Mass (m):</strong> kg • <strong>Velocity (v):</strong> m/s • <strong>Time (t):</strong> s"
+      "<strong>I:</strong> <span>kg · m<sup>2</sup></span> • <strong>ω:</strong> rad/s • <strong>L:</strong> <span>kg · m<sup>2</sup>/s</span>"
     ],
     "tips": [
-      "3-Line Method: Line 1 Formula → Line 2 Substitution → Line 3 Value + Unit.",
-      "Impulse equals the shaded area under a Force vs. Time (F–t) graph: Rectangle (F · t) or Triangle (1/2 · <span>F<sub>max</sub></span> · t).",
-      "Track + and − signs carefully during rebounds: <span>v<sub>f</sub></span> − <span>v<sub>i</sub></span> = (−v) − (+v) = −2v.",
-      "Airbags, carpets, and crumple zones keep Δp the same while increasing stopping time (t) to lower impact force (F)."
+      "Dropping a non-spinning disk onto a spinning turntable is a rotational inelastic collision: L is conserved, so ω drops.",
+      "When I decreases (tucking), ω increases proportionally."
     ]
   },
   "parts": [
     {
-      "title": "Part 1 — Conceptual Foundations",
+      "title": "Part 1: Concept & Quick Recognition (30 pts)",
       "items": [
         {
           "type": "mcq",
           "points": 5,
-          "prompt": "What physical quantity is represented by the shaded area under a Force vs. Time (F–t) graph?",
-          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"135\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"80\" y1=\"110\" x2=\"80\" y2=\"24\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"80,16 75,25 85,25\" fill=\"#334155\"/><line x1=\"80\" y1=\"110\" x2=\"346\" y2=\"110\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"354,110 345,105 345,115\" fill=\"#334155\"/><path d=\"M 105 110 Q 210 18 315 110 Z\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"210\" y=\"88\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e40af\" text-anchor=\"middle\">Area = ?</text><text x=\"46\" y=\"26\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">F (N)</text><text x=\"362\" y=\"114\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">t (s)</text></svg>",
+          "prompt": "Angular momentum L of a rigid rotating object equals:",
           "options": [
-            "Acceleration (a)",
-            "Displacement (d)",
-            "Impulse (J), which equals the change in momentum (Δp)",
-            "Average velocity (v)"
-          ],
-          "answer": 2,
-          "hint": "Multiply the vertical axis quantity (Force, F) by the horizontal axis quantity (Time, t).",
-          "explanation": "The area under a Force vs. Time graph equals force multiplied by time, which is Impulse (J). By the Impulse-Momentum Theorem, J equals the change in momentum (Δp)."
-        },
-        {
-          "type": "mcq",
-          "points": 5,
-          "prompt": "Which SI unit is mathematically equivalent to 1 N·s?",
-          "options": [
-            "1 kg·m/s",
-            "1 kg·m/s²",
-            "1 J/s",
-            "1 m/s²"
-          ],
-          "answer": 0,
-          "hint": "Recall Newton's Second Law: 1 N = 1 kg·m/s². Multiply that expression by seconds (s).",
-          "explanation": "Since 1 N = 1 kg·m/s², multiplying by s cancels one power of s in the denominator: (kg·m/s²) · s = kg·m/s. Thus 1 N·s = 1 kg·m/s."
-        },
-        {
-          "type": "tf",
-          "points": 5,
-          "prompt": "True or False: When a bouncy rubber ball hits a wall at +6 m/s and rebounds backward at −6 m/s, it receives twice the impulse of an identical-mass clay ball that hits at +6 m/s and sticks to the wall.",
-          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"135\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"210\" y1=\"10\" x2=\"210\" y2=\"125\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/><text x=\"105\" y=\"20\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\" text-anchor=\"middle\">Clay Ball (Stops)</text><rect x=\"176\" y=\"30\" width=\"16\" height=\"90\" fill=\"#64748b\" rx=\"2\"/><circle cx=\"60\" cy=\"58\" r=\"11\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"74\" y1=\"58\" x2=\"128\" y2=\"58\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"136,58 127,53 127,63\" fill=\"#2563eb\"/><text x=\"102\" y=\"44\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\" text-anchor=\"middle\">vi = +6 m/s</text><circle cx=\"165\" cy=\"98\" r=\"11\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"115\" y=\"102\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#475569\" text-anchor=\"middle\">vf = 0 m/s</text><text x=\"315\" y=\"20\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\" text-anchor=\"middle\">Rubber Ball (Rebounds)</text><rect x=\"384\" y=\"30\" width=\"16\" height=\"90\" fill=\"#64748b\" rx=\"2\"/><circle cx=\"252\" cy=\"58\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"266\" y1=\"58\" x2=\"322\" y2=\"58\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"330,58 321,53 321,63\" fill=\"#2563eb\"/><text x=\"296\" y=\"44\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\" text-anchor=\"middle\">vi = +6 m/s</text><circle cx=\"338\" cy=\"98\" r=\"11\" fill=\"#ef4444\" stroke=\"#b91c1c\" stroke-width=\"2\"/><line x1=\"324\" y1=\"98\" x2=\"268\" y2=\"98\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"260,98 269,93 269,103\" fill=\"#dc2626\"/><text x=\"296\" y=\"122\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#b91c1c\" text-anchor=\"middle\">vf = -6 m/s</text></svg>",
-          "options": [
-            "True",
-            "False"
-          ],
-          "answer": 0,
-          "hint": "Compare (vf − vi) for stopping (0 − 6) versus rebounding (−6 − 6).",
-          "explanation": "True. Stopping gives Δv = 0 − 6 = −6 m/s, while rebounding gives Δv = −6 − 6 = −12 m/s. Because the wall must stop the rubber ball and push it backward, the momentum change and impulse are doubled."
-        },
-        {
-          "type": "mcq",
-          "points": 5,
-          "prompt": "Two identical smartphones fall from the same desk height. Phone A hits hard tile and shatters, while Phone B hits a thick carpet and survives. Which statement correctly compares their impacts?",
-          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"135\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"210\" y1=\"10\" x2=\"210\" y2=\"125\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/><text x=\"105\" y=\"20\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\" text-anchor=\"middle\">Phone A: Hard Tile</text><rect x=\"92\" y=\"28\" width=\"26\" height=\"16\" rx=\"3\" fill=\"#1e293b\"/><line x1=\"105\" y1=\"48\" x2=\"105\" y2=\"74\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"105,82 100,73 110,73\" fill=\"#dc2626\"/><rect x=\"35\" y=\"90\" width=\"140\" height=\"12\" fill=\"#94a3b8\" stroke=\"#475569\" stroke-width=\"1.5\"/><text x=\"105\" y=\"120\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\" text-anchor=\"middle\">Short stopping time (t)</text><text x=\"315\" y=\"20\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\" text-anchor=\"middle\">Phone B: Thick Carpet</text><rect x=\"302\" y=\"28\" width=\"26\" height=\"16\" rx=\"3\" fill=\"#1e293b\"/><line x1=\"315\" y1=\"48\" x2=\"315\" y2=\"74\" stroke=\"#0d9488\" stroke-width=\"2.5\"/><polygon points=\"315,82 310,73 320,73\" fill=\"#0d9488\"/><rect x=\"245\" y=\"86\" width=\"140\" height=\"18\" rx=\"4\" fill=\"#99f6e4\" stroke=\"#0d9488\" stroke-width=\"1.5\"/><text x=\"315\" y=\"120\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f766e\" text-anchor=\"middle\">Long stopping time (t)</text></svg>",
-          "options": [
-            "Both phones undergo the same change in momentum (Δp), but the carpet increases stopping time (t) to decrease the impact force (F).",
-            "Phone B undergoes zero change in momentum because the carpet absorbs all motion.",
-            "Phone A has a longer stopping time (t) than Phone B.",
-            "The carpet decreases stopping time (t) and doubles the impact force (F)."
-          ],
-          "answer": 0,
-          "hint": "Both phones have identical mass, hit at the same speed, and stop (vf = 0). Look at F = Δp / t.",
-          "explanation": "Both phones start with the same impact velocity and come to rest, so Δp is identical. Because F = Δp / t, the carpet stretches out the stopping time (t), which significantly reduces the average impact force (F)."
-        },
-        {
-          "type": "tf",
-          "points": 5,
-          "prompt": "True or False: In tennis and golf, following through with the swing decreases the contact time (t), which reduces the impulse delivered to the ball.",
-          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"135\" fill=\"#f8fafc\" rx=\"8\"/><line x1=\"48\" y1=\"104\" x2=\"82\" y2=\"86\" stroke=\"#475569\" stroke-width=\"6\" stroke-linecap=\"round\"/><ellipse cx=\"104\" cy=\"70\" rx=\"20\" ry=\"28\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"3\"/><circle cx=\"142\" cy=\"70\" r=\"10\" fill=\"#bef264\" stroke=\"#65a30d\" stroke-width=\"2\"/><line x1=\"160\" y1=\"70\" x2=\"332\" y2=\"70\" stroke=\"#2563eb\" stroke-width=\"3\" stroke-dasharray=\"7,4\"/><polygon points=\"342,70 331,64 331,76\" fill=\"#2563eb\"/><text x=\"250\" y=\"46\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e40af\" text-anchor=\"middle\">Follow-Through Swing</text><text x=\"250\" y=\"96\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#475569\" text-anchor=\"middle\">Continued Push Direction</text></svg>",
-          "options": [
-            "True",
-            "False"
+            "m · v",
+            "I · ω",
+            "I / ω",
+            "1/2 · I · ω²"
           ],
           "answer": 1,
-          "hint": "Think about what happens to J = F · t when a player keeps pushing the ball for a longer contact time.",
-          "explanation": "False. Following through increases the contact time (t) while applying a large force (F), which delivers a larger impulse (J = F · t) and launches the ball at a higher final speed."
+          "hint": "Check the second formula in your Cheat Sheet.",
+          "explanation": "L = I · ω."
         },
         {
           "type": "mcq",
           "points": 5,
-          "prompt": "Why do hydroelectric engineers curve Pelton water-wheel paddles into cup shapes so high-speed water jets rebound backward instead of simply stopping?",
-          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"135\" fill=\"#f8fafc\" rx=\"8\"/><path d=\"M 272 28 C 334 28, 334 108, 272 108\" fill=\"none\" stroke=\"#475569\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"55\" y1=\"48\" x2=\"274\" y2=\"48\" stroke=\"#0284c7\" stroke-width=\"3.5\"/><polygon points=\"284,48 273,42 273,54\" fill=\"#0284c7\"/><text x=\"165\" y=\"36\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#0369a1\" text-anchor=\"middle\">Incoming Water Jet (+v)</text><line x1=\"284\" y1=\"88\" x2=\"66\" y2=\"88\" stroke=\"#0ea5e9\" stroke-width=\"3.5\"/><polygon points=\"56,88 67,82 67,94\" fill=\"#0ea5e9\"/><text x=\"165\"
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I1 = I2</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Two Equal Disks</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω1 → ωf = ?</text></svg>",
+          "prompt": "A spinning disk locks with an identical stationary disk dropped onto it. The shared final speed ωf is:",
+          "options": [
+            "ω1",
+            "1/2 · ω1",
+            "2 · ω1",
+            "0"
+          ],
+          "answer": 1,
+          "hint": "Total inertia doubles from I to 2I.",
+          "explanation": "ωf = (I · ω1) / (2I) = 1/2 · ω1."
+        },
+        {
+          "type": "tf",
+          "points": 5,
+          "prompt": "True or False: Angular momentum is conserved whenever the net external torque on a system is zero.",
+          "answer": "true",
+          "hint": "Recall the core conservation condition.",
+          "explanation": "True! Zero net external torque keeps total L constant."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">r = 2 m</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Solid Disk</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">m = 10 kg, I = ?</text></svg>",
+          "prompt": "A solid disk has m = 10 kg and r = 2 m. Using I = 1/2 · m · r², find I.",
+          "options": [
+            "10 kg·m²",
+            "20 kg·m²",
+            "40 kg·m²",
+            "80 kg·m²"
+          ],
+          "answer": 1,
+          "hint": "Compute 1/2 · 10 · 2².",
+          "explanation": "I = 1/2 · 10 · 4 = 20 kg·m²."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I: 12 → 4</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Skater</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω: 3 → ?</text></svg>",
+          "prompt": "A skater reduces I from 12 kg·m² to 4 kg·m² while spinning at 3 rad/s. Her new spin speed is:",
+          "options": [
+            "1 rad/s",
+            "6 rad/s",
+            "9 rad/s",
+            "12 rad/s"
+          ],
+          "answer": 2,
+          "hint": "Use ω2 = (12 · 3) / 4.",
+          "explanation": "ω2 = 36 / 4 = 9 rad/s."
+        },
+        {
+          "type": "tf",
+          "points": 5,
+          "prompt": "True or False: Moving weights outward on a spinning turntable increases I and slows ω.",
+          "answer": "true",
+          "hint": "Larger r increases I, so ω must drop to keep I · ω constant.",
+          "explanation": "True! Larger I forces smaller ω."
+        }
+      ]
+    },
+    {
+      "title": "Part 2: Visual & Quantitative Analysis (30 pts)",
+      "items": [
+        {
+          "type": "numeric",
+          "points": 10,
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Flywheel</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω = 6 rad/s</text><text x=\"305\" y=\"66\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">I = 7 kg·m², L = ?</text></svg>",
+          "prompt": "A flywheel has I = 7 kg·m² and spins at ω = 6 rad/s. Find L.",
+          "prefix": "L =",
+          "unit": "(kg·m²/s)",
+          "answer": [
+            42
+          ],
+          "hint": "Multiply I · ω.",
+          "explanation": "L = 7 · 6 = 42 kg·m²/s."
+        },
+        {
+          "type": "numeric",
+          "points": 10,
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I1=6, I2=2</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Coupled Disks</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω1=8, ωf=?</text></svg>",
+          "prompt": "A turntable (I1 = 6 kg·m², ω1 = 8 rad/s) locks with a stationary disk (I2 = 2 kg·m²). Find ωf.",
+          "prefix": "ωf =",
+          "unit": "(rad/s)",
+          "answer": [
+            6
+          ],
+          "hint": "Use ωf = (I1 · ω1) / (I1 + I2).",
+          "explanation": "ωf = 48 / 8 = 6 rad/s."
+        },
+        {
+          "type": "mcq",
+          "points": 10,
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I: 8 → 2</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Diver</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω1 = 5 rad/s</text></svg>",
+          "prompt": "A diver spins at 5 rad/s with I = 8 kg·m², then tucks to I = 2 kg·m². What is his new ω?",
+          "options": [
+            "10 rad/s",
+            "15 rad/s",
+            "20 rad/s",
+            "40 rad/s"
+          ],
+          "answer": 2,
+          "hint": "I drops by 4×, so ω multiplies by 4×.",
+          "explanation": "ω2 = (8 · 5) / 2 = 20 rad/s."
+        }
+      ]
+    },
+    {
+      "title": "Part 3: Guided 3-Line Problem Solving (40 pts)",
+      "items": [
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A solid merry-go-round disk has m = 10 kg and r = 2 m. Using I = 1/2 · m · r², calculate I.",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">r = 2 m</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Disk</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">m = 10 kg, I = ?</text></svg>",
+          "tiles": [
+            "1/2",
+            "m",
+            "r²",
+            "ω",
+            "L"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "I = "
+            },
+            {
+              "t": "slot",
+              "ans": "1/2"
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "slot",
+              "ans": "m"
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "slot",
+              "ans": "r²"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "I = 1/2 · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                10
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                4,
+                2
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "I =",
+            "ans": [
+              20
+            ],
+            "unit": "kg·m²",
+            "units": [
+              "kg·m²",
+              "kg·m²/s",
+              "rad/s",
+              "N·m",
+              "kg"
+            ]
+          },
+          "explanation": "I = 1/2 · 10 · 2² = 20 kg·m².",
+          "hint": "Use I = 1/2 · m · r²."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A heavy flywheel has I = 7 kg·m² and spins at ω = 6 rad/s. Calculate its angular momentum L.",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Flywheel</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω = 6 rad/s</text><text x=\"305\" y=\"66\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">I = 7 kg·m², L = ?</text></svg>",
+          "tiles": [
+            "I",
+            "ω",
+            "m",
+            "r",
+            "t"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "L = "
+            },
+            {
+              "t": "slot",
+              "ans": "I"
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "slot",
+              "ans": "ω"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "L = "
+            },
+            {
+              "t": "num",
+              "ans": [
+                7
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                6
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "L =",
+            "ans": [
+              42
+            ],
+            "unit": "kg·m²/s",
+            "units": [
+              "kg·m²/s",
+              "kg·m²",
+              "rad/s",
+              "N·s",
+              "kg·m/s"
+            ]
+          },
+          "explanation": "L = 7 · 6 = 42 kg·m²/s.",
+          "hint": "Use L = I · ω."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A figure skater spins with I1 = 12 kg·m² at ω1 = 3 rad/s, then tucks to I2 = 4 kg·m². Calculate ω2.",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I: 12 → 4</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Skater</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω1 = 3, ω2 = ?</text></svg>",
+          "tiles": [
+            "I1",
+            "ω1",
+            "I2",
+            "m",
+            "r"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "ω2 = ("
+            },
+            {
+              "t": "slot",
+              "ans": "I1"
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "slot",
+              "ans": "ω1"
+            },
+            {
+              "t": "txt",
+              "v": ") / "
+            },
+            {
+              "t": "slot",
+              "ans": "I2"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "ω2 = ("
+            },
+            {
+              "t": "num",
+              "ans": [
+                12
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                3
+              ]
+            },
+            {
+              "t": "txt",
+              "v": ") / "
+            },
+            {
+              "t": "num",
+              "ans": [
+                4
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "ω2 =",
+            "ans": [
+              9
+            ],
+            "unit": "rad/s",
+            "units": [
+              "rad/s",
+              "kg·m²",
+              "kg·m²/s",
+              "rad",
+              "m/s"
+            ]
+          },
+          "explanation": "ω2 = (12 · 3) / 4 = 9 rad/s.",
+          "hint": "Use ω2 = (I1 · ω1) / I2."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A turntable (I1 = 6 kg·m²) spins at ω1 = 8 rad/s. A stationary disk (I2 = 2 kg·m²) locks onto it. Calculate ωf.",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I1=6, I2=2</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Turntable</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω1=8, ωf=?</text></svg>",
+          "tiles": [
+            "I1",
+            "ω1",
+            "I2",
+            "m",
+            "r"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "ωf = ("
+            },
+            {
+              "t": "slot",
+              "ans": "I1"
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "slot",
+              "ans": "ω1"
+            },
+            {
+              "t": "txt",
+              "v": ") / (I1 + "
+            },
+            {
+              "t": "slot",
+              "ans": "I2"
+            },
+            {
+              "t": "txt",
+              "v": ")"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "ωf = ("
+            },
+            {
+              "t": "num",
+              "ans": [
+                6
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                8
+              ]
+            },
+            {
+              "t": "txt",
+              "v": ") / (6 + "
+            },
+            {
+              "t": "num",
+              "ans": [
+                2
+              ]
+            },
+            {
+              "t": "txt",
+              "v": ")"
+            }
+          ],
+          "line3": {
+            "prefix": "ωf =",
+            "ans": [
+              6
+            ],
+            "unit": "rad/s",
+            "units": [
+              "rad/s",
+              "kg·m²",
+              "kg·m²/s",
+              "rad",
+              "m/s"
+            ]
+          },
+          "explanation": "ωf = 48 / 8 = 6 rad/s.",
+          "hint": "Divide initial L by combined inertia (I1 + I2)."
+        }
+      ]
+    }
+  ]
+}

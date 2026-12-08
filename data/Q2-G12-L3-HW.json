@@ -1,0 +1,480 @@
+{
+  "meta": {
+    "labCode": "Q2-G12-L3-HW",
+    "topic": "Friction Concepts",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Friction Concepts — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Maximum Static Friction",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>f<sub>s,max</sub></span> = <span>μ<sub>s</sub></span> · N</span></div>"
+      },
+      {
+        "name": "Flat Skid Deceleration",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">a = <span>μ<sub>k</sub></span> · g</span></div>"
+      },
+      {
+        "name": "Kinetic Friction on a Ramp",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>f<sub>k</sub></span> = <span>μ<sub>k</sub></span> · W · cos θ</span></div>"
+      },
+      {
+        "name": "Rough Floor Acceleration",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">a =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>F<sub>app</sub></span> − <span>f<sub>k</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\">m</span></span></span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>Static vs. Kinetic:</strong> Always <span>μ<sub>s</sub></span> > <span>μ<sub>k</sub></span> (harder to start sliding than to keep sliding!)",
+      "<strong>Earth Gravity:</strong> g = 10 <span>m/s<sup>2</sup></span> (or 9.8 <span>m/s<sup>2</sup></span>)"
+    ],
+    "units": [
+      "<strong><span>f<sub>s,max</sub></span>, <span>f<sub>k</sub></span>, N, W:</strong> N • <strong><span>μ<sub>s</sub></span>, <span>μ<sub>k</sub></span>:</strong> unitless • <strong>a:</strong> <span>m/s<sup>2</sup></span>"
+    ],
+    "tips": [
+      "Static friction adjusts to match your push up to fs,max = μs · N; once you exceed fs,max, the object breaks free and kinetic friction takes over.",
+      "Notice mass cancels in flat-road skidding: a = μk · g is independent of vehicle mass!"
+    ]
+  },
+  "parts": [
+    {
+      "title": "Part 1: Concept & Quick Recognition (30 pts)",
+      "items": [
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "For a given pair of surfaces, how do μs and μk compare?",
+          "options": [
+            "μs < μk",
+            "μs > μk",
+            "μs = 0 always",
+            "μk = 10 always"
+          ],
+          "answer": 1,
+          "hint": "Is it harder to start a heavy couch moving or to keep it sliding?",
+          "explanation": "Static friction is stronger than kinetic friction: μs > μk."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"172\" y=\"54\" width=\"76\" height=\"40\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"79.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Box</text><line x1=\"210.0\" y1=\"52.0\" x2=\"210.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,14.0 215.0,24.0 205.0,24.0\" fill=\"#16a34a\"/><text x=\"222\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"start\">N = 100 N</text><line x1=\"170.0\" y1=\"74.0\" x2=\"85.0\" y2=\"74.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"75.0,74.0 85.0,69.0 85.0,79.0\" fill=\"#ea580c\"/><text x=\"120\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#c2410c\" text-anchor=\"middle\">fs,max = ?</text><text x=\"75\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">μs = 0.4</text></svg>",
+          "prompt": "A box with N = 100 N sits on a floor with μs = 0.4. What is fs,max?",
+          "options": [
+            "25 N",
+            "40 N",
+            "60 N",
+            "250 N"
+          ],
+          "answer": 1,
+          "hint": "Multiply μs · N.",
+          "explanation": "fs,max = 0.4 · 100 = 40 N."
+        },
+        {
+          "type": "tf",
+          "points": 5,
+          "prompt": "True or False: On a flat road, a heavy truck and a light car with identical tires (same μk) have the exact same skidding deceleration a = μk · g.",
+          "answer": "true",
+          "hint": "Does mass m appear in a = μk · g?",
+          "explanation": "True! Mass cancels out in a = (μk · m · g) / m = μk · g."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"172\" y=\"54\" width=\"76\" height=\"40\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"79.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Resting Crate</text><line x1=\"250.0\" y1=\"74.0\" x2=\"335.0\" y2=\"74.0\" stroke=\"#2563eb\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"345.0,74.0 335.0,79.0 335.0,69.0\" fill=\"#2563eb\"/><text x=\"300\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#1d4ed8\" text-anchor=\"middle\">Push = 30 N</text><line x1=\"170.0\" y1=\"74.0\" x2=\"85.0\" y2=\"74.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"75.0,74.0 85.0,69.0 85.0,79.0\" fill=\"#ea580c\"/><text x=\"120\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#c2410c\" text-anchor=\"middle\">fs = ?</text><text x=\"75\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">fs,max = 70 N</text></svg>",
+          "prompt": "A crate has fs,max = 70 N. You push with 30 N and it stays still. What is fs?",
+          "options": [
+            "0 N",
+            "30 N",
+            "40 N",
+            "70 N"
+          ],
+          "answer": 1,
+          "hint": "Below threshold, static friction equals your push.",
+          "explanation": "Static friction matches the 30 N push to keep Fnet = 0."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Skid</text><line x1=\"162.0\" y1=\"81.0\" x2=\"75.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"65.0,81.0 75.0,76.0 75.0,86.0\" fill=\"#dc2626\"/><text x=\"108\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">μk = 0.3</text><line x1=\"175.0\" y1=\"28.0\" x2=\"235.0\" y2=\"28.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"245.0,28.0 235.0,33.0 235.0,23.0\" fill=\"#ea580c\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = ?</text></svg>",
+          "prompt": "A car skids on a flat road with μk = 0.3 (g = 10 m/s²). What is its deceleration?",
+          "options": [
+            "0.3 m/s²",
+            "3 m/s²",
+            "30 m/s²",
+            "33 m/s²"
+          ],
+          "answer": 1,
+          "hint": "Use a = μk · g.",
+          "explanation": "a = 0.3 · 10 = 3 m/s²."
+        },
+        {
+          "type": "tf",
+          "points": 5,
+          "prompt": "True or False: Increasing the angle of a ramp decreases the kinetic friction force fk because Normal Force N = W · cos θ decreases.",
+          "answer": "true",
+          "hint": "Check fk = μk · W · cos θ as θ increases.",
+          "explanation": "True! Less Normal Force pressing into the ramp means less friction."
+        }
+      ]
+    },
+    {
+      "title": "Part 2: Visual & Quantitative Analysis (30 pts)",
+      "items": [
+        {
+          "type": "numeric",
+          "points": 10,
+          "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><polygon points=\"60,122 330,122 330,36\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"115\" y=\"114\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">cos θ = 4/5</text><g transform=\"translate(195,74) rotate(-17.7)\"><rect x=\"-28\" y=\"-20\" width=\"56\" height=\"32\" rx=\"4\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"0\" y=\"0\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">100 N</text></g><line x1=\"224.0\" y1=\"65.0\" x2=\"266.5\" y2=\"51.1\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"276.0,48.0 268.0,55.9 264.9,46.4\" fill=\"#16a34a\"/><text x=\"270\" y=\"32\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">fk = ?</text><text x=\"210\" y=\"138\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">μk = 1/4</text></svg>",
+          "prompt": "A 100 N crate slides down a 3-4-5 ramp (cos θ = 4/5) with μk = 1/4. Find fk.",
+          "prefix": "fk =",
+          "unit": "(N)",
+          "answer": [
+            20
+          ],
+          "hint": "fk = (1/4) · 100 · (4/5).",
+          "explanation": "fk = 25 · (4/5) = 20 N."
+        },
+        {
+          "type": "numeric",
+          "points": 10,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">12 kg</text><line x1=\"258.0\" y1=\"81.0\" x2=\"345.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"355.0,81.0 345.0,86.0 345.0,76.0\" fill=\"#16a34a\"/><text x=\"312\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">80 N</text><line x1=\"162.0\" y1=\"81.0\" x2=\"75.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"65.0,81.0 75.0,76.0 75.0,86.0\" fill=\"#dc2626\"/><text x=\"108\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">20 N</text><line x1=\"175.0\" y1=\"28.0\" x2=\"235.0\" y2=\"28.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"245.0,28.0 235.0,33.0 235.0,23.0\" fill=\"#ea580c\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = ?</text></svg>",
+          "prompt": "A 12 kg box is pushed with 80 N against 20 N of kinetic friction. Calculate a.",
+          "prefix": "a =",
+          "unit": "(m/s²)",
+          "answer": [
+            5
+          ],
+          "hint": "a = (80 − 20) / 12.",
+          "explanation": "a = 60 / 12 = 5 m/s²."
+        },
+        {
+          "type": "mcq",
+          "points": 10,
+          "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"172\" y=\"54\" width=\"76\" height=\"40\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"79.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Constant Speed →</text><line x1=\"250.0\" y1=\"74.0\" x2=\"335.0\" y2=\"74.0\" stroke=\"#2563eb\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"345.0,74.0 335.0,79.0 335.0,69.0\" fill=\"#2563eb\"/><text x=\"300\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#1d4ed8\" text-anchor=\"middle\">Fapp = 45 N</text><line x1=\"170.0\" y1=\"74.0\" x2=\"85.0\" y2=\"74.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"75.0,74.0 85.0,69.0 85.0,79.0\" fill=\"#ea580c\"/><text x=\"120\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#c2410c\" text-anchor=\"middle\">fk = ?</text></svg>",
+          "prompt": "A crate slides to the right at a CONSTANT velocity while pulled by 45 N. What is fk?",
+          "options": [
+            "0 N",
+            "22.5 N",
+            "45 N",
+            "90 N"
+          ],
+          "answer": 2,
+          "hint": "Constant velocity means Fnet = 0.",
+          "explanation": "fk must equal Fapp = 45 N for zero acceleration."
+        }
+      ]
+    },
+    {
+      "title": "Part 3: Guided 3-Line Problem Solving (40 pts)",
+      "items": [
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A heavy toolbox rests with N = 140 N and μs = 1/2. Calculate fs,max.",
+          "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"172\" y=\"54\" width=\"76\" height=\"40\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"79.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Toolbox</text><line x1=\"210.0\" y1=\"52.0\" x2=\"210.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,14.0 215.0,24.0 205.0,24.0\" fill=\"#16a34a\"/><text x=\"222\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"start\">N = 140 N</text><line x1=\"170.0\" y1=\"74.0\" x2=\"85.0\" y2=\"74.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"75.0,74.0 85.0,69.0 85.0,79.0\" fill=\"#ea580c\"/><text x=\"120\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#c2410c\" text-anchor=\"middle\">fs,max = ?</text><text x=\"75\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">μs = 1/2</text></svg>",
+          "tiles": [
+            "μs",
+            "N",
+            "W",
+            "g",
+            "m"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "fs,max = "
+            },
+            {
+              "t": "slot",
+              "ans": "μs"
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "slot",
+              "ans": "N"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "fs,max = 1/2 · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                140
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "fs,max =",
+            "ans": [
+              70
+            ],
+            "unit": "N",
+            "units": [
+              "N",
+              "kg",
+              "m/s²",
+              "J",
+              "m"
+            ]
+          },
+          "explanation": "fs,max = 1/2 · 140 = 70 N.",
+          "hint": "Use fs,max = μs · N."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A sports car skids on flat dry asphalt where μk = 1/2 (g = 10 m/s²). Calculate deceleration (a).",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Sports Car</text><line x1=\"162.0\" y1=\"81.0\" x2=\"75.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"65.0,81.0 75.0,76.0 75.0,86.0\" fill=\"#dc2626\"/><text x=\"108\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">Skid μk = 1/2</text><line x1=\"175.0\" y1=\"28.0\" x2=\"235.0\" y2=\"28.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"245.0,28.0 235.0,33.0 235.0,23.0\" fill=\"#ea580c\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = ?</text></svg>",
+          "tiles": [
+            "μk",
+            "g",
+            "m",
+            "N",
+            "W"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "a = "
+            },
+            {
+              "t": "slot",
+              "ans": "μk"
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "slot",
+              "ans": "g"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "a = 1/2 · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                10,
+                9.8
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "a =",
+            "ans": [
+              5,
+              4.9
+            ],
+            "unit": "m/s²",
+            "units": [
+              "m/s²",
+              "N",
+              "kg",
+              "m/s",
+              "m"
+            ]
+          },
+          "explanation": "a = 1/2 · 10 = 5 m/s² (or 4.9 m/s² with g = 9.8).",
+          "hint": "Use a = μk · g."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A 100 N wooden crate slides down a 3-4-5 ramp (cos θ = 4/5) with μk = 1/4. Calculate fk.",
+          "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><polygon points=\"60,122 330,122 330,36\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"115\" y=\"114\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">cos θ = 4/5</text><g transform=\"translate(195,74) rotate(-17.7)\"><rect x=\"-28\" y=\"-20\" width=\"56\" height=\"32\" rx=\"4\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"0\" y=\"0\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">100 N</text></g><line x1=\"224.0\" y1=\"65.0\" x2=\"266.5\" y2=\"51.1\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"276.0,48.0 268.0,55.9 264.9,46.4\" fill=\"#16a34a\"/><text x=\"270\" y=\"32\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">fk = ?</text><text x=\"210\" y=\"138\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">μk = 1/4</text></svg>",
+          "tiles": [
+            "μk",
+            "W",
+            "cos θ",
+            "sin θ",
+            "m"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "fk = "
+            },
+            {
+              "t": "slot",
+              "ans": "μk"
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "slot",
+              "ans": "W"
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "slot",
+              "ans": "cos θ"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "fk = 1/4 · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                100
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                0.8
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "fk =",
+            "ans": [
+              20
+            ],
+            "unit": "N",
+            "units": [
+              "N",
+              "kg",
+              "m/s²",
+              "J",
+              "m"
+            ]
+          },
+          "explanation": "fk = 1/4 · 100 · (4/5) = 20 N.",
+          "hint": "Use fk = μk · W · cos θ."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A 12 kg box is pushed with Fapp = 80 N while kinetic friction is fk = 20 N. Calculate acceleration (a).",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">12 kg Box</text><line x1=\"258.0\" y1=\"81.0\" x2=\"345.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"355.0,81.0 345.0,86.0 345.0,76.0\" fill=\"#16a34a\"/><text x=\"312\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">80 N</text><line x1=\"162.0\" y1=\"81.0\" x2=\"75.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"65.0,81.0 75.0,76.0 75.0,86.0\" fill=\"#dc2626\"/><text x=\"108\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">20 N</text><line x1=\"175.0\" y1=\"28.0\" x2=\"235.0\" y2=\"28.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"245.0,28.0 235.0,33.0 235.0,23.0\" fill=\"#ea580c\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = ?</text></svg>",
+          "tiles": [
+            "Fapp",
+            "fk",
+            "m",
+            "W",
+            "N"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "a = ("
+            },
+            {
+              "t": "slot",
+              "ans": "Fapp"
+            },
+            {
+              "t": "txt",
+              "v": " − "
+            },
+            {
+              "t": "slot",
+              "ans": "fk"
+            },
+            {
+              "t": "txt",
+              "v": ") / "
+            },
+            {
+              "t": "slot",
+              "ans": "m"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "a = ("
+            },
+            {
+              "t": "num",
+              "ans": [
+                80
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " − "
+            },
+            {
+              "t": "num",
+              "ans": [
+                20
+              ]
+            },
+            {
+              "t": "txt",
+              "v": ") / "
+            },
+            {
+              "t": "num",
+              "ans": [
+                12
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "a =",
+            "ans": [
+              5
+            ],
+            "unit": "m/s²",
+            "units": [
+              "m/s²",
+              "N",
+              "kg",
+              "m/s",
+              "m"
+            ]
+          },
+          "explanation": "a = (80 − 20) / 12 = 5 m/s².",
+          "hint": "Use a = (Fapp − fk) / m."
+        }
+      ]
+    }
+  ]
+}

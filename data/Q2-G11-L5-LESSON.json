@@ -1,0 +1,351 @@
+{
+  "meta": {
+    "labCode": "Q2-G11-L5-LESSON",
+    "topic": "Types of Forces",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Types of Forces — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Weight (Gravity)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">W = m · g</span></div>"
+      },
+      {
+        "name": "Equal Two-Cable Tension",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">T =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· W</span></div>"
+      },
+      {
+        "name": "Kinetic Friction",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">f = μ · N</span></div>"
+      },
+      {
+        "name": "Hooke's Law (Spring Force)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>F<sub>s</sub></span> = k · x</span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>Earth Gravity:</strong> g = 10 <span>m/s<sup>2</sup></span> (or 9.8 <span>m/s<sup>2</sup></span>)",
+      "<strong>Flat Surface at Rest:</strong> Normal force N = W = m · g"
+    ],
+    "units": [
+      "<strong>W, N, T, f, <span>F<sub>s</sub></span>:</strong> N • <strong>k:</strong> N/m • <strong>x:</strong> m • <strong>μ:</strong> unitless"
+    ],
+    "tips": [
+      "Normal force N is ALWAYS perpendicular to the contact surface; friction f is ALWAYS parallel to the surface.",
+      "Tension T always pulls along a rope or cable — ropes can only pull, never push!"
+    ]
+  },
+  "slides": [
+    {
+      "badge": "Predict & Test",
+      "title": "Hanging Scoreboard: One Cable vs. Two Cables",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🏗️",
+          "label": "Tension Share",
+          "text": "Predict the tension in each vertical cable supporting a 160 N scoreboard.",
+          "tone": "amber"
+        }
+      ],
+      "predictTest": {
+        "title": "Dual-Cable Tension Split",
+        "setup": "A 160 N scoreboard hangs motionless from two identical vertical steel cables.",
+        "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"172\" y=\"54\" width=\"76\" height=\"40\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"79.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">160 N</text><line x1=\"210.0\" y1=\"52.0\" x2=\"210.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,14.0 215.0,24.0 205.0,24.0\" fill=\"#16a34a\"/><text x=\"222\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"start\">T + T</text><line x1=\"210.0\" y1=\"96.0\" x2=\"210.0\" y2=\"124.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,134.0 205.0,124.0 215.0,124.0\" fill=\"#dc2626\"/><text x=\"222\" y=\"126\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"start\">W = 160 N</text><text x=\"75\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Equilibrium</text></svg>",
+        "question": "What is the tension T in EACH cable?",
+        "predictions": [
+          "160 N in each cable",
+          "80 N in each cable (half the weight)",
+          "320 N in each cable"
+        ],
+        "correctIndex": 1,
+        "runLabel": "▶ Read Cable Load Cells",
+        "outcomeTitle": "Each Cable Carries 1/2 · W = 80 N!",
+        "takeaway": "In vertical equilibrium, 2T = W so each identical vertical cable holds T = 1/2 · W = 80 N."
+      }
+    },
+    {
+      "badge": "Live Check",
+      "title": "Weight Calculation Check",
+      "bodyHtml": "",
+      "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"62\" width=\"90\" height=\"43\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"210.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">11 kg</text><line x1=\"210.0\" y1=\"60.0\" x2=\"210.0\" y2=\"26.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,16.0 215.0,26.0 205.0,26.0\" fill=\"#16a34a\"/><text x=\"275\" y=\"36\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">N = W</text><line x1=\"210.0\" y1=\"105.0\" x2=\"210.0\" y2=\"124.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,134.0 205.0,124.0 215.0,124.0\" fill=\"#dc2626\"/><text x=\"285\" y=\"126\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">W = ?</text></svg>",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "An 11 kg suitcase rests on Earth (g = 10 m/s²). Calculate its weight W.",
+        "prefix": "W =",
+        "unit": "(N)",
+        "answer": [
+          110,
+          107.8
+        ],
+        "explanation": "W = m · g = 11 · 10 = 110 N (or 107.8 N using g = 9.8 m/s²)."
+      }
+    },
+    {
+      "badge": "Live Lab",
+      "title": "Hooke's Law Spring Chamber",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🌀",
+          "label": "Explore",
+          "text": "Stretch or compress springs of different stiffness k to measure Fs = k · x.",
+          "tone": "blue"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\"><span>F<sub>s</sub></span> = k · x</span></div>",
+      "externalLab": {
+        "title": "oPhysics: Static and Kinetic Friction",
+        "url": "https://ophysics.com/f2.html",
+        "note": "Optional external lab: explore normal force, weight, and friction vectors interactively."
+      },
+      "liveSim": {
+        "scene": "spring",
+        "title": "Spring Force Telemetry",
+        "mission": "Adjust spring constant k and stretch/compression x to verify Hooke's Law Fs = k · x.",
+        "sliders": [
+          {
+            "id": "k",
+            "label": "Spring Constant (k)",
+            "unit": "N/m",
+            "min": 10,
+            "max": 100,
+            "step": 10,
+            "value": 60
+          },
+          {
+            "id": "x",
+            "label": "Displacement (x)",
+            "unit": "m",
+            "min": 0.2,
+            "max": 3.0,
+            "step": 0.2,
+            "value": 1.0
+          }
+        ],
+        "outputs": [
+          {
+            "label": "Spring Force (Fs)",
+            "unit": "N",
+            "expr": "k * x",
+            "decimals": 1,
+            "maxBar": 300
+          }
+        ],
+        "presets": [
+          {
+            "label": "🔧 Coil Spring",
+            "values": {
+              "k": 30,
+              "x": 2.0
+            }
+          },
+          {
+            "label": "🚗 Stiff Suspension",
+            "values": {
+              "k": 80,
+              "x": 1.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Spring Restoring Force",
+      "bodyHtml": "",
+      "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"35\" y=\"34\" width=\"14\" height=\"72\" fill=\"#64748b\"/><polyline points=\"49,70 68,52 84,88 100,52 116,88 132,52 148,88 162,70\" fill=\"none\" stroke=\"#334155\" stroke-width=\"3\" stroke-linejoin=\"round\"/><rect x=\"162\" y=\"48\" width=\"74\" height=\"44\" rx=\"6\" fill=\"#8b5cf6\" stroke=\"#6d28d9\" stroke-width=\"2\"/><text x=\"199.0\" y=\"75.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Spring</text><line x1=\"240.0\" y1=\"70.0\" x2=\"315.0\" y2=\"70.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"325.0,70.0 315.0,75.0 315.0,65.0\" fill=\"#16a34a\"/><text x=\"285\" y=\"58\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Fs = ?</text><text x=\"105\" y=\"32\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">k = 60 N/m</text><text x=\"210\" y=\"122\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">x = 1/2 m</text></svg>",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A suspension spring with k = 60 N/m is compressed by x = 1/2 m. Calculate the restoring force Fs.",
+        "prefix": "Fs =",
+        "unit": "(N)",
+        "answer": [
+          30
+        ],
+        "explanation": "Fs = k · x = 60 · (1/2) = 30 N."
+      }
+    },
+    {
+      "badge": "Compare Lab",
+      "title": "Contact Forces vs. Field Forces",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "⚖️",
+          "label": "Classify",
+          "text": "Compare forces that require physical touch against action-at-a-distance forces.",
+          "tone": "green"
+        }
+      ],
+      "compareLab": {
+        "title": "Force Families Lab",
+        "instruction": "Switch tabs to compare Contact Forces and Field Forces.",
+        "cases": [
+          {
+            "label": "🤝 Contact Forces",
+            "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"172\" y=\"54\" width=\"76\" height=\"40\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"79.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Crate</text><line x1=\"210.0\" y1=\"52.0\" x2=\"210.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,14.0 215.0,24.0 205.0,24.0\" fill=\"#16a34a\"/><text x=\"222\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"start\">Normal N</text><line x1=\"250.0\" y1=\"74.0\" x2=\"335.0\" y2=\"74.0\" stroke=\"#2563eb\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"345.0,74.0 335.0,79.0 335.0,69.0\" fill=\"#2563eb\"/><text x=\"300\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#1d4ed8\" text-anchor=\"middle\">Tension T</text><line x1=\"170.0\" y1=\"74.0\" x2=\"85.0\" y2=\"74.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"75.0,74.0 85.0,69.0 85.0,79.0\" fill=\"#ea580c\"/><text x=\"120\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#c2410c\" text-anchor=\"middle\">Friction f</text></svg>",
+            "metrics": [
+              {
+                "label": "Physical Touch Needed?",
+                "value": "YES (N, T, f, Fs)",
+                "pct": 100
+              }
+            ],
+            "note": "Normal, Tension, Friction, and Spring forces require direct physical contact."
+          },
+          {
+            "label": "🌍 Field Forces",
+            "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"62\" width=\"90\" height=\"43\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"210.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Falling Ball</text><line x1=\"210.0\" y1=\"60.0\" x2=\"210.0\" y2=\"26.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,16.0 215.0,26.0 205.0,26.0\" fill=\"#16a34a\"/><text x=\"275\" y=\"36\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">No contact needed</text><line x1=\"210.0\" y1=\"105.0\" x2=\"210.0\" y2=\"124.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,134.0 205.0,124.0 215.0,124.0\" fill=\"#dc2626\"/><text x=\"285\" y=\"126\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">Gravity W</text></svg>",
+            "metrics": [
+              {
+                "label": "Acts Across Empty Space?",
+                "value": "YES (Gravity, Magnetic, Electric)",
+                "pct": 100
+              }
+            ],
+            "note": "Weight (gravity) acts through empty space without touching."
+          }
+        ],
+        "insight": "Every force in mechanics belongs to either Contact Forces (touch required) or Field Forces (acts at a distance)."
+      }
+    },
+    {
+      "badge": "Live Check",
+      "title": "Force Classification Check",
+      "bodyHtml": "",
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "Which of the following is a FIELD (non-contact) force?",
+        "options": [
+          "Normal force",
+          "Friction force",
+          "Tension force",
+          "Gravitational force (Weight)"
+        ],
+        "answer": 3,
+        "explanation": "Gravity acts across space without physical contact."
+      }
+    },
+    {
+      "badge": "Live Lab",
+      "title": "Surface Friction Chamber",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🧱",
+          "label": "Friction Lab",
+          "text": "Change normal force N and roughness μ to observe friction f = μ · N.",
+          "tone": "purple"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\">f = μ · N</span></div>",
+      "liveSim": {
+        "scene": "custom",
+        "title": "Kinetic Friction Telemetry",
+        "mission": "Adjust normal force N and coefficient μ to measure sliding friction f.",
+        "sliders": [
+          {
+            "id": "n",
+            "label": "Normal Force (N)",
+            "unit": "N",
+            "min": 20,
+            "max": 120,
+            "step": 10,
+            "value": 90
+          },
+          {
+            "id": "mu",
+            "label": "Coefficient (μ)",
+            "unit": "",
+            "min": 0.1,
+            "max": 0.8,
+            "step": 0.1,
+            "value": 0.4
+          }
+        ],
+        "outputs": [
+          {
+            "label": "Kinetic Friction (f)",
+            "unit": "N",
+            "expr": "mu * n",
+            "decimals": 1,
+            "maxBar": 96
+          }
+        ],
+        "presets": [
+          {
+            "label": "🧊 Slick Floor (μ=0.2)",
+            "values": {
+              "n": 80,
+              "mu": 0.2
+            }
+          },
+          {
+            "label": "🪨 Rough Floor (μ=0.6)",
+            "values": {
+              "n": 80,
+              "mu": 0.6
+            }
+          }
+        ]
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Kinetic Friction Calculation",
+      "bodyHtml": "",
+      "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"172\" y=\"54\" width=\"76\" height=\"40\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"79.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Box</text><line x1=\"210.0\" y1=\"52.0\" x2=\"210.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,14.0 215.0,24.0 205.0,24.0\" fill=\"#16a34a\"/><text x=\"222\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"start\">N = 90 N</text><line x1=\"170.0\" y1=\"74.0\" x2=\"85.0\" y2=\"74.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"75.0,74.0 85.0,69.0 85.0,79.0\" fill=\"#ea580c\"/><text x=\"120\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#c2410c\" text-anchor=\"middle\">f = ?</text><text x=\"75\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">μ = 1/2</text></svg>",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A wooden box slides across a floor where N = 90 N and μ = 1/2. Find kinetic friction f.",
+        "prefix": "f =",
+        "unit": "(N)",
+        "answer": [
+          45
+        ],
+        "explanation": "f = μ · N = (1/2) · 90 = 45 N."
+      }
+    },
+    {
+      "badge": "Predict & Test",
+      "title": "Direction of Normal Force",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "📐",
+          "label": "Perpendicular Rule",
+          "text": "Predict the exact direction of Normal Force on a tilted ramp.",
+          "tone": "amber"
+        }
+      ],
+      "predictTest": {
+        "title": "Normal Force Geometry",
+        "setup": "A wooden block rests on a tilted 30° ramp.",
+        "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"172\" y=\"54\" width=\"76\" height=\"40\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"79.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Block</text><line x1=\"210.0\" y1=\"52.0\" x2=\"210.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,14.0 215.0,24.0 205.0,24.0\" fill=\"#16a34a\"/><text x=\"222\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"start\">Perpendicular to surface</text><line x1=\"210.0\" y1=\"96.0\" x2=\"210.0\" y2=\"124.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,134.0 205.0,124.0 215.0,124.0\" fill=\"#dc2626\"/><text x=\"222\" y=\"126\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"start\">Weight straight down</text></svg>",
+        "question": "Which way does the Normal Force (N) point?",
+        "predictions": [
+          "Straight up vertically",
+          "Perpendicular (90°) outward from the ramp surface",
+          "Parallel down the ramp"
+        ],
+        "correctIndex": 1,
+        "runLabel": "▶ Display Normal Vector",
+        "outcomeTitle": "'Normal' Means Perpendicular (90°)!",
+        "takeaway": "Normal force always points 90° perpendicular to the contact surface, while gravity always points straight down."
+      }
+    },
+    {
+      "badge": "Live Check",
+      "title": "Coefficient of Friction Units Check",
+      "bodyHtml": "",
+      "checkpoint": {
+        "type": "tf",
+        "prompt": "True or False: The coefficient of friction (μ) has NO units (it is a dimensionless ratio).",
+        "answer": "true",
+        "explanation": "True! Because μ = f / N divides Newtons by Newtons, the units cancel completely."
+      }
+    }
+  ]
+}

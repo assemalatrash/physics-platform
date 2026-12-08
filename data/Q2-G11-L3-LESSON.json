@@ -1,0 +1,407 @@
+{
+  "meta": {
+    "labCode": "Q2-G11-L3-LESSON",
+    "topic": "Types of Collisions",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Types of Collisions — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Kinetic Energy",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">K =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· m · <span>v<sup>2</sup></span></span></div>"
+      },
+      {
+        "name": "Completely Inelastic Final Speed",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>v<sub>f</sub></span> =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>m<sub>1</sub></span>·<span>v<sub>1i</sub></span> + <span>m<sub>2</sub></span>·<span>v<sub>2i</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\"><span>m<sub>1</sub></span> + <span>m<sub>2</sub></span></span></span></span></div>"
+      },
+      {
+        "name": "Combined Final Kinetic Energy",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>K<sub>f</sub></span> =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· (<span>m<sub>1</sub></span> + <span>m<sub>2</sub></span>) · <span>v<sub>f</sub><sup>2</sup></span></span></div>"
+      },
+      {
+        "name": "Kinetic Energy Lost",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>K<sub>lost</sub></span> = <span>K<sub>i</sub></span> − <span>K<sub>f</sub></span></span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>Elastic:</strong> Momentum AND Kinetic Energy both conserved (<span>K<sub>i</sub></span> = <span>K<sub>f</sub></span>)",
+      "<strong>Inelastic / Completely Inelastic:</strong> Momentum conserved, Kinetic Energy NOT conserved (<span>K<sub>f</sub></span> < <span>K<sub>i</sub></span>)"
+    ],
+    "units": [
+      "<strong>K:</strong> J (Joules) • <strong>p:</strong> kg · m/s • <strong>m:</strong> kg • <strong>v:</strong> m/s"
+    ],
+    "tips": [
+      "Always check K before and after to classify a collision: if Ki = Kf, it is elastic; if objects stick together, it is completely inelastic.",
+      "Lost kinetic energy is not destroyed — it transforms into heat, sound, and permanent deformation."
+    ]
+  },
+  "slides": [
+    {
+      "badge": "Predict & Test",
+      "title": "Where Does the Missing Kinetic Energy Go?",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🔥",
+          "label": "Energy Audit",
+          "text": "Predict whether kinetic energy stays constant when two carts stick together.",
+          "tone": "amber"
+        }
+      ],
+      "predictTest": {
+        "title": "Velcro Carts Crash Test",
+        "setup": "A 3 kg cart at 8 m/s (Ki = 96 J) hits and sticks to a stationary 5 kg cart. Together they roll at vf = 3 m/s.",
+        "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">3 kg</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">8 m/s (96 J)</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">5 kg</text><text x=\"324\" y=\"50\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">0 m/s</text><text x=\"210\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Stick → vf = 3 m/s</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>",
+        "question": "What is their combined final kinetic energy Kf?",
+        "predictions": [
+          "96 J (all kinetic energy conserved)",
+          "36 J (60 J transformed into heat and sound)",
+          "0 J (all energy gone)"
+        ],
+        "correctIndex": 1,
+        "runLabel": "▶ Crash & Audit Energy",
+        "outcomeTitle": "60 J Converted to Heat & Sound!",
+        "takeaway": "Momentum stayed 24 kg·m/s, but Kf = 1/2 · 8 · 3² = 36 J, so Klost = 96 − 36 = 60 J."
+      }
+    },
+    {
+      "badge": "Live Check",
+      "title": "Collision Classification Check",
+      "bodyHtml": "",
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "In a completely inelastic collision (two objects stick together), which quantity is conserved?",
+        "options": [
+          "Kinetic energy only",
+          "Linear momentum only",
+          "Both momentum and kinetic energy",
+          "Neither"
+        ],
+        "answer": 1,
+        "explanation": "Linear momentum is conserved in all isolated collisions, while maximum KE is lost when objects stick."
+      }
+    },
+    {
+      "badge": "Live Lab",
+      "title": "Inelastic Energy Loss Calculator Chamber",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🎛️",
+          "label": "Explore",
+          "text": "Adjust m1, v1, and stationary m2 to track Ki, Kf, and Klost live.",
+          "tone": "blue"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\"><span>K<sub>lost</sub></span> = <span>K<sub>i</sub></span> − <span>K<sub>f</sub></span></span></div>",
+      "externalLab": {
+        "title": "oPhysics: Elastic and Inelastic Collisions",
+        "url": "https://ophysics.com/e2.html",
+        "note": "Optional external lab: toggle elasticity from 0 (completely inelastic) to 1 (elastic) and watch KE bars."
+      },
+      "liveSim": {
+        "scene": "energy",
+        "title": "Collision Energy Audit Lab",
+        "mission": "Change cart masses and speed to observe initial KE, final KE, and energy lost to heat/sound.",
+        "sliders": [
+          {
+            "id": "m1",
+            "label": "Moving Cart m1",
+            "unit": "kg",
+            "min": 1,
+            "max": 8,
+            "step": 1,
+            "value": 4
+          },
+          {
+            "id": "v1",
+            "label": "Initial Speed v1",
+            "unit": "m/s",
+            "min": 2,
+            "max": 12,
+            "step": 1,
+            "value": 9
+          },
+          {
+            "id": "m2",
+            "label": "Stationary Cart m2",
+            "unit": "kg",
+            "min": 1,
+            "max": 8,
+            "step": 1,
+            "value": 2
+          }
+        ],
+        "outputs": [
+          {
+            "label": "Initial KE (Ki)",
+            "unit": "J",
+            "expr": "(1 / 2) * m1 * v1 * v1",
+            "decimals": 1,
+            "maxBar": 500
+          },
+          {
+            "label": "Final KE (Kf)",
+            "unit": "J",
+            "expr": "(1 / 2) * (m1 + m2) * ((m1 * v1) / (m1 + m2)) * ((m1 * v1) / (m1 + m2))",
+            "decimals": 1,
+            "maxBar": 500
+          },
+          {
+            "label": "KE Lost (Klost)",
+            "unit": "J",
+            "expr": "(1 / 2) * m1 * v1 * v1 - (1 / 2) * (m1 + m2) * ((m1 * v1) / (m1 + m2)) * ((m1 * v1) / (m1 + m2))",
+            "decimals": 1,
+            "maxBar": 500
+          }
+        ],
+        "presets": [
+          {
+            "label": "🧲 4 kg hits 2 kg",
+            "values": {
+              "m1": 4,
+              "v1": 9,
+              "m2": 2
+            }
+          },
+          {
+            "label": "🚂 3 kg hits 5 kg",
+            "values": {
+              "m1": 3,
+              "v1": 8,
+              "m2": 5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Calculate Initial Kinetic Energy",
+      "bodyHtml": "",
+      "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">8 kg Cart</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">v = 5 m/s</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">K = ?</text></svg>",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "An 8 kg dynamics cart glides at 5 m/s. Calculate its kinetic energy K.",
+        "prefix": "K =",
+        "unit": "(J)",
+        "answer": [
+          100
+        ],
+        "explanation": "K = 1/2 · 8 · 5² = 4 · 25 = 100 J."
+      }
+    },
+    {
+      "badge": "Compare Lab",
+      "title": "Three Collision Categories Side-by-Side",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "⚖️",
+          "label": "3 Types",
+          "text": "Compare Elastic, Partially Inelastic, and Completely Inelastic collisions.",
+          "tone": "green"
+        }
+      ],
+      "compareLab": {
+        "title": "Collision Spectrum",
+        "instruction": "Inspect all 3 tabs to see how kinetic energy behaves.",
+        "cases": [
+          {
+            "label": "🎱 Elastic",
+            "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Steel</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Bounce</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Steel</text><text x=\"324\" y=\"50\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Cleanly</text><text x=\"210\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Ki = Kf (100% KE kept)</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>",
+            "metrics": [
+              {
+                "label": "Momentum Conserved",
+                "value": "100%",
+                "pct": 100
+              },
+              {
+                "label": "KE Retained",
+                "value": "100%",
+                "pct": 100
+              }
+            ],
+            "note": "Hard magnetic or billiard-ball impacts keep all kinetic energy."
+          },
+          {
+            "label": "🏀 Inelastic (Bounce)",
+            "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Ball</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Rebounds</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Cart</text><text x=\"324\" y=\"50\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Slower</text><text x=\"210\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Kf &lt; Ki (Some KE lost)</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>",
+            "metrics": [
+              {
+                "label": "Momentum Conserved",
+                "value": "100%",
+                "pct": 100
+              },
+              {
+                "label": "KE Retained",
+                "value": "~70%",
+                "pct": 70
+              }
+            ],
+            "note": "Objects separate after impact, but some KE turns into heat/sound."
+          },
+          {
+            "label": "🧲 Completely Inelastic",
+            "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Cart 1</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Sticks</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Cart 2</text><text x=\"324\" y=\"50\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Together</text><text x=\"210\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Max KE lost</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>",
+            "metrics": [
+              {
+                "label": "Momentum Conserved",
+                "value": "100%",
+                "pct": 100
+              },
+              {
+                "label": "KE Retained",
+                "value": "Lowest possible",
+                "pct": 38
+              }
+            ],
+            "note": "Objects lock together at one shared speed vf with maximum KE loss."
+          }
+        ],
+        "insight": "Momentum is conserved across all three types; only the amount of kinetic energy retained distinguishes them."
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Find Kinetic Energy Lost",
+      "bodyHtml": "",
+      "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">4 kg</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">9 m/s (162 J)</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">2 kg</text><text x=\"324\" y=\"50\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">0 m/s</text><text x=\"210\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Stick: Kf = 108 J, Klost = ?</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "In a completely inelastic collision, Ki = 162 J and Kf = 108 J. Calculate Klost.",
+        "prefix": "Klost =",
+        "unit": "(J)",
+        "answer": [
+          54
+        ],
+        "explanation": "Klost = Ki − Kf = 162 − 108 = 54 J."
+      }
+    },
+    {
+      "badge": "Live Lab",
+      "title": "Kinetic Energy vs. Speed Squared Lab",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "⚡",
+          "label": "Quadratic KE",
+          "text": "Explore why doubling velocity quadruples kinetic energy K = 1/2 · m · v².",
+          "tone": "purple"
+        }
+      ],
+      "liveSim": {
+        "scene": "motion1d",
+        "title": "KE & Momentum Comparison",
+        "mission": "Change mass m and speed v to compare linear p growth vs. quadratic K growth.",
+        "sliders": [
+          {
+            "id": "m",
+            "label": "Mass (m)",
+            "unit": "kg",
+            "min": 2,
+            "max": 12,
+            "step": 2,
+            "value": 6
+          },
+          {
+            "id": "v",
+            "label": "Speed (v)",
+            "unit": "m/s",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 4
+          }
+        ],
+        "outputs": [
+          {
+            "label": "Momentum (p)",
+            "unit": "kg·m/s",
+            "expr": "m * v",
+            "decimals": 1,
+            "maxBar": 120
+          },
+          {
+            "label": "Kinetic Energy (K)",
+            "unit": "J",
+            "expr": "(1 / 2) * m * v * v",
+            "decimals": 1,
+            "maxBar": 600
+          }
+        ],
+        "presets": [
+          {
+            "label": "🐢 v = 3 m/s",
+            "values": {
+              "m": 6,
+              "v": 3
+            }
+          },
+          {
+            "label": "🚀 v = 6 m/s (2×)",
+            "values": {
+              "m": 6,
+              "v": 6
+            }
+          }
+        ]
+      }
+    },
+    {
+      "badge": "Live Check",
+      "title": "Stuck Carts Final KE Check",
+      "bodyHtml": "",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Two stuck carts have combined mass 6 kg and move together at vf = 6 m/s. Find Kf.",
+        "prefix": "Kf =",
+        "unit": "(J)",
+        "answer": [
+          108
+        ],
+        "explanation": "Kf = 1/2 · 6 · 6² = 3 · 36 = 108 J."
+      }
+    },
+    {
+      "badge": "Predict & Test",
+      "title": "Can an Explosion Increase Kinetic Energy?",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "💥",
+          "label": "Spring Release",
+          "text": "Predict what happens to total K when a compressed spring pushes two stationary carts apart.",
+          "tone": "amber"
+        }
+      ],
+      "predictTest": {
+        "title": "Spring-Loaded Cart Separation",
+        "setup": "Two carts sit at rest (Ki = 0 J, pi = 0). A compressed spring pops them apart in opposite directions.",
+        "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Cart 1</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">← v1</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Cart 2</text><text x=\"324\" y=\"50\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">v2 →</text><text x=\"210\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Spring Pop-Apart</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>",
+        "question": "What happens to total momentum p and total kinetic energy K?",
+        "predictions": [
+          "Both p and K stay zero",
+          "Total p stays 0, while total K INCREASES from stored spring energy",
+          "Total p increases while K stays 0"
+        ],
+        "correctIndex": 1,
+        "runLabel": "▶ Release Compressed Spring",
+        "outcomeTitle": "p Stays 0, K Increases!",
+        "takeaway": "Stored elastic potential energy converts into kinetic energy while opposite momenta still sum to zero."
+      }
+    },
+    {
+      "badge": "Live Check",
+      "title": "Energy Conservation Check",
+      "bodyHtml": "",
+      "checkpoint": {
+        "type": "tf",
+        "prompt": "True or False: When kinetic energy is 'lost' in an inelastic collision, the total energy of the universe is still conserved because it turns into heat and sound.",
+        "answer": "true",
+        "explanation": "True! Mechanical kinetic energy converts into thermal and sound energy."
+      }
+    }
+  ]
+}

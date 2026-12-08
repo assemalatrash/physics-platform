@@ -1,0 +1,472 @@
+{
+  "meta": {
+    "labCode": "Q2-G10-L4-HW",
+    "topic": "Momentum and Impulse Concepts",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Momentum and Impulse Concepts — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Linear Momentum",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">p = m · v</span></div>"
+      },
+      {
+        "name": "Impulse",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">J = F · t</span></div>"
+      },
+      {
+        "name": "Velocity from Momentum",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">v =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">p</span></span><span class=\"frac-den\"><span class=\"math-token\">m</span></span></span></div>"
+      },
+      {
+        "name": "Average Force from Impulse",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">F =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">J</span></span><span class=\"frac-den\"><span class=\"math-token\">t</span></span></span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>Impulse-Momentum Theorem:</strong> J = Δp = <span>p<sub>f</sub></span> − <span>p<sub>i</sub></span>",
+      "<strong>Unit Equivalence:</strong> 1 N · s = 1 kg · m/s"
+    ],
+    "units": [
+      "<strong>p:</strong> kg · m/s • <strong>J:</strong> N · s • <strong>F:</strong> N • <strong>m:</strong> kg • <strong>v:</strong> m/s • <strong>t:</strong> s"
+    ],
+    "tips": [
+      "Airbags, mats, and bending your knees increase stopping time t to reduce impact force F = J / t.",
+      "Follow-through in sports increases contact time t to maximize impulse J = F · t."
+    ]
+  },
+  "parts": [
+    {
+      "title": "Part 1: Concept & Quick Recognition (30 pts)",
+      "items": [
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "What is the SI unit of linear momentum (p)?",
+          "options": [
+            "N/m",
+            "kg·m/s",
+            "kg·m²",
+            "m/s²"
+          ],
+          "answer": 1,
+          "hint": "Multiply the SI unit of mass (kg) by velocity (m/s).",
+          "explanation": "p = m · v has SI units of kg·m/s."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">3 kg</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">v = 8 m/s</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">p = ?</text></svg>",
+          "prompt": "A 3 kg ball rolls at 8 m/s. What is its linear momentum?",
+          "options": [
+            "11 kg·m/s",
+            "24 kg·m/s",
+            "32 kg·m/s",
+            "48 kg·m/s"
+          ],
+          "answer": 1,
+          "hint": "Use p = m · v.",
+          "explanation": "p = 3 · 8 = 24 kg·m/s."
+        },
+        {
+          "type": "tf",
+          "points": 5,
+          "prompt": "True or False: An object at rest (v = 0) has zero linear momentum regardless of how heavy it is.",
+          "answer": "true",
+          "hint": "Plug v = 0 into p = m · v.",
+          "explanation": "True! m · 0 = 0 kg·m/s."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"155\" y=\"58\" width=\"95\" height=\"47\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"202.5\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Cart</text><line x1=\"55.0\" y1=\"81.0\" x2=\"140.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"150.0,81.0 140.0,86.0 140.0,76.0\" fill=\"#dc2626\"/><text x=\"100\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">F = 25 N</text><line x1=\"255.0\" y1=\"81.0\" x2=\"350.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"360.0,81.0 350.0,86.0 350.0,76.0\" fill=\"#16a34a\"/><text x=\"310\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">J = ?</text><text x=\"210\" y=\"30\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">t = 4 s</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">J = F · t = Δp</text></svg>",
+          "prompt": "A net force of 25 N pushes a cart for 4 s. What impulse J is delivered?",
+          "options": [
+            "29 N·s",
+            "50 N·s",
+            "100 N·s",
+            "200 N·s"
+          ],
+          "answer": 2,
+          "hint": "Use J = F · t.",
+          "explanation": "J = 25 · 4 = 100 N·s."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"155\" y=\"58\" width=\"95\" height=\"47\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"202.5\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Airbag</text><line x1=\"55.0\" y1=\"81.0\" x2=\"140.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"150.0,81.0 140.0,86.0 140.0,76.0\" fill=\"#dc2626\"/><text x=\"100\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">F drops</text><text x=\"210\" y=\"30\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">t increases</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">J = F · t = Δp</text></svg>",
+          "prompt": "Airbags protect passengers primarily by:",
+          "options": [
+            "Reducing the total change in momentum",
+            "Increasing stopping time to reduce impact force",
+            "Eliminating mass",
+            "Reversing gravity"
+          ],
+          "answer": 1,
+          "hint": "Check F = J / t when t increases.",
+          "explanation": "Increasing stopping time t lowers the average force F for the same impulse J."
+        },
+        {
+          "type": "tf",
+          "points": 5,
+          "prompt": "True or False: 1 N·s is equal to 1 kg·m/s.",
+          "answer": "true",
+          "hint": "Check the Cheat Sheet Unit Equivalence.",
+          "explanation": "True! Impulse and momentum share equivalent SI units."
+        }
+      ]
+    },
+    {
+      "title": "Part 2: Visual & Quantitative Analysis (30 pts)",
+      "items": [
+        {
+          "type": "numeric",
+          "points": 10,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">40 kg</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">v = ?</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">p = 240 kg·m/s</text></svg>",
+          "prompt": "A 40 kg skater has a momentum of 240 kg·m/s. Calculate her velocity v.",
+          "prefix": "v =",
+          "unit": "(m/s)",
+          "answer": [
+            6
+          ],
+          "hint": "Use v = p / m.",
+          "explanation": "v = 240 / 40 = 6 m/s."
+        },
+        {
+          "type": "numeric",
+          "points": 10,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"155\" y=\"58\" width=\"95\" height=\"47\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"202.5\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Cart (pi = 0)</text><line x1=\"55.0\" y1=\"81.0\" x2=\"140.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"150.0,81.0 140.0,86.0 140.0,76.0\" fill=\"#dc2626\"/><text x=\"100\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">J = 45 N·s</text><line x1=\"255.0\" y1=\"81.0\" x2=\"350.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"360.0,81.0 350.0,86.0 350.0,76.0\" fill=\"#16a34a\"/><text x=\"310\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">pf = ?</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">J = F · t = Δp</text></svg>",
+          "prompt": "A stationary cart (pi = 0) receives an impulse of J = 45 N·s. What is its final momentum pf?",
+          "prefix": "pf =",
+          "unit": "(kg·m/s)",
+          "answer": [
+            45
+          ],
+          "hint": "Impulse equals change in momentum: J = pf − pi.",
+          "explanation": "pf = 0 + 45 = 45 kg·m/s."
+        },
+        {
+          "type": "mcq",
+          "points": 10,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"155\" y=\"58\" width=\"95\" height=\"47\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"202.5\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Mat</text><line x1=\"55.0\" y1=\"81.0\" x2=\"140.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"150.0,81.0 140.0,86.0 140.0,76.0\" fill=\"#dc2626\"/><text x=\"100\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">F = ?</text><line x1=\"255.0\" y1=\"81.0\" x2=\"350.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"360.0,81.0 350.0,86.0 350.0,76.0\" fill=\"#16a34a\"/><text x=\"310\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">J = 150 N·s</text><text x=\"210\" y=\"30\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">t = 3 s</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">J = F · t = Δp</text></svg>",
+          "prompt": "A gym mat delivers J = 150 N·s over 3 s to stop an athlete. What is the average force F?",
+          "options": [
+            "30 N",
+            "50 N",
+            "147 N",
+            "450 N"
+          ],
+          "answer": 1,
+          "hint": "Divide J by t.",
+          "explanation": "F = 150 / 3 = 50 N."
+        }
+      ]
+    },
+    {
+      "title": "Part 3: Guided 3-Line Problem Solving (40 pts)",
+      "items": [
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A 12 kg bicycle moves at v = 5 m/s. Calculate its linear momentum (p).",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">12 kg Bike</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">v = 5 m/s</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">p = ?</text></svg>",
+          "tiles": [
+            "m",
+            "v",
+            "F",
+            "t",
+            "J"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "p = "
+            },
+            {
+              "t": "slot",
+              "ans": "m"
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "slot",
+              "ans": "v"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "p = "
+            },
+            {
+              "t": "num",
+              "ans": [
+                12
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                5
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "p =",
+            "ans": [
+              60
+            ],
+            "unit": "kg·m/s",
+            "units": [
+              "kg·m/s",
+              "N",
+              "m/s",
+              "kg",
+              "m/s²"
+            ]
+          },
+          "explanation": "p = 12 · 5 = 60 kg·m/s.",
+          "hint": "Use p = m · v."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A hockey player pushes a puck with F = 30 N for t = 2 s. Calculate the impulse (J).",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"155\" y=\"58\" width=\"95\" height=\"47\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"202.5\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Puck</text><line x1=\"55.0\" y1=\"81.0\" x2=\"140.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"150.0,81.0 140.0,86.0 140.0,76.0\" fill=\"#dc2626\"/><text x=\"100\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">F = 30 N</text><line x1=\"255.0\" y1=\"81.0\" x2=\"350.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"360.0,81.0 350.0,86.0 350.0,76.0\" fill=\"#16a34a\"/><text x=\"310\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">J = ?</text><text x=\"210\" y=\"30\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">t = 2 s</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">J = F · t = Δp</text></svg>",
+          "tiles": [
+            "F",
+            "t",
+            "m",
+            "v",
+            "p"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "J = "
+            },
+            {
+              "t": "slot",
+              "ans": "F"
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "slot",
+              "ans": "t"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "J = "
+            },
+            {
+              "t": "num",
+              "ans": [
+                30
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                2
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "J =",
+            "ans": [
+              60
+            ],
+            "unit": "N·s",
+            "units": [
+              "N·s",
+              "N",
+              "m/s",
+              "kg",
+              "s"
+            ]
+          },
+          "explanation": "J = 30 · 2 = 60 N·s.",
+          "hint": "Use J = F · t."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A 6 kg medicine ball has momentum p = 42 kg·m/s. Calculate its velocity (v).",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">6 kg Ball</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">v = ?</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">p = 42 kg·m/s</text></svg>",
+          "tiles": [
+            "p",
+            "m",
+            "F",
+            "t",
+            "J"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "v = "
+            },
+            {
+              "t": "slot",
+              "ans": "p"
+            },
+            {
+              "t": "txt",
+              "v": " / "
+            },
+            {
+              "t": "slot",
+              "ans": "m"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "v = "
+            },
+            {
+              "t": "num",
+              "ans": [
+                42
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " / "
+            },
+            {
+              "t": "num",
+              "ans": [
+                6
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "v =",
+            "ans": [
+              7
+            ],
+            "unit": "m/s",
+            "units": [
+              "m/s",
+              "kg·m/s",
+              "N",
+              "kg",
+              "m/s²"
+            ]
+          },
+          "explanation": "v = 42 / 6 = 7 m/s.",
+          "hint": "Use v = p / m."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A gymnastics mat provides impulse J = 180 N·s in t = 3 s. Calculate the average stopping force (F).",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"155\" y=\"58\" width=\"95\" height=\"47\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"202.5\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Gym Mat</text><line x1=\"55.0\" y1=\"81.0\" x2=\"140.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"150.0,81.0 140.0,86.0 140.0,76.0\" fill=\"#dc2626\"/><text x=\"100\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">F = ?</text><line x1=\"255.0\" y1=\"81.0\" x2=\"350.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"360.0,81.0 350.0,86.0 350.0,76.0\" fill=\"#16a34a\"/><text x=\"310\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">J = 180 N·s</text><text x=\"210\" y=\"30\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">t = 3 s</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">J = F · t = Δp</text></svg>",
+          "tiles": [
+            "J",
+            "t",
+            "m",
+            "v",
+            "p"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "F = "
+            },
+            {
+              "t": "slot",
+              "ans": "J"
+            },
+            {
+              "t": "txt",
+              "v": " / "
+            },
+            {
+              "t": "slot",
+              "ans": "t"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "F = "
+            },
+            {
+              "t": "num",
+              "ans": [
+                180
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " / "
+            },
+            {
+              "t": "num",
+              "ans": [
+                3
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "F =",
+            "ans": [
+              60
+            ],
+            "unit": "N",
+            "units": [
+              "N",
+              "N·s",
+              "kg·m/s",
+              "m/s",
+              "s"
+            ]
+          },
+          "explanation": "F = 180 / 3 = 60 N.",
+          "hint": "Use F = J / t."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,535 @@
+{
+  "meta": {
+    "labCode": "Q2-G11-L3-QUIZ",
+    "topic": "Types of Collisions",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Types of Collisions — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Kinetic Energy",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">K =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· m · <span>v<sup>2</sup></span></span></div>"
+      },
+      {
+        "name": "Completely Inelastic Final Speed",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>v<sub>f</sub></span> =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>m<sub>1</sub></span>·<span>v<sub>1i</sub></span> + <span>m<sub>2</sub></span>·<span>v<sub>2i</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\"><span>m<sub>1</sub></span> + <span>m<sub>2</sub></span></span></span></span></div>"
+      },
+      {
+        "name": "Combined Final Kinetic Energy",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>K<sub>f</sub></span> =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· (<span>m<sub>1</sub></span> + <span>m<sub>2</sub></span>) · <span>v<sub>f</sub><sup>2</sup></span></span></div>"
+      },
+      {
+        "name": "Kinetic Energy Lost",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>K<sub>lost</sub></span> = <span>K<sub>i</sub></span> − <span>K<sub>f</sub></span></span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>Elastic:</strong> Momentum AND Kinetic Energy both conserved (<span>K<sub>i</sub></span> = <span>K<sub>f</sub></span>)",
+      "<strong>Inelastic / Completely Inelastic:</strong> Momentum conserved, Kinetic Energy NOT conserved (<span>K<sub>f</sub></span> < <span>K<sub>i</sub></span>)"
+    ],
+    "units": [
+      "<strong>K:</strong> J (Joules) • <strong>p:</strong> kg · m/s • <strong>m:</strong> kg • <strong>v:</strong> m/s"
+    ],
+    "tips": [
+      "Always check K before and after to classify a collision: if Ki = Kf, it is elastic; if objects stick together, it is completely inelastic.",
+      "Lost kinetic energy is not destroyed — it transforms into heat, sound, and permanent deformation."
+    ]
+  },
+  "sections": [
+    {
+      "title": "Section 1: Core Concept Mastery (30 pts)",
+      "items": [
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "Which type of collision conserves BOTH total linear momentum and total kinetic energy?",
+          "options": [
+            "Completely inelastic collision",
+            "Inelastic collision",
+            "Elastic collision",
+            "Explosive separation"
+          ],
+          "answer": 2,
+          "explanation": "Correct choice: Elastic collision."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "In an inelastic collision where two objects bounce apart without sticking together, how does total final kinetic energy (Kf) compare to total initial kinetic energy (Ki)?",
+          "options": [
+            "Kf is greater than Ki",
+            "Kf is equal to Ki",
+            "Kf is less than Ki",
+            "Kf is always negative"
+          ],
+          "answer": 2,
+          "explanation": "Correct choice: Kf is less than Ki.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Elastic</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">p &amp; K</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Conserved</text><text x=\"324\" y=\"50\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">100%</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>"
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A · kg cart moving at 10 m/s collides and sticks to · stationary · kg cart (0 m/s). Using vf · (m1 · v1i · m2 · v2i) · (m1 · m2), what is their shared final velocity (vf)?",
+          "options": [
+            "² m/s",
+            "5 m/s",
+            "10 m/s",
+            "²0 m/s"
+          ],
+          "answer": 1,
+          "explanation": "Correct choice: 5 m/s."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "In Question 3, what was the initial kinetic energy (Ki · 1/2 · m1 · v1i^2) of the moving · kg cart before the collision?",
+          "options": [
+            "10 J",
+            "²0 J",
+            "50 J",
+            "100 J"
+          ],
+          "answer": 3,
+          "explanation": "Correct choice: 100 J."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "In Question 3, what is the final kinetic energy (Kf · 1/2 · (m1 · m2) · vf^2) of the combined · kg carts moving at · m/s?",
+          "options": [
+            "²5 J",
+            "50 J",
+            "100 J",
+            "²00 J"
+          ],
+          "answer": 1,
+          "explanation": "Correct choice: 50 J.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Inelastic</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Sticks</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Max KE</text><text x=\"324\" y=\"50\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Lost</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>"
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "Based on Questions · and · (Ki · 100 · and Kf · 50 J), what fraction of the initial kinetic energy was converted into heat and sound during the collision?",
+          "options": [
+            "0 (none)",
+            "1/4",
+            "1/2",
+            "All of it"
+          ],
+          "answer": 2,
+          "explanation": "Correct choice: 1/2."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "Two identical billiard balls collide head-on elastically: Ball · moves right at +4 m/s and Ball · moves left at -2 m/s. Since equal masses swap velocities in · 1D elastic collision, what are their velocities right after impact?",
+          "options": [
+            "Ball · moves left at -2 m/s and Ball · moves right at +4 m/s",
+            "Both balls stop at · m/s",
+            "Both balls move right at +6 m/s",
+            "Ball · moves right at +4 m/s and Ball · moves left at -2 m/s"
+          ],
+          "answer": 0,
+          "explanation": "Correct choice: Ball · moves left at -2 m/s and Ball · moves right at +4 m/s.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Cart</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">v</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">K = 1/2·m·v²</text></svg>"
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A · kg glider moving at v1i · 4 m/s hits · stationary · kg glider in an elastic collision. After impact, the · kg glider continues forward at v1f · 2 m/s. Using v2f · (m1 · v1i · m1 · v1f) · m2, what is the final velocity (v2f) of the · kg glider?",
+          "options": [
+            "² m/s",
+            "4 m/s",
+            "6 m/s",
+            "12 m/s"
+          ],
+          "answer": 2,
+          "explanation": "Correct choice: 6 m/s."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "Two carts sit at rest together (total initial momentum · 0) and are pushed apart by an internal spring (superelastic explosion). If Cart · moves right with momentum +12 kg · m/s, what is Cart 2's momentum?",
+          "options": [
+            "+12 kg · m/s",
+            "-12 kg · m/s",
+            "0 kg · m/s",
+            "-24 kg · m/s"
+          ],
+          "answer": 1,
+          "explanation": "Correct choice: -12 kg · m/s.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Ki</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">→</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Kf</text><text x=\"324\" y=\"50\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Klost = Ki − Kf</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>"
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "Newton's Cradle (a row of hanging steel balls transferring speed cleanly from one end to the other) is · classic classroom demonstration of:",
+          "options": [
+            "Completely inelastic collisions",
+            "Nearly elastic collisions that conserve both momentum and kinetic energy",
+            "Superelastic chemical explosions",
+            "Non-conservation of momentum"
+          ],
+          "answer": 1,
+          "explanation": "Correct choice: Nearly elastic collisions that conserve both momentum and kinetic energy."
+        }
+      ]
+    },
+    {
+      "title": "Section 2: 3-Line Structured Problems (32 pts)",
+      "items": [
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "An 8 kg dynamics cart glides along a smooth air track at a velocity (v) of 5 m/s before colliding. Calculate its initial kinetic energy (K).",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">8 kg Cart</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">v = 5 m/s</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">K = ?</text></svg>",
+          "tiles": [
+            "1/2",
+            "m",
+            "v²",
+            "p",
+            "t"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "K = 1/2 · m · "
+            },
+            {
+              "t": "slot",
+              "ans": "v²"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "K = 1/2 · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                8
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " · 5²"
+            }
+          ],
+          "line3": {
+            "prefix": "K =",
+            "ans": [
+              100
+            ],
+            "unit": "J",
+            "units": [
+              "J",
+              "N",
+              "kg·m/s",
+              "m/s",
+              "W"
+            ]
+          },
+          "explanation": "K = 1/2 · 8 · 25 = 100 J."
+        },
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "A 4 kg cart moving at v1i = 9 m/s collides and sticks to a stationary 2 kg cart (v2i = 0 m/s) in a completely inelastic collision. Calculate their shared final velocity (vf).",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">4 kg</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">9 m/s</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">2 kg</text><text x=\"324\" y=\"50\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">0 m/s</text><text x=\"210\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Stick → vf = ?</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>",
+          "tiles": [
+            "m1",
+            "v1i",
+            "m2",
+            "v2i",
+            "vf"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "vf = (m1 · v1i + m2 · v2i) / (m1 + "
+            },
+            {
+              "t": "slot",
+              "ans": "m2"
+            },
+            {
+              "t": "txt",
+              "v": ")"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "vf = (4 · 9 + 2 · 0) / (4 + "
+            },
+            {
+              "t": "num",
+              "ans": [
+                2
+              ]
+            },
+            {
+              "t": "txt",
+              "v": ")"
+            }
+          ],
+          "line3": {
+            "prefix": "vf =",
+            "ans": [
+              6
+            ],
+            "unit": "m/s",
+            "units": [
+              "m/s",
+              "J",
+              "kg·m/s",
+              "kg",
+              "N"
+            ]
+          },
+          "explanation": "vf = 36 / 6 = 6 m/s."
+        },
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "In Problem 2, the two stuck carts have a combined mass of m1 + m2 = 6 kg and move together at vf = 6 m/s. Calculate their final kinetic energy (Kf).",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">6 kg Pair</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">vf = 6 m/s</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Kf = ?</text></svg>",
+          "tiles": [
+            "1/2",
+            "(m1+m2)",
+            "vf²",
+            "Ki",
+            "p"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "Kf = 1/2 · (m1 + m2) · "
+            },
+            {
+              "t": "slot",
+              "ans": "vf²"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "Kf = 1/2 · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                6
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " · 6²"
+            }
+          ],
+          "line3": {
+            "prefix": "Kf =",
+            "ans": [
+              108
+            ],
+            "unit": "J",
+            "units": [
+              "J",
+              "N",
+              "kg·m/s",
+              "m/s",
+              "W"
+            ]
+          },
+          "explanation": "Kf = 1/2 · 6 · 36 = 108 J."
+        },
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "For the completely inelastic collision in Problem 2 and Problem 3, the initial kinetic energy was Ki = 162 J and the final kinetic energy was Kf = 108 J. Calculate the kinetic energy lost (Klost) to heat and sound.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Ki = 162 J</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\"></text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Kf = 108 J</text><text x=\"324\" y=\"50\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\"></text><text x=\"210\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Klost = ?</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>",
+          "tiles": [
+            "Ki",
+            "Kf",
+            "m",
+            "v",
+            "p"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "Klost = Ki − "
+            },
+            {
+              "t": "slot",
+              "ans": "Kf"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "Klost = 162 − "
+            },
+            {
+              "t": "num",
+              "ans": [
+                108
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "Klost =",
+            "ans": [
+              54
+            ],
+            "unit": "J",
+            "units": [
+              "J",
+              "N",
+              "kg·m/s",
+              "m/s",
+              "W"
+            ]
+          },
+          "explanation": "Klost = 162 − 108 = 54 J."
+        }
+      ]
+    },
+    {
+      "title": "Section 3: Visual & Intuitive Reasoning (20 pts)",
+      "items": [
+        {
+          "type": "mcq",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">2 kg</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">+4 m/s</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">2 kg</text><line x1=\"280.0\" y1=\"83.0\" x2=\"228.0\" y2=\"83.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"218.0,83.0 228.0,78.0 228.0,88.0\" fill=\"#dc2626\"/><text x=\"249\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">−4 m/s</text><text x=\"210\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Stick Together</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>",
+          "prompt": "Two identical 2 kg carts crash head-on at +4 m/s and −4 m/s and stick together. What fraction of their initial kinetic energy is lost?",
+          "options": [
+            "0%",
+            "50%",
+            "100% (all KE lost)",
+            "25%"
+          ],
+          "answer": 2,
+          "explanation": "Final velocity is 0 m/s, so Kf = 0 J — 100% of initial KE converts to heat and sound."
+        },
+        {
+          "type": "mcq",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Cart</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">v doubles</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">K = ?</text></svg>",
+          "prompt": "If a cart's speed doubles while mass stays constant, its kinetic energy K becomes:",
+          "options": [
+            "2× larger",
+            "4× larger",
+            "Half as large",
+            "Unchanged"
+          ],
+          "answer": 1,
+          "explanation": "Because K depends on v², doubling v quadruples K."
+        },
+        {
+          "type": "tf",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Elastic</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">p_i = p_f</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">K_i = K_f</text><text x=\"324\" y=\"50\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\"></text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>",
+          "prompt": "True or False: In a real-world car crash where bumpers crumple, the collision is inelastic.",
+          "answer": "true",
+          "explanation": "True! Crumpling metal absorbs kinetic energy as deformation and heat, so Kf < Ki."
+        },
+        {
+          "type": "mcq",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">m</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">v</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">m</text><text x=\"324\" y=\"50\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">0</text><text x=\"210\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Stick → vf = 1/2·v</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>",
+          "prompt": "A cart of mass m hits an identical stationary cart of mass m and sticks. What fraction of initial KE remains?",
+          "options": [
+            "All of it",
+            "1/2 of it",
+            "1/4 of it",
+            "None of it"
+          ],
+          "answer": 1,
+          "explanation": "Kf = 1/2·(2m)·(v/2)² = 1/2 · Ki."
+        },
+        {
+          "type": "mcq",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Before: Ki=50J</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\"></text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">After: Kf=50J</text><text x=\"324\" y=\"50\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\"></text><text x=\"210\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Isolated</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>",
+          "prompt": "An isolated collision has Ki = 50 J and Kf = 50 J. How do we classify it?",
+          "options": [
+            "Elastic",
+            "Inelastic",
+            "Completely inelastic",
+            "Explosion"
+          ],
+          "answer": 0,
+          "explanation": "Equal initial and final kinetic energy defines an elastic collision."
+        }
+      ]
+    },
+    {
+      "title": "Section 4: Inductive Data & Pattern Deduction (18 pts)",
+      "items": [
+        {
+          "type": "numeric",
+          "points": 6,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Data: v=2→K=8, v=4→K=32, v=6→K=72</text><line x1=\"65.0\" y1=\"112.0\" x2=\"359.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"367.0,112.0 359.0,116.0 359.0,108.0\" fill=\"#334155\"/><line x1=\"65.0\" y1=\"112.0\" x2=\"65.0\" y2=\"28.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"65.0,20.0 69.0,28.0 61.0,28.0\" fill=\"#334155\"/><text x=\"373\" y=\"116\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"start\">v (m/s)</text><text x=\"57\" y=\"24\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"end\">K (J)</text><polyline points=\"65.0,103.8 210.0,75.1 355.0,30.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"65.0\" cy=\"103.8\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"210.0\" cy=\"75.1\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"355.0\" cy=\"30.0\" r=\"4\" fill=\"#2563eb\"/></svg>",
+          "prompt": "A cart has K = 8 J at v=2 m/s, 32 J at v=4 m/s, and 72 J at v=6 m/s. Deduce the cart's mass m.",
+          "prefix": "m =",
+          "unit": "(kg)",
+          "answer": [
+            4
+          ],
+          "explanation": "K = 2 · v² = 1/2 · m · v² → m = 4 kg."
+        },
+        {
+          "type": "numeric",
+          "points": 6,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Audit: Ki=120J</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Heat=45J</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Kf=?</text><text x=\"324\" y=\"50\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\"></text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>",
+          "prompt": "In an inelastic collision, Ki = 120 J and 45 J converts into heat and sound. Deduce the final kinetic energy Kf.",
+          "prefix": "Kf =",
+          "unit": "(J)",
+          "answer": [
+            75
+          ],
+          "explanation": "Kf = Ki − Klost = 120 − 45 = 75 J."
+        },
+        {
+          "type": "numeric",
+          "points": 6,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">2 kg @ 6 m/s</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Ki=36 J</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">hits 2 kg @ 0</text><text x=\"324\" y=\"50\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Stick → Klost=?</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>",
+          "prompt": "A 2 kg cart at 6 m/s (Ki = 36 J) sticks to a stationary 2 kg cart (vf = 3 m/s). Deduce Klost.",
+          "prefix": "Klost =",
+          "unit": "(J)",
+          "answer": [
+            18
+          ],
+          "explanation": "Kf = 1/2 · 4 · 3² = 18 J, so Klost = 36 − 18 = 18 J."
+        }
+      ]
+    }
+  ]
+}

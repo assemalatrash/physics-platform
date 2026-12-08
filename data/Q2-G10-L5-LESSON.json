@@ -1,0 +1,392 @@
+{
+  "meta": {
+    "labCode": "Q2-G10-L5-LESSON",
+    "topic": "Conservation of Linear Momentum",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Conservation of Linear Momentum — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Conservation Law",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>m<sub>1</sub></span>·<span>v<sub>1i</sub></span> + <span>m<sub>2</sub></span>·<span>v<sub>2i</sub></span> = <span>m<sub>1</sub></span>·<span>v<sub>1f</sub></span> + <span>m<sub>2</sub></span>·<span>v<sub>2f</sub></span></span></div>"
+      },
+      {
+        "name": "Perfectly Inelastic (Stick Together)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>v<sub>f</sub></span> =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>m<sub>1</sub></span>·<span>v<sub>1i</sub></span> + <span>m<sub>2</sub></span>·<span>v<sub>2i</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\"><span>m<sub>1</sub></span> + <span>m<sub>2</sub></span></span></span></span></div>"
+      },
+      {
+        "name": "Recoil from Rest",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">0 = <span>m<sub>1</sub></span>·<span>v<sub>1f</sub></span> + <span>m<sub>2</sub></span>·<span>v<sub>2f</sub></span></span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>Isolated System:</strong> Zero net external force → total momentum before = total momentum after",
+      "<strong>Sign Rule:</strong> Right = positive (+), Left = negative (−)"
+    ],
+    "units": [
+      "<strong>m:</strong> kg • <strong>v:</strong> m/s • <strong>p:</strong> kg · m/s"
+    ],
+    "tips": [
+      "Momentum is conserved in BOTH elastic and inelastic collisions; kinetic energy is conserved ONLY in elastic collisions.",
+      "In head-on collisions, always give the leftward velocity a negative (−) sign!"
+    ]
+  },
+  "slides": [
+    {
+      "badge": "Predict & Test",
+      "title": "Spacewalk Recoil Challenge",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "👩‍🚀",
+          "label": "Zero Gravity",
+          "text": "Predict what happens when a floating astronaut pushes a satellite forward.",
+          "tone": "amber"
+        }
+      ],
+      "predictTest": {
+        "title": "Astronaut & Satellite Push-Off",
+        "setup": "A 60 kg astronaut and a 20 kg satellite float at rest (p_total = 0). The astronaut pushes the satellite right at +3 m/s.",
+        "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">60 kg</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">v1f = ?</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">20 kg</text><text x=\"324\" y=\"50\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">v2f = +3 m/s</text><text x=\"210\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Initial p = 0</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>",
+        "question": "What happens to the astronaut?",
+        "predictions": [
+          "She stays still because she is heavier",
+          "She recoils backward at −1 m/s so total momentum remains 0",
+          "She moves forward at +3 m/s"
+        ],
+        "correctIndex": 1,
+        "runLabel": "▶ Push Satellite Away",
+        "outcomeTitle": "Equal & Opposite Momenta!",
+        "takeaway": "60 · (−1) + 20 · (+3) = 0 kg·m/s — total momentum stays zero!"
+      }
+    },
+    {
+      "badge": "Live Check",
+      "title": "Cannon Recoil Check",
+      "bodyHtml": "",
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "Why does a cannon kick backward when firing a cannonball forward?",
+        "options": [
+          "Air pushes it back",
+          "To conserve total momentum (initial p = 0)",
+          "Gravity pulls it sideways",
+          "The cannon is lighter"
+        ],
+        "answer": 1,
+        "explanation": "Forward momentum of the ball must be balanced by equal backward momentum of the cannon."
+      }
+    },
+    {
+      "badge": "Live Lab",
+      "title": "Coupling Carts Collision Chamber",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🎛️",
+          "label": "Explore",
+          "text": "Crash Cart 1 into stationary Cart 2 and watch them lock together.",
+          "tone": "blue"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\"><span>v<sub>f</sub></span> =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>m<sub>1</sub></span>·<span>v<sub>1i</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\"><span>m<sub>1</sub></span> + <span>m<sub>2</sub></span></span></span></span></div>",
+      "externalLab": {
+        "title": "oPhysics: Elastic and Inelastic Collisions",
+        "url": "https://ophysics.com/e2.html",
+        "note": "Optional external lab: compare elastic vs. inelastic 1D collisions with live momentum bars."
+      },
+      "liveSim": {
+        "scene": "motion1d",
+        "title": "Inelastic Coupling Track",
+        "mission": "Adjust m1, v1i, and stationary mass m2 to see total momentum and combined final velocity vf.",
+        "sliders": [
+          {
+            "id": "m1",
+            "label": "Cart 1 Mass (m1)",
+            "unit": "kg",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 4
+          },
+          {
+            "id": "v1",
+            "label": "Cart 1 Speed (v1i)",
+            "unit": "m/s",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 5
+          },
+          {
+            "id": "m2",
+            "label": "Stationary Cart 2 (m2)",
+            "unit": "kg",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 6
+          }
+        ],
+        "outputs": [
+          {
+            "label": "Total Momentum (p)",
+            "unit": "kg·m/s",
+            "expr": "m1 * v1",
+            "decimals": 1,
+            "maxBar": 100
+          },
+          {
+            "label": "Combined Speed (vf)",
+            "unit": "m/s",
+            "expr": "(m1 * v1) / (m1 + m2)",
+            "decimals": 2,
+            "maxBar": 10
+          }
+        ],
+        "presets": [
+          {
+            "label": "🚂 Equal Masses",
+            "values": {
+              "m1": 5,
+              "v1": 6,
+              "m2": 5
+            }
+          },
+          {
+            "label": "🛒 Heavy Target",
+            "values": {
+              "m1": 4,
+              "v1": 5,
+              "m2": 6
+            }
+          }
+        ]
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Coupled Carts Final Speed",
+      "bodyHtml": "",
+      "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">4 kg</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">5 m/s</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">6 kg</text><text x=\"324\" y=\"50\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">0 m/s</text><text x=\"210\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Lock Together → vf = ?</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A 4 kg cart moving at 5 m/s locks onto a stationary 6 kg cart. Find their combined final velocity vf.",
+        "prefix": "vf =",
+        "unit": "(m/s)",
+        "answer": [
+          2
+        ],
+        "explanation": "vf = (4 · 5) / (4 + 6) = 20 / 10 = 2 m/s."
+      }
+    },
+    {
+      "badge": "Compare Lab",
+      "title": "Elastic vs. Inelastic Collisions",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "⚖️",
+          "label": "Compare",
+          "text": "Contrast momentum and kinetic energy conservation in both collision types.",
+          "tone": "green"
+        }
+      ],
+      "compareLab": {
+        "title": "Collision Types Lab",
+        "instruction": "Switch tabs to compare what is conserved in each collision.",
+        "cases": [
+          {
+            "label": "🎱 Elastic Collision",
+            "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">5 kg</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">6 m/s</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">5 kg</text><text x=\"324\" y=\"50\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">0 m/s</text><text x=\"210\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Bounce cleanly: v1f=0, v2f=6</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>",
+            "metrics": [
+              {
+                "label": "Momentum Conserved?",
+                "value": "YES (30 kg·m/s)",
+                "pct": 100
+              },
+              {
+                "label": "Kinetic Energy Conserved?",
+                "value": "YES (90 J)",
+                "pct": 100
+              }
+            ],
+            "note": "Objects bounce cleanly without deformation; both p and KE are conserved."
+          },
+          {
+            "label": "🧲 Perfectly Inelastic",
+            "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">5 kg</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">6 m/s</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">5 kg</text><text x=\"324\" y=\"50\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">0 m/s</text><text x=\"210\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Stick together: vf = 3 m/s</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>",
+            "metrics": [
+              {
+                "label": "Momentum Conserved?",
+                "value": "YES (30 kg·m/s)",
+                "pct": 100
+              },
+              {
+                "label": "Kinetic Energy Retained",
+                "value": "45 J (Half lost to heat)",
+                "pct": 50
+              }
+            ],
+            "note": "Objects stick together; momentum is conserved, but some KE turns into heat/sound."
+          }
+        ],
+        "insight": "Momentum is ALWAYS conserved in isolated collisions; Kinetic Energy is conserved ONLY in elastic collisions."
+      }
+    },
+    {
+      "badge": "Live Check",
+      "title": "Elastic vs. Inelastic Check",
+      "bodyHtml": "",
+      "checkpoint": {
+        "type": "tf",
+        "prompt": "True or False: In an isolated inelastic collision where two carts stick together, total linear momentum is still conserved.",
+        "answer": "true",
+        "explanation": "True! Total linear momentum is conserved in ALL isolated collisions (elastic and inelastic)."
+      }
+    },
+    {
+      "badge": "Live Lab",
+      "title": "Head-On Collision Sign Chamber",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "💥",
+          "label": "Opposite Signs",
+          "text": "Use + for rightward and − for leftward velocities before impact.",
+          "tone": "purple"
+        }
+      ],
+      "liveSim": {
+        "scene": "custom",
+        "title": "Head-On Momentum Balance",
+        "mission": "Vary rightward speed v1 and leftward speed v2 (entered as magnitude) to see net momentum and final direction.",
+        "sliders": [
+          {
+            "id": "m1",
+            "label": "Left Cart Mass (m1)",
+            "unit": "kg",
+            "min": 1,
+            "max": 8,
+            "step": 1,
+            "value": 3
+          },
+          {
+            "id": "v1",
+            "label": "Rightward Speed (+v1)",
+            "unit": "m/s",
+            "min": 1,
+            "max": 8,
+            "step": 1,
+            "value": 4
+          },
+          {
+            "id": "v2",
+            "label": "Leftward Speed (−v2)",
+            "unit": "m/s",
+            "min": 1,
+            "max": 8,
+            "step": 1,
+            "value": 2
+          }
+        ],
+        "outputs": [
+          {
+            "label": "Net Initial p (m2=2kg)",
+            "unit": "kg·m/s",
+            "expr": "m1 * v1 - 2 * v2",
+            "decimals": 1,
+            "maxBar": 64
+          },
+          {
+            "label": "Stuck Final vf",
+            "unit": "m/s",
+            "expr": "(m1 * v1 - 2 * v2) / (m1 + 2)",
+            "decimals": 2,
+            "maxBar": 8
+          }
+        ],
+        "presets": [
+          {
+            "label": "➡️ Right Wins",
+            "values": {
+              "m1": 3,
+              "v1": 4,
+              "v2": 2
+            }
+          },
+          {
+            "label": "🛑 Exact Stop",
+            "values": {
+              "m1": 2,
+              "v1": 4,
+              "v2": 4
+            }
+          }
+        ]
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Head-On Initial Momentum",
+      "bodyHtml": "",
+      "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">3 kg</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">+4 m/s</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">2 kg</text><line x1=\"280.0\" y1=\"83.0\" x2=\"228.0\" y2=\"83.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"218.0,83.0 228.0,78.0 228.0,88.0\" fill=\"#dc2626\"/><text x=\"249\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">−2 m/s</text><text x=\"210\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Head-On Total p = ?</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A 3 kg cart moves right at +4 m/s and a 2 kg cart moves left at −2 m/s. Find total initial momentum.",
+        "prefix": "p =",
+        "unit": "(kg·m/s)",
+        "answer": [
+          8
+        ],
+        "explanation": "p = 3 · 4 + 2 · (−2) = 12 − 4 = +8 kg·m/s."
+      }
+    },
+    {
+      "badge": "Predict & Test",
+      "title": "Identical Elastic Billiard Transfer",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🎱",
+          "label": "Equal Mass",
+          "text": "Predict what happens when a moving ball hits an identical stationary ball elastically.",
+          "tone": "amber"
+        }
+      ],
+      "predictTest": {
+        "title": "Newton's Cradle Transfer",
+        "setup": "A 4 kg ball at 8 m/s hits a stationary 4 kg ball head-on in a perfectly elastic collision.",
+        "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">4 kg</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">8 m/s</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">4 kg</text><text x=\"324\" y=\"50\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">0 m/s</text><text x=\"210\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Elastic Hit</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>",
+        "question": "What happens right after impact?",
+        "predictions": [
+          "Both move together at 4 m/s",
+          "Ball 1 stops dead and Ball 2 shoots forward at 8 m/s",
+          "Both bounce backward"
+        ],
+        "correctIndex": 1,
+        "runLabel": "▶ Strike Billiard Ball",
+        "outcomeTitle": "100% Momentum & Speed Transfer!",
+        "takeaway": "In a head-on elastic collision of equal masses, the moving ball stops and transfers all its velocity to the stationary ball."
+      }
+    },
+    {
+      "badge": "Live Check",
+      "title": "Final Conservation Check",
+      "bodyHtml": "",
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "A 5000 kg rail car at 4 m/s couples with a stationary 5000 kg rail car. What is their combined final speed?",
+        "options": [
+          "1 m/s",
+          "2 m/s",
+          "4 m/s",
+          "8 m/s"
+        ],
+        "answer": 1,
+        "explanation": "Doubling the moving mass with constant momentum cuts the speed in half: 4 / 2 = 2 m/s."
+      }
+    }
+  ]
+}

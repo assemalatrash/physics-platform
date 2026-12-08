@@ -5,431 +5,648 @@
     "teacher": "Assem Alatrash"
   },
   "cheatSheet": {
-    "title": "Rotational Motion Equations — Official Reference Cheat Sheet",
+    "title": "Rotational Motion Equations — Complete Quick Cheat Sheet",
     "formulas": [
       {
         "name": "Final Angular Velocity",
         "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>ω<sub>f</sub></span> = <span>ω<sub>i</sub></span> + α · t</span></div>"
       },
       {
-        "name": "Angular Acceleration",
-        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">α =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>ω<sub>f</sub></span> − <span>ω<sub>i</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\">t</span></span></span></div>"
-      },
-      {
-        "name": "Angular Displacement (From Rest)",
+        "name": "Angle from Rest",
         "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">θ =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· α · <span>t<sup>2</sup></span></span></div>"
       },
       {
-        "name": "Angular Displacement (Average Angular Velocity)",
+        "name": "Average Angular Velocity Angle",
         "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">θ =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>ω<sub>i</sub></span> + <span>ω<sub>f</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· t</span></div>"
       },
       {
-        "name": "Angular Displacement (General)",
-        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">θ = <span>ω<sub>i</sub></span> · t +</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· α · <span>t<sup>2</sup></span></span></div>"
+        "name": "Time-Independent (from Rest)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>ω<sub>f</sub><sup>2</sup></span> = 2 · α · θ</span></div>"
       }
     ],
     "constants": [
-      "<strong>Full Rotation:</strong> <span>1 revolution = 2π rad ≈ 6.28 rad</span>",
-      "<strong>Steady / Constant Spin:</strong> <span>α = 0 rad/s<sup>2</sup></span>",
-      "<strong>Slowing Down (Braking):</strong> <span>α</span> has a negative sign (<span>−</span>)"
+      "<strong>Starts from rest:</strong> <span>ω<sub>i</sub></span> = 0 rad/s",
+      "<strong>Comes to a complete stop:</strong> <span>ω<sub>f</sub></span> = 0 rad/s"
     ],
     "units": [
-      "<strong>Angular Displacement (θ):</strong> rad • <strong>Time (t):</strong> s",
-      "<strong>Angular Velocity (<span>ω<sub>i</sub></span>, <span>ω<sub>f</sub></span>):</strong> rad/s • <strong>Angular Acceleration (α):</strong> <span>rad/s<sup>2</sup></span>"
+      "<strong>θ:</strong> rad • <strong><span>ω<sub>i</sub></span>, <span>ω<sub>f</sub></span>:</strong> rad/s • <strong>α:</strong> <span>rad/s<sup>2</sup></span> • <strong>t:</strong> s"
     ],
     "tips": [
-      "List your known variables (θ, ωi, ωf, α, t) first so you can pick the equation that matches.",
-      "Always square time (t²) before multiplying when using the displacement-from-rest formula.",
-      "Double-check the sign (+ or −) of angular acceleration and verify your SI unit on Line 3."
+      "Pick the equation that matches your 3 known variables and 1 unknown.",
+      "If time (t) is missing, use <span>ω<sub>f</sub><sup>2</sup></span> = <span>ω<sub>i</sub><sup>2</sup></span> + 2 · α · θ."
     ]
   },
   "sections": [
     {
-      "title": "Section 1 — Core Quiz Multiple Choice",
-      "subtitle": "10 core multiple-choice questions from the lesson (3 pts each).",
+      "title": "Section 1: Core Concept Mastery (30 pts)",
       "items": [
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "What is the value of the final angular velocity (ωf) when a spinning wheel \"comes to a complete stop\"?",
-          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"2\" width=\"416\" height=\"126\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"115\" cy=\"65\" r=\"40\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"4\"/><circle cx=\"115\" cy=\"65\" r=\"8\" fill=\"#334155\"/><line x1=\"115\" y1=\"25\" x2=\"115\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"75\" y1=\"65\" x2=\"155\" y2=\"65\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"152\" y=\"48\" width=\"16\" height=\"34\" rx=\"3\" fill=\"#dc2626\"/><text x=\"160\" y=\"38\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\" text-anchor=\"middle\">BRAKE</text><rect x=\"215\" y=\"28\" width=\"175\" height=\"74\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"302\" y=\"54\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Wheel Halts Completely</text><text x=\"302\" y=\"82\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" fill=\"#2563eb\" text-anchor=\"middle\">ωf = ? rad/s</text></svg>",
+          "prompt": "What is the value of the final angular velocity (ωf) when · spinning wheel \"comes to · complete stop\"?",
           "options": [
-            "ωf = 0 rad/s",
-            "ωf = 10 rad/s",
-            "ωf = -10 rad/s",
-            "ωf = 1 rad/s"
+            "ωf · 0 rad/s",
+            "ωf · 10 rad/s",
+            "ωf · -10 rad/s",
+            "ωf · 1 rad/s"
           ],
-          "answer": 0
+          "answer": 0,
+          "explanation": "Correct choice: ωf · 0 rad/s."
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A drill bit starts from rest (ωi = 0 rad/s) and accelerates at α = 10 rad/s² for 4 seconds. What is its final angular velocity (ωf)?",
-          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"2\" width=\"416\" height=\"126\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"35\" y=\"44\" width=\"58\" height=\"42\" rx=\"6\" fill=\"#2563eb\"/><rect x=\"93\" y=\"52\" width=\"24\" height=\"26\" fill=\"#475569\"/><polygon points=\"117,58 195,62 195,68 117,72\" fill=\"#94a3b8\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"132\" y1=\"59\" x2=\"142\" y2=\"71\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"152\" y1=\"60\" x2=\"162\" y2=\"70\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"172\" y1=\"61\" x2=\"182\" y2=\"69\" stroke=\"#334155\" stroke-width=\"2\"/><path d=\"M 148 36 A 22 22 0 0 1 170 58\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><polygon points=\"170,60 165.5,51 174.5,51\" fill=\"#16a34a\"/><text x=\"158\" y=\"28\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#16a34a\" text-anchor=\"middle\">Spinning Up</text><rect x=\"225\" y=\"22\" width=\"170\" height=\"86\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"240\" y=\"45\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f172a\">ωi = 0 rad/s</text><text x=\"240\" y=\"66\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#16a34a\" font-weight=\"bold\">α = 10 rad/s²</text><text x=\"240\" y=\"87\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f172a\">t = 4 s  →  ωf = ?</text></svg>",
+          "prompt": "A drill bit starts from rest (ωi · 0 rad/s) and accelerates at · = 10 rad/s^2 for · seconds. What is its final angular velocity (ωf)?",
           "options": [
             "14 rad/s",
-            "20 rad/s",
+            "²0 rad/s",
             "40 rad/s",
             "80 rad/s"
           ],
-          "answer": 2
+          "answer": 2,
+          "explanation": "Correct choice: 40 rad/s.",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Drill Bit</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ωi = 0</text><text x=\"305\" y=\"66\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">α = 10 rad/s²</text><text x=\"305\" y=\"94\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">t = 4 s</text></svg>"
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A carousel is rotating at ωi = 2 rad/s and accelerates at α = 1 rad/s² for 6 seconds. What is its final angular velocity (ωf)?",
-          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"2\" width=\"416\" height=\"126\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"115\" cy=\"65\" r=\"42\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"3\"/><circle cx=\"115\" cy=\"65\" r=\"10\" fill=\"#d97706\"/><circle cx=\"115\" cy=\"34\" r=\"5\" fill=\"#2563eb\"/><circle cx=\"146\" cy=\"65\" r=\"5\" fill=\"#2563eb\"/><circle cx=\"115\" cy=\"96\" r=\"5\" fill=\"#2563eb\"/><circle cx=\"84\" cy=\"65\" r=\"5\" fill=\"#2563eb\"/><path d=\"M 70 35 A 54 54 0 0 1 115 11\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"118,11 109,6.5 109,15.5\" fill=\"#2563eb\"/><rect x=\"210\" y=\"22\" width=\"185\" height=\"86\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"225\" y=\"45\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f172a\">ωi = 2 rad/s</text><text x=\"225\" y=\"66\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#d97706\" font-weight=\"bold\">α = 1 rad/s²</text><text x=\"225\" y=\"87\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#2563eb\" font-weight=\"bold\">t = 6 s  →  ωf = ?</text></svg>",
+          "prompt": "A carousel is rotating at ωi · 2 rad/s and accelerates at · = · rad/s^2 for · seconds. What is its final angular velocity (ωf)?",
           "options": [
             "6 rad/s",
             "8 rad/s",
             "12 rad/s",
             "14 rad/s"
           ],
-          "answer": 1
+          "answer": 1,
+          "explanation": "Correct choice: 8 rad/s."
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A disk starts from rest and accelerates at α = 8 rad/s² for 2 seconds. Using θ = 1/2 · α · t², how many radians does it rotate through?",
-          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"2\" width=\"416\" height=\"126\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"115\" cy=\"65\" r=\"42\" fill=\"#eff6ff\" stroke=\"#1d4ed8\" stroke-width=\"3\"/><path d=\"M 115 65 L 157 65 A 42 42 0 0 0 115 23 Z\" fill=\"#93c5fd\" opacity=\"0.7\"/><line x1=\"115\" y1=\"65\" x2=\"157\" y2=\"65\" stroke=\"#1e3a8a\" stroke-width=\"2\"/><line x1=\"115\" y1=\"65\" x2=\"115\" y2=\"23\" stroke=\"#1e3a8a\" stroke-width=\"2\"/><circle cx=\"115\" cy=\"65\" r=\"5\" fill=\"#1e3a8a\"/><text x=\"134\" y=\"52\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e3a8a\">θ</text><rect x=\"210\" y=\"22\" width=\"185\" height=\"86\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"225\" y=\"45\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f172a\">ωi = 0 rad/s (rest)</text><text x=\"225\" y=\"66\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1d4ed8\" font-weight=\"bold\">α = 8 rad/s² ,  t = 2 s</text><text x=\"225\" y=\"88\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f172a\" font-weight=\"bold\">Find θ (rad)</text></svg>",
+          "prompt": "A disk starts from rest and accelerates at · = · rad/s^2 for · seconds. Using · = 1/2 · α · t^2, how many radians does it rotate through?",
           "options": [
             "8 rad",
             "16 rad",
-            "32 rad",
+            "³2 rad",
             "64 rad"
           ],
-          "answer": 1
+          "answer": 1,
+          "explanation": "Correct choice: 16 rad.",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Disk</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ωi = 0</text><text x=\"305\" y=\"66\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">α = 8 rad/s²</text><text x=\"305\" y=\"94\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">t = 2 s</text></svg>"
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "If a spinning wheel has an initial angular velocity of ωi = 6 rad/s and a final angular velocity of ωf = 14 rad/s under constant angular acceleration, what is its average angular velocity?",
-          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"2\" width=\"416\" height=\"126\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"65\" y1=\"104\" x2=\"360\" y2=\"104\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"362,104 353,99.5 353,108.5\" fill=\"#334155\"/><line x1=\"65\" y1=\"104\" x2=\"65\" y2=\"20\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"65,18 60.5,27 69.5,27\" fill=\"#334155\"/><line x1=\"85\" y1=\"82\" x2=\"315\" y2=\"34\" stroke=\"#2563eb\" stroke-width=\"3\"/><circle cx=\"85\" cy=\"82\" r=\"4.5\" fill=\"#2563eb\"/><circle cx=\"315\" cy=\"34\" r=\"4.5\" fill=\"#2563eb\"/><line x1=\"65\" y1=\"58\" x2=\"315\" y2=\"58\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"6,4\"/><circle cx=\"200\" cy=\"58\" r=\"5\" fill=\"#dc2626\"/><text x=\"42\" y=\"86\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\" text-anchor=\"middle\">6</text><text x=\"42\" y=\"38\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\" text-anchor=\"middle\">14</text><text x=\"42\" y=\"62\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\" text-anchor=\"middle\">?</text><text x=\"205\" y=\"76\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">Average ω</text><text x=\"368\" y=\"108\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\">t</text><text x=\"34\" y=\"22\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\">ω</text></svg>",
+          "prompt": "If · spinning wheel has an initial angular velocity of ωi · 6 rad/s and · final angular velocity of ωf · 14 rad/s under constant angular acceleration, what is its average angular velocity?",
           "options": [
             "8 rad/s",
             "10 rad/s",
             "14 rad/s",
-            "20 rad/s"
+            "²0 rad/s"
           ],
-          "answer": 1
+          "answer": 1,
+          "explanation": "Correct choice: 10 rad/s."
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "In Question 5, if the wheel takes t = 4 seconds to go from ωi = 6 rad/s to ωf = 14 rad/s, what total angular displacement (θ) does it cover?",
+          "prompt": "In Question 5, if the wheel takes · = · seconds to go from · rad/s to 14 rad/s, what total angular displacement (\\thet",
           "options": [
-            "24 rad",
-            "32 rad",
+            "does it cover?a) 24 rad",
+            "³2 rad",
             "40 rad",
             "80 rad"
           ],
-          "answer": 2
+          "answer": 2,
+          "explanation": "Correct choice: 40 rad."
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A spinning top slows down from ωi = 18 rad/s to ωf = 6 rad/s in 3 seconds. What is its angular acceleration (α)?",
-          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"2\" width=\"416\" height=\"126\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"108\" y=\"20\" width=\"14\" height=\"22\" rx=\"3\" fill=\"#475569\"/><polygon points=\"70,42 160,42 115,108\" fill=\"#f59e0b\" stroke=\"#b45309\" stroke-width=\"2.5\"/><ellipse cx=\"115\" cy=\"42\" rx=\"45\" ry=\"9\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><path d=\"M 80 28 A 40 12 0 0 1 150 28\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"152,28 143,23.5 143,32.5\" fill=\"#dc2626\"/><rect x=\"205\" y=\"22\" width=\"190\" height=\"86\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"220\" y=\"45\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f172a\">ωi = 18 rad/s → ωf = 6 rad/s</text><text x=\"220\" y=\"67\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f172a\">Time: t = 3 s</text><text x=\"220\" y=\"89\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">Slowing down: α = ?</text></svg>",
+          "prompt": "A spinning top slows down from ωi · 18 rad/s to ωf · 6 rad/s in · seconds. What is its angular acceleration (\\alph",
           "options": [
-            "4 rad/s²",
-            "-4 rad/s²",
-            "-6 rad/s²",
-            "-12 rad/s²"
+            "?a) · rad/s^2",
+            "-4 rad/s^2",
+            "-6 rad/s^2",
+            "-12 rad/s^2"
           ],
-          "answer": 1
+          "answer": 1,
+          "explanation": "Correct choice: -4 rad/s^2.",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Spinning Top</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">18 → 6 rad/s</text><text x=\"305\" y=\"66\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">α = ?</text><text x=\"305\" y=\"94\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">t = 3 s</text></svg>"
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A roulette wheel spinning at ωi = 12 rad/s slows uniformly to a complete stop (ωf = 0 rad/s) in 6 seconds. Using θ = ((ωi + ωf) / 2) · t, how many radians does it turn before stopping?",
-          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"2\" width=\"416\" height=\"126\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"115\" cy=\"65\" r=\"44\" fill=\"#0f172a\" stroke=\"#b45309\" stroke-width=\"4\"/><circle cx=\"115\" cy=\"65\" r=\"28\" fill=\"#15803d\" stroke=\"#f59e0b\" stroke-width=\"2\"/><circle cx=\"115\" cy=\"65\" r=\"8\" fill=\"#f59e0b\"/><line x1=\"115\" y1=\"21\" x2=\"115\" y2=\"109\" stroke=\"#f59e0b\" stroke-width=\"1.5\"/><line x1=\"71\" y1=\"65\" x2=\"159\" y2=\"65\" stroke=\"#f59e0b\" stroke-width=\"1.5\"/><rect x=\"205\" y=\"22\" width=\"190\" height=\"86\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"220\" y=\"45\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f172a\">ωi = 12 rad/s</text><text x=\"220\" y=\"66\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#dc2626\" font-weight=\"bold\">ωf = 0 rad/s (stop)</text><text x=\"220\" y=\"88\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#15803d\" font-weight=\"bold\">t = 6 s  →  θ = ?</text></svg>",
+          "prompt": "A roulette wheel spinning at ωi · 12 rad/s slows uniformly to · complete stop (ωf · 0 rad/s) in · seconds. Using · = ((ωi · ωf) · 2) · t, how many radians does it turn before stopping?",
           "options": [
             "18 rad",
-            "36 rad",
+            "³6 rad",
             "72 rad",
             "144 rad"
           ],
-          "answer": 1
+          "answer": 1,
+          "explanation": "Correct choice: ³6 rad.",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Roulette</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">12 → 0 rad/s</text><text x=\"305\" y=\"66\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">t = 6 s, θ = ?</text></svg>"
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "Which rotational kinematic equation does NOT contain time (t) for an object starting from rest (ωi = 0)?",
+          "prompt": "Which rotational kinematic equation does NOT contain time (t) for an object starting from rest (ωi · 0)?",
           "options": [
-            "ωf = α · t",
-            "θ = 1/2 · α · t²",
-            "ωf² = 2 · α · θ",
-            "α = ωf / t"
+            "ωf · α · t",
+            "θ · 1/2 · α · t^2",
+            "ωf^2 · 2 · α · θ",
+            "α · ωf · t"
           ],
-          "answer": 2
+          "answer": 2,
+          "explanation": "Correct choice: ωf^2 · 2 · α · θ."
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "Using ωf² = 2 · α · θ, if a wheel starts from rest (ωi = 0) with α = 2 rad/s² and turns through θ = 9 rad, what is its final angular velocity (ωf)?",
-          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"2\" width=\"416\" height=\"126\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"115\" cy=\"65\" r=\"40\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3.5\"/><circle cx=\"115\" cy=\"65\" r=\"7\" fill=\"#0284c7\"/><path d=\"M 115 15 A 50 50 0 0 1 165 65\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><polygon points=\"165,67 160.5,58 169.5,58\" fill=\"#0284c7\"/><text x=\"165\" y=\"28\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#0284c7\">θ = 9 rad</text><rect x=\"215\" y=\"22\" width=\"180\" height=\"86\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"230\" y=\"45\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f172a\">ωi = 0 rad/s (no time t)</text><text x=\"230\" y=\"66\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0284c7\" font-weight=\"bold\">α = 2 rad/s² ,  θ = 9 rad</text><text x=\"230\" y=\"88\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">Find ωf (rad/s)</text></svg>",
+          "prompt": "Using ωf^2 · 2 · α · θ, if · wheel starts from rest (ωi · 0) with · = · rad/s^2 and turns through · = · rad, what is its final angular velocity (ωf)?",
           "options": [
-            "3 rad/s",
+            "³ rad/s",
             "6 rad/s",
             "9 rad/s",
-            "36 rad/s"
+            "³6 rad/s"
           ],
-          "answer": 1
+          "answer": 1,
+          "explanation": "Correct choice: 6 rad/s."
         }
       ]
     },
     {
-      "title": "Section 2 — 3-Step Problem Solving",
-      "subtitle": "Complete Line 1 (Formula), Line 2 (Substitution), and Line 3 (Final Answer + Unit) — 8 pts each.",
+      "title": "Section 2: 3-Line Structured Problems (32 pts)",
       "items": [
         {
           "type": "problem3line",
           "points": 8,
-          "stepPoints": [2, 2, 3, 1],
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
           "prompt": "A turbine is spinning at an initial angular velocity (ωi) of 6 rad/s and accelerates at a constant rate (α) of 3 rad/s² for 5 seconds. Calculate the final angular velocity (ωf).",
-          "svg": "<svg viewBox=\"0 0 420 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"2\" width=\"416\" height=\"121\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"105\" cy=\"62\" r=\"40\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"3\"/><polygon points=\"105,62 96,24 114,24\" fill=\"#2563eb\"/><polygon points=\"105,62 143,53 143,71\" fill=\"#2563eb\"/><polygon points=\"105,62 96,100 114,100\" fill=\"#2563eb\"/><polygon points=\"105,62 67,53 67,71\" fill=\"#2563eb\"/><circle cx=\"105\" cy=\"62\" r=\"9\" fill=\"#0f172a\"/><path d=\"M 65 26 A 48 48 0 0 1 105 14\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><polygon points=\"108,14 99,9.5 99,18.5\" fill=\"#16a34a\"/><rect x=\"195\" y=\"18\" width=\"202\" height=\"88\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"210\" y=\"40\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f172a\">Initial spin: ωi = 6 rad/s</text><text x=\"210\" y=\"61\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#16a34a\" font-weight=\"bold\">Acceleration: α = 3 rad/s²</text><text x=\"210\" y=\"82\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f172a\">Time: t = 5 s</text><text x=\"210\" y=\"99\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">Target: ωf = ?</text></svg>",
-          "tiles": ["ωi", "α", "t", "θ", "1/2", "t²"],
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Turbine</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ωi = 6, ωf = ?</text><text x=\"305\" y=\"66\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">α = 3 rad/s²</text><text x=\"305\" y=\"94\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">t = 5 s</text></svg>",
+          "tiles": [
+            "ωi",
+            "α",
+            "t",
+            "θ",
+            "1/2"
+          ],
           "line1": [
-            { "t": "text", "v": "<span>ω<sub>f</sub> =</span>" },
-            { "t": "slot", "id": "s1", "ans": "ωi" },
-            { "t": "text", "v": "<span>+</span>" },
-            { "t": "slot", "id": "s2", "ans": "α" },
-            { "t": "text", "v": "<span>·</span>" },
-            { "t": "slot", "id": "s3", "ans": "t" }
+            {
+              "t": "txt",
+              "v": "ωf = "
+            },
+            {
+              "t": "slot",
+              "ans": "ωi"
+            },
+            {
+              "t": "txt",
+              "v": " + "
+            },
+            {
+              "t": "slot",
+              "ans": "α"
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "slot",
+              "ans": "t"
+            }
           ],
           "line2": [
-            { "t": "text", "v": "<span>ω<sub>f</sub> =</span>" },
-            { "t": "input", "id": "n1", "ans": [6] },
-            { "t": "text", "v": "<span>+</span>" },
-            { "t": "input", "id": "n2", "ans": [3] },
-            { "t": "text", "v": "<span>·</span>" },
-            { "t": "input", "id": "n3", "ans": [5] }
+            {
+              "t": "txt",
+              "v": "ωf = "
+            },
+            {
+              "t": "num",
+              "ans": [
+                6
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " + "
+            },
+            {
+              "t": "num",
+              "ans": [
+                3
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                5
+              ]
+            }
           ],
           "line3": {
-            "label": "ωf =",
-            "ans": [21],
+            "prefix": "ωf =",
+            "ans": [
+              21
+            ],
             "unit": "rad/s",
-            "units": ["rad/s", "rad", "rad/s²", "s", "m/s"]
-          }
+            "units": [
+              "rad/s",
+              "rad",
+              "rad/s²",
+              "m/s",
+              "s"
+            ]
+          },
+          "explanation": "ωf = 6 + 3 · 5 = 21 rad/s."
         },
         {
           "type": "problem3line",
           "points": 8,
-          "stepPoints": [2, 2, 3, 1],
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
           "prompt": "A potter's wheel starts from rest (0 rad/s) and accelerates at a constant rate (α) of 4 rad/s² for 5 seconds. Calculate the angular displacement (θ) of the wheel.",
-          "svg": "<svg viewBox=\"0 0 420 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"2\" width=\"416\" height=\"121\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"95\" y=\"84\" width=\"20\" height=\"26\" fill=\"#475569\"/><ellipse cx=\"105\" cy=\"82\" rx=\"56\" ry=\"14\" fill=\"#94a3b8\" stroke=\"#334155\" stroke-width=\"2.5\"/><path d=\"M 80 78 Q 76 46 88 38 L 122 38 Q 134 46 130 78 Z\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\"/><ellipse cx=\"105\" cy=\"38\" rx=\"17\" ry=\"5\" fill=\"#f59e0b\" stroke=\"#92400e\" stroke-width=\"2\"/><path d=\"M 55 102 A 58 14 0 0 0 155 102\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"158,102 149,97.5 149,106.5\" fill=\"#2563eb\"/><rect x=\"195\" y=\"18\" width=\"202\" height=\"88\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"210\" y=\"40\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f172a\">Starts from rest: ωi = 0 rad/s</text><text x=\"210\" y=\"61\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#d97706\" font-weight=\"bold\">Acceleration: α = 4 rad/s²</text><text x=\"210\" y=\"82\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f172a\">Time: t = 5 s</text><text x=\"210\" y=\"99\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">Target: θ = ?</text></svg>",
-          "tiles": ["1/2", "α", "t²", "ωf", "t", "2"],
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Potter's Wheel</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ωi = 0</text><text x=\"305\" y=\"66\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">α = 4 rad/s²</text><text x=\"305\" y=\"94\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">t = 5 s, θ = ?</text></svg>",
+          "tiles": [
+            "1/2",
+            "α",
+            "t²",
+            "ωi",
+            "r"
+          ],
           "line1": [
-            { "t": "text", "v": "<span>θ =</span>" },
-            { "t": "slot", "id": "s1", "ans": "1/2" },
-            { "t": "text", "v": "<span>·</span>" },
-            { "t": "slot", "id": "s2", "ans": "α" },
-            { "t": "text", "v": "<span>·</span>" },
-            { "t": "slot", "id": "s3", "ans": "t²" }
+            {
+              "t": "txt",
+              "v": "θ = "
+            },
+            {
+              "t": "slot",
+              "ans": "1/2"
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "slot",
+              "ans": "α"
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "slot",
+              "ans": "t²"
+            }
           ],
           "line2": [
-            { "t": "text", "v": "<span>θ =</span>" },
-            { "t": "frac", "num": [{ "t": "text", "v": "<span>1</span>" }], "den": [{ "t": "text", "v": "<span>2</span>" }] },
-            { "t": "text", "v": "<span>·</span>" },
-            { "t": "input", "id": "n1", "ans": [4] },
-            { "t": "text", "v": "<span>·</span>" },
-            { "t": "input", "id": "n2", "ans": [5], "sup": "2" }
+            {
+              "t": "txt",
+              "v": "θ = 1/2 · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                4
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                25,
+                5
+              ]
+            }
           ],
           "line3": {
-            "label": "θ =",
-            "ans": [50],
+            "prefix": "θ =",
+            "ans": [
+              50
+            ],
             "unit": "rad",
-            "units": ["rad", "rad/s", "rad/s²", "s", "m"]
-          }
+            "units": [
+              "rad",
+              "rad/s",
+              "rad/s²",
+              "m",
+              "s"
+            ]
+          },
+          "explanation": "θ = 1/2 · 4 · 5² = 50 rad."
         },
         {
           "type": "problem3line",
           "points": 8,
-          "stepPoints": [2, 2, 3, 1],
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
           "prompt": "A bicycle wheel speeds up smoothly from an initial angular velocity (ωi) of 2 rad/s to a final angular velocity (ωf) of 14 rad/s in 5 seconds. Calculate the angular displacement (θ) of the wheel.",
-          "svg": "<svg viewBox=\"0 0 420 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"2\" width=\"416\" height=\"121\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"105\" cy=\"62\" r=\"42\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"5\"/><circle cx=\"105\" cy=\"62\" r=\"36\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/><line x1=\"105\" y1=\"26\" x2=\"105\" y2=\"98\" stroke=\"#64748b\" stroke-width=\"1.5\"/><line x1=\"69\" y1=\"62\" x2=\"141\" y2=\"62\" stroke=\"#64748b\" stroke-width=\"1.5\"/><line x1=\"80\" y1=\"37\" x2=\"130\" y2=\"87\" stroke=\"#64748b\" stroke-width=\"1.5\"/><line x1=\"130\" y1=\"37\" x2=\"80\" y2=\"87\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"105\" cy=\"62\" r=\"6\" fill=\"#2563eb\"/><path d=\"M 105 12 A 50 50 0 0 1 155 62\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"155,64 150.5,55 159.5,55\" fill=\"#2563eb\"/><rect x=\"195\" y=\"18\" width=\"202\" height=\"88\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"210\" y=\"40\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f172a\">Initial: ωi = 2 rad/s</text><text x=\"210\" y=\"61\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#16a34a\" font-weight=\"bold\">Final: ωf = 14 rad/s</text><text x=\"210\" y=\"82\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f172a\">Time: t = 5 s</text><text x=\"210\" y=\"99\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">Target: θ = ?</text></svg>",
-          "tiles": ["ωi", "ωf", "t", "α", "t²", "θ"],
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Bicycle Wheel</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">2 → 14 rad/s</text><text x=\"305\" y=\"66\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">t = 5 s, θ = ?</text></svg>",
+          "tiles": [
+            "ωi",
+            "ωf",
+            "t",
+            "α",
+            "r"
+          ],
           "line1": [
-            { "t": "text", "v": "<span>θ =</span>" },
             {
-              "t": "frac",
-              "num": [
-                { "t": "slot", "id": "s1", "ans": "ωi" },
-                { "t": "text", "v": "<span>+</span>" },
-                { "t": "slot", "id": "s2", "ans": "ωf" }
-              ],
-              "den": [
-                { "t": "text", "v": "<span>2</span>" }
-              ]
+              "t": "txt",
+              "v": "θ = (("
             },
-            { "t": "text", "v": "<span>·</span>" },
-            { "t": "slot", "id": "s3", "ans": "t" }
+            {
+              "t": "slot",
+              "ans": "ωi"
+            },
+            {
+              "t": "txt",
+              "v": " + "
+            },
+            {
+              "t": "slot",
+              "ans": "ωf"
+            },
+            {
+              "t": "txt",
+              "v": ") / 2) · "
+            },
+            {
+              "t": "slot",
+              "ans": "t"
+            }
           ],
           "line2": [
-            { "t": "text", "v": "<span>θ =</span>" },
             {
-              "t": "frac",
-              "num": [
-                { "t": "input", "id": "n1", "ans": [2] },
-                { "t": "text", "v": "<span>+</span>" },
-                { "t": "input", "id": "n2", "ans": [14] }
-              ],
-              "den": [
-                { "t": "text", "v": "<span>2</span>" }
+              "t": "txt",
+              "v": "θ = (("
+            },
+            {
+              "t": "num",
+              "ans": [
+                2
               ]
             },
-            { "t": "text", "v": "<span>·</span>" },
-            { "t": "input", "id": "n3", "ans": [5] }
+            {
+              "t": "txt",
+              "v": " + "
+            },
+            {
+              "t": "num",
+              "ans": [
+                14
+              ]
+            },
+            {
+              "t": "txt",
+              "v": ") / 2) · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                5
+              ]
+            }
           ],
           "line3": {
-            "label": "θ =",
-            "ans": [40],
+            "prefix": "θ =",
+            "ans": [
+              40
+            ],
             "unit": "rad",
-            "units": ["rad", "rad/s", "rad/s²", "s", "m"]
-          }
+            "units": [
+              "rad",
+              "rad/s",
+              "rad/s²",
+              "m",
+              "s"
+            ]
+          },
+          "explanation": "θ = ((2 + 14)/2) · 5 = 40 rad."
         },
         {
           "type": "problem3line",
           "points": 8,
-          "stepPoints": [2, 2, 3, 1],
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
           "prompt": "A washing machine drum spinning at an initial angular velocity (ωi) of 28 rad/s applies its brake and comes to a complete stop (0 rad/s) in 4 seconds. Calculate the angular acceleration (α) of the drum.",
-          "svg": "<svg viewBox=\"0 0 420 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"2\" width=\"416\" height=\"121\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"55\" y=\"14\" width=\"96\" height=\"96\" rx=\"8\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2.5\"/><line x1=\"55\" y1=\"32\" x2=\"151\" y2=\"32\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"138\" cy=\"23\" r=\"4\" fill=\"#dc2626\"/><circle cx=\"103\" cy=\"68\" r=\"28\" fill=\"#bfdbfe\" stroke=\"#334155\" stroke-width=\"4\"/><path d=\"M 83 68 A 20 20 0 0 1 103 48\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"105,48 96,43.5 96,52.5\" fill=\"#dc2626\"/><rect x=\"195\" y=\"18\" width=\"202\" height=\"88\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"210\" y=\"40\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f172a\">Initial: ωi = 28 rad/s</text><text x=\"210\" y=\"61\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#dc2626\" font-weight=\"bold\">Stops: ωf = 0 rad/s</text><text x=\"210\" y=\"82\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f172a\">Time: t = 4 s</text><text x=\"210\" y=\"99\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">Target: α = ?</text></svg>",
-          "tiles": ["ωf", "ωi", "t", "θ", "1/2", "t²"],
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Washing Drum</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">28 → 0 rad/s</text><text x=\"305\" y=\"66\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">α = ?</text><text x=\"305\" y=\"94\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">t = 4 s</text></svg>",
+          "tiles": [
+            "ωf",
+            "ωi",
+            "t",
+            "θ",
+            "r"
+          ],
           "line1": [
-            { "t": "text", "v": "<span>α =</span>" },
             {
-              "t": "frac",
-              "num": [
-                { "t": "slot", "id": "s1", "ans": "ωf" },
-                { "t": "text", "v": "<span>−</span>" },
-                { "t": "slot", "id": "s2", "ans": "ωi" }
-              ],
-              "den": [
-                { "t": "slot", "id": "s3", "ans": "t" }
-              ]
+              "t": "txt",
+              "v": "α = ("
+            },
+            {
+              "t": "slot",
+              "ans": "ωf"
+            },
+            {
+              "t": "txt",
+              "v": " − "
+            },
+            {
+              "t": "slot",
+              "ans": "ωi"
+            },
+            {
+              "t": "txt",
+              "v": ") / "
+            },
+            {
+              "t": "slot",
+              "ans": "t"
             }
           ],
           "line2": [
-            { "t": "text", "v": "<span>α =</span>" },
             {
-              "t": "frac",
-              "num": [
-                { "t": "input", "id": "n1", "ans": [0] },
-                { "t": "text", "v": "<span>−</span>" },
-                { "t": "input", "id": "n2", "ans": [28] }
-              ],
-              "den": [
-                { "t": "input", "id": "n3", "ans": [4] }
+              "t": "txt",
+              "v": "α = ("
+            },
+            {
+              "t": "num",
+              "ans": [
+                0
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " − "
+            },
+            {
+              "t": "num",
+              "ans": [
+                28
+              ]
+            },
+            {
+              "t": "txt",
+              "v": ") / "
+            },
+            {
+              "t": "num",
+              "ans": [
+                4
               ]
             }
           ],
           "line3": {
-            "label": "α =",
-            "ans": [-7],
+            "prefix": "α =",
+            "ans": [
+              -7
+            ],
             "unit": "rad/s²",
-            "units": ["rad/s²", "rad/s", "rad", "s", "m/s²"]
-          }
+            "units": [
+              "rad/s²",
+              "rad/s",
+              "rad",
+              "m/s²",
+              "s"
+            ]
+          },
+          "explanation": "α = (0 − 28) / 4 = −7 rad/s²."
         }
       ]
     },
     {
-      "title": "Section 3 — Visual Logic & Intuitive Reasoning",
-      "subtitle": "Observe carefully and deduce the logical physics outcome (4 pts each).",
+      "title": "Section 3: Visual & Intuitive Reasoning (20 pts)",
       "items": [
         {
           "type": "mcq",
           "points": 4,
-          "prompt": "Look at the spinning saw blade diagram. Its angular velocity (ω) is positive (+40 rad/s), while its angular acceleration (α) points in the opposite direction (-8 rad/s²). What is happening to the blade?",
-          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"2\" width=\"416\" height=\"126\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"120\" cy=\"65\" r=\"36\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"3\" stroke-dasharray=\"8,4\"/><circle cx=\"120\" cy=\"65\" r=\"8\" fill=\"#334155\"/><path d=\"M 120 17 A 48 48 0 0 1 168 65\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"168,67 163.5,58 172.5,58\" fill=\"#2563eb\"/><path d=\"M 72 65 A 48 48 0 0 0 120 113\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"72,63 67.5,72 76.5,72\" fill=\"#dc2626\"/><rect x=\"210\" y=\"24\" width=\"190\" height=\"82\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"224\" y=\"52\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#2563eb\">ω = +40 rad/s (Clockwise)</text><text x=\"224\" y=\"82\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">α = -8 rad/s² (Opposing)</text></svg>",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Area Under ω-t Graph</text><line x1=\"65.0\" y1=\"112.0\" x2=\"359.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"367.0,112.0 359.0,116.0 359.0,108.0\" fill=\"#334155\"/><line x1=\"65.0\" y1=\"112.0\" x2=\"65.0\" y2=\"28.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"65.0,20.0 69.0,28.0 61.0,28.0\" fill=\"#334155\"/><text x=\"373\" y=\"116\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"start\">t</text><text x=\"57\" y=\"24\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"end\">ω</text><polyline points=\"65.0,112.0 355.0,30.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"65.0\" cy=\"112.0\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"355.0\" cy=\"30.0\" r=\"4\" fill=\"#2563eb\"/></svg>",
+          "prompt": "What physical quantity equals the area under an angular velocity vs. time (ω-t) graph?",
           "options": [
-            "It is speeding up faster and faster",
-            "It is slowing down toward a stop",
-            "It is spinning at a perfectly constant speed",
-            "It instantly freezes with zero displacement"
+            "Angular acceleration α",
+            "Angular displacement θ",
+            "Radius r",
+            "Torque τ"
           ],
-          "answer": 1
-        },
-        {
-          "type": "tf",
-          "points": 4,
-          "prompt": "True or False: During Stage 2 (Steady Spin), the washing machine drum keeps rotating at a constant 30 rad/s, which means its angular acceleration is α = 0 rad/s².",
-          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"2\" width=\"416\" height=\"126\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"18\" y=\"24\" width=\"112\" height=\"82\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"74\" y=\"46\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#475569\" text-anchor=\"middle\">Stage 1: Spin-Up</text><text x=\"74\" y=\"72\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#16a34a\" text-anchor=\"middle\">0 → 30 rad/s</text><text x=\"74\" y=\"94\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#64748b\" text-anchor=\"middle\">α &gt; 0</text><rect x=\"148\" y=\"18\" width=\"124\" height=\"94\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"210\" y=\"44\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\" text-anchor=\"middle\">Stage 2: Steady</text><text x=\"210\" y=\"70\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">30 → 30 rad/s</text><text x=\"210\" y=\"96\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\" text-anchor=\"middle\">α = ?</text><rect x=\"290\" y=\"24\" width=\"112\" height=\"82\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"346\" y=\"46\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#475569\" text-anchor=\"middle\">Stage 3: Braking</text><text x=\"346\" y=\"72\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#dc2626\" text-anchor=\"middle\">30 → 0 rad/s</text><text x=\"346\" y=\"94\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#64748b\" text-anchor=\"middle\">α &lt; 0</text></svg>",
-          "options": ["True", "False"],
-          "answer": 0
+          "answer": 1,
+          "explanation": "The area under the ω-t curve gives total angular displacement θ."
         },
         {
           "type": "mcq",
           "points": 4,
-          "prompt": "Both machines below start from rest. The jet turbine reaches a huge spin rate in just 2 seconds, while the giant Ferris wheel gently reaches a slow spin rate in 10 seconds. Which one has the larger angular acceleration (α)?",
-          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"2\" width=\"416\" height=\"126\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"16\" y=\"14\" width=\"184\" height=\"102\" rx=\"8\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><circle cx=\"62\" cy=\"65\" r=\"24\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><line x1=\"62\" y1=\"41\" x2=\"62\" y2=\"89\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"38\" y1=\"65\" x2=\"86\" y2=\"65\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"142\" y=\"42\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\" text-anchor=\"middle\">Jet Turbine</text><text x=\"142\" y=\"64\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\" text-anchor=\"middle\">0 → 100 rad/s</text><text x=\"142\" y=\"84\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#16a34a\" text-anchor=\"middle\">in t = 2 s</text><rect x=\"220\" y=\"14\" width=\"184\" height=\"102\" rx=\"8\" fill=\"#ffffff\" stroke=\"#d97706\" stroke-width=\"2\"/><circle cx=\"266\" cy=\"65\" r=\"28\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"2.5\"/><line x1=\"266\" y1=\"37\" x2=\"266\" y2=\"93\" stroke=\"#d97706\" stroke-width=\"1.5\"/><line x1=\"238\" y1=\"65\" x2=\"294\" y2=\"65\" stroke=\"#d97706\" stroke-width=\"1.5\"/><text x=\"348\" y=\"42\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#b45309\" text-anchor=\"middle\">Ferris Wheel</text><text x=\"348\" y=\"64\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\" text-anchor=\"middle\">0 → 2 rad/s</text><text x=\"348\" y=\"84\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#64748b\" text-anchor=\"middle\">in t = 10 s</text></svg>",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Two Wheels</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">Wheel B: 2× α</text><text x=\"305\" y=\"66\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Same t from rest</text></svg>",
+          "prompt": "Two wheels start from rest for the same time t. Wheel B has twice the α of Wheel A. How does Wheel B's angle θ compare?",
           "options": [
-            "The jet turbine, because its angular velocity changes much more every second",
-            "The Ferris wheel, because it takes a longer time to speed up",
-            "Both have the exact same angular acceleration",
-            "Neither accelerates because both start from rest"
+            "Same",
+            "2 times larger",
+            "4 times larger",
+            "Half as large"
           ],
-          "answer": 0
-        },
-        {
-          "type": "mcq",
-          "points": 4,
-          "prompt": "Two identical wheels start from rest with the exact same constant angular acceleration (α = 2 rad/s²). Wheel B accelerates for twice as much time as Wheel A (t = 4 s instead of 2 s). Using θ = 1/2 · α · t², how much total angle does Wheel B turn through?",
-          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"2\" width=\"416\" height=\"126\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"18\" y=\"16\" width=\"180\" height=\"98\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><circle cx=\"68\" cy=\"66\" r=\"28\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><path d=\"M 68 66 L 96 66 A 28 28 0 0 0 68 38 Z\" fill=\"#60a5fa\"/><text x=\"144\" y=\"44\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Wheel A</text><text x=\"144\" y=\"66\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#475569\" text-anchor=\"middle\">t = 2 s</text><text x=\"144\" y=\"88\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\" text-anchor=\"middle\">θ = 4 rad</text><rect x=\"222\" y=\"16\" width=\"180\" height=\"98\" rx=\"8\" fill=\"#ffffff\" stroke=\"#16a34a\" stroke-width=\"2\"/><circle cx=\"272\" cy=\"66\" r=\"28\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><circle cx=\"272\" cy=\"66\" r=\"18\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/><text x=\"348\" y=\"44\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\" text-anchor=\"middle\">Wheel B (2× time)</text><text x=\"348\" y=\"66\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#475569\" text-anchor=\"middle\">t = 4 s</text><text x=\"348\" y=\"88\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#16a34a\" text-anchor=\"middle\">θ = ? rad</text></svg>",
-          "options": [
-            "The same angle (4 rad)",
-            "2 times as large (8 rad)",
-            "4 times as large (16 rad)",
-            "Half as large (2 rad)"
-          ],
-          "answer": 2
+          "answer": 1,
+          "explanation": "In θ = 1/2 · α · t², θ is directly proportional to α, so doubling α doubles θ."
         },
         {
           "type": "tf",
           "points": 4,
-          "prompt": "True or False: Even though the angular acceleration gauge (α) is offline, you can still calculate the exact angular displacement (θ) from the three working gauges using θ = ((ωi + ωf) / 2) · t.",
-          "svg": "<svg viewBox=\"0 0 420 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"2\" width=\"416\" height=\"126\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"18\" y=\"24\" width=\"86\" height=\"82\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"61\" y=\"52\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#166534\" text-anchor=\"middle\">ωi ✓</text><text x=\"61\" y=\"78\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f172a\" text-anchor=\"middle\">4 rad/s</text><rect x=\"116\" y=\"24\" width=\"86\" height=\"82\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"159\" y=\"52\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#166534\" text-anchor=\"middle\">ωf ✓</text><text x=\"159\" y=\"78\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f172a\" text-anchor=\"middle\">12 rad/s</text><rect x=\"214\" y=\"24\" width=\"86\" height=\"82\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"257\" y=\"52\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#166534\" text-anchor=\"middle\">t ✓</text><text x=\"257\" y=\"78\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#0f172a\" text-anchor=\"middle\">5 s</text><rect x=\"312\" y=\"24\" width=\"90\" height=\"82\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/><text x=\"357\" y=\"52\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#991b1b\" text-anchor=\"middle\">α ✗</text><text x=\"357\" y=\"78\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#991b1b\" text-anchor=\"middle\">Offline</text></svg>",
-          "options": ["True", "False"],
-          "answer": 0
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Braking to Zero</text><line x1=\"65.0\" y1=\"112.0\" x2=\"359.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"367.0,112.0 359.0,116.0 359.0,108.0\" fill=\"#334155\"/><line x1=\"65.0\" y1=\"112.0\" x2=\"65.0\" y2=\"28.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"65.0,20.0 69.0,28.0 61.0,28.0\" fill=\"#334155\"/><text x=\"373\" y=\"116\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"start\">t</text><text x=\"57\" y=\"24\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"end\">ω</text><polyline points=\"65.0,46.4 355.0,112.0\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"65.0\" cy=\"46.4\" r=\"4\" fill=\"#dc2626\"/><circle cx=\"355.0\" cy=\"112.0\" r=\"4\" fill=\"#dc2626\"/></svg>",
+          "prompt": "True or False: While a forward-spinning wheel brakes to a stop, its angular displacement θ is still positive even though α is negative.",
+          "answer": "true",
+          "explanation": "True! It keeps turning forward while slowing down, so θ increases positively."
+        },
+        {
+          "type": "mcq",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">No-Time Setup</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ωi = 0</text><text x=\"305\" y=\"66\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">α = 4 rad/s²</text><text x=\"305\" y=\"94\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">θ = 2 rad, ωf = ?</text></svg>",
+          "prompt": "A disk starts from rest with α = 4 rad/s² and turns through θ = 2 rad. Find ωf without finding time.",
+          "options": [
+            "2 rad/s",
+            "4 rad/s",
+            "8 rad/s",
+            "16 rad/s"
+          ],
+          "answer": 1,
+          "explanation": "ωf = √(2 · 4 · 2) = √16 = 4 rad/s."
+        },
+        {
+          "type": "mcq",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Double Time</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ωi = 0</text><text x=\"305\" y=\"66\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">t → 2t</text></svg>",
+          "prompt": "Starting from rest with constant α, if you double the acceleration time t, what happens to final angular velocity ωf?",
+          "options": [
+            "Stays the same",
+            "Doubles",
+            "Quadruples",
+            "Halves"
+          ],
+          "answer": 1,
+          "explanation": "Because ωf = α · t, doubling t doubles ωf."
         }
       ]
     },
     {
-      "title": "Section 4 — Pattern Recognition & Physics Detective",
-      "subtitle": "Spot the pattern in the table, graph, or trend (6 pts each).",
+      "title": "Section 4: Inductive Data & Pattern Deduction (18 pts)",
       "items": [
         {
           "type": "numeric",
           "points": 6,
-          "prompt": "A cooling fan accelerates at a constant rate, producing the angular velocity readings in the table and graph. Spot the steady step pattern to find its angular velocity (ω) at t = 4 s.",
-          "tableHtml": "<table class=\"data-table\"><thead><tr><th>Time t (s)</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr><td><strong>Angular Velocity ω (rad/s)</strong></td><td>2</td><td>5</td><td>8</td><td>11</td><td><strong>?</strong></td></tr></tbody></table>",
-          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"2\" width=\"416\" height=\"131\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"108\" x2=\"368\" y2=\"108\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"370,108 361,103.5 361,112.5\" fill=\"#334155\"/><line x1=\"60\" y1=\"108\" x2=\"60\" y2=\"18\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"60,16 55.5,25 64.5,25\" fill=\"#334155\"/><line x1=\"75\" y1=\"97\" x2=\"264\" y2=\"46\" stroke=\"#2563eb\" stroke-width=\"3\"/><line x1=\"264\" y1=\"46\" x2=\"327\" y2=\"29\" stroke=\"#2563eb\" stroke-width=\"2.5\" stroke-dasharray=\"5,4\"/><circle cx=\"75\" cy=\"97\" r=\"4.5\" fill=\"#2563eb\"/><circle cx=\"138\" cy=\"80\" r=\"4.5\" fill=\"#2563eb\"/><circle cx=\"201\" cy=\"63\" r=\"4.5\" fill=\"#2563eb\"/><circle cx=\"264\" cy=\"46\" r=\"4.5\" fill=\"#2563eb\"/><circle cx=\"327\" cy=\"29\" r=\"5.5\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"75\" y=\"123\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\" text-anchor=\"middle\">0</text><text x=\"138\" y=\"123\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\" text-anchor=\"middle\">1</text><text x=\"201\" y=\"123\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\" text-anchor=\"middle\">2</text><text x=\"264\" y=\"123\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\" text-anchor=\"middle\">3</text><text x=\"327\" y=\"123\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\" text-anchor=\"middle\">4 s</text><text x=\"346\" y=\"33\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">?</text><text x=\"32\" y=\"24\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\">ω</text><text x=\"385\" y=\"112\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\">t</text></svg>",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Data: t=0→5, t=1→9, t=2→13, t=3→17</text><line x1=\"65.0\" y1=\"112.0\" x2=\"359.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"367.0,112.0 359.0,116.0 359.0,108.0\" fill=\"#334155\"/><line x1=\"65.0\" y1=\"112.0\" x2=\"65.0\" y2=\"28.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"65.0,20.0 69.0,28.0 61.0,28.0\" fill=\"#334155\"/><text x=\"373\" y=\"116\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"start\">t (s)</text><text x=\"57\" y=\"24\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"end\">ω (rad/s)</text><polyline points=\"65.0,95.6 160.7,75.1 259.3,54.6 355.0,34.1\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"65.0\" cy=\"95.6\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"160.7\" cy=\"75.1\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"259.3\" cy=\"54.6\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"355.0\" cy=\"34.1\" r=\"4\" fill=\"#2563eb\"/></svg>",
+          "prompt": "A rotor's spin is logged: t=0 s (5 rad/s), t=1 s (9 rad/s), t=2 s (13 rad/s), t=3 s (17 rad/s). Predict ω at t = 6 s.",
           "prefix": "ω =",
           "unit": "(rad/s)",
-          "answer": [14]
+          "answer": [
+            29
+          ],
+          "explanation": "ωi = 5 rad/s and α = 4 rad/s², so at t = 6 s, ω = 5 + 4 · 6 = 29 rad/s."
         },
         {
           "type": "numeric",
           "points": 6,
-          "prompt": "In the PhET Ladybug Revolution simulation, a wheel starts from rest with α = 2 rad/s² and records the angular displacements below. Spot the square pattern (t²) to determine the missing angular displacement (θ) at t = 4 s.",
-          "tableHtml": "<table class=\"data-table\"><thead><tr><th>Time t (s)</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr><td><strong>Angular Displacement θ (rad)</strong></td><td>0</td><td>1</td><td>4</td><td>9</td><td><strong>?</strong></td></tr></tbody></table>",
-          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"2\" width=\"416\" height=\"131\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"108\" x2=\"368\" y2=\"108\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"370,108 361,103.5 361,112.5\" fill=\"#334155\"/><line x1=\"60\" y1=\"108\" x2=\"60\" y2=\"18\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"60,16 55.5,25 64.5,25\" fill=\"#334155\"/><path d=\"M 75 108 Q 185 103 264 63\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"3\"/><path d=\"M 264 63 Q 298 46 327 28\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2.5\" stroke-dasharray=\"5,4\"/><circle cx=\"75\" cy=\"108\" r=\"4.5\" fill=\"#16a34a\"/><circle cx=\"138\" cy=\"103\" r=\"4.5\" fill=\"#16a34a\"/><circle cx=\"201\" cy=\"88\" r=\"4.5\" fill=\"#16a34a\"/><circle cx=\"264\" cy=\"63\" r=\"4.5\" fill=\"#16a34a\"/><circle cx=\"327\" cy=\"28\" r=\"5.5\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"75\" y=\"123\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\" text-anchor=\"middle\">0</text><text x=\"138\" y=\"123\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\" text-anchor=\"middle\">1</text><text x=\"201\" y=\"123\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\" text-anchor=\"middle\">2</text><text x=\"264\" y=\"123\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\" text-anchor=\"middle\">3</text><text x=\"327\" y=\"123\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\" text-anchor=\"middle\">4 s</text><text x=\"346\" y=\"32\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">?</text><text x=\"32\" y=\"24\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\">θ</text><text x=\"385\" y=\"112\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\">t</text></svg>",
-          "prefix": "θ =",
-          "unit": "(rad)",
-          "answer": [16]
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Braking: t=0→24, t=2→18, t=4→12</text><line x1=\"65.0\" y1=\"112.0\" x2=\"359.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"367.0,112.0 359.0,116.0 359.0,108.0\" fill=\"#334155\"/><line x1=\"65.0\" y1=\"112.0\" x2=\"65.0\" y2=\"28.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"65.0,20.0 69.0,28.0 61.0,28.0\" fill=\"#334155\"/><text x=\"373\" y=\"116\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"start\">t (s)</text><text x=\"57\" y=\"24\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"end\">ω (rad/s)</text><polyline points=\"65.0,30.0 210.0,50.5 355.0,71.0\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"65.0\" cy=\"30.0\" r=\"4\" fill=\"#dc2626\"/><circle cx=\"210.0\" cy=\"50.5\" r=\"4\" fill=\"#dc2626\"/><circle cx=\"355.0\" cy=\"71.0\" r=\"4\" fill=\"#dc2626\"/></svg>",
+          "prompt": "A braking wheel slows from 24 rad/s at t=0 s to 18 rad/s at t=2 s and 12 rad/s at t=4 s. At what time t does it reach a complete stop (0 rad/s)?",
+          "prefix": "t =",
+          "unit": "(s)",
+          "answer": [
+            8
+          ],
+          "explanation": "It loses 3 rad/s every second (α = −3 rad/s²), so 24 / 3 = 8 s to stop."
         },
         {
-          "type": "mcq",
+          "type": "numeric",
           "points": 6,
-          "prompt": "A spinning bicycle wheel brakes uniformly to a stop, producing the angular velocity vs. time data and graph below. How much does its angular velocity change each second (its angular acceleration α)?",
-          "tableHtml": "<table class=\"data-table\"><thead><tr><th>Time t (s)</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td><strong>Angular Velocity ω (rad/s)</strong></td><td>20</td><td>16</td><td>12</td><td>8</td><td>4</td><td>0</td></tr></tbody></table>",
-          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"2\" y=\"2\" width=\"416\" height=\"131\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"62\" y1=\"108\" x2=\"368\" y2=\"108\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"370,108 361,103.5 361,112.5\" fill=\"#334155\"/><line x1=\"62\" y1=\"108\" x2=\"62\" y2=\"18\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"62,16 57.5,25 66.5,25\" fill=\"#334155\"/><line x1=\"74\" y1=\"28\" x2=\"324\" y2=\"108\" stroke=\"#dc2626\" stroke-width=\"3\"/><circle cx=\"74\" cy=\"28\" r=\"4.5\" fill=\"#dc2626\"/><circle cx=\"124\" cy=\"44\" r=\"4.5\" fill=\"#dc2626\"/><circle cx=\"174\" cy=\"60\" r=\"4.5\" fill=\"#dc2626\"/><circle cx=\"224\" cy=\"76\" r=\"4.5\" fill=\"#dc2626\"/><circle cx=\"274\" cy=\"92\" r=\"4.5\" fill=\"#dc2626\"/><circle cx=\"324\" cy=\"108\" r=\"4.5\" fill=\"#dc2626\"/><text x=\"42\" y=\"32\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\" text-anchor=\"middle\">20</text><text x=\"42\" y=\"72\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\" text-anchor=\"middle\">10</text><text x=\"42\" y=\"111\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\" text-anchor=\"middle\">0</text><text x=\"74\" y=\"123\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\" text-anchor=\"middle\">0</text><text x=\"124\" y=\"123\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\" text-anchor=\"middle\">1</text><text x=\"174\" y=\"123\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\" text-anchor=\"middle\">2</text><text x=\"224\" y=\"123\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\" text-anchor=\"middle\">3</text><text x=\"274\" y=\"123\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\" text-anchor=\"middle\">4</text><text x=\"324\" y=\"123\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\" text-anchor=\"middle\">5 s</text><text x=\"245\" y=\"46\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">Braking Slope = α</text></svg>",
-          "options": [
-            "+4 rad/s²",
-            "-4 rad/s²",
-            "-5 rad/s²",
-            "-20 rad/s²"
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">From Rest: θ=2→ω=4, θ=8→ω=8, θ=18→ω=?</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Constant α</text></svg>",
+          "prompt": "Starting from rest with constant α: after θ = 2 rad, ωf = 4 rad/s; after θ = 8 rad, ωf = 8 rad/s. Predict ωf after θ = 18 rad.",
+          "prefix": "ωf =",
+          "unit": "(rad/s)",
+          "answer": [
+            12
           ],
-          "answer": 1
+          "explanation": "From ωf² = 2·α·θ, 2·α = 8, so ωf = √(8 · 18) = √144 = 12 rad/s."
         }
       ]
     }

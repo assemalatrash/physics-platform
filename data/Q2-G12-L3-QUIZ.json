@@ -1,0 +1,530 @@
+{
+  "meta": {
+    "labCode": "Q2-G12-L3-QUIZ",
+    "topic": "Friction Concepts",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Friction Concepts — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Maximum Static Friction",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>f<sub>s,max</sub></span> = <span>μ<sub>s</sub></span> · N</span></div>"
+      },
+      {
+        "name": "Flat Skid Deceleration",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">a = <span>μ<sub>k</sub></span> · g</span></div>"
+      },
+      {
+        "name": "Kinetic Friction on a Ramp",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>f<sub>k</sub></span> = <span>μ<sub>k</sub></span> · W · cos θ</span></div>"
+      },
+      {
+        "name": "Rough Floor Acceleration",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">a =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>F<sub>app</sub></span> − <span>f<sub>k</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\">m</span></span></span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>Static vs. Kinetic:</strong> Always <span>μ<sub>s</sub></span> > <span>μ<sub>k</sub></span> (harder to start sliding than to keep sliding!)",
+      "<strong>Earth Gravity:</strong> g = 10 <span>m/s<sup>2</sup></span> (or 9.8 <span>m/s<sup>2</sup></span>)"
+    ],
+    "units": [
+      "<strong><span>f<sub>s,max</sub></span>, <span>f<sub>k</sub></span>, N, W:</strong> N • <strong><span>μ<sub>s</sub></span>, <span>μ<sub>k</sub></span>:</strong> unitless • <strong>a:</strong> <span>m/s<sup>2</sup></span>"
+    ],
+    "tips": [
+      "Static friction adjusts to match your push up to fs,max = μs · N; once you exceed fs,max, the object breaks free and kinetic friction takes over.",
+      "Notice mass cancels in flat-road skidding: a = μk · g is independent of vehicle mass!"
+    ]
+  },
+  "sections": [
+    {
+      "title": "Section 1: Core Concept Mastery (30 pts)",
+      "items": [
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "What causes friction at the microscopic level between two solid surfaces?",
+          "options": [
+            "Gravity pulling objects sideways",
+            "Tiny microscopic surface roughness peaks catching and forming temporary intermolecular bonds",
+            "Air molecules pushing objects forward",
+            "Magnetic poles inside plastic and wood"
+          ],
+          "answer": 1,
+          "explanation": "Correct choice: Tiny microscopic surface roughness peaks catching and forming temporary intermolecular bonds."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A runner pushes backward against the starting blocks and sprints forward to the West without slipping. In which direction does static friction from the track act on the runner's shoes?",
+          "options": [
+            "Straight West (forward)",
+            "Straight East (backward)",
+            "Straight upward",
+            "Straight downward"
+          ],
+          "answer": 0,
+          "explanation": "Correct choice: Straight West (forward).",
+          "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"172\" y=\"54\" width=\"76\" height=\"40\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"79.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Static</text><line x1=\"250.0\" y1=\"74.0\" x2=\"335.0\" y2=\"74.0\" stroke=\"#2563eb\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"345.0,74.0 335.0,79.0 335.0,69.0\" fill=\"#2563eb\"/><text x=\"300\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#1d4ed8\" text-anchor=\"middle\">Fapp</text><line x1=\"170.0\" y1=\"74.0\" x2=\"85.0\" y2=\"74.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"75.0,74.0 85.0,69.0 85.0,79.0\" fill=\"#ea580c\"/><text x=\"120\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#c2410c\" text-anchor=\"middle\">fs ≤ μs·N</text></svg>"
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A 10 kg crate sits on · flat floor (so · = 100 N) where μs · 1/2 (making fsmax · 50 N) and μk · 1/4 (making fk · 25 N). If you push the stationary crate horizontally with 30 N, what happens?",
+          "options": [
+            "It accelerates at · m/s^2",
+            "It stays at rest and static friction equals 30 N",
+            "It stays at rest and static friction equals 50 N",
+            "It slides backward"
+          ],
+          "answer": 1,
+          "explanation": "Correct choice: It stays at rest and static friction equals 30 N."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "For the exact same 10 kg crate in Question · (where fk · 25 · once sliding), how much horizontal force must you apply to keep it sliding at · steady, CONSTANT velocity?",
+          "options": [
+            "0 N",
+            "²5 N",
+            "50 N",
+            "100 N"
+          ],
+          "answer": 1,
+          "explanation": "Correct choice: ²5 N."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "If you pull · heavy suitcase across an airport floor using an angled strap that pulls slightly UPWARD as well as forward, how does the kinetic friction force change compared to pulling purely horizontally?",
+          "options": [
+            "Friction decreases because the upward pull reduces the Normal Force (N)",
+            "Friction increases because the upward pull increases the Normal Force (N)",
+            "Friction stays unchanged",
+            "Friction doubles"
+          ],
+          "answer": 0,
+          "explanation": "Correct choice: Friction decreases because the upward pull reduces the Normal Force (N).",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Skid</text><line x1=\"162.0\" y1=\"81.0\" x2=\"75.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"65.0,81.0 75.0,76.0 75.0,86.0\" fill=\"#dc2626\"/><text x=\"108\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">a = μk · g</text></svg>"
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "Two boxes made of identical wood (same μk) slide across the same flat floor and coast to · stop. Box · has three times the mass of Box 1. How does the deceleration magnitude (a · μk · g) of Box · compare to Box 1?",
+          "options": [
+            "Box · decelerates · times faster",
+            "Box · decelerates 1/3 as fast",
+            "Both boxes have the exact same deceleration magnitude (mass cancels out)",
+            "Box · never stops"
+          ],
+          "answer": 2,
+          "explanation": "Correct choice: Both boxes have the exact same deceleration magnitude (mass cancels out)."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A block of weight · = 50 · rests on · 3-4-5 inclined ramp (where cosθ · 4/5) with μk · 1/2. Using fk · μk · W · cosθ, what is the kinetic friction force when it slides?",
+          "options": [
+            "10 N",
+            "²0 N",
+            "²5 N",
+            "40 N"
+          ],
+          "answer": 1,
+          "explanation": "Correct choice: ²0 N.",
+          "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><polygon points=\"60,122 330,122 330,36\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"115\" y=\"114\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">θ</text><g transform=\"translate(195,74) rotate(-17.7)\"><rect x=\"-28\" y=\"-20\" width=\"56\" height=\"32\" rx=\"4\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"0\" y=\"0\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Ramp</text></g><line x1=\"224.0\" y1=\"65.0\" x2=\"266.5\" y2=\"51.1\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"276.0,48.0 268.0,55.9 264.9,46.4\" fill=\"#16a34a\"/><text x=\"270\" y=\"32\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">fk = μk·W·cos θ</text></svg>"
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A coin sits on · flat clipboard that you slowly tilt upward until the coin is just on the verge of slipping at · 3-4-5 triangle angle where tanθ · 3/4. Using μs · tanθ, what is the coefficient of static friction (μs)?",
+          "options": [
+            "1/2",
+            "³/4",
+            "4/3",
+            "5/3"
+          ],
+          "answer": 1,
+          "explanation": "Correct choice: ³/4."
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "What happens to the kinetic friction force (fk · μk · N) acting on · wooden block sliding across · dry floor if its sliding speed doubles from · m/s to · m/s?",
+          "options": [
+            "Kinetic friction doubles",
+            "Kinetic friction quadruples",
+            "Kinetic friction stays essentially constant (independent of sliding spee",
+            "d) Kinetic friction drops to zero"
+          ],
+          "answer": 2,
+          "explanation": "Correct choice: Kinetic friction stays essentially constant (independent of sliding spee.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Rough Floor</text><line x1=\"258.0\" y1=\"81.0\" x2=\"345.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"355.0,81.0 345.0,86.0 345.0,76.0\" fill=\"#16a34a\"/><text x=\"312\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Fapp</text><line x1=\"162.0\" y1=\"81.0\" x2=\"75.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"65.0,81.0 75.0,76.0 75.0,86.0\" fill=\"#dc2626\"/><text x=\"108\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">fk</text></svg>"
+        },
+        {
+          "type": "mcq",
+          "points": 3,
+          "prompt": "A 10 kg sled is pulled right with Fapp · 70 · against · kinetic friction force of fk · 20 N. Using · = (Fapp · fk) · m, what is the sled's acceleration?",
+          "options": [
+            "² m/s^2",
+            "5 m/s^2",
+            "7 m/s^2",
+            "9 m/s^2"
+          ],
+          "answer": 1,
+          "explanation": "Correct choice: 5 m/s^2."
+        }
+      ]
+    },
+    {
+      "title": "Section 2: 3-Line Structured Problems (32 pts)",
+      "items": [
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "A steel cabinet rests on a factory floor with an upward normal force (N) of 180 N. If the coefficient of static friction (μs) is 1/2, calculate the maximum static friction force (fs,max) required to start it moving.",
+          "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"172\" y=\"54\" width=\"76\" height=\"40\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"79.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Cabinet</text><line x1=\"210.0\" y1=\"52.0\" x2=\"210.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,14.0 215.0,24.0 205.0,24.0\" fill=\"#16a34a\"/><text x=\"222\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"start\">N = 180 N</text><line x1=\"170.0\" y1=\"74.0\" x2=\"85.0\" y2=\"74.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"75.0,74.0 85.0,69.0 85.0,79.0\" fill=\"#ea580c\"/><text x=\"120\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#c2410c\" text-anchor=\"middle\">fs,max = ?</text><text x=\"75\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">μs = 1/2</text></svg>",
+          "tiles": [
+            "μs",
+            "N",
+            "W",
+            "g",
+            "m"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "fs,max = μs · "
+            },
+            {
+              "t": "slot",
+              "ans": "N"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "fs,max = 1/2 · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                180
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "fs,max =",
+            "ans": [
+              90
+            ],
+            "unit": "N",
+            "units": [
+              "N",
+              "kg",
+              "m/s²",
+              "J",
+              "m"
+            ]
+          },
+          "explanation": "fs,max = 1/2 · 180 = 90 N."
+        },
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "A truck locks its wheels and skids to a stop on a flat icy road where the coefficient of kinetic friction (μk) is 1/5. Using g = 10 m/s², calculate the magnitude of the truck's deceleration (a).",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Truck</text><line x1=\"162.0\" y1=\"81.0\" x2=\"75.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"65.0,81.0 75.0,76.0 75.0,86.0\" fill=\"#dc2626\"/><text x=\"108\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">Icy μk = 1/5</text><line x1=\"175.0\" y1=\"28.0\" x2=\"235.0\" y2=\"28.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"245.0,28.0 235.0,33.0 235.0,23.0\" fill=\"#ea580c\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = ?</text></svg>",
+          "tiles": [
+            "μk",
+            "g",
+            "m",
+            "N",
+            "W"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "a = "
+            },
+            {
+              "t": "slot",
+              "ans": "μk"
+            },
+            {
+              "t": "txt",
+              "v": " · g"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "a = 1/5 · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                10,
+                9.8
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "a =",
+            "ans": [
+              2,
+              1.96
+            ],
+            "unit": "m/s²",
+            "units": [
+              "m/s²",
+              "N",
+              "kg",
+              "m/s",
+              "m"
+            ]
+          },
+          "explanation": "a = 1/5 · 10 = 2 m/s² (or 1.96 m/s² with g = 9.8)."
+        },
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "A heavy crate of weight W = 100 N slides down an inclined ramp shaped like a 3-4-5 right triangle (where cos θ = 4/5). If the coefficient of kinetic friction (μk) is 1/2, calculate the kinetic friction force (fk) acting up the ramp.",
+          "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><polygon points=\"60,122 330,122 330,36\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"115\" y=\"114\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">cos θ = 4/5</text><g transform=\"translate(195,74) rotate(-17.7)\"><rect x=\"-28\" y=\"-20\" width=\"56\" height=\"32\" rx=\"4\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"0\" y=\"0\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">100 N</text></g><line x1=\"224.0\" y1=\"65.0\" x2=\"266.5\" y2=\"51.1\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"276.0,48.0 268.0,55.9 264.9,46.4\" fill=\"#16a34a\"/><text x=\"270\" y=\"32\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">fk = ?</text><text x=\"210\" y=\"138\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">μk = 1/2</text></svg>",
+          "tiles": [
+            "μk",
+            "W",
+            "cos θ",
+            "sin θ",
+            "m"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "fk = μk · W · "
+            },
+            {
+              "t": "slot",
+              "ans": "cos θ"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "fk = 1/2 · 100 · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                0.8
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "fk =",
+            "ans": [
+              40
+            ],
+            "unit": "N",
+            "units": [
+              "N",
+              "kg",
+              "m/s²",
+              "J",
+              "m"
+            ]
+          },
+          "explanation": "fk = 1/2 · 100 · (4/5) = 40 N."
+        },
+        {
+          "type": "problem3line",
+          "points": 8,
+          "stepPoints": [
+            2,
+            2,
+            3,
+            1
+          ],
+          "prompt": "A 15 kg crate is pushed horizontally across a rough floor with an applied force of Fapp = 95 N while kinetic friction opposes the slide with fk = 35 N. Calculate the horizontal acceleration (a) of the crate.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">15 kg Crate</text><line x1=\"258.0\" y1=\"81.0\" x2=\"345.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"355.0,81.0 345.0,86.0 345.0,76.0\" fill=\"#16a34a\"/><text x=\"312\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">95 N</text><line x1=\"162.0\" y1=\"81.0\" x2=\"75.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"65.0,81.0 75.0,76.0 75.0,86.0\" fill=\"#dc2626\"/><text x=\"108\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">35 N</text><line x1=\"175.0\" y1=\"28.0\" x2=\"235.0\" y2=\"28.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"245.0,28.0 235.0,33.0 235.0,23.0\" fill=\"#ea580c\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = ?</text></svg>",
+          "tiles": [
+            "Fapp",
+            "fk",
+            "m",
+            "W",
+            "N"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "a = (Fapp − "
+            },
+            {
+              "t": "slot",
+              "ans": "fk"
+            },
+            {
+              "t": "txt",
+              "v": ") / m"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "a = (95 − 35) / "
+            },
+            {
+              "t": "num",
+              "ans": [
+                15
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "a =",
+            "ans": [
+              4
+            ],
+            "unit": "m/s²",
+            "units": [
+              "m/s²",
+              "N",
+              "kg",
+              "m/s",
+              "m"
+            ]
+          },
+          "explanation": "a = 60 / 15 = 4 m/s²."
+        }
+      ]
+    },
+    {
+      "title": "Section 3: Visual & Intuitive Reasoning (20 pts)",
+      "items": [
+        {
+          "type": "mcq",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Friction vs Push (Peak then Flat)</text><line x1=\"65.0\" y1=\"112.0\" x2=\"359.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"367.0,112.0 359.0,116.0 359.0,108.0\" fill=\"#334155\"/><line x1=\"65.0\" y1=\"112.0\" x2=\"65.0\" y2=\"28.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"65.0,20.0 69.0,28.0 61.0,28.0\" fill=\"#334155\"/><text x=\"373\" y=\"116\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"start\">Applied Push</text><text x=\"57\" y=\"24\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"end\">Friction f</text><polyline points=\"65.0,112.0 210.0,30.0 224.5,54.6 355.0,54.6\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"65.0\" cy=\"112.0\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"210.0\" cy=\"30.0\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"224.5\" cy=\"54.6\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"355.0\" cy=\"54.6\" r=\"4\" fill=\"#2563eb\"/></svg>",
+          "prompt": "Why does the Friction vs. Applied Force graph drop slightly right after peaking and then stay flat?",
+          "options": [
+            "Gravity drops",
+            "Static friction peaks at fs,max, then drops to lower constant kinetic friction fk",
+            "Mass decreases",
+            "Normal force drops to zero"
+          ],
+          "answer": 1,
+          "explanation": "Once the object breaks free, friction drops from fs,max to the smaller constant value fk."
+        },
+        {
+          "type": "mcq",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"172\" y=\"54\" width=\"76\" height=\"40\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"79.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Doubled Load</text><line x1=\"210.0\" y1=\"52.0\" x2=\"210.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,14.0 215.0,24.0 205.0,24.0\" fill=\"#16a34a\"/><text x=\"222\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"start\">2N</text><line x1=\"170.0\" y1=\"74.0\" x2=\"85.0\" y2=\"74.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"75.0,74.0 85.0,69.0 85.0,79.0\" fill=\"#ea580c\"/><text x=\"120\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#c2410c\" text-anchor=\"middle\">fk = ?</text></svg>",
+          "prompt": "If you stack an identical second crate on top of a sliding crate (doubling N), what happens to kinetic friction fk?",
+          "options": [
+            "Stays the same",
+            "Doubles",
+            "Halves",
+            "Quadruples"
+          ],
+          "answer": 1,
+          "explanation": "Since fk = μk · N, doubling N doubles fk."
+        },
+        {
+          "type": "tf",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Flat vs Wide Face</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Same weight, same surface</text></svg>",
+          "prompt": "True or False: In the standard friction model (f = μ · N), flipping a wooden block onto a narrower side with the same weight and surface changes its friction dramatically.",
+          "answer": "false",
+          "explanation": "False! Standard friction depends on μ and Normal Force N, not apparent contact area."
+        },
+        {
+          "type": "mcq",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><polygon points=\"60,122 330,122 330,36\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"115\" y=\"114\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">θ = 30°</text><g transform=\"translate(195,74) rotate(-17.7)\"><rect x=\"-28\" y=\"-20\" width=\"56\" height=\"32\" rx=\"4\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"0\" y=\"0\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Sliding Down</text></g><line x1=\"178.0\" y1=\"86.0\" x2=\"135.5\" y2=\"99.9\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"126.0,103.0 134.0,95.1 137.1,104.6\" fill=\"#dc2626\"/><text x=\"110\" y=\"74\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">Motion ↓</text><line x1=\"224.0\" y1=\"65.0\" x2=\"266.5\" y2=\"51.1\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"276.0,48.0 268.0,55.9 264.9,46.4\" fill=\"#16a34a\"/><text x=\"270\" y=\"32\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">fk ↑ ramp</text></svg>",
+          "prompt": "A crate slides DOWN a rough ramp. Which way does kinetic friction fk point?",
+          "options": [
+            "Down the ramp",
+            "Up the ramp (parallel to surface)",
+            "Straight vertically up",
+            "Perpendicular to ramp"
+          ],
+          "answer": 1,
+          "explanation": "Kinetic friction always opposes sliding motion parallel to the surface."
+        },
+        {
+          "type": "mcq",
+          "points": 4,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Ice vs Rubber</text><line x1=\"162.0\" y1=\"81.0\" x2=\"75.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"65.0,81.0 75.0,76.0 75.0,86.0\" fill=\"#dc2626\"/><text x=\"108\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">Low μ vs High μ</text></svg>",
+          "prompt": "Which surface pair has the HIGHEST coefficient of friction μ?",
+          "options": [
+            "Ice on steel",
+            "Wet glass on glass",
+            "Dry rubber tire on dry asphalt",
+            "Oiled metal on metal"
+          ],
+          "answer": 2,
+          "explanation": "Dry rubber on dry asphalt has high grip (high μ)."
+        }
+      ]
+    },
+    {
+      "title": "Section 4: Inductive Data & Pattern Deduction (18 pts)",
+      "items": [
+        {
+          "type": "numeric",
+          "points": 6,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Data: N=50→fk=15, N=100→fk=30, N=150→fk=45</text><line x1=\"65.0\" y1=\"112.0\" x2=\"359.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"367.0,112.0 359.0,116.0 359.0,108.0\" fill=\"#334155\"/><line x1=\"65.0\" y1=\"112.0\" x2=\"65.0\" y2=\"28.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"65.0,20.0 69.0,28.0 61.0,28.0\" fill=\"#334155\"/><text x=\"373\" y=\"116\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"start\">N (N)</text><text x=\"57\" y=\"24\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"end\">fk (N)</text><polyline points=\"65.0,112.0 210.0,71.0 355.0,30.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"65.0\" cy=\"112.0\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"210.0\" cy=\"71.0\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"355.0\" cy=\"30.0\" r=\"4\" fill=\"#2563eb\"/></svg>",
+          "prompt": "Lab data gives fk = 15 N at N=50 N, 30 N at N=100 N, and 45 N at N=150 N. Deduce μk.",
+          "prefix": "μk =",
+          "unit": "(unitless)",
+          "answer": [
+            0.3
+          ],
+          "explanation": "μk = fk / N = 15 / 50 = 0.3."
+        },
+        {
+          "type": "numeric",
+          "points": 6,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Skid Data: μk=0.2→a=2, μk=0.4→a=4</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Predict μk=0.7</text></svg>",
+          "prompt": "On Earth (g = 10 m/s²), skidding gives a = 2 m/s² at μk = 0.2 and 4 m/s² at μk = 0.4. Predict a at μk = 0.7.",
+          "prefix": "a =",
+          "unit": "(m/s²)",
+          "answer": [
+            7,
+            6.86
+          ],
+          "explanation": "a = 0.7 · 10 = 7 m/s² (or 6.86 m/s² with g = 9.8)."
+        },
+        {
+          "type": "numeric",
+          "points": 6,
+          "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"172\" y=\"54\" width=\"76\" height=\"40\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"79.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Break-Free Test</text><line x1=\"250.0\" y1=\"74.0\" x2=\"335.0\" y2=\"74.0\" stroke=\"#2563eb\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"345.0,74.0 335.0,79.0 335.0,69.0\" fill=\"#2563eb\"/><text x=\"300\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#1d4ed8\" text-anchor=\"middle\">Push=60→still, 80→still, 100→moves</text><text x=\"75\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">N=200 N</text></svg>",
+          "prompt": "A 200 N crate stays still under 60 N and 80 N, and just breaks free at 100 N. Deduce μs.",
+          "prefix": "μs =",
+          "unit": "(unitless)",
+          "answer": [
+            0.5
+          ],
+          "explanation": "fs,max = 100 N, so μs = 100 / 200 = 1/2."
+        }
+      ]
+    }
+  ]
+}

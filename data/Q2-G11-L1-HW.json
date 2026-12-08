@@ -8,332 +8,555 @@
     "title": "Impulse and Momentum Change — Complete Quick Cheat Sheet",
     "formulas": [
       {
-        "name": "Linear Momentum",
-        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">p = m · v</span></div>"
+        "name": "Impulse-Momentum Theorem",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">J = F · t = Δp = m · (<span>v<sub>f</sub></span> − <span>v<sub>i</sub></span>)</span></div>"
       },
       {
-        "name": "Impulse (Constant Force / Rectangle Area)",
-        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">J = F · t</span></div>"
-      },
-      {
-        "name": "Impulse (Triangular F–t Graph Area)",
+        "name": "Triangular F-t Graph Area",
         "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">J =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· <span>F<sub>max</sub></span> · t</span></div>"
       },
       {
-        "name": "Impulse-Momentum Theorem",
-        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">J = Δp = <span>p<sub>f</sub></span> − <span>p<sub>i</sub></span> = m · (<span>v<sub>f</sub></span> − <span>v<sub>i</sub></span>)</span></div>"
-      },
-      {
-        "name": "Average Impact Force",
-        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">F =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">Δp</span></span><span class=\"frac-den\"><span class=\"math-token\">t</span></span></span><span class=\"math-token\">=</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">m · (<span>v<sub>f</sub></span> − <span>v<sub>i</sub></span>)</span></span><span class=\"frac-den\"><span class=\"math-token\">t</span></span></span></div>"
+        "name": "Average Net Force",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">F =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">m · (<span>v<sub>f</sub></span> − <span>v<sub>i</sub></span>)</span></span><span class=\"frac-den\"><span class=\"math-token\">t</span></span></span></div>"
       }
     ],
     "constants": [
-      "<strong>Vector Sign Convention:</strong> Right / East = <span>+v</span> and <span>+p</span>; Left / West = <span>−v</span> and <span>−p</span>",
-      "<strong>Unit Equivalence:</strong> <span>1 N·s = 1 kg·m/s</span>",
-      "<strong>Rebound Principle:</strong> Reversing velocity from <span>+v</span> to <span>−v</span> doubles the impulse compared to stopping (<span>v<sub>f</sub> = 0</span>)"
+      "<strong>Sign Convention:</strong> Right = (+), Left = (−)",
+      "<strong>Rebound Alert:</strong> If a ball bounces back, <span>v<sub>f</sub></span> is negative, so Δp is MUCH larger than simply stopping!"
     ],
     "units": [
-      "<strong>Momentum (p, Δp):</strong> kg·m/s • <strong>Impulse (J):</strong> N·s",
-      "<strong>Force (F, <span>F<sub>max</sub></span>):</strong> N • <strong>Mass (m):</strong> kg",
-      "<strong>Velocity (<span>v<sub>i</sub></span>, <span>v<sub>f</sub></span>):</strong> m/s • <strong>Time (t):</strong> s"
+      "<strong>J:</strong> N · s • <strong>Δp:</strong> kg · m/s • <strong>F:</strong> N • <strong>m:</strong> kg • <strong>v:</strong> m/s • <strong>t:</strong> s"
     ],
     "tips": [
-      "3-Line Method: Line 1 Formula → Line 2 Substitution → Line 3 Value + Unit.",
-      "Always keep + and − signs inside (v_f − v_i) when an object rebounds backward (e.g., −5 − 5 = −10).",
-      "On a Force vs. Time (F–t) graph, calculate the geometric area (rectangle = F · t; triangle = 1/2 · F_max · t) to find Impulse (J).",
-      "Crash Safety (fixed Δp): longer impact time t → smaller impact force F. Sports Follow-Through (fixed F): longer contact time t → larger impulse J."
+      "Impulse equals the exact AREA under any Force vs. Time (F-t) graph.",
+      "Always check signs in (vf − vi): rebounding from +6 m/s to −6 m/s gives Δv = −12 m/s, NOT zero!"
     ]
   },
   "parts": [
     {
-      "title": "Part 1 — Conceptual Foundations",
+      "title": "Part 1: Concept & Quick Recognition (30 pts)",
       "items": [
         {
           "type": "mcq",
           "points": 5,
-          "prompt": "What physical quantity is equal to the shaded area under a Force vs. Time (F–t) graph?",
-          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"135\" rx=\"8\" fill=\"#f8fafc\"/><line x1=\"95\" y1=\"110\" x2=\"345\" y2=\"110\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"345,110 336,105 336,115\" fill=\"#334155\"/><line x1=\"95\" y1=\"110\" x2=\"95\" y2=\"20\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"95,20 90,29 100,29\" fill=\"#334155\"/><polygon points=\"115,110 210,32 305,110\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"210\" y=\"86\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e3a8a\">Area = ?</text><text x=\"82\" y=\"28\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">F (N)</text><text x=\"345\" y=\"127\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">t (s)</text></svg>",
+          "prompt": "The Impulse-Momentum Theorem states that net impulse J equals:",
           "options": [
-            "Acceleration (a) of the object",
-            "Impulse (J), which equals the change in momentum (Δp)",
-            "Total displacement (d) during the collision",
-            "Gravitational potential energy (PE)"
+            "Mass times acceleration",
+            "Change in momentum (Δp)",
+            "Kinetic energy",
+            "Final velocity"
           ],
           "answer": 1,
-          "hint": "Look at the two axes: multiplying Force (N) by Time (s) gives the physical quantity that changes momentum.",
-          "explanation": "The area under a Force vs. Time (F–t) graph represents the Impulse (J), which by the Impulse-Momentum Theorem equals the change in momentum (Δp), measured in N·s or kg·m/s."
+          "hint": "Look at the first formula in the Cheat Sheet.",
+          "explanation": "J = F · t = Δp = pf − pi."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Triangular F-t (Fmax=20 N, t=4 s)</text><line x1=\"65.0\" y1=\"112.0\" x2=\"359.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"367.0,112.0 359.0,116.0 359.0,108.0\" fill=\"#334155\"/><line x1=\"65.0\" y1=\"112.0\" x2=\"65.0\" y2=\"28.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"65.0,20.0 69.0,28.0 61.0,28.0\" fill=\"#334155\"/><text x=\"373\" y=\"116\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"start\">t (s)</text><text x=\"57\" y=\"24\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"end\">F (N)</text><polyline points=\"65.0,112.0 210.0,30.0 355.0,112.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"65.0\" cy=\"112.0\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"210.0\" cy=\"30.0\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"355.0\" cy=\"112.0\" r=\"4\" fill=\"#2563eb\"/></svg>",
+          "prompt": "What is the impulse of a triangular F-t pulse with Fmax = 20 N and duration t = 4 s?",
+          "options": [
+            "20 N·s",
+            "40 N·s",
+            "80 N·s",
+            "160 N·s"
+          ],
+          "answer": 1,
+          "hint": "Area of a triangle is 1/2 · base · height.",
+          "explanation": "J = 1/2 · 20 · 4 = 40 N·s."
         },
         {
           "type": "tf",
           "points": 5,
-          "prompt": "True or False: An impulse of 1 N·s is mathematically and physically equivalent to a momentum change of 1 kg·m/s.",
-          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"135\" rx=\"8\" fill=\"#f8fafc\"/><rect x=\"35\" y=\"34\" width=\"135\" height=\"66\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"102\" y=\"62\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e3a8a\">Impulse (J)</text><text x=\"102\" y=\"84\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"bold\" fill=\"#2563eb\">1 N·s</text><line x1=\"182\" y1=\"67\" x2=\"238\" y2=\"67\" stroke=\"#0f172a\" stroke-width=\"2.5\"/><polygon points=\"238,67 229,62 229,72\" fill=\"#0f172a\"/><polygon points=\"182,67 191,62 191,72\" fill=\"#0f172a\"/><rect x=\"250\" y=\"34\" width=\"135\" height=\"66\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#059669\" stroke-width=\"2\"/><text x=\"317\" y=\"62\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#065f46\">Momentum (Δp)</text><text x=\"317\" y=\"84\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"bold\" fill=\"#059669\">1 kg·m/s</text></svg>",
-          "options": [
-            "True",
-            "False"
-          ],
-          "answer": 0,
-          "hint": "Recall Newton's Second Law: 1 N = 1 kg·m/s². Multiply both sides by seconds (s).",
-          "explanation": "True. Since 1 N = 1 kg·m/s², multiplying by time (s) yields 1 N·s = 1 (kg·m/s²)·s = 1 kg·m/s. Impulse and momentum have equivalent SI units."
+          "prompt": "True or False: Rebounding off a wall reverses velocity direction and produces a larger |Δp| than stopping dead against the wall.",
+          "answer": "true",
+          "hint": "Compare (0 − v) with (−v − v) = −2v.",
+          "explanation": "True! Rebounding reverses momentum, doubling |Δp| compared to simply stopping."
         },
         {
           "type": "mcq",
           "points": 5,
-          "prompt": "Two balls of identical mass hit a rigid wall at +6 m/s. Ball A is soft clay and sticks to the wall (v_f = 0 m/s), while Ball B is bouncy rubber and rebounds backward at v_f = −6 m/s. Which ball experiences the greater magnitude of impulse?",
-          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"135\" rx=\"8\" fill=\"#f8fafc\"/><rect x=\"330\" y=\"14\" width=\"16\" height=\"107\" fill=\"#64748b\"/><text x=\"25\" y=\"38\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#475569\">Ball A (Clay):</text><circle cx=\"155\" cy=\"34\" r=\"11\" fill=\"#94a3b8\" stroke=\"#334155\" stroke-width=\"1.5\"/><line x1=\"172\" y1=\"34\" x2=\"225\" y2=\"34\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"225,34 216,29 216,39\" fill=\"#2563eb\"/><text x=\"234\" y=\"38\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">+6 m/s → Sticks (v_f = 0)</text><line x1=\"20\" y1=\"67\" x2=\"322\" y2=\"67\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"4,4\"/><text x=\"25\" y=\"98\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">Ball B (Rubber):</text><circle cx=\"155\" cy=\"94\" r=\"11\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"1.5\"/><line x1=\"225\" y1=\"94\" x2=\"172\" y2=\"94\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"172,94 181,89 181,99\" fill=\"#dc2626\"/><text x=\"234\" y=\"98\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">Rebounds (v_f = −6 m/s)</text></svg>",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">5 kg</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">vi = 2 m/s</text><text x=\"315\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">vf = 8 m/s</text><rect x=\"280\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><text x=\"315\" y=\"90\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">5 kg</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Δp = ?</text></svg>",
+          "prompt": "A 5 kg sled speeds up from 2 m/s to 8 m/s. What is Δp?",
           "options": [
-            "Ball A (clay) experiences twice the impulse",
-            "Both balls experience the exact same impulse",
-            "Ball B (rubber) experiences twice the impulse",
-            "Neither ball experiences any impulse from the wall"
+            "10 kg·m/s",
+            "30 kg·m/s",
+            "40 kg·m/s",
+            "50 kg·m/s"
           ],
-          "answer": 2,
-          "hint": "Compare Δv = v_f − v_i for stopping (0 − 6 = −6 m/s) versus rebounding (−6 − 6 = −12 m/s).",
-          "explanation": "Ball B (rubber) experiences twice the impulse. The wall must first stop the rubber ball (Δv = −6 m/s) and then push it backward to −6 m/s (another −6 m/s), doubling Δp = m · (v_f − v_i)."
+          "answer": 1,
+          "hint": "Use Δp = m · (vf − vi).",
+          "explanation": "Δp = 5 · (8 − 2) = 30 kg·m/s."
         },
         {
           "type": "mcq",
           "points": 5,
-          "prompt": "Two identical eggs drop from the same desk height. Egg 1 hits hard concrete and breaks; Egg 2 hits a thick soft pillow and survives. Which statement accurately compares their impacts?",
-          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"135\" rx=\"8\" fill=\"#f8fafc\"/><text x=\"105\" y=\"22\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">Egg 1: Concrete (Short t)</text><ellipse cx=\"105\" cy=\"68\" rx=\"13\" ry=\"17\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><line x1=\"105\" y1=\"30\" x2=\"105\" y2=\"47\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"105,47 100,38 110,38\" fill=\"#dc2626\"/><rect x=\"40\" y=\"92\" width=\"130\" height=\"16\" fill=\"#64748b\"/><text x=\"105\" y=\"124\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">Huge Force F → Breaks</text><line x1=\"210\" y1=\"14\" x2=\"210\" y2=\"124\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"315\" y=\"22\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#059669\">Egg 2: Soft Pillow (Long t)</text><ellipse cx=\"315\" cy=\"64\" rx=\"13\" ry=\"17\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><line x1=\"315\" y1=\"28\" x2=\"315\" y2=\"44\" stroke=\"#059669\" stroke-width=\"2.5\"/><polygon points=\"315,44 310,35 320,35\" fill=\"#059669\"/><rect x=\"250\" y=\"84\" width=\"130\" height=\"24\" rx=\"10\" fill=\"#a7f3d0\" stroke=\"#059669\" stroke-width=\"1.5\"/><text x=\"315\" y=\"124\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#059669\">Small Force F → Survives</text></svg>",
-          "options": [
-            "Both eggs undergo the same change in momentum (Δp), while the pillow increases stopping time (t) to reduce impact force (F)",
-            "Egg 2 undergoes zero change in momentum when landing on the pillow",
-            "Egg 1 has a longer stopping time (t) than Egg 2",
-            "The pillow reduces the egg's mass to zero during impact"
-          ],
-          "answer": 0,
-          "hint": "Both eggs hit at the same speed and stop (v_f = 0), so Δp is identical. Use F = Δp / t.",
-          "explanation": "Both eggs undergo the exact same change in momentum (Δp) as they come to rest. The soft pillow stretches out the stopping time (t), which significantly reduces the average impact force (F = Δp / t)."
-        },
-        {
-          "type": "tf",
-          "points": 5,
-          "prompt": "True or False: In tennis or golf, following through with the swing increases contact time (t) while pushing with a large force (F), which delivers a larger impulse (J) and launches the ball at a higher speed.",
-          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"135\" rx=\"8\" fill=\"#f8fafc\"/><circle cx=\"130\" cy=\"68\" r=\"16\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"2\"/><line x1=\"55\" y1=\"68\" x2=\"106\" y2=\"68\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"106,68 96,62 96,74\" fill=\"#2563eb\"/><text x=\"80\" y=\"54\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">Push F</text><line x1=\"156\" y1=\"68\" x2=\"260\" y2=\"68\" stroke=\"#059669\" stroke-width=\"3\"/><polygon points=\"260,68 250,62 250,74\" fill=\"#059669\"/><text x=\"208\" y=\"54\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#047857\">Longer Time (t)</text><text x=\"210\" y=\"108\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">J = F · t → Larger Δp and Higher v_f</text></svg>",
-          "options": [
-            "True",
-            "False"
-          ],
-          "answer": 0,
-          "hint": "When pushing with a constant large force F, increasing contact time t increases J = F · t.",
-          "explanation": "True. Unlike crash cushioning where Δp is fixed, sports follow-through applies a large force (F) for a longer contact time (t), producing a larger impulse (J = F · t) and greater final ball speed."
-        },
-        {
-          "type": "mcq",
-          "points": 5,
-          "prompt": "Why do hydroelectric engineers curve Pelton water-wheel paddles into cup shapes so high-speed water jets rebound backward instead of simply stopping?",
-          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"135\" rx=\"8\" fill=\"#f8fafc\"/><path d=\"M 255 32 Q 305 68 255 104\" fill=\"none\" stroke=\"#334155\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"75\" y1=\"56\" x2=\"260\" y2=\"56\" stroke=\"#0284c7\" stroke-width=\"3\"/><polygon points=\"260,56 250,51 250,61\" fill=\"#0284c7\"/><text x=\"162\" y=\"46\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#0369a1\">Water Jet In (+v)</text><line x1=\"260\" y1=\"82\" x2=\"105\" y2=\"82\" stroke=\"#0ea5e9\" stroke-width=\"3\" stroke-dasharray=\"5,3\"/><polygon points=\"105,82 115,77 115,87\" fill=\"#0ea5e9\"/><text x=\"180\" y=\"102\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#0284c7\">Rebounds Back (−v)</text><text x=\"335\" y=\"72\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">Cup Paddle</text></svg>",
-          "options": [
-            "Rebounding reduces the water's mass to zero",
-            "Curved paddles eliminate gravitational force on the water",
-            "Rebounding nearly doubles the impulse delivered to the paddles",
-            "Rebounding reduces the collision time to zero"
-          ],
-          "answer": 2,
-          "hint": "Think back to why a bouncy rubber ball delivers twice the impulse of a clay ball that stops.",
-          "explanation": "Curving the paddles reverses the water jet's velocity direction, producing nearly twice the change in momentum (Δp) and therefore nearly twice the impulse and mechanical power on the wheel."
-        }
-      ]
-    },
-    {
-      "title": "Part 2 — Visual & Diagram Analysis",
-      "items": [
-        {
-          "type": "numeric",
-          "points": 10,
-          "prompt": "A soccer kick produces the triangular Force vs. Time (F–t) pulse shown in the graph, with a peak force of F_max = 20 N lasting for t = 4 s. Calculate the total impulse (J) delivered.",
-          "svg": "<svg viewBox=\"0 0 420 155\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"155\" rx=\"8\" fill=\"#f8fafc\"/><line x1=\"90\" y1=\"125\" x2=\"350\" y2=\"125\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"350,125 341,120 341,130\" fill=\"#334155\"/><line x1=\"90\" y1=\"125\" x2=\"90\" y2=\"22\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"90,22 85,31 95,31\" fill=\"#334155\"/><line x1=\"90\" y1=\"45\" x2=\"200\" y2=\"45\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/><polygon points=\"90,125 200,45 310,125\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"80\" y=\"49\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">20 N</text><text x=\"80\" y=\"26\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">F (N)</text><text x=\"90\" y=\"142\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#334155\">0</text><text x=\"200\" y=\"142\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#334155\">2 s</text><text x=\"310\" y=\"142\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">4 s</text><text x=\"355\" y=\"129\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">t (s)</text><text x=\"200\" y=\"102\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">F_max = 20 N, t = 4 s</text></svg>",
-          "prefix": "J =",
-          "unit": "(N·s)",
-          "answer": 40,
-          "hint": "Calculate the area of the shaded triangle: J = 1/2 · F_max · t.",
-          "explanation": "The area under a triangular F–t graph is J = 1/2 · F_max · t = 1/2 · 20 · 4 = 40 N·s."
-        },
-        {
-          "type": "numeric",
-          "points": 10,
-          "prompt": "A constant net force of F = 15 N acts on a box for t = 4 s, forming the rectangular Force vs. Time (F–t) graph shown below. Calculate the impulse (J) delivered to the box.",
-          "svg": "<svg viewBox=\"0 0 420 155\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"155\" rx=\"8\" fill=\"#f8fafc\"/><line x1=\"90\" y1=\"125\" x2=\"350\" y2=\"125\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"350,125 341,120 341,130\" fill=\"#334155\"/><line x1=\"90\" y1=\"125\" x2=\"90\" y2=\"22\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"90,22 85,31 95,31\" fill=\"#334155\"/><rect x=\"90\" y=\"50\" width=\"220\" height=\"75\" fill=\"#d1fae5\" stroke=\"#059669\" stroke-width=\"2.5\"/><text x=\"80\" y=\"54\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#065f46\">15 N</text><text x=\"80\" y=\"26\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">F (N)</text><text x=\"90\" y=\"142\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#334155\">0</text><text x=\"310\" y=\"142\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#065f46\">4 s</text><text x=\"355\" y=\"129\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">t (s)</text><text x=\"200\" y=\"92\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#047857\">Rectangle Area: F = 15 N, t = 4 s</text></svg>",
-          "prefix": "J =",
-          "unit": "(N·s)",
-          "answer": 60,
-          "hint": "For a constant force, the shaded area is a rectangle: J = F · t.",
-          "explanation": "The area of the rectangle under the F–t graph is J = F · t = 15 · 4 = 60 N·s."
-        },
-        {
-          "type": "mcq",
-          "points": 10,
-          "prompt": "Examine the vector diagram below. A 2 kg rubber ball moves to the right at v_i = +5 m/s, strikes a wall, and rebounds straight back to the left at v_f = −5 m/s. What is the ball's change in momentum (Δp)?",
-          "svg": "<svg viewBox=\"0 0 420 155\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"155\" rx=\"8\" fill=\"#f8fafc\"/><rect x=\"335\" y=\"16\" width=\"16\" height=\"122\" fill=\"#475569\"/><text x=\"30\" y=\"48\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">Before:</text><circle cx=\"125\" cy=\"44\" r=\"14\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"125\" y=\"48\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\">2 kg</text><line x1=\"146\" y1=\"44\" x2=\"228\" y2=\"44\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"228,44 218,38 218,50\" fill=\"#2563eb\"/><text x=\"236\" y=\"48\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">v_i = +5 m/s</text><line x1=\"25\" y1=\"78\" x2=\"328\" y2=\"78\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/><text x=\"30\" y=\"116\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#991b1b\">After:</text><circle cx=\"215\" cy=\"112\" r=\"14\" fill=\"#ef4444\" stroke=\"#b91c1c\" stroke-width=\"2\"/><text x=\"215\" y=\"116\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\">2 kg</text><line x1=\"194\" y1=\"112\" x2=\"112\" y2=\"112\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"112,112 122,106 122,118\" fill=\"#dc2626\"/><text x=\"236\" y=\"116\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">v_f = −5 m/s</text></svg>",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"155\" y=\"58\" width=\"95\" height=\"47\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"202.5\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Wall Bounce</text><line x1=\"55.0\" y1=\"81.0\" x2=\"140.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"150.0,81.0 140.0,86.0 140.0,76.0\" fill=\"#dc2626\"/><text x=\"100\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">+4 → −4 m/s</text><line x1=\"255.0\" y1=\"81.0\" x2=\"350.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"360.0,81.0 350.0,86.0 350.0,76.0\" fill=\"#16a34a\"/><text x=\"310\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">m = 2 kg</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">J = F · t = Δp</text></svg>",
+          "prompt": "A 2 kg ball moving at +4 m/s rebounds straight back at −4 m/s. What is Δp?",
           "options": [
             "0 kg·m/s",
-            "−10 kg·m/s",
-            "−20 kg·m/s",
-            "+20 kg·m/s"
+            "−8 kg·m/s",
+            "−16 kg·m/s",
+            "+16 kg·m/s"
           ],
           "answer": 2,
-          "hint": "Keep track of signs in Δp = m · (v_f − v_i): subtract +5 m/s from −5 m/s.",
-          "explanation": "Using Δp = m · (v_f − v_i) = 2 · (−5 − 5) = 2 · (−10) = −20 kg·m/s."
+          "hint": "Compute 2 · (−4 − 4).",
+          "explanation": "Δp = 2 · (−8) = −16 kg·m/s."
+        },
+        {
+          "type": "tf",
+          "points": 5,
+          "prompt": "True or False: Car crumple zones increase collision time t in order to decrease average impact force F.",
+          "answer": "true",
+          "hint": "Check F = Δp / t.",
+          "explanation": "True! Larger t yields smaller average force F."
         }
       ]
     },
     {
-      "title": "Part 3 — Guided 3-Line Problem Solving",
+      "title": "Part 2: Visual & Graph Analysis (30 pts)",
+      "items": [
+        {
+          "type": "numeric",
+          "points": 10,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Triangle: Fmax = 50 N, t = 4 s</text><line x1=\"65.0\" y1=\"112.0\" x2=\"359.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"367.0,112.0 359.0,116.0 359.0,108.0\" fill=\"#334155\"/><line x1=\"65.0\" y1=\"112.0\" x2=\"65.0\" y2=\"28.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"65.0,20.0 69.0,28.0 61.0,28.0\" fill=\"#334155\"/><text x=\"373\" y=\"116\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"start\">t (s)</text><text x=\"57\" y=\"24\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"end\">F (N)</text><polyline points=\"65.0,112.0 210.0,30.0 355.0,112.0\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"65.0\" cy=\"112.0\" r=\"4\" fill=\"#dc2626\"/><circle cx=\"210.0\" cy=\"30.0\" r=\"4\" fill=\"#dc2626\"/><circle cx=\"355.0\" cy=\"112.0\" r=\"4\" fill=\"#dc2626\"/></svg>",
+          "prompt": "Find the total impulse J from a triangular F-t graph with Fmax = 50 N lasting t = 4 s.",
+          "prefix": "J =",
+          "unit": "(N·s)",
+          "answer": [
+            100
+          ],
+          "hint": "Use J = 1/2 · Fmax · t.",
+          "explanation": "J = 1/2 · 50 · 4 = 100 N·s."
+        },
+        {
+          "type": "numeric",
+          "points": 10,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">4 kg</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">vi = 3 m/s</text><text x=\"315\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">vf = 13 m/s</text><rect x=\"280\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><text x=\"315\" y=\"90\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">4 kg</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">t = 5 s, F = ?</text></svg>",
+          "prompt": "A 4 kg cart speeds up from 3 m/s to 13 m/s in 5 s. Find average net force F.",
+          "prefix": "F =",
+          "unit": "(N)",
+          "answer": [
+            8
+          ],
+          "hint": "Find Δp = 4 · 10 = 40, then divide by t = 5.",
+          "explanation": "F = 40 / 5 = 8 N."
+        },
+        {
+          "type": "mcq",
+          "points": 10,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"155\" y=\"58\" width=\"95\" height=\"47\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"202.5\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Cart</text><line x1=\"55.0\" y1=\"81.0\" x2=\"140.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"150.0,81.0 140.0,86.0 140.0,76.0\" fill=\"#dc2626\"/><text x=\"100\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">J = 36 N·s</text><line x1=\"255.0\" y1=\"81.0\" x2=\"350.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"360.0,81.0 350.0,86.0 350.0,76.0\" fill=\"#16a34a\"/><text x=\"310\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">vf = ?</text><text x=\"210\" y=\"30\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">m = 6 kg, vi = 2 m/s</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">J = F · t = Δp</text></svg>",
+          "prompt": "A 6 kg cart moving at 2 m/s receives a forward impulse of 36 N·s. What is its final velocity vf?",
+          "options": [
+            "4 m/s",
+            "6 m/s",
+            "8 m/s",
+            "12 m/s"
+          ],
+          "answer": 2,
+          "hint": "Δv = J / m = 36 / 6 = 6 m/s; add to vi = 2 m/s.",
+          "explanation": "vf = 2 + 36 / 6 = 8 m/s."
+        }
+      ]
+    },
+    {
+      "title": "Part 3: Guided 3-Line Problem Solving (40 pts)",
       "items": [
         {
           "type": "problem3line",
           "points": 10,
-          "stepPoints": [3, 3, 3, 1],
-          "prompt": "A spring bumper collision produces a triangular Force vs. Time graph with a peak force of F_max = 30 N lasting for t = 6 s. Calculate the total impulse (J) delivered during the collision.",
-          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"135\" rx=\"8\" fill=\"#f8fafc\"/><line x1=\"90\" y1=\"110\" x2=\"345\" y2=\"110\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"345,110 336,105 336,115\" fill=\"#334155\"/><line x1=\"90\" y1=\"110\" x2=\"90\" y2=\"20\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"90,20 85,29 95,29\" fill=\"#334155\"/><line x1=\"90\" y1=\"36\" x2=\"200\" y2=\"36\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/><polygon points=\"90,110 200,36 310,110\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"80\" y=\"40\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">30 N</text><text x=\"310\" y=\"126\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">6 s</text><text x=\"200\" y=\"88\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">F_max = 30 N, t = 6 s</text></svg>",
-          "tiles": ["1/2", "·", "Fmax", "t", "F", "m", "v"],
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A spring bumper produces a triangular F-t graph with Fmax = 20 N lasting t = 4 s. Calculate impulse (J).",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Bumper: Fmax=20 N, t=4 s</text><line x1=\"65.0\" y1=\"112.0\" x2=\"359.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"367.0,112.0 359.0,116.0 359.0,108.0\" fill=\"#334155\"/><line x1=\"65.0\" y1=\"112.0\" x2=\"65.0\" y2=\"28.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"65.0,20.0 69.0,28.0 61.0,28.0\" fill=\"#334155\"/><text x=\"373\" y=\"116\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"start\">t (s)</text><text x=\"57\" y=\"24\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"end\">F (N)</text><polyline points=\"65.0,112.0 210.0,30.0 355.0,112.0\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"65.0\" cy=\"112.0\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"210.0\" cy=\"30.0\" r=\"4\" fill=\"#2563eb\"/><circle cx=\"355.0\" cy=\"112.0\" r=\"4\" fill=\"#2563eb\"/></svg>",
+          "tiles": [
+            "1/2",
+            "Fmax",
+            "t",
+            "m",
+            "v"
+          ],
           "line1": [
-            { "t": "text", "v": "<span>J =</span>" },
-            { "t": "slot", "id": "s1", "ans": "1/2" },
-            { "t": "slot", "id": "s2", "ans": "·" },
-            { "t": "slot", "id": "s3", "ans": "Fmax" },
-            { "t": "slot", "id": "s4", "ans": "·" },
-            { "t": "slot", "id": "s5", "ans": "t" }
+            {
+              "t": "txt",
+              "v": "J = "
+            },
+            {
+              "t": "slot",
+              "ans": "1/2"
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "slot",
+              "ans": "Fmax"
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "slot",
+              "ans": "t"
+            }
           ],
           "line2": [
-            { "t": "text", "v": "<span>J =</span>" },
-            { "t": "frac", "num": [{ "t": "text", "v": "1" }], "den": [{ "t": "text", "v": "2" }] },
-            { "t": "text", "v": "<span>·</span>" },
-            { "t": "input", "id": "n1", "ans": [30] },
-            { "t": "text", "v": "<span>·</span>" },
-            { "t": "input", "id": "n2", "ans": [6] }
+            {
+              "t": "txt",
+              "v": "J = 1/2 · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                20
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                4
+              ]
+            }
           ],
           "line3": {
-            "label": "J =",
-            "ans": [90],
+            "prefix": "J =",
+            "ans": [
+              40
+            ],
             "unit": "N·s",
-            "units": ["N·s", "N", "m/s", "s", "kg"]
+            "units": [
+              "N·s",
+              "N",
+              "m/s",
+              "kg",
+              "s"
+            ]
           },
-          "hint": "Use the triangular F–t graph area formula J = 1/2 · F_max · t, then substitute F_max = 30 and t = 6.",
-          "explanation": "Line 1: J = 1/2 · F_max · t | Line 2: J = 1/2 · 30 · 6 | Line 3: J = 90 N·s."
+          "explanation": "J = 1/2 · 20 · 4 = 40 N·s.",
+          "hint": "Use J = 1/2 · Fmax · t."
         },
         {
           "type": "problem3line",
           "points": 10,
-          "stepPoints": [3, 3, 3, 1],
-          "prompt": "A 4 kg dynamics cart accelerates along a straight track from v_i = 5 m/s to v_f = 12 m/s. Calculate the cart's change in momentum (Δp).",
-          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"135\" rx=\"8\" fill=\"#f8fafc\"/><line x1=\"30\" y1=\"96\" x2=\"390\" y2=\"96\" stroke=\"#64748b\" stroke-width=\"3\"/><rect x=\"65\" y=\"58\" width=\"54\" height=\"28\" rx=\"4\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><circle cx=\"78\" cy=\"90\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"106\" cy=\"90\" r=\"6\" fill=\"#1e293b\"/><text x=\"92\" y=\"76\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\">4 kg</text><line x1=\"125\" y1=\"72\" x2=\"172\" y2=\"72\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"172,72 163,67 163,77\" fill=\"#2563eb\"/><text x=\"122\" y=\"48\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">v_i = 5 m/s</text><rect x=\"245\" y=\"58\" width=\"54\" height=\"28\" rx=\"4\" fill=\"#10b981\" stroke=\"#047857\" stroke-width=\"2\"/><circle cx=\"258\" cy=\"90\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"286\" cy=\"90\" r=\"6\" fill=\"#1e293b\"/><text x=\"272\" y=\"76\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\">4 kg</text><line x1=\"305\" y1=\"72\" x2=\"378\" y2=\"72\" stroke=\"#059669\" stroke-width=\"2.5\"/><polygon points=\"378,72 369,67 369,77\" fill=\"#059669\"/><text x=\"300\" y=\"48\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#047857\">v_f = 12 m/s</text></svg>",
-          "tiles": ["m", "·", "vf", "vi", "t", "1/2", "F"],
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A 6 kg sled accelerates from vi = 3 m/s to vf = 8 m/s. Calculate its change in momentum (Δp).",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">6 kg Sled</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">vi = 3 m/s</text><text x=\"315\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">vf = 8 m/s</text><rect x=\"280\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><text x=\"315\" y=\"90\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">6 kg Sled</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Δp = ?</text></svg>",
+          "tiles": [
+            "m",
+            "vf",
+            "vi",
+            "t",
+            "F"
+          ],
           "line1": [
-            { "t": "text", "v": "<span>Δp =</span>" },
-            { "t": "slot", "id": "s1", "ans": "m" },
-            { "t": "slot", "id": "s2", "ans": "·" },
-            { "t": "text", "v": "<span>(</span>" },
-            { "t": "slot", "id": "s3", "ans": "vf" },
-            { "t": "text", "v": "<span>−</span>" },
-            { "t": "slot", "id": "s4", "ans": "vi" },
-            { "t": "text", "v": "<span>)</span>" }
-          ],
-          "line2": [
-            { "t": "text", "v": "<span>Δp =</span>" },
-            { "t": "input", "id": "n1", "ans": [4] },
-            { "t": "text", "v": "<span>· (</span>" },
-            { "t": "input", "id": "n2", "ans": [12] },
-            { "t": "text", "v": "<span>−</span>" },
-            { "t": "input", "id": "n3", "ans": [5] },
-            { "t": "text", "v": "<span>)</span>" }
-          ],
-          "line3": {
-            "label": "Δp =",
-            "ans": [28],
-            "unit": "kg·m/s",
-            "units": ["kg·m/s", "N", "m/s", "m/s²", "kg"]
-          },
-          "hint": "Use Δp = m · (v_f − v_i) with m = 4 kg, v_f = 12 m/s, and v_i = 5 m/s.",
-          "explanation": "Line 1: Δp = m · (v_f − v_i) | Line 2: Δp = 4 · (12 − 5) | Line 3: Δp = 28 kg·m/s."
-        },
-        {
-          "type": "problem3line",
-          "points": 10,
-          "stepPoints": [3, 3, 3, 1],
-          "prompt": "A 3 kg rubber ball rolls to the right at v_i = +5 m/s, strikes a wall, and rebounds straight back to the left at v_f = −5 m/s. Calculate the change in momentum (Δp) of the ball.",
-          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"135\" rx=\"8\" fill=\"#f8fafc\"/><rect x=\"335\" y=\"15\" width=\"16\" height=\"105\" fill=\"#475569\"/><circle cx=\"145\" cy=\"42\" r=\"13\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"145\" y=\"46\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\">3 kg</text><line x1=\"164\" y1=\"42\" x2=\"234\" y2=\"42\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><polygon points=\"234,42 225,37 225,47\" fill=\"#2563eb\"/><text x=\"242\" y=\"46\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">v_i = +5 m/s</text><circle cx=\"215\" cy=\"94\" r=\"13\" fill=\"#ef4444\" stroke=\"#b91c1c\" stroke-width=\"2\"/><text x=\"215\" y=\"98\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\">3 kg</text><line x1=\"196\" y1=\"94\" x2=\"126\" y2=\"94\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><polygon points=\"126,94 135,89 135,99\" fill=\"#dc2626\"/><text x=\"242\" y=\"98\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">v_f = −5 m/s</text></svg>",
-          "tiles": ["m", "·", "vf", "vi", "t", "F", "1/2"],
-          "line1": [
-            { "t": "text", "v": "<span>Δp =</span>" },
-            { "t": "slot", "id": "s1", "ans": "m" },
-            { "t": "slot", "id": "s2", "ans": "·" },
-            { "t": "text", "v": "<span>(</span>" },
-            { "t": "slot", "id": "s3", "ans": "vf" },
-            { "t": "text", "v": "<span>−</span>" },
-            { "t": "slot", "id": "s4", "ans": "vi" },
-            { "t": "text", "v": "<span>)</span>" }
-          ],
-          "line2": [
-            { "t": "text", "v": "<span>Δp =</span>" },
-            { "t": "input", "id": "n1", "ans": [3] },
-            { "t": "text", "v": "<span>· (</span>" },
-            { "t": "input", "id": "n2", "ans": [-5] },
-            { "t": "text", "v": "<span>−</span>" },
-            { "t": "input", "id": "n3", "ans": [5] },
-            { "t": "text", "v": "<span>)</span>" }
-          ],
-          "line3": {
-            "label": "Δp =",
-            "ans": [-30],
-            "unit": "kg·m/s",
-            "units": ["kg·m/s", "N", "m/s", "m/s²", "kg"]
-          },
-          "hint": "Keep the negative sign on v_f = −5 m/s when substituting into Δp = m · (v_f − v_i).",
-          "explanation": "Line 1: Δp = m · (v_f − v_i) | Line 2: Δp = 3 · (−5 − 5) | Line 3: Δp = −30 kg·m/s."
-        },
-        {
-          "type": "problem3line",
-          "points": 10,
-          "stepPoints": [3, 3, 3, 1],
-          "prompt": "A 6 kg test cart accelerates from v_i = 2 m/s to v_f = 14 m/s over a time interval of t = 4 s. Calculate the average net force (F) acting on the cart.",
-          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"0\" y=\"0\" width=\"420\" height=\"135\" rx=\"8\" fill=\"#f8fafc\"/><line x1=\"30\" y1=\"98\" x2=\"390\" y2=\"98\" stroke=\"#64748b\" stroke-width=\"3\"/><rect x=\"145\" y=\"56\" width=\"72\" height=\"32\" rx=\"5\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><circle cx=\"162\" cy=\"92\" r=\"6\" fill=\"#1e293b\"/><circle cx=\"200\" cy=\"92\" r=\"6\" fill=\"#1e293b\"/><text x=\"181\" y=\"76\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#ffffff\">6 kg</text><line x1=\"70\" y1=\"72\" x2=\"136\" y2=\"72\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"136,72 126,66 126,78\" fill=\"#dc2626\"/><text x=\"102\" y=\"60\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">Force F</text><text x=\"181\" y=\"34\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">v_i = 2 m/s → v_f = 14 m/s (t = 4 s)</text></svg>",
-          "tiles": ["m", "·", "vf", "vi", "t", "1/2", "Δp"],
-          "line1": [
-            { "t": "text", "v": "<span>F =</span>" },
             {
-              "t": "frac",
-              "num": [
-                { "t": "slot", "id": "s1", "ans": "m" },
-                { "t": "slot", "id": "s2", "ans": "·" },
-                { "t": "text", "v": "<span>(</span>" },
-                { "t": "slot", "id": "s3", "ans": "vf" },
-                { "t": "text", "v": "<span>−</span>" },
-                { "t": "slot", "id": "s4", "ans": "vi" },
-                { "t": "text", "v": "<span>)</span>" }
-              ],
-              "den": [
-                { "t": "slot", "id": "s5", "ans": "t" }
-              ]
+              "t": "txt",
+              "v": "Δp = "
+            },
+            {
+              "t": "slot",
+              "ans": "m"
+            },
+            {
+              "t": "txt",
+              "v": " · ("
+            },
+            {
+              "t": "slot",
+              "ans": "vf"
+            },
+            {
+              "t": "txt",
+              "v": " − "
+            },
+            {
+              "t": "slot",
+              "ans": "vi"
+            },
+            {
+              "t": "txt",
+              "v": ")"
             }
           ],
           "line2": [
-            { "t": "text", "v": "<span>F =</span>" },
             {
-              "t": "frac",
-              "num": [
-                { "t": "input", "id": "n1", "ans": [6] },
-                { "t": "text", "v": "<span>· (</span>" },
-                { "t": "input", "id": "n2", "ans": [14] },
-                { "t": "text", "v": "<span>−</span>" },
-                { "t": "input", "id": "n3", "ans": [2] },
-                { "t": "text", "v": "<span>)</span>" }
-              ],
-              "den": [
-                { "t": "input", "id": "n4", "ans": [4] }
+              "t": "txt",
+              "v": "Δp = "
+            },
+            {
+              "t": "num",
+              "ans": [
+                6
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " · ("
+            },
+            {
+              "t": "num",
+              "ans": [
+                8
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " − "
+            },
+            {
+              "t": "num",
+              "ans": [
+                3
+              ]
+            },
+            {
+              "t": "txt",
+              "v": ")"
+            }
+          ],
+          "line3": {
+            "prefix": "Δp =",
+            "ans": [
+              30
+            ],
+            "unit": "kg·m/s",
+            "units": [
+              "kg·m/s",
+              "N",
+              "m/s",
+              "kg",
+              "m/s²"
+            ]
+          },
+          "explanation": "Δp = 6 · (8 − 3) = 30 kg·m/s.",
+          "hint": "Use Δp = m · (vf − vi)."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A 2 kg bouncy ball moving at vi = +6 m/s rebounds off a wall at vf = −6 m/s. Calculate Δp.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"155\" y=\"58\" width=\"95\" height=\"47\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"202.5\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">2 kg Ball</text><line x1=\"55.0\" y1=\"81.0\" x2=\"140.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"150.0,81.0 140.0,86.0 140.0,76.0\" fill=\"#dc2626\"/><text x=\"100\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">+6 → −6 m/s</text><line x1=\"255.0\" y1=\"81.0\" x2=\"350.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"360.0,81.0 350.0,86.0 350.0,76.0\" fill=\"#16a34a\"/><text x=\"310\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Δp = ?</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">J = F · t = Δp</text></svg>",
+          "tiles": [
+            "m",
+            "vf",
+            "vi",
+            "t",
+            "F"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "Δp = "
+            },
+            {
+              "t": "slot",
+              "ans": "m"
+            },
+            {
+              "t": "txt",
+              "v": " · ("
+            },
+            {
+              "t": "slot",
+              "ans": "vf"
+            },
+            {
+              "t": "txt",
+              "v": " − "
+            },
+            {
+              "t": "slot",
+              "ans": "vi"
+            },
+            {
+              "t": "txt",
+              "v": ")"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "Δp = "
+            },
+            {
+              "t": "num",
+              "ans": [
+                2
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " · ("
+            },
+            {
+              "t": "num",
+              "ans": [
+                -6
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " − "
+            },
+            {
+              "t": "num",
+              "ans": [
+                6
+              ]
+            },
+            {
+              "t": "txt",
+              "v": ")"
+            }
+          ],
+          "line3": {
+            "prefix": "Δp =",
+            "ans": [
+              -24
+            ],
+            "unit": "kg·m/s",
+            "units": [
+              "kg·m/s",
+              "N",
+              "m/s",
+              "kg",
+              "s"
+            ]
+          },
+          "explanation": "Δp = 2 · (−6 − 6) = −24 kg·m/s.",
+          "hint": "Keep the negative sign on vf = −6 m/s!"
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A 5 kg test cart accelerates from vi = 4 m/s to vf = 16 m/s in t = 3 s. Calculate average net force (F).",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">5 kg Cart</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">vi = 4 m/s</text><text x=\"315\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">vf = 16 m/s</text><rect x=\"280\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><text x=\"315\" y=\"90\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">5 kg Cart</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">t = 3 s, F = ?</text></svg>",
+          "tiles": [
+            "m",
+            "vf",
+            "vi",
+            "t",
+            "J"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "F = ("
+            },
+            {
+              "t": "slot",
+              "ans": "m"
+            },
+            {
+              "t": "txt",
+              "v": " · ("
+            },
+            {
+              "t": "slot",
+              "ans": "vf"
+            },
+            {
+              "t": "txt",
+              "v": " − "
+            },
+            {
+              "t": "slot",
+              "ans": "vi"
+            },
+            {
+              "t": "txt",
+              "v": ")) / "
+            },
+            {
+              "t": "slot",
+              "ans": "t"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "F = ("
+            },
+            {
+              "t": "num",
+              "ans": [
+                5
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " · ("
+            },
+            {
+              "t": "num",
+              "ans": [
+                16
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " − "
+            },
+            {
+              "t": "num",
+              "ans": [
+                4
+              ]
+            },
+            {
+              "t": "txt",
+              "v": ")) / "
+            },
+            {
+              "t": "num",
+              "ans": [
+                3
               ]
             }
           ],
           "line3": {
-            "label": "F =",
-            "ans": [18],
+            "prefix": "F =",
+            "ans": [
+              20
+            ],
             "unit": "N",
-            "units": ["N", "N·s", "m/s", "m/s²", "kg"]
+            "units": [
+              "N",
+              "N·s",
+              "kg·m/s",
+              "m/s",
+              "s"
+            ]
           },
-          "hint": "Use F = (m · (v_f − v_i)) / t with m = 6 kg, v_f = 14 m/s, v_i = 2 m/s, and t = 4 s.",
-          "explanation": "Line 1: F = (m · (v_f − v_i)) / t | Line 2: F = (6 · (14 − 2)) / 4 | Line 3: F = 18 N."
+          "explanation": "F = (5 · 12) / 3 = 20 N.",
+          "hint": "Use F = m · (vf − vi) / t."
         }
       ]
     }

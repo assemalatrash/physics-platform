@@ -1,0 +1,454 @@
+{
+  "meta": {
+    "labCode": "Q2-G11-L5-HW",
+    "topic": "Types of Forces",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Types of Forces — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Weight (Gravity)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">W = m · g</span></div>"
+      },
+      {
+        "name": "Equal Two-Cable Tension",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">T =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· W</span></div>"
+      },
+      {
+        "name": "Kinetic Friction",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">f = μ · N</span></div>"
+      },
+      {
+        "name": "Hooke's Law (Spring Force)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>F<sub>s</sub></span> = k · x</span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>Earth Gravity:</strong> g = 10 <span>m/s<sup>2</sup></span> (or 9.8 <span>m/s<sup>2</sup></span>)",
+      "<strong>Flat Surface at Rest:</strong> Normal force N = W = m · g"
+    ],
+    "units": [
+      "<strong>W, N, T, f, <span>F<sub>s</sub></span>:</strong> N • <strong>k:</strong> N/m • <strong>x:</strong> m • <strong>μ:</strong> unitless"
+    ],
+    "tips": [
+      "Normal force N is ALWAYS perpendicular to the contact surface; friction f is ALWAYS parallel to the surface.",
+      "Tension T always pulls along a rope or cable — ropes can only pull, never push!"
+    ]
+  },
+  "parts": [
+    {
+      "title": "Part 1: Concept & Quick Recognition (30 pts)",
+      "items": [
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "Which force always acts perpendicular to the contact surface?",
+          "options": [
+            "Friction",
+            "Normal force",
+            "Tension",
+            "Spring force"
+          ],
+          "answer": 1,
+          "hint": "Remember what the math word 'normal' means.",
+          "explanation": "Normal force is always perpendicular (90°) to the surface."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"62\" width=\"90\" height=\"43\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"210.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">8 kg</text><line x1=\"210.0\" y1=\"60.0\" x2=\"210.0\" y2=\"26.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,16.0 215.0,26.0 205.0,26.0\" fill=\"#16a34a\"/><text x=\"275\" y=\"36\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">N</text><line x1=\"210.0\" y1=\"105.0\" x2=\"210.0\" y2=\"124.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,134.0 205.0,124.0 215.0,124.0\" fill=\"#dc2626\"/><text x=\"285\" y=\"126\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">W = ?</text></svg>",
+          "prompt": "What is the weight of an 8 kg backpack on Earth (g = 10 m/s²)?",
+          "options": [
+            "8 N",
+            "18 N",
+            "80 N",
+            "800 N"
+          ],
+          "answer": 2,
+          "hint": "Use W = m · g.",
+          "explanation": "W = 8 · 10 = 80 N."
+        },
+        {
+          "type": "tf",
+          "points": 5,
+          "prompt": "True or False: Tension force in a rope can only pull along the rope, never push.",
+          "answer": "true",
+          "hint": "Try pushing a box with a flexible string!",
+          "explanation": "True! Strings and cables only exert pulling tension forces."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"35\" y=\"34\" width=\"14\" height=\"72\" fill=\"#64748b\"/><polyline points=\"49,70 68,52 84,88 100,52 116,88 132,52 148,88 162,70\" fill=\"none\" stroke=\"#334155\" stroke-width=\"3\" stroke-linejoin=\"round\"/><rect x=\"162\" y=\"48\" width=\"74\" height=\"44\" rx=\"6\" fill=\"#8b5cf6\" stroke=\"#6d28d9\" stroke-width=\"2\"/><text x=\"199.0\" y=\"75.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Spring</text><line x1=\"240.0\" y1=\"70.0\" x2=\"315.0\" y2=\"70.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"325.0,70.0 315.0,75.0 315.0,65.0\" fill=\"#16a34a\"/><text x=\"285\" y=\"58\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Fs = ?</text><text x=\"105\" y=\"32\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">k = 40 N/m</text><text x=\"210\" y=\"122\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">x = 2 m</text></svg>",
+          "prompt": "A spring with k = 40 N/m is stretched by 2 m. What is Fs?",
+          "options": [
+            "20 N",
+            "42 N",
+            "80 N",
+            "160 N"
+          ],
+          "answer": 2,
+          "hint": "Use Fs = k · x.",
+          "explanation": "Fs = 40 · 2 = 80 N."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"172\" y=\"54\" width=\"76\" height=\"40\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"79.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Sign</text><line x1=\"210.0\" y1=\"52.0\" x2=\"210.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,14.0 215.0,24.0 205.0,24.0\" fill=\"#16a34a\"/><text x=\"222\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"start\">T + T</text><line x1=\"210.0\" y1=\"96.0\" x2=\"210.0\" y2=\"124.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,134.0 205.0,124.0 215.0,124.0\" fill=\"#dc2626\"/><text x=\"222\" y=\"126\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"start\">W = 100 N</text></svg>",
+          "prompt": "A 100 N sign hangs evenly from two vertical cables. What is the tension in each cable?",
+          "options": [
+            "25 N",
+            "50 N",
+            "100 N",
+            "200 N"
+          ],
+          "answer": 1,
+          "hint": "Split the weight equally between 2 cables.",
+          "explanation": "T = 1/2 · 100 = 50 N."
+        },
+        {
+          "type": "tf",
+          "points": 5,
+          "prompt": "True or False: The SI unit of the spring constant k is N/m.",
+          "answer": "true",
+          "hint": "From k = Fs / x, divide Newtons by meters.",
+          "explanation": "True! Spring stiffness k is measured in N/m."
+        }
+      ]
+    },
+    {
+      "title": "Part 2: Visual & Quantitative Analysis (30 pts)",
+      "items": [
+        {
+          "type": "numeric",
+          "points": 10,
+          "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"172\" y=\"54\" width=\"76\" height=\"40\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"79.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Crate</text><line x1=\"210.0\" y1=\"52.0\" x2=\"210.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,14.0 215.0,24.0 205.0,24.0\" fill=\"#16a34a\"/><text x=\"222\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"start\">N = 80 N</text><line x1=\"170.0\" y1=\"74.0\" x2=\"85.0\" y2=\"74.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"75.0,74.0 85.0,69.0 85.0,79.0\" fill=\"#ea580c\"/><text x=\"120\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#c2410c\" text-anchor=\"middle\">f = ?</text><text x=\"75\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">μ = 1/4</text></svg>",
+          "prompt": "A crate slides where N = 80 N and μ = 1/4. Calculate kinetic friction f.",
+          "prefix": "f =",
+          "unit": "(N)",
+          "answer": [
+            20
+          ],
+          "hint": "Multiply 1/4 by 80.",
+          "explanation": "f = (1/4) · 80 = 20 N."
+        },
+        {
+          "type": "numeric",
+          "points": 10,
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"35\" y=\"34\" width=\"14\" height=\"72\" fill=\"#64748b\"/><polyline points=\"49,70 68,52 84,88 100,52 116,88 132,52 148,88 162,70\" fill=\"none\" stroke=\"#334155\" stroke-width=\"3\" stroke-linejoin=\"round\"/><rect x=\"162\" y=\"48\" width=\"74\" height=\"44\" rx=\"6\" fill=\"#8b5cf6\" stroke=\"#6d28d9\" stroke-width=\"2\"/><text x=\"199.0\" y=\"75.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Coil</text><line x1=\"240.0\" y1=\"70.0\" x2=\"315.0\" y2=\"70.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"325.0,70.0 315.0,75.0 315.0,65.0\" fill=\"#16a34a\"/><text x=\"285\" y=\"58\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Fs = 150 N</text><text x=\"105\" y=\"32\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">k = 50 N/m</text><text x=\"210\" y=\"122\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">x = ?</text></svg>",
+          "prompt": "A spring with k = 50 N/m exerts a force of 150 N. How far x is it stretched?",
+          "prefix": "x =",
+          "unit": "(m)",
+          "answer": [
+            3
+          ],
+          "hint": "Use x = Fs / k.",
+          "explanation": "x = 150 / 50 = 3 m."
+        },
+        {
+          "type": "mcq",
+          "points": 10,
+          "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"172\" y=\"54\" width=\"76\" height=\"40\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"79.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Sliding Box</text><line x1=\"210.0\" y1=\"52.0\" x2=\"210.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,14.0 215.0,24.0 205.0,24.0\" fill=\"#16a34a\"/><text x=\"222\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"start\">N = 60 N</text><line x1=\"210.0\" y1=\"96.0\" x2=\"210.0\" y2=\"124.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,134.0 205.0,124.0 215.0,124.0\" fill=\"#dc2626\"/><text x=\"222\" y=\"126\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"start\">W = 60 N</text><line x1=\"170.0\" y1=\"74.0\" x2=\"85.0\" y2=\"74.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"75.0,74.0 85.0,69.0 85.0,79.0\" fill=\"#ea580c\"/><text x=\"120\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#c2410c\" text-anchor=\"middle\">f = 15 N</text></svg>",
+          "prompt": "From the diagram, a sliding box has N = 60 N and friction f = 15 N. What is μ?",
+          "options": [
+            "1/4",
+            "1/2",
+            "4",
+            "45"
+          ],
+          "answer": 0,
+          "hint": "Divide f by N: 15 / 60.",
+          "explanation": "μ = f / N = 15 / 60 = 1/4."
+        }
+      ]
+    },
+    {
+      "title": "Part 3: Guided 3-Line Problem Solving (40 pts)",
+      "items": [
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A 7 kg tool chest rests on Earth (g = 10 m/s²). Calculate its downward weight (W).",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"62\" width=\"90\" height=\"43\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"210.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">7 kg Chest</text><line x1=\"210.0\" y1=\"60.0\" x2=\"210.0\" y2=\"26.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,16.0 215.0,26.0 205.0,26.0\" fill=\"#16a34a\"/><text x=\"275\" y=\"36\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">N</text><line x1=\"210.0\" y1=\"105.0\" x2=\"210.0\" y2=\"124.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,134.0 205.0,124.0 215.0,124.0\" fill=\"#dc2626\"/><text x=\"285\" y=\"126\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">W = ?</text></svg>",
+          "tiles": [
+            "m",
+            "g",
+            "k",
+            "x",
+            "μ"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "W = "
+            },
+            {
+              "t": "slot",
+              "ans": "m"
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "slot",
+              "ans": "g"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "W = "
+            },
+            {
+              "t": "num",
+              "ans": [
+                7
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                10,
+                9.8
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "W =",
+            "ans": [
+              70,
+              68.6
+            ],
+            "unit": "N",
+            "units": [
+              "N",
+              "kg",
+              "N/m",
+              "m/s²",
+              "J"
+            ]
+          },
+          "explanation": "W = 7 · 10 = 70 N (or 68.6 N with g = 9.8 m/s²).",
+          "hint": "Use W = m · g."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A 120 N chandelier hangs motionless from two identical vertical cables. Calculate tension (T) in each cable.",
+          "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"172\" y=\"54\" width=\"76\" height=\"40\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"79.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">120 N</text><line x1=\"210.0\" y1=\"52.0\" x2=\"210.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,14.0 215.0,24.0 205.0,24.0\" fill=\"#16a34a\"/><text x=\"222\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"start\">T + T</text><line x1=\"210.0\" y1=\"96.0\" x2=\"210.0\" y2=\"124.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,134.0 205.0,124.0 215.0,124.0\" fill=\"#dc2626\"/><text x=\"222\" y=\"126\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"start\">W = 120 N</text></svg>",
+          "tiles": [
+            "1/2",
+            "W",
+            "m",
+            "g",
+            "k"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "T = "
+            },
+            {
+              "t": "slot",
+              "ans": "1/2"
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "slot",
+              "ans": "W"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "T = 1/2 · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                120
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "T =",
+            "ans": [
+              60
+            ],
+            "unit": "N",
+            "units": [
+              "N",
+              "kg",
+              "N/m",
+              "m",
+              "J"
+            ]
+          },
+          "explanation": "T = 1/2 · 120 = 60 N.",
+          "hint": "Each vertical cable carries half the weight."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A crate slides where N = 80 N and μ = 1/4. Calculate kinetic friction (f).",
+          "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"172\" y=\"54\" width=\"76\" height=\"40\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"79.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Crate</text><line x1=\"210.0\" y1=\"52.0\" x2=\"210.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,14.0 215.0,24.0 205.0,24.0\" fill=\"#16a34a\"/><text x=\"222\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"start\">N = 80 N</text><line x1=\"170.0\" y1=\"74.0\" x2=\"85.0\" y2=\"74.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"75.0,74.0 85.0,69.0 85.0,79.0\" fill=\"#ea580c\"/><text x=\"120\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#c2410c\" text-anchor=\"middle\">f = ?</text><text x=\"75\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">μ = 1/4</text></svg>",
+          "tiles": [
+            "μ",
+            "N",
+            "m",
+            "k",
+            "x"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "f = "
+            },
+            {
+              "t": "slot",
+              "ans": "μ"
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "slot",
+              "ans": "N"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "f = 1/4 · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                80
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "f =",
+            "ans": [
+              20
+            ],
+            "unit": "N",
+            "units": [
+              "N",
+              "kg",
+              "N/m",
+              "m/s²",
+              "J"
+            ]
+          },
+          "explanation": "f = 1/4 · 80 = 20 N.",
+          "hint": "Use f = μ · N."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A coil spring has k = 30 N/m and is stretched by x = 2 m. Calculate the restoring force (Fs).",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"35\" y=\"34\" width=\"14\" height=\"72\" fill=\"#64748b\"/><polyline points=\"49,70 68,52 84,88 100,52 116,88 132,52 148,88 162,70\" fill=\"none\" stroke=\"#334155\" stroke-width=\"3\" stroke-linejoin=\"round\"/><rect x=\"162\" y=\"48\" width=\"74\" height=\"44\" rx=\"6\" fill=\"#8b5cf6\" stroke=\"#6d28d9\" stroke-width=\"2\"/><text x=\"199.0\" y=\"75.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Coil</text><line x1=\"240.0\" y1=\"70.0\" x2=\"315.0\" y2=\"70.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"325.0,70.0 315.0,75.0 315.0,65.0\" fill=\"#16a34a\"/><text x=\"285\" y=\"58\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Fs = ?</text><text x=\"105\" y=\"32\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">k = 30 N/m</text><text x=\"210\" y=\"122\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">x = 2 m</text></svg>",
+          "tiles": [
+            "k",
+            "x",
+            "m",
+            "g",
+            "μ"
+          ],
+          "line1": [
+            {
+              "t": "txt",
+              "v": "Fs = "
+            },
+            {
+              "t": "slot",
+              "ans": "k"
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "slot",
+              "ans": "x"
+            }
+          ],
+          "line2": [
+            {
+              "t": "txt",
+              "v": "Fs = "
+            },
+            {
+              "t": "num",
+              "ans": [
+                30
+              ]
+            },
+            {
+              "t": "txt",
+              "v": " · "
+            },
+            {
+              "t": "num",
+              "ans": [
+                2
+              ]
+            }
+          ],
+          "line3": {
+            "prefix": "Fs =",
+            "ans": [
+              60
+            ],
+            "unit": "N",
+            "units": [
+              "N",
+              "N/m",
+              "m",
+              "kg",
+              "J"
+            ]
+          },
+          "explanation": "Fs = 30 · 2 = 60 N.",
+          "hint": "Use Fs = k · x."
+        }
+      ]
+    }
+  ]
+}
