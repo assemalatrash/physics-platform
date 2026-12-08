@@ -1,0 +1,400 @@
+{
+  "meta": {
+    "labCode": "Q2-G9-L5-LESSON",
+    "topic": "Friction",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Friction — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Friction Force",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">f = μ · N</span></div>"
+      },
+      {
+        "name": "Normal Force (Flat Horizontal Surface)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">N = m · g</span></div>"
+      },
+      {
+        "name": "Net Force Against Friction",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">F = <span>F<sub>app</sub></span> − f</span></div>"
+      },
+      {
+        "name": "Acceleration from Net Force",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">a =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">F</span></span><span class=\"frac-den\"><span class=\"math-token\">m</span></span></span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>Gravity near Earth:</strong> <span>g = 10 m/s<sup>2</sup></span> (or <span>9.8 m/s<sup>2</sup></span>)",
+      "<strong>Static vs. Kinetic:</strong> Maximum static friction is ALWAYS greater than kinetic friction (<span>f<sub>s,max</sub></span> &gt; <span>f<sub>k</sub></span>)"
+    ],
+    "units": [
+      "<strong>Friction / Normal (f, N):</strong> N • <strong>Coefficient (μ):</strong> Unitless (no unit!) • <strong>Mass (m):</strong> kg"
+    ],
+    "tips": [
+      "Friction ALWAYS acts opposite to the direction of sliding (or attempted sliding).",
+      "Flipping a brick onto its narrow edge does NOT change friction because N and μ stay the same."
+    ]
+  },
+  "slides": [
+    {
+      "badge": "Predict & Test",
+      "title": "Static vs. Kinetic Friction",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🎯",
+          "label": "Lab Mission",
+          "text": "Predict whether it takes more force to start a crate moving or keep it sliding.",
+          "tone": "amber"
+        }
+      ],
+      "predictTest": {
+        "title": "Heavy Warehouse Crate Push",
+        "setup": "You push a heavy wooden crate across a rough floor until it breaks free and slides steadily.",
+        "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Crate</text><line x1=\"258.0\" y1=\"81.0\" x2=\"345.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"355.0,81.0 345.0,86.0 345.0,76.0\" fill=\"#16a34a\"/><text x=\"312\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Push →</text><line x1=\"162.0\" y1=\"81.0\" x2=\"75.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"65.0,81.0 75.0,76.0 75.0,86.0\" fill=\"#dc2626\"/><text x=\"108\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">← Friction f</text></svg>",
+        "question": "How does maximum static friction compare to kinetic friction?",
+        "predictions": [
+          "Maximum static friction is greater than kinetic friction",
+          "Kinetic friction is greater than maximum static friction",
+          "Both are always zero"
+        ],
+        "correctIndex": 0,
+        "runLabel": "▶ Run Force Sensor Sweep",
+        "outcomeTitle": "Breaking Free Takes the Biggest Push!",
+        "takeaway": "Maximum static friction is always greater than kinetic friction for the same two surfaces."
+      }
+    },
+    {
+      "badge": "Live Check",
+      "title": "Stationary Cabinet Check",
+      "bodyHtml": "",
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "You push a stationary cabinet to the right with 25 N, and it does not move. What is the static friction force?",
+        "options": [
+          "0 N",
+          "25 N to the left",
+          "50 N to the left",
+          "25 N to the right"
+        ],
+        "answer": 1,
+        "explanation": "Static friction matches your push exactly (25 N to the left) so net force remains 0 N."
+      }
+    },
+    {
+      "badge": "Live Lab",
+      "title": "Interactive Friction & oPhysics Lab",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🎛️",
+          "label": "Explore f = μ · N",
+          "text": "Adjust mass, μ, and applied push; also explore the linked oPhysics friction simulation.",
+          "tone": "blue"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\">f = μ · N</span></div>",
+      "externalLab": {
+        "title": "oPhysics — Static and Kinetic Friction Simulation",
+        "url": "https://ophysics.com/f2.html",
+        "description": "Experiment with static and kinetic friction coefficients, normal force, and net acceleration interactively."
+      },
+      "liveSim": {
+        "scene": "motion1d",
+        "title": "Rough Floor Friction Chamber",
+        "mission": "Change mass, coefficient μ, and push force to observe friction and net acceleration.",
+        "sliders": [
+          {
+            "id": "m",
+            "label": "Crate Mass (m)",
+            "unit": "kg",
+            "min": 4,
+            "max": 24,
+            "step": 2,
+            "value": 10
+          },
+          {
+            "id": "mu",
+            "label": "Friction Coeff (μ)",
+            "unit": "",
+            "min": 0.1,
+            "max": 0.8,
+            "step": 0.1,
+            "value": 0.2
+          },
+          {
+            "id": "fapp",
+            "label": "Applied Push",
+            "unit": "N",
+            "min": 10,
+            "max": 120,
+            "step": 10,
+            "value": 60
+          }
+        ],
+        "outputs": [
+          {
+            "label": "Kinetic Friction (f)",
+            "unit": "N",
+            "expr": "mu * m * 10",
+            "decimals": 1,
+            "maxBar": 120
+          },
+          {
+            "label": "Acceleration (a)",
+            "unit": "m/s²",
+            "expr": "Math.max(0, (fapp - mu * m * 10) / m)",
+            "decimals": 2,
+            "maxBar": 10
+          }
+        ],
+        "presets": [
+          {
+            "label": "🧊 Smooth Ice (μ=0.1)",
+            "values": {
+              "m": 10,
+              "mu": 0.1,
+              "fapp": 60
+            }
+          },
+          {
+            "label": "🧱 Rough Wood (μ=1/2)",
+            "values": {
+              "m": 10,
+              "mu": 0.5,
+              "fapp": 60
+            }
+          }
+        ]
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Calculate Kinetic Friction",
+      "bodyHtml": "",
+      "pacingCue": "Use f = μ · N with μ = 1/2!",
+      "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Chest</text><line x1=\"162.0\" y1=\"81.0\" x2=\"75.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"65.0,81.0 75.0,76.0 75.0,86.0\" fill=\"#dc2626\"/><text x=\"108\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">f = ?</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">N = 160 N   |   μ = 1/2</text></svg>",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A wooden chest slides on a floor with normal force N = 160 N and μ = 1/2. Calculate the kinetic friction force f.",
+        "prefix": "f =",
+        "unit": "(N)",
+        "answer": [
+          80
+        ],
+        "explanation": "f = μ · N = (1/2) · 160 = 80 N."
+      }
+    },
+    {
+      "badge": "Compare Lab",
+      "title": "Wide Face vs. Narrow Edge Brick",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "⚖️",
+          "label": "Area Myth Buster",
+          "text": "Compare sliding a brick flat vs. on its narrow edge.",
+          "tone": "green"
+        }
+      ],
+      "compareLab": {
+        "title": "Surface Area Friction Test",
+        "instruction": "Switch tabs to see whether flipping a brick changes friction.",
+        "cases": [
+          {
+            "label": "🧱 Wide Flat Face",
+            "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Brick (Flat)</text><line x1=\"258.0\" y1=\"81.0\" x2=\"345.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"355.0,81.0 345.0,86.0 345.0,76.0\" fill=\"#16a34a\"/><text x=\"312\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Pull →</text><line x1=\"162.0\" y1=\"81.0\" x2=\"75.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"65.0,81.0 75.0,76.0 75.0,86.0\" fill=\"#dc2626\"/><text x=\"108\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">← f = 15 N</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">N = 30 N, μ = 1/2</text></svg>",
+            "metrics": [
+              {
+                "label": "Normal Force (N)",
+                "value": "30 N",
+                "pct": 75
+              },
+              {
+                "label": "Kinetic Friction (f)",
+                "value": "15 N",
+                "pct": 75
+              }
+            ],
+            "note": "Normal force is 30 N and μ = 1/2, giving f = 15 N."
+          },
+          {
+            "label": "📏 Narrow Side Edge",
+            "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Brick (Edge)</text><line x1=\"258.0\" y1=\"81.0\" x2=\"345.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"355.0,81.0 345.0,86.0 345.0,76.0\" fill=\"#16a34a\"/><text x=\"312\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Pull →</text><line x1=\"162.0\" y1=\"81.0\" x2=\"75.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"65.0,81.0 75.0,76.0 75.0,86.0\" fill=\"#dc2626\"/><text x=\"108\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">← f = 15 N</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Same N = 30 N, Same μ = 1/2</text></svg>",
+            "metrics": [
+              {
+                "label": "Normal Force (N)",
+                "value": "30 N",
+                "pct": 75
+              },
+              {
+                "label": "Kinetic Friction (f)",
+                "value": "15 N",
+                "pct": 75
+              }
+            ],
+            "note": "Neither N nor μ changed, so friction stays 15 N!"
+          }
+        ],
+        "insight": "Friction depends ONLY on μ and Normal Force N—not on contact surface area."
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Find the Normal Force",
+      "bodyHtml": "",
+      "pacingCue": "On a flat floor, N = m · g!",
+      "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"62\" width=\"90\" height=\"43\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"210.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">22 kg Shelf</text><line x1=\"210.0\" y1=\"60.0\" x2=\"210.0\" y2=\"26.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,16.0 215.0,26.0 205.0,26.0\" fill=\"#16a34a\"/><text x=\"275\" y=\"36\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">N = ?</text><line x1=\"210.0\" y1=\"105.0\" x2=\"210.0\" y2=\"124.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,134.0 205.0,124.0 215.0,124.0\" fill=\"#dc2626\"/><text x=\"285\" y=\"126\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">W = m · g</text></svg>",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A 22 kg bookshelf rests on a flat horizontal floor. Calculate the upward normal force N.",
+        "prefix": "N =",
+        "unit": "(N)",
+        "answer": [
+          220,
+          215.6
+        ],
+        "explanation": "N = m · g = 22 · 10 = 220 N (or 215.6 N with g = 9.8)."
+      }
+    },
+    {
+      "badge": "Live Lab",
+      "title": "Net Force & Constant Velocity Lab",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "⚖️",
+          "label": "Steady Slide",
+          "text": "When applied push equals friction, net force is zero and speed stays constant.",
+          "tone": "blue"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\">F = <span>F<sub>app</sub></span> − f</span></div>",
+      "liveSim": {
+        "scene": "vector",
+        "title": "Push vs. Friction Balance",
+        "mission": "Match Fapp to f to achieve constant velocity, then exceed f to accelerate.",
+        "sliders": [
+          {
+            "id": "fapp",
+            "label": "Applied Force (Fapp)",
+            "unit": "N",
+            "min": 20,
+            "max": 100,
+            "step": 10,
+            "value": 60
+          },
+          {
+            "id": "f",
+            "label": "Kinetic Friction (f)",
+            "unit": "N",
+            "min": 10,
+            "max": 60,
+            "step": 10,
+            "value": 20
+          },
+          {
+            "id": "m",
+            "label": "Mass (m)",
+            "unit": "kg",
+            "min": 5,
+            "max": 20,
+            "step": 5,
+            "value": 10
+          }
+        ],
+        "outputs": [
+          {
+            "label": "Net Force (F)",
+            "unit": "N",
+            "expr": "fapp - f",
+            "decimals": 1,
+            "maxBar": 90
+          },
+          {
+            "label": "Acceleration (a)",
+            "unit": "m/s²",
+            "expr": "(fapp - f) / m",
+            "decimals": 2,
+            "maxBar": 10
+          }
+        ],
+        "presets": [
+          {
+            "label": "➡️ Constant Speed",
+            "values": {
+              "fapp": 40,
+              "f": 40,
+              "m": 10
+            }
+          },
+          {
+            "label": "🚀 Accelerating",
+            "values": {
+              "fapp": 60,
+              "f": 20,
+              "m": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Acceleration Against Friction",
+      "bodyHtml": "",
+      "pacingCue": "Use a = F / m with net force F = 45 N!",
+      "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">15 kg Crate</text><line x1=\"258.0\" y1=\"81.0\" x2=\"345.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"355.0,81.0 345.0,86.0 345.0,76.0\" fill=\"#16a34a\"/><text x=\"312\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Net F = 45 N</text><line x1=\"175.0\" y1=\"28.0\" x2=\"235.0\" y2=\"28.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"245.0,28.0 235.0,33.0 235.0,23.0\" fill=\"#ea580c\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = ?</text></svg>",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "After subtracting friction, a net force of 45 N acts on a 15 kg crate. Calculate its acceleration.",
+        "prefix": "a =",
+        "unit": "(m/s²)",
+        "answer": [
+          3
+        ],
+        "explanation": "a = F / m = 45 / 15 = 3 m/s²."
+      }
+    },
+    {
+      "badge": "Predict & Test",
+      "title": "Engine Oil & Energy Loss",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🛢️",
+          "label": "Lubrication",
+          "text": "Predict why mechanics add oil between moving metal engine parts.",
+          "tone": "amber"
+        }
+      ],
+      "predictTest": {
+        "title": "Dry Metal vs. Oiled Metal",
+        "setup": "Two metal gears rub rapidly against each other inside a car engine.",
+        "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Metal Gear</text><line x1=\"258.0\" y1=\"81.0\" x2=\"345.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"355.0,81.0 345.0,86.0 345.0,76.0\" fill=\"#16a34a\"/><text x=\"312\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Motion →</text><line x1=\"162.0\" y1=\"81.0\" x2=\"75.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"65.0,81.0 75.0,76.0 75.0,86.0\" fill=\"#dc2626\"/><text x=\"108\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">← Friction → Heat</text></svg>",
+        "question": "What does motor oil do to the coefficient of friction (μ)?",
+        "predictions": [
+          "Increases μ so the engine heats up faster",
+          "Reduces μ to lower friction, wear, and unwanted heat",
+          "Eliminates gravity inside the engine"
+        ],
+        "correctIndex": 1,
+        "runLabel": "▶ Apply Lubricant Layer",
+        "outcomeTitle": "Lower μ Means Less Wear & Heat!",
+        "takeaway": "Lubricants smooth microscopic roughness, reducing μ and preventing thermal overheating."
+      }
+    },
+    {
+      "badge": "Live Check",
+      "title": "True or False: Unit of μ",
+      "bodyHtml": "",
+      "checkpoint": {
+        "type": "tf",
+        "prompt": "True or False: The coefficient of friction (μ) has no unit because it is a ratio of two forces (N / N).",
+        "answer": "true",
+        "explanation": "True! μ = f / N divides Newtons by Newtons, leaving a pure unitless number."
+      }
+    }
+  ]
+}

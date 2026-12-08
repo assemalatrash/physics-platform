@@ -1,0 +1,383 @@
+{
+  "meta": {
+    "labCode": "Q2-G9-L3-LESSON",
+    "topic": "Newton's First and Second Laws",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Newton's First and Second Laws — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Newton's Second Law (Net Force)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">F = m · a</span></div>"
+      },
+      {
+        "name": "Acceleration from Force & Mass",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">a =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">F</span></span><span class=\"frac-den\"><span class=\"math-token\">m</span></span></span></div>"
+      },
+      {
+        "name": "Mass from Force & Acceleration",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">m =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">F</span></span><span class=\"frac-den\"><span class=\"math-token\">a</span></span></span></div>"
+      },
+      {
+        "name": "Displacement from Rest",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">d =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· a · <span>t<sup>2</sup></span></span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>Balanced forces (<span>F<sub>net</sub></span> = 0 N):</strong> a = 0 <span>m/s<sup>2</sup></span> (at rest OR constant velocity)",
+      "<strong>Inertia:</strong> Measured directly by mass (m), NOT by speed"
+    ],
+    "units": [
+      "<strong>Force (F):</strong> N (1 N = 1 kg · <span>m/s<sup>2</sup></span>) • <strong>Mass (m):</strong> kg • <strong>Acceleration (a):</strong> <span>m/s<sup>2</sup></span>"
+    ],
+    "tips": [
+      "Opposite forces subtract; forces in the same direction add.",
+      "3-Line Method: Line 1 Formula → Line 2 Substitution → Line 3 Value + Unit."
+    ]
+  },
+  "slides": [
+    {
+      "badge": "Predict & Test",
+      "title": "Inertia & Mass Challenge",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🎯",
+          "label": "Lab Mission",
+          "text": "Predict which object resists a change in motion the most.",
+          "tone": "amber"
+        }
+      ],
+      "predictTest": {
+        "title": "Rolling Ball vs. Heavy Rock",
+        "setup": "Object A is a 2 kg ball moving at 20 m/s. Object B is a 50 kg rock sitting at rest.",
+        "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">50 kg Rock</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">vs. 2 kg Ball at 20 m/s — Which has greater inertia?</text></svg>",
+        "question": "Which object has the greatest inertia?",
+        "predictions": [
+          "The 2 kg ball because it is moving fast",
+          "The 50 kg rock because mass is the direct measure of inertia",
+          "Both have zero inertia"
+        ],
+        "correctIndex": 1,
+        "runLabel": "▶ Run Push Resistance Test",
+        "outcomeTitle": "Mass Determines Inertia!",
+        "takeaway": "Inertia depends ONLY on mass (m)—a resting 50 kg rock has 25 times more inertia than a 2 kg ball."
+      }
+    },
+    {
+      "badge": "Live Check",
+      "title": "Newton's First Law Check",
+      "bodyHtml": "",
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "According to Newton's First Law, if the net force on a moving car is 0 N, what will the car do?",
+        "options": [
+          "Stop immediately",
+          "Continue moving at a constant velocity in a straight line",
+          "Speed up rapidly",
+          "Turn in a circle"
+        ],
+        "answer": 1,
+        "explanation": "Zero net force means zero acceleration, so velocity stays constant in speed and direction."
+      }
+    },
+    {
+      "badge": "Live Lab",
+      "title": "Force, Mass & Acceleration Chamber",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🎛️",
+          "label": "Explore",
+          "text": "Adjust net force and mass to test direct and inverse proportions.",
+          "tone": "blue"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\">a =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">F</span></span><span class=\"frac-den\"><span class=\"math-token\">m</span></span></span></div>",
+      "liveSim": {
+        "scene": "motion1d",
+        "title": "Newton's 2nd Law Dynamics Track",
+        "mission": "Double F, then double m, and watch how acceleration responds live.",
+        "sliders": [
+          {
+            "id": "F",
+            "label": "Net Force (F)",
+            "unit": "N",
+            "min": 10,
+            "max": 100,
+            "step": 10,
+            "value": 40
+          },
+          {
+            "id": "m",
+            "label": "Mass (m)",
+            "unit": "kg",
+            "min": 2,
+            "max": 20,
+            "step": 2,
+            "value": 8
+          }
+        ],
+        "outputs": [
+          {
+            "label": "Acceleration (a)",
+            "unit": "m/s²",
+            "expr": "F / m",
+            "decimals": 2,
+            "maxBar": 25
+          },
+          {
+            "label": "Speed after 3 s",
+            "unit": "m/s",
+            "expr": "(F / m) * 3",
+            "decimals": 1,
+            "maxBar": 60
+          }
+        ],
+        "presets": [
+          {
+            "label": "🛒 Empty Cart (m=4)",
+            "values": {
+              "F": 40,
+              "m": 4
+            }
+          },
+          {
+            "label": "📦 Loaded Cart (m=16)",
+            "values": {
+              "F": 40,
+              "m": 16
+            }
+          }
+        ]
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Calculate Net Force",
+      "bodyHtml": "",
+      "pacingCue": "Use F = m · a — 20 seconds!",
+      "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">8 kg Sled</text><line x1=\"258.0\" y1=\"81.0\" x2=\"345.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"355.0,81.0 345.0,86.0 345.0,76.0\" fill=\"#16a34a\"/><text x=\"312\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">F = ?</text><line x1=\"175.0\" y1=\"28.0\" x2=\"235.0\" y2=\"28.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"245.0,28.0 235.0,33.0 235.0,23.0\" fill=\"#ea580c\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = 5 m/s²</text></svg>",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "An 8 kg sled accelerates across smooth ice at 5 m/s². Calculate the net force F.",
+        "prefix": "F =",
+        "unit": "(N)",
+        "answer": [
+          40
+        ],
+        "explanation": "F = m · a = 8 · 5 = 40 N."
+      }
+    },
+    {
+      "badge": "Compare Lab",
+      "title": "Balanced vs. Unbalanced Forces",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "⚖️",
+          "label": "Tug of War",
+          "text": "Compare equal opposite pushes against unequal pushes.",
+          "tone": "green"
+        }
+      ],
+      "compareLab": {
+        "title": "Net Force Tug-of-War Lab",
+        "instruction": "Switch tabs to compare balanced and unbalanced force pairs.",
+        "cases": [
+          {
+            "label": "⚖️ Balanced (Fnet = 0 N)",
+            "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Crate</text><line x1=\"258.0\" y1=\"81.0\" x2=\"345.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"355.0,81.0 345.0,86.0 345.0,76.0\" fill=\"#16a34a\"/><text x=\"312\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">30 N →</text><line x1=\"162.0\" y1=\"81.0\" x2=\"75.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"65.0,81.0 75.0,76.0 75.0,86.0\" fill=\"#dc2626\"/><text x=\"108\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">← 30 N</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Fnet = 30 − 30 = 0 N</text></svg>",
+            "metrics": [
+              {
+                "label": "Net Force",
+                "value": "0 N",
+                "pct": 0
+              },
+              {
+                "label": "Acceleration",
+                "value": "0 m/s²",
+                "pct": 0
+              }
+            ],
+            "note": "Equal opposite forces cancel out, leaving zero acceleration."
+          },
+          {
+            "label": "🚀 Unbalanced (Fnet = 25 N)",
+            "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Crate</text><line x1=\"258.0\" y1=\"81.0\" x2=\"345.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"355.0,81.0 345.0,86.0 345.0,76.0\" fill=\"#16a34a\"/><text x=\"312\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">40 N →</text><line x1=\"162.0\" y1=\"81.0\" x2=\"75.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"65.0,81.0 75.0,76.0 75.0,86.0\" fill=\"#dc2626\"/><text x=\"108\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">← 15 N</text><line x1=\"175.0\" y1=\"28.0\" x2=\"235.0\" y2=\"28.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"245.0,28.0 235.0,33.0 235.0,23.0\" fill=\"#ea580c\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a →</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Fnet = 40 − 15 = 25 N right</text></svg>",
+            "metrics": [
+              {
+                "label": "Net Force",
+                "value": "25 N Right",
+                "pct": 63
+              },
+              {
+                "label": "Acceleration",
+                "value": "To the Right",
+                "pct": 63
+              }
+            ],
+            "note": "The larger force wins, accelerating the crate in its direction."
+          }
+        ],
+        "insight": "Acceleration always points in the direction of the net (unbalanced) force."
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Find the Acceleration",
+      "bodyHtml": "",
+      "pacingCue": "Divide net force by mass: a = F / m.",
+      "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">10 kg Bike</text><line x1=\"258.0\" y1=\"81.0\" x2=\"345.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"355.0,81.0 345.0,86.0 345.0,76.0\" fill=\"#16a34a\"/><text x=\"312\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">F = 50 N</text><line x1=\"175.0\" y1=\"28.0\" x2=\"235.0\" y2=\"28.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"245.0,28.0 235.0,33.0 235.0,23.0\" fill=\"#ea580c\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = ?</text></svg>",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A net force of 50 N pushes a 10 kg bicycle along a straight road. Calculate its acceleration.",
+        "prefix": "a =",
+        "unit": "(m/s²)",
+        "answer": [
+          5
+        ],
+        "explanation": "a = F / m = 50 / 10 = 5 m/s²."
+      }
+    },
+    {
+      "badge": "Live Lab",
+      "title": "Force to Displacement Simulator",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🔗",
+          "label": "Link Units",
+          "text": "See how net force creates acceleration, which builds distance over time.",
+          "tone": "blue"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\">d =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· a · <span>t<sup>2</sup></span></span></div>",
+      "liveSim": {
+        "scene": "vector",
+        "title": "Force & Motion Telemetry",
+        "mission": "Adjust applied force, opposing force, and mass to calculate net force and displacement.",
+        "sliders": [
+          {
+            "id": "fapp",
+            "label": "Push Force",
+            "unit": "N",
+            "min": 20,
+            "max": 100,
+            "step": 10,
+            "value": 80
+          },
+          {
+            "id": "fopp",
+            "label": "Opposing Force",
+            "unit": "N",
+            "min": 0,
+            "max": 50,
+            "step": 10,
+            "value": 30
+          },
+          {
+            "id": "m",
+            "label": "Mass (m)",
+            "unit": "kg",
+            "min": 5,
+            "max": 25,
+            "step": 5,
+            "value": 25
+          }
+        ],
+        "outputs": [
+          {
+            "label": "Net Force (Fnet)",
+            "unit": "N",
+            "expr": "fapp - fopp",
+            "decimals": 1,
+            "maxBar": 100
+          },
+          {
+            "label": "Acceleration (a)",
+            "unit": "m/s²",
+            "expr": "(fapp - fopp) / m",
+            "decimals": 2,
+            "maxBar": 10
+          }
+        ],
+        "presets": [
+          {
+            "label": "⚖️ Zero Net Force",
+            "values": {
+              "fapp": 30,
+              "fopp": 30,
+              "m": 10
+            }
+          },
+          {
+            "label": "🔥 High Net Force",
+            "values": {
+              "fapp": 100,
+              "fopp": 20,
+              "m": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Find the Unknown Mass",
+      "bodyHtml": "",
+      "pacingCue": "Rearrange F = m · a to m = F / a.",
+      "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">m = ?</text><line x1=\"258.0\" y1=\"81.0\" x2=\"345.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"355.0,81.0 345.0,86.0 345.0,76.0\" fill=\"#16a34a\"/><text x=\"312\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">F = 70 N</text><line x1=\"175.0\" y1=\"28.0\" x2=\"235.0\" y2=\"28.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"245.0,28.0 235.0,33.0 235.0,23.0\" fill=\"#ea580c\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = 7 m/s²</text></svg>",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A net force of 70 N causes a go-kart to accelerate at 7 m/s². Calculate its mass.",
+        "prefix": "m =",
+        "unit": "(kg)",
+        "answer": [
+          10
+        ],
+        "explanation": "m = F / a = 70 / 7 = 10 kg."
+      }
+    },
+    {
+      "badge": "Predict & Test",
+      "title": "Sudden Bus Brake Test",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🚌",
+          "label": "Real-World Inertia",
+          "text": "Predict why passengers lurch forward when a bus brakes hard.",
+          "tone": "amber"
+        }
+      ],
+      "predictTest": {
+        "title": "Passenger Inertia Chamber",
+        "setup": "A bus cruising at 15 m/s slams on the brakes suddenly.",
+        "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Bus</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">v = 15 m/s →</text><line x1=\"225.0\" y1=\"34.0\" x2=\"165.0\" y2=\"34.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"155.0,34.0 165.0,29.0 165.0,39.0\" fill=\"#dc2626\"/><text x=\"190\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">← Braking</text></svg>",
+        "question": "Why do standing passengers lean forward?",
+        "predictions": [
+          "A hidden forward force pushes them from behind",
+          "Because of inertia, their bodies tend to keep moving forward at 15 m/s",
+          "Gravity switches direction during braking"
+        ],
+        "correctIndex": 1,
+        "runLabel": "▶ Trigger Emergency Brake",
+        "outcomeTitle": "Inertia Keeps You Moving Forward!",
+        "takeaway": "Seatbelts provide the backward force needed to overcome your body's forward inertia."
+      }
+    },
+    {
+      "badge": "Live Check",
+      "title": "True or False: Constant Velocity Equilibrium",
+      "bodyHtml": "",
+      "checkpoint": {
+        "type": "tf",
+        "prompt": "True or False: An elevator rising at a steady constant velocity of 4 m/s has a net force of 0 N acting on it.",
+        "answer": "true",
+        "explanation": "True! Constant velocity means a = 0 m/s², so F = m · 0 = 0 N."
+      }
+    }
+  ]
+}

@@ -1,0 +1,388 @@
+{
+  "meta": {
+    "labCode": "Q2-G9-L4-LESSON",
+    "topic": "Newton's Third Law",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Newton's Third Law — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Action-Reaction Symmetry",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>F<sub>A on B</sub></span> = −<span>F<sub>B on A</sub></span></span></div>"
+      },
+      {
+        "name": "Weight Near Earth",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">W = m · g</span></div>"
+      },
+      {
+        "name": "Recoil Acceleration",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">a =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">F</span></span><span class=\"frac-den\"><span class=\"math-token\">m</span></span></span></div>"
+      },
+      {
+        "name": "Displacement from Rest",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">d =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· a · <span>t<sup>2</sup></span></span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>Gravity near Earth:</strong> <span>g = 10 m/s<sup>2</sup></span> (or <span>9.8 m/s<sup>2</sup></span>)",
+      "<strong>Action-Reaction Rule:</strong> Always equal in size, opposite in direction, and act on TWO different objects"
+    ],
+    "units": [
+      "<strong>Force / Weight / Normal (F, W, N):</strong> N • <strong>Mass (m):</strong> kg • <strong>Acceleration (a):</strong> <span>m/s<sup>2</sup></span>"
+    ],
+    "tips": [
+      "Action and reaction NEVER cancel because they act on two different objects.",
+      "Same force on unequal masses gives larger acceleration to the smaller mass (a = F / m)."
+    ]
+  },
+  "slides": [
+    {
+      "badge": "Predict & Test",
+      "title": "Truck vs. Grocery Cart Collision",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🎯",
+          "label": "Lab Mission",
+          "text": "Predict which object experiences the greater impact force.",
+          "tone": "amber"
+        }
+      ],
+      "predictTest": {
+        "title": "Heavy Truck vs. Light Cart",
+        "setup": "A heavy truck collides head-on with a small grocery cart.",
+        "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"108\" x2=\"405\" y2=\"108\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"75\" y=\"58\" width=\"85\" height=\"50\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"117.5\" y=\"88.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Truck</text><rect x=\"260\" y=\"58\" width=\"85\" height=\"50\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"302.5\" y=\"88.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Cart</text><line x1=\"165.0\" y1=\"72.0\" x2=\"245.0\" y2=\"72.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"255.0,72.0 245.0,77.0 245.0,67.0\" fill=\"#16a34a\"/><text x=\"210\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Equal &amp; Opposite F</text><line x1=\"255.0\" y1=\"94.0\" x2=\"175.0\" y2=\"94.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"165.0,94.0 175.0,89.0 175.0,99.0\" fill=\"#dc2626\"/><text x=\"210\" y=\"106\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">Equal &amp; Opposite F</text></svg>",
+        "question": "How does the force of the truck on the cart compare to the force of the cart on the truck?",
+        "predictions": [
+          "The truck exerts a much larger force on the cart",
+          "Both exert the exact same magnitude of force on each other",
+          "The cart exerts zero force on the truck"
+        ],
+        "correctIndex": 1,
+        "runLabel": "▶ Run Impact Force Sensors",
+        "outcomeTitle": "Forces Are Always Equal & Opposite!",
+        "takeaway": "Newton's Third Law guarantees equal force magnitudes; the cart accelerates more only because its mass is smaller."
+      }
+    },
+    {
+      "badge": "Live Check",
+      "title": "Why Don't Action-Reaction Forces Cancel?",
+      "bodyHtml": "",
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "Why do action and reaction forces NEVER cancel each other out?",
+        "options": [
+          "One is always bigger",
+          "They act on two different objects",
+          "They point in the same direction",
+          "They happen at different times"
+        ],
+        "answer": 1,
+        "explanation": "Forces can only cancel when they act on the same object; action-reaction pairs act on two different objects."
+      }
+    },
+    {
+      "badge": "Live Lab",
+      "title": "Action & Reaction External Interactive Lab",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🚀",
+          "label": "JavaLab Simulation",
+          "text": "Explore equal and opposite push-off forces in the JavaLab Action-Reaction chamber.",
+          "tone": "blue"
+        }
+      ],
+      "externalLab": {
+        "title": "JavaLab — Law of Action and Reaction (Little Prince's Trampoline)",
+        "url": "https://javalab.org/en/little_princes_trampoline_en/",
+        "description": "Observe how pushing off a planet or surface creates an equal and opposite reaction force and compare recoil motion."
+      },
+      "liveSim": {
+        "scene": "vector",
+        "title": "Ice Skater Push-Off Recoil Lab",
+        "mission": "Change the push-off force and both skaters' masses to compare their recoil accelerations.",
+        "sliders": [
+          {
+            "id": "F",
+            "label": "Push-Off Force (F)",
+            "unit": "N",
+            "min": 20,
+            "max": 160,
+            "step": 20,
+            "value": 80
+          },
+          {
+            "id": "m1",
+            "label": "Skater A Mass",
+            "unit": "kg",
+            "min": 20,
+            "max": 100,
+            "step": 10,
+            "value": 80
+          },
+          {
+            "id": "m2",
+            "label": "Skater B Mass",
+            "unit": "kg",
+            "min": 10,
+            "max": 80,
+            "step": 10,
+            "value": 20
+          }
+        ],
+        "outputs": [
+          {
+            "label": "Skater A Accel (a1)",
+            "unit": "m/s²",
+            "expr": "F / m1",
+            "decimals": 2,
+            "maxBar": 10
+          },
+          {
+            "label": "Skater B Accel (a2)",
+            "unit": "m/s²",
+            "expr": "F / m2",
+            "decimals": 2,
+            "maxBar": 10
+          }
+        ],
+        "presets": [
+          {
+            "label": "👨‍👦 Father (80) & Son (20)",
+            "values": {
+              "F": 80,
+              "m1": 80,
+              "m2": 20
+            }
+          },
+          {
+            "label": "👯 Equal Skaters (40 & 40)",
+            "values": {
+              "F": 80,
+              "m1": 40,
+              "m2": 40
+            }
+          }
+        ]
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Skater Recoil Acceleration",
+      "bodyHtml": "",
+      "pacingCue": "Use a = F / m with F = 120 N and m = 40 kg.",
+      "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"108\" x2=\"405\" y2=\"108\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"75\" y=\"58\" width=\"85\" height=\"50\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"117.5\" y=\"88.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Skater 40 kg</text><rect x=\"260\" y=\"58\" width=\"85\" height=\"50\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"302.5\" y=\"88.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Partner</text><line x1=\"165.0\" y1=\"72.0\" x2=\"245.0\" y2=\"72.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"255.0,72.0 245.0,77.0 245.0,67.0\" fill=\"#16a34a\"/><text x=\"210\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">120 N</text><line x1=\"255.0\" y1=\"94.0\" x2=\"175.0\" y2=\"94.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"165.0,94.0 175.0,89.0 175.0,99.0\" fill=\"#dc2626\"/><text x=\"210\" y=\"106\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">120 N</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Calculate Skater's recoil a = ?</text></svg>",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Two ice skaters push off each other with a 120 N force. Calculate the recoil acceleration of the 40 kg skater.",
+        "prefix": "a =",
+        "unit": "(m/s²)",
+        "answer": [
+          3
+        ],
+        "explanation": "a = F / m = 120 / 40 = 3 m/s²."
+      }
+    },
+    {
+      "badge": "Compare Lab",
+      "title": "Mass vs. Weight & Normal Force",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "⚖️",
+          "label": "Distinguish Clearly",
+          "text": "Compare mass (kg) with gravitational weight (N) and upward normal force.",
+          "tone": "green"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\">W = m · g</span></div>",
+      "compareLab": {
+        "title": "Mass (kg) vs. Weight (N) Lab",
+        "instruction": "Switch tabs to see how a 10 kg object behaves on Earth vs. the Moon.",
+        "cases": [
+          {
+            "label": "🌍 On Earth (g = 10)",
+            "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"62\" width=\"90\" height=\"43\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"210.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">10 kg Box</text><line x1=\"210.0\" y1=\"60.0\" x2=\"210.0\" y2=\"26.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,16.0 215.0,26.0 205.0,26.0\" fill=\"#16a34a\"/><text x=\"275\" y=\"36\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">N = 100 N</text><line x1=\"210.0\" y1=\"105.0\" x2=\"210.0\" y2=\"124.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,134.0 205.0,124.0 215.0,124.0\" fill=\"#dc2626\"/><text x=\"285\" y=\"126\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">W = 100 N</text></svg>",
+            "metrics": [
+              {
+                "label": "Mass (m)",
+                "value": "10 kg",
+                "pct": 100
+              },
+              {
+                "label": "Weight (W = m·g)",
+                "value": "100 N",
+                "pct": 100
+              }
+            ],
+            "note": "On a flat desk at rest, upward Normal Force balances Weight (N = 100 N)."
+          },
+          {
+            "label": "🌙 On Moon (g = 1.6)",
+            "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"62\" width=\"90\" height=\"43\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"210.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">10 kg Box</text><line x1=\"210.0\" y1=\"60.0\" x2=\"210.0\" y2=\"26.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,16.0 215.0,26.0 205.0,26.0\" fill=\"#16a34a\"/><text x=\"275\" y=\"36\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">N = 16 N</text><line x1=\"210.0\" y1=\"105.0\" x2=\"210.0\" y2=\"124.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,134.0 205.0,124.0 215.0,124.0\" fill=\"#dc2626\"/><text x=\"285\" y=\"126\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">W = 16 N</text></svg>",
+            "metrics": [
+              {
+                "label": "Mass (m)",
+                "value": "10 kg",
+                "pct": 100
+              },
+              {
+                "label": "Weight (W = m·g)",
+                "value": "16 N",
+                "pct": 16
+              }
+            ],
+            "note": "Mass stays 10 kg everywhere, while weight drops with weaker gravity."
+          }
+        ],
+        "insight": "Mass (kg) never changes with location, while Weight (N) depends on gravity g."
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Calculate Suitcase Weight",
+      "bodyHtml": "",
+      "pacingCue": "Use W = m · g!",
+      "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"62\" width=\"90\" height=\"43\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"210.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">15 kg Case</text><line x1=\"210.0\" y1=\"60.0\" x2=\"210.0\" y2=\"26.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,16.0 215.0,26.0 205.0,26.0\" fill=\"#16a34a\"/><text x=\"275\" y=\"36\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">N = W</text><line x1=\"210.0\" y1=\"105.0\" x2=\"210.0\" y2=\"124.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,134.0 205.0,124.0 215.0,124.0\" fill=\"#dc2626\"/><text x=\"285\" y=\"126\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">W = ?</text></svg>",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A 15 kg suitcase rests on an airport floor. Calculate its downward weight W on Earth.",
+        "prefix": "W =",
+        "unit": "(N)",
+        "answer": [
+          150,
+          147
+        ],
+        "explanation": "W = m · g = 15 · 10 = 150 N (or 147 N with g = 9.8)."
+      }
+    },
+    {
+      "badge": "Live Lab",
+      "title": "Weight & Normal Force Telemetry",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "📊",
+          "label": "Explore",
+          "text": "Adjust mass and gravity to see weight and flat-surface normal force track together.",
+          "tone": "blue"
+        }
+      ],
+      "liveSim": {
+        "scene": "custom",
+        "title": "Flat-Surface Equilibrium Monitor",
+        "mission": "Change object mass and planet gravity to compare W and N.",
+        "sliders": [
+          {
+            "id": "m",
+            "label": "Object Mass (m)",
+            "unit": "kg",
+            "min": 2,
+            "max": 30,
+            "step": 2,
+            "value": 10
+          },
+          {
+            "id": "g",
+            "label": "Gravity (g)",
+            "unit": "m/s²",
+            "min": 2,
+            "max": 20,
+            "step": 2,
+            "value": 10
+          }
+        ],
+        "outputs": [
+          {
+            "label": "Downward Weight (W)",
+            "unit": "N",
+            "expr": "m * g",
+            "decimals": 1,
+            "maxBar": 400
+          },
+          {
+            "label": "Upward Normal (N)",
+            "unit": "N",
+            "expr": "m * g",
+            "decimals": 1,
+            "maxBar": 400
+          }
+        ],
+        "presets": [
+          {
+            "label": "📦 6 kg Toolbox",
+            "values": {
+              "m": 6,
+              "g": 10
+            }
+          },
+          {
+            "label": "🧳 15 kg Suitcase",
+            "values": {
+              "m": 15,
+              "g": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "badge": "Live Check",
+      "title": "Rocket Propulsion Pair",
+      "bodyHtml": "",
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "How does a rocket accelerate upward during launch?",
+        "options": [
+          "Engines push downward on exhaust gases, and gases push upward on the rocket",
+          "Gravity turns upside down",
+          "Air above pulls it up",
+          "It pushes against air molecules only"
+        ],
+        "answer": 0,
+        "explanation": "Rocket pushes gas down (action); gas pushes rocket up (reaction)—even in the vacuum of space."
+      }
+    },
+    {
+      "badge": "Predict & Test",
+      "title": "Switch-the-Nouns Gravity Pair",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🍎",
+          "label": "Action-Reaction Trick",
+          "text": "Swap the two nouns to find the true reaction to Earth pulling an apple.",
+          "tone": "amber"
+        }
+      ],
+      "predictTest": {
+        "title": "Falling Apple Reaction Pair",
+        "setup": "Earth's gravity pulls downward on a falling apple with 2 N.",
+        "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"108\" x2=\"405\" y2=\"108\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"75\" y=\"58\" width=\"85\" height=\"50\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"117.5\" y=\"88.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Earth</text><rect x=\"260\" y=\"58\" width=\"85\" height=\"50\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"302.5\" y=\"88.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Apple</text><line x1=\"165.0\" y1=\"72.0\" x2=\"245.0\" y2=\"72.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"255.0,72.0 245.0,77.0 245.0,67.0\" fill=\"#16a34a\"/><text x=\"210\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">2 N Pull</text><line x1=\"255.0\" y1=\"94.0\" x2=\"175.0\" y2=\"94.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"165.0,94.0 175.0,89.0 175.0,99.0\" fill=\"#dc2626\"/><text x=\"210\" y=\"106\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">2 N Pull</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Switch the nouns!</text></svg>",
+        "question": "What is the exact Newton's Third Law reaction force?",
+        "predictions": [
+          "Air resistance pushes upward on the apple",
+          "The apple's gravity pulls upward on Earth with 2 N",
+          "The ground pushes upward on the apple"
+        ],
+        "correctIndex": 1,
+        "runLabel": "▶ Reveal True Force Pair",
+        "outcomeTitle": "Apple Pulls Earth Upward with 2 N!",
+        "takeaway": "Action: Earth pulls Apple down (2 N). Reaction: Apple pulls Earth up (2 N)."
+      }
+    },
+    {
+      "badge": "Live Check",
+      "title": "True or False: Wall Push",
+      "bodyHtml": "",
+      "checkpoint": {
+        "type": "tf",
+        "prompt": "True or False: If you push a classroom wall to the right with 40 N, the wall pushes back on your hands with 40 N to the left.",
+        "answer": "true",
+        "explanation": "True! Action and reaction forces are always equal in magnitude and opposite in direction."
+      }
+    }
+  ]
+}

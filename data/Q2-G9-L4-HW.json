@@ -1,0 +1,527 @@
+{
+  "meta": {
+    "labCode": "Q2-G9-L4-HW",
+    "topic": "Newton's Third Law",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Newton's Third Law — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Action-Reaction Symmetry",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>F<sub>A on B</sub></span> = −<span>F<sub>B on A</sub></span></span></div>"
+      },
+      {
+        "name": "Weight Near Earth",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">W = m · g</span></div>"
+      },
+      {
+        "name": "Recoil Acceleration",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">a =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">F</span></span><span class=\"frac-den\"><span class=\"math-token\">m</span></span></span></div>"
+      },
+      {
+        "name": "Displacement from Rest",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">d =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· a · <span>t<sup>2</sup></span></span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>Gravity near Earth:</strong> <span>g = 10 m/s<sup>2</sup></span> (or <span>9.8 m/s<sup>2</sup></span>)",
+      "<strong>Action-Reaction Rule:</strong> Always equal in size, opposite in direction, and act on TWO different objects"
+    ],
+    "units": [
+      "<strong>Force / Weight / Normal (F, W, N):</strong> N • <strong>Mass (m):</strong> kg • <strong>Acceleration (a):</strong> <span>m/s<sup>2</sup></span>"
+    ],
+    "tips": [
+      "Action and reaction NEVER cancel because they act on two different objects.",
+      "Same force on unequal masses gives larger acceleration to the smaller mass (a = F / m)."
+    ]
+  },
+  "parts": [
+    {
+      "title": "Part 1 — Lab Mission: Conceptual Foundations",
+      "items": [
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "According to Newton's Third Law, whenever Object A exerts a force on Object B:",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"108\" x2=\"405\" y2=\"108\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"75\" y=\"58\" width=\"85\" height=\"50\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"117.5\" y=\"88.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Object A</text><rect x=\"260\" y=\"58\" width=\"85\" height=\"50\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"302.5\" y=\"88.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Object B</text><line x1=\"165.0\" y1=\"72.0\" x2=\"245.0\" y2=\"72.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"255.0,72.0 245.0,77.0 245.0,67.0\" fill=\"#16a34a\"/><text x=\"210\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Equal &amp; Opposite</text><line x1=\"255.0\" y1=\"94.0\" x2=\"175.0\" y2=\"94.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"165.0,94.0 175.0,89.0 175.0,99.0\" fill=\"#dc2626\"/><text x=\"210\" y=\"106\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">Equal &amp; Opposite</text></svg>",
+          "options": [
+            "Object B exerts no force",
+            "Object B exerts a smaller force in the same direction",
+            "Object B exerts an equal force in the opposite direction on Object A",
+            "Object B cancels the mass of Object A"
+          ],
+          "answer": 2,
+          "hint": "Forces always come in equal, opposite pairs.",
+          "explanation": "Object B simultaneously exerts an equal and opposite force back on Object A."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "If you push against a wall with 40 N to the right, what force does the wall exert on your hands?",
+          "options": [
+            "0 N",
+            "20 N to the left",
+            "40 N to the left",
+            "40 N to the right"
+          ],
+          "answer": 2,
+          "hint": "Same size, opposite direction.",
+          "explanation": "The wall pushes back with 40 N to the left."
+        },
+        {
+          "type": "tf",
+          "points": 5,
+          "prompt": "True or False: Action and reaction forces cancel out because they are equal and opposite.",
+          "answer": "false",
+          "hint": "Check how many objects are involved.",
+          "explanation": "False! They act on two different objects, so they never cancel."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "In a collision between a heavy truck and a small grocery cart, why does the cart accelerate much more?",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"108\" x2=\"405\" y2=\"108\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"75\" y=\"58\" width=\"85\" height=\"50\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"117.5\" y=\"88.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Heavy Truck</text><rect x=\"260\" y=\"58\" width=\"85\" height=\"50\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"302.5\" y=\"88.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Light Cart</text><line x1=\"165.0\" y1=\"72.0\" x2=\"245.0\" y2=\"72.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"255.0,72.0 245.0,77.0 245.0,67.0\" fill=\"#16a34a\"/><text x=\"210\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Same Force F</text><line x1=\"255.0\" y1=\"94.0\" x2=\"175.0\" y2=\"94.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"165.0,94.0 175.0,89.0 175.0,99.0\" fill=\"#dc2626\"/><text x=\"210\" y=\"106\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">Same Force F</text></svg>",
+          "options": [
+            "The cart has a much smaller mass (a = F / m)",
+            "The truck exerts a bigger force",
+            "Gravity only pulls on the cart",
+            "Friction pushes the cart forward"
+          ],
+          "answer": 0,
+          "hint": "Both feel the same force F; now apply a = F / m.",
+          "explanation": "With the same force F, smaller mass m produces much larger acceleration a = F / m."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "When a swimmer moves forward in a pool, what is the action-reaction pair?",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"108\" x2=\"405\" y2=\"108\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"75\" y=\"58\" width=\"85\" height=\"50\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"117.5\" y=\"88.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Swimmer</text><rect x=\"260\" y=\"58\" width=\"85\" height=\"50\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"302.5\" y=\"88.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Water</text><line x1=\"165.0\" y1=\"72.0\" x2=\"245.0\" y2=\"72.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"255.0,72.0 245.0,77.0 245.0,67.0\" fill=\"#16a34a\"/><text x=\"210\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Push Back / Forward</text><line x1=\"255.0\" y1=\"94.0\" x2=\"175.0\" y2=\"94.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"165.0,94.0 175.0,89.0 175.0,99.0\" fill=\"#dc2626\"/><text x=\"210\" y=\"106\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">Push Back / Forward</text></svg>",
+          "options": [
+            "Gravity pulls down, water pushes forward",
+            "Hands push water backward; water pushes swimmer forward",
+            "Swimmer pulls air; air pushes pool",
+            "Weight equals mass"
+          ],
+          "answer": 1,
+          "hint": "Use the switch-the-nouns test on swimmer and water.",
+          "explanation": "The swimmer pushes water backward, and the water pushes the swimmer forward."
+        },
+        {
+          "type": "tf",
+          "points": 5,
+          "prompt": "True or False: Weight is measured in Newtons (N), while mass is measured in kilograms (kg).",
+          "answer": "true",
+          "hint": "Weight is a force (W = m · g).",
+          "explanation": "True! Mass is in kg and Weight (force of gravity) is in N."
+        }
+      ]
+    },
+    {
+      "title": "Part 2 — Lab Chamber: Visual & Graph Analysis",
+      "items": [
+        {
+          "type": "numeric",
+          "points": 10,
+          "prompt": "A 9 kg bowling ball rests on Earth. Calculate its weight W.",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"62\" width=\"90\" height=\"43\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"210.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">9 kg Ball</text><line x1=\"210.0\" y1=\"60.0\" x2=\"210.0\" y2=\"26.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,16.0 215.0,26.0 205.0,26.0\" fill=\"#16a34a\"/><text x=\"275\" y=\"36\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">N = W</text><line x1=\"210.0\" y1=\"105.0\" x2=\"210.0\" y2=\"124.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,134.0 205.0,124.0 215.0,124.0\" fill=\"#dc2626\"/><text x=\"285\" y=\"126\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">W = ?</text></svg>",
+          "prefix": "W =",
+          "unit": "(N)",
+          "answer": [
+            90,
+            88.2
+          ],
+          "hint": "Use W = m · g.",
+          "explanation": "W = 9 · 10 = 90 N (or 88.2 N with g = 9.8)."
+        },
+        {
+          "type": "numeric",
+          "points": 10,
+          "prompt": "A 50 N book sits motionless on a flat desk. What is the magnitude of the upward normal force N?",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"62\" width=\"90\" height=\"43\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"210.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Book</text><line x1=\"210.0\" y1=\"60.0\" x2=\"210.0\" y2=\"26.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,16.0 215.0,26.0 205.0,26.0\" fill=\"#16a34a\"/><text x=\"275\" y=\"36\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">N = ?</text><line x1=\"210.0\" y1=\"105.0\" x2=\"210.0\" y2=\"124.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,134.0 205.0,124.0 215.0,124.0\" fill=\"#dc2626\"/><text x=\"285\" y=\"126\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">W = 50 N</text></svg>",
+          "prefix": "N =",
+          "unit": "(N)",
+          "answer": [
+            50
+          ],
+          "hint": "On a flat surface at rest, upward N balances downward W.",
+          "explanation": "Since the book is at rest on a flat desk, N = W = 50 N."
+        },
+        {
+          "type": "numeric",
+          "points": 10,
+          "prompt": "Two ice skaters push off with 60 N. If Skater A has mass 30 kg, calculate Skater A's recoil acceleration.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"108\" x2=\"405\" y2=\"108\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"75\" y=\"58\" width=\"85\" height=\"50\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"117.5\" y=\"88.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Skater A 30 kg</text><rect x=\"260\" y=\"58\" width=\"85\" height=\"50\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"302.5\" y=\"88.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Skater B</text><line x1=\"165.0\" y1=\"72.0\" x2=\"245.0\" y2=\"72.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"255.0,72.0 245.0,77.0 245.0,67.0\" fill=\"#16a34a\"/><text x=\"210\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">60 N</text><line x1=\"255.0\" y1=\"94.0\" x2=\"175.0\" y2=\"94.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"165.0,94.0 175.0,89.0 175.0,99.0\" fill=\"#dc2626\"/><text x=\"210\" y=\"106\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">60 N</text></svg>",
+          "prefix": "a =",
+          "unit": "(m/s²)",
+          "answer": [
+            2
+          ],
+          "hint": "Use a = F / m.",
+          "explanation": "a = 60 / 30 = 2 m/s²."
+        }
+      ]
+    },
+    {
+      "title": "Part 3 — Engineering Bench: Guided 3-Line Problem Solving",
+      "items": [
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A 6 kg toolbox rests on a garage floor. Calculate the downward weight (W) of the toolbox.",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"62\" width=\"90\" height=\"43\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"210.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">6 kg Box</text><line x1=\"210.0\" y1=\"60.0\" x2=\"210.0\" y2=\"26.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,16.0 215.0,26.0 205.0,26.0\" fill=\"#16a34a\"/><text x=\"275\" y=\"36\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">N = W</text><line x1=\"210.0\" y1=\"105.0\" x2=\"210.0\" y2=\"124.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,134.0 205.0,124.0 215.0,124.0\" fill=\"#dc2626\"/><text x=\"285\" y=\"126\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">W = ?</text></svg>",
+          "tiles": [
+            "m",
+            "g",
+            "·",
+            "W",
+            "a",
+            "1/2"
+          ],
+          "line1": [
+            {
+              "t": "text",
+              "v": "<span>W =</span>"
+            },
+            {
+              "t": "slot",
+              "id": "s1",
+              "ans": "m"
+            },
+            {
+              "t": "slot",
+              "id": "s2",
+              "ans": "·"
+            },
+            {
+              "t": "slot",
+              "id": "s3",
+              "ans": "g"
+            }
+          ],
+          "line2": [
+            {
+              "t": "text",
+              "v": "<span>W =</span>"
+            },
+            {
+              "t": "input",
+              "id": "n1",
+              "ans": [
+                6
+              ]
+            },
+            {
+              "t": "text",
+              "v": "<span>·</span>"
+            },
+            {
+              "t": "input",
+              "id": "n2",
+              "ans": [
+                10,
+                9.8
+              ]
+            }
+          ],
+          "line3": {
+            "label": "W =",
+            "ans": [
+              60,
+              58.8
+            ],
+            "unit": "N",
+            "units": [
+              "N",
+              "kg",
+              "m/s²",
+              "m",
+              "s"
+            ]
+          },
+          "hint": "Multiply mass by gravity using W = m · g.",
+          "explanation": "Line 1: W = m · g. Line 2: W = 6 · 10. Line 3: W = 60 N (or 58.8 N)."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "Two astronauts push off each other in space with a force of 100 N. Calculate the backward acceleration (a) of the 50 kg astronaut.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"108\" x2=\"405\" y2=\"108\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"75\" y=\"58\" width=\"85\" height=\"50\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"117.5\" y=\"88.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">50 kg Astro</text><rect x=\"260\" y=\"58\" width=\"85\" height=\"50\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"302.5\" y=\"88.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Partner</text><line x1=\"165.0\" y1=\"72.0\" x2=\"245.0\" y2=\"72.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"255.0,72.0 245.0,77.0 245.0,67.0\" fill=\"#16a34a\"/><text x=\"210\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">100 N</text><line x1=\"255.0\" y1=\"94.0\" x2=\"175.0\" y2=\"94.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"165.0,94.0 175.0,89.0 175.0,99.0\" fill=\"#dc2626\"/><text x=\"210\" y=\"106\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">100 N</text></svg>",
+          "tiles": [
+            "F",
+            "m",
+            "a",
+            "g",
+            "d"
+          ],
+          "line1": [
+            {
+              "t": "text",
+              "v": "<span>a =</span>"
+            },
+            {
+              "t": "slot",
+              "id": "s1",
+              "ans": "F"
+            },
+            {
+              "t": "text",
+              "v": "<span>/</span>"
+            },
+            {
+              "t": "slot",
+              "id": "s2",
+              "ans": "m"
+            }
+          ],
+          "line2": [
+            {
+              "t": "text",
+              "v": "<span>a =</span>"
+            },
+            {
+              "t": "frac",
+              "num": [
+                {
+                  "t": "input",
+                  "id": "n1",
+                  "ans": [
+                    100
+                  ]
+                }
+              ],
+              "den": [
+                {
+                  "t": "input",
+                  "id": "n2",
+                  "ans": [
+                    50
+                  ]
+                }
+              ]
+            }
+          ],
+          "line3": {
+            "label": "a =",
+            "ans": [
+              2
+            ],
+            "unit": "m/s²",
+            "units": [
+              "m/s²",
+              "N",
+              "kg",
+              "m/s",
+              "s"
+            ]
+          },
+          "hint": "Use a = F / m.",
+          "explanation": "Line 1: a = F / m. Line 2: a = 100 / 50. Line 3: a = 2 m/s²."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "During a push-off on frictionless ice, a 25 kg skater experiences an acceleration of 4 m/s². Calculate the reaction force (F).",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"108\" x2=\"405\" y2=\"108\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"75\" y=\"58\" width=\"85\" height=\"50\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"117.5\" y=\"88.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">25 kg Skater</text><rect x=\"260\" y=\"58\" width=\"85\" height=\"50\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"302.5\" y=\"88.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Partner</text><line x1=\"165.0\" y1=\"72.0\" x2=\"245.0\" y2=\"72.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"255.0,72.0 245.0,77.0 245.0,67.0\" fill=\"#16a34a\"/><text x=\"210\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">F = ?</text><line x1=\"255.0\" y1=\"94.0\" x2=\"175.0\" y2=\"94.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"165.0,94.0 175.0,89.0 175.0,99.0\" fill=\"#dc2626\"/><text x=\"210\" y=\"106\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">F = ?</text></svg>",
+          "tiles": [
+            "m",
+            "a",
+            "·",
+            "F",
+            "g",
+            "t"
+          ],
+          "line1": [
+            {
+              "t": "text",
+              "v": "<span>F =</span>"
+            },
+            {
+              "t": "slot",
+              "id": "s1",
+              "ans": "m"
+            },
+            {
+              "t": "slot",
+              "id": "s2",
+              "ans": "·"
+            },
+            {
+              "t": "slot",
+              "id": "s3",
+              "ans": "a"
+            }
+          ],
+          "line2": [
+            {
+              "t": "text",
+              "v": "<span>F =</span>"
+            },
+            {
+              "t": "input",
+              "id": "n1",
+              "ans": [
+                25
+              ]
+            },
+            {
+              "t": "text",
+              "v": "<span>·</span>"
+            },
+            {
+              "t": "input",
+              "id": "n2",
+              "ans": [
+                4
+              ]
+            }
+          ],
+          "line3": {
+            "label": "F =",
+            "ans": [
+              100
+            ],
+            "unit": "N",
+            "units": [
+              "N",
+              "kg",
+              "m/s²",
+              "m",
+              "s"
+            ]
+          },
+          "hint": "Use F = m · a.",
+          "explanation": "Line 1: F = m · a. Line 2: F = 25 · 4. Line 3: F = 100 N."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A boat starts from rest as a rower pushes water backward, giving the boat a forward acceleration of 2 m/s² for 4 seconds. Calculate its displacement (d).",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Boat</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">vi = 0 m/s</text><line x1=\"155.0\" y1=\"34.0\" x2=\"215.0\" y2=\"34.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"225.0,34.0 215.0,39.0 215.0,29.0\" fill=\"#ea580c\"/><text x=\"190\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = 2 m/s²</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">t = 4 s  |  d = ?</text></svg>",
+          "tiles": [
+            "1/2",
+            "a",
+            "·",
+            "F",
+            "m",
+            "t"
+          ],
+          "line1": [
+            {
+              "t": "text",
+              "v": "<span>d =</span>"
+            },
+            {
+              "t": "slot",
+              "id": "s1",
+              "ans": "1/2"
+            },
+            {
+              "t": "slot",
+              "id": "s2",
+              "ans": "·"
+            },
+            {
+              "t": "slot",
+              "id": "s3",
+              "ans": "a"
+            },
+            {
+              "t": "slot",
+              "id": "s4",
+              "ans": "·"
+            },
+            {
+              "t": "text",
+              "v": "<span>t<sup>2</sup></span>"
+            }
+          ],
+          "line2": [
+            {
+              "t": "text",
+              "v": "<span>d =</span>"
+            },
+            {
+              "t": "frac",
+              "num": [
+                {
+                  "t": "text",
+                  "v": "1"
+                }
+              ],
+              "den": [
+                {
+                  "t": "text",
+                  "v": "2"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "<span>·</span>"
+            },
+            {
+              "t": "input",
+              "id": "n1",
+              "ans": [
+                2
+              ]
+            },
+            {
+              "t": "text",
+              "v": "<span>·</span>"
+            },
+            {
+              "t": "input",
+              "id": "n2",
+              "ans": [
+                4
+              ],
+              "sup": "2"
+            }
+          ],
+          "line3": {
+            "label": "d =",
+            "ans": [
+              16
+            ],
+            "unit": "m",
+            "units": [
+              "m",
+              "m/s",
+              "m/s²",
+              "N",
+              "kg"
+            ]
+          },
+          "hint": "Square t = 4 first, then multiply by 1/2 · a.",
+          "explanation": "Line 1: d = 1/2 · a · t². Line 2: d = 1/2 · 2 · 4². Line 3: d = 16 m."
+        }
+      ]
+    }
+  ]
+}

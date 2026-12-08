@@ -1,0 +1,531 @@
+{
+  "meta": {
+    "labCode": "Q2-G9-L3-HW",
+    "topic": "Newton's First and Second Laws",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Newton's First and Second Laws — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Newton's Second Law (Net Force)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">F = m · a</span></div>"
+      },
+      {
+        "name": "Acceleration from Force & Mass",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">a =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">F</span></span><span class=\"frac-den\"><span class=\"math-token\">m</span></span></span></div>"
+      },
+      {
+        "name": "Mass from Force & Acceleration",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">m =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">F</span></span><span class=\"frac-den\"><span class=\"math-token\">a</span></span></span></div>"
+      },
+      {
+        "name": "Displacement from Rest",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">d =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· a · <span>t<sup>2</sup></span></span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>Balanced forces (<span>F<sub>net</sub></span> = 0 N):</strong> a = 0 <span>m/s<sup>2</sup></span> (at rest OR constant velocity)",
+      "<strong>Inertia:</strong> Measured directly by mass (m), NOT by speed"
+    ],
+    "units": [
+      "<strong>Force (F):</strong> N (1 N = 1 kg · <span>m/s<sup>2</sup></span>) • <strong>Mass (m):</strong> kg • <strong>Acceleration (a):</strong> <span>m/s<sup>2</sup></span>"
+    ],
+    "tips": [
+      "Opposite forces subtract; forces in the same direction add.",
+      "3-Line Method: Line 1 Formula → Line 2 Substitution → Line 3 Value + Unit."
+    ]
+  },
+  "parts": [
+    {
+      "title": "Part 1 — Lab Mission: Conceptual Foundations",
+      "items": [
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "What is another name for Newton's First Law of Motion?",
+          "options": [
+            "The Law of Gravity",
+            "The Law of Inertia",
+            "The Law of Acceleration",
+            "The Law of Action-Reaction"
+          ],
+          "answer": 1,
+          "hint": "It describes how objects resist changes in motion.",
+          "explanation": "Newton's First Law is known as the Law of Inertia."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "What physical quantity is the direct measure of an object's inertia?",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Mass m</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Resistance to motion change</text></svg>",
+          "options": [
+            "Velocity (v)",
+            "Force (F)",
+            "Mass (m)",
+            "Time (t)"
+          ],
+          "answer": 2,
+          "hint": "More matter means harder to start or stop.",
+          "explanation": "Mass (in kg) is the direct measure of inertia."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "Which object has the greatest inertia?",
+          "options": [
+            "A 2 kg ball moving at 20 m/s",
+            "A 10 kg bicycle moving at 5 m/s",
+            "A 50 kg rock sitting at rest",
+            "A 1 kg bird flying at 15 m/s"
+          ],
+          "answer": 2,
+          "hint": "Ignore speed and compare only mass.",
+          "explanation": "The 50 kg rock has the largest mass, therefore the greatest inertia."
+        },
+        {
+          "type": "tf",
+          "points": 5,
+          "prompt": "True or False: The standard SI unit of force is the Newton (N), which equals 1 kg · m/s².",
+          "answer": "true",
+          "hint": "Check F = m · a units.",
+          "explanation": "1 N = 1 kg · m/s²."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "Two students push a box in opposite directions: 40 N right and 15 N left. What is the net force?",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Box</text><line x1=\"258.0\" y1=\"81.0\" x2=\"345.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"355.0,81.0 345.0,86.0 345.0,76.0\" fill=\"#16a34a\"/><text x=\"312\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">40 N →</text><line x1=\"162.0\" y1=\"81.0\" x2=\"75.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"65.0,81.0 75.0,76.0 75.0,86.0\" fill=\"#dc2626\"/><text x=\"108\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">← 15 N</text></svg>",
+          "options": [
+            "55 N right",
+            "25 N right",
+            "25 N left",
+            "55 N left"
+          ],
+          "answer": 1,
+          "hint": "Subtract opposite forces and keep the direction of the larger force.",
+          "explanation": "40 N − 15 N = 25 N to the right."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "Which formula correctly represents Newton's Second Law of Motion?",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">m</text><line x1=\"258.0\" y1=\"81.0\" x2=\"345.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"355.0,81.0 345.0,86.0 345.0,76.0\" fill=\"#16a34a\"/><text x=\"312\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">F</text><line x1=\"175.0\" y1=\"28.0\" x2=\"235.0\" y2=\"28.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"245.0,28.0 235.0,33.0 235.0,23.0\" fill=\"#ea580c\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a</text></svg>",
+          "options": [
+            "F = m / a",
+            "F = m · a",
+            "F = m + a",
+            "F = 1/2 · m · a²"
+          ],
+          "answer": 1,
+          "hint": "Force equals mass times acceleration.",
+          "explanation": "Newton's Second Law is F = m · a."
+        }
+      ]
+    },
+    {
+      "title": "Part 2 — Lab Chamber: Visual & Graph Analysis",
+      "items": [
+        {
+          "type": "numeric",
+          "points": 10,
+          "prompt": "A 5 kg box is pushed so that it accelerates at 3 m/s². Calculate the net force acting on the box.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">5 kg Box</text><line x1=\"258.0\" y1=\"81.0\" x2=\"345.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"355.0,81.0 345.0,86.0 345.0,76.0\" fill=\"#16a34a\"/><text x=\"312\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">F = ?</text><line x1=\"175.0\" y1=\"28.0\" x2=\"235.0\" y2=\"28.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"245.0,28.0 235.0,33.0 235.0,23.0\" fill=\"#ea580c\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = 3 m/s²</text></svg>",
+          "prefix": "F =",
+          "unit": "(N)",
+          "answer": [
+            15
+          ],
+          "hint": "Use F = m · a.",
+          "explanation": "F = 5 · 3 = 15 N."
+        },
+        {
+          "type": "numeric",
+          "points": 10,
+          "prompt": "A net force of 20 N acts on a 4 kg skateboard. Calculate its acceleration.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">4 kg Board</text><line x1=\"258.0\" y1=\"81.0\" x2=\"345.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"355.0,81.0 345.0,86.0 345.0,76.0\" fill=\"#16a34a\"/><text x=\"312\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">F = 20 N</text><line x1=\"175.0\" y1=\"28.0\" x2=\"235.0\" y2=\"28.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"245.0,28.0 235.0,33.0 235.0,23.0\" fill=\"#ea580c\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = ?</text></svg>",
+          "prefix": "a =",
+          "unit": "(m/s²)",
+          "answer": [
+            5
+          ],
+          "hint": "Use a = F / m.",
+          "explanation": "a = 20 / 4 = 5 m/s²."
+        },
+        {
+          "type": "numeric",
+          "points": 10,
+          "prompt": "A net force of 30 N causes a lab cart to accelerate at 6 m/s². Calculate the cart's mass.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">m = ?</text><line x1=\"258.0\" y1=\"81.0\" x2=\"345.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"355.0,81.0 345.0,86.0 345.0,76.0\" fill=\"#16a34a\"/><text x=\"312\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">F = 30 N</text><line x1=\"175.0\" y1=\"28.0\" x2=\"235.0\" y2=\"28.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"245.0,28.0 235.0,33.0 235.0,23.0\" fill=\"#ea580c\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = 6 m/s²</text></svg>",
+          "prefix": "m =",
+          "unit": "(kg)",
+          "answer": [
+            5
+          ],
+          "hint": "Use m = F / a.",
+          "explanation": "m = 30 / 6 = 5 kg."
+        }
+      ]
+    },
+    {
+      "title": "Part 3 — Engineering Bench: Guided 3-Line Problem Solving",
+      "items": [
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A 12 kg wagon is pulled so that it accelerates at a constant rate of 3 m/s². Calculate the net force (F) acting on the wagon.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">12 kg Wagon</text><line x1=\"258.0\" y1=\"81.0\" x2=\"345.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"355.0,81.0 345.0,86.0 345.0,76.0\" fill=\"#16a34a\"/><text x=\"312\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">F = ?</text><line x1=\"175.0\" y1=\"28.0\" x2=\"235.0\" y2=\"28.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"245.0,28.0 235.0,33.0 235.0,23.0\" fill=\"#ea580c\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = 3 m/s²</text></svg>",
+          "tiles": [
+            "m",
+            "a",
+            "·",
+            "F",
+            "t",
+            "1/2"
+          ],
+          "line1": [
+            {
+              "t": "text",
+              "v": "<span>F =</span>"
+            },
+            {
+              "t": "slot",
+              "id": "s1",
+              "ans": "m"
+            },
+            {
+              "t": "slot",
+              "id": "s2",
+              "ans": "·"
+            },
+            {
+              "t": "slot",
+              "id": "s3",
+              "ans": "a"
+            }
+          ],
+          "line2": [
+            {
+              "t": "text",
+              "v": "<span>F =</span>"
+            },
+            {
+              "t": "input",
+              "id": "n1",
+              "ans": [
+                12
+              ]
+            },
+            {
+              "t": "text",
+              "v": "<span>·</span>"
+            },
+            {
+              "t": "input",
+              "id": "n2",
+              "ans": [
+                3
+              ]
+            }
+          ],
+          "line3": {
+            "label": "F =",
+            "ans": [
+              36
+            ],
+            "unit": "N",
+            "units": [
+              "N",
+              "kg",
+              "m/s²",
+              "m/s",
+              "m"
+            ]
+          },
+          "hint": "Multiply mass by acceleration using F = m · a.",
+          "explanation": "Line 1: F = m · a. Line 2: F = 12 · 3. Line 3: F = 36 N."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A net force of 60 N pushes a 20 kg crate across a frictionless floor. Calculate the acceleration (a) of the crate.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">20 kg Crate</text><line x1=\"258.0\" y1=\"81.0\" x2=\"345.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"355.0,81.0 345.0,86.0 345.0,76.0\" fill=\"#16a34a\"/><text x=\"312\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">F = 60 N</text><line x1=\"175.0\" y1=\"28.0\" x2=\"235.0\" y2=\"28.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"245.0,28.0 235.0,33.0 235.0,23.0\" fill=\"#ea580c\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = ?</text></svg>",
+          "tiles": [
+            "F",
+            "m",
+            "a",
+            "t",
+            "d"
+          ],
+          "line1": [
+            {
+              "t": "text",
+              "v": "<span>a =</span>"
+            },
+            {
+              "t": "slot",
+              "id": "s1",
+              "ans": "F"
+            },
+            {
+              "t": "text",
+              "v": "<span>/</span>"
+            },
+            {
+              "t": "slot",
+              "id": "s2",
+              "ans": "m"
+            }
+          ],
+          "line2": [
+            {
+              "t": "text",
+              "v": "<span>a =</span>"
+            },
+            {
+              "t": "frac",
+              "num": [
+                {
+                  "t": "input",
+                  "id": "n1",
+                  "ans": [
+                    60
+                  ]
+                }
+              ],
+              "den": [
+                {
+                  "t": "input",
+                  "id": "n2",
+                  "ans": [
+                    20
+                  ]
+                }
+              ]
+            }
+          ],
+          "line3": {
+            "label": "a =",
+            "ans": [
+              3
+            ],
+            "unit": "m/s²",
+            "units": [
+              "m/s²",
+              "N",
+              "kg",
+              "m/s",
+              "s"
+            ]
+          },
+          "hint": "Divide F by m using a = F / m.",
+          "explanation": "Line 1: a = F / m. Line 2: a = 60 / 20. Line 3: a = 3 m/s²."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A net force of 48 N causes a shopping cart to accelerate at 4 m/s². Calculate the mass (m) of the shopping cart.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">m = ?</text><line x1=\"258.0\" y1=\"81.0\" x2=\"345.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"355.0,81.0 345.0,86.0 345.0,76.0\" fill=\"#16a34a\"/><text x=\"312\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">F = 48 N</text><line x1=\"175.0\" y1=\"28.0\" x2=\"235.0\" y2=\"28.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"245.0,28.0 235.0,33.0 235.0,23.0\" fill=\"#ea580c\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = 4 m/s²</text></svg>",
+          "tiles": [
+            "F",
+            "a",
+            "m",
+            "d",
+            "t"
+          ],
+          "line1": [
+            {
+              "t": "text",
+              "v": "<span>m =</span>"
+            },
+            {
+              "t": "slot",
+              "id": "s1",
+              "ans": "F"
+            },
+            {
+              "t": "text",
+              "v": "<span>/</span>"
+            },
+            {
+              "t": "slot",
+              "id": "s2",
+              "ans": "a"
+            }
+          ],
+          "line2": [
+            {
+              "t": "text",
+              "v": "<span>m =</span>"
+            },
+            {
+              "t": "frac",
+              "num": [
+                {
+                  "t": "input",
+                  "id": "n1",
+                  "ans": [
+                    48
+                  ]
+                }
+              ],
+              "den": [
+                {
+                  "t": "input",
+                  "id": "n2",
+                  "ans": [
+                    4
+                  ]
+                }
+              ]
+            }
+          ],
+          "line3": {
+            "label": "m =",
+            "ans": [
+              12
+            ],
+            "unit": "kg",
+            "units": [
+              "kg",
+              "N",
+              "m/s²",
+              "m",
+              "s"
+            ]
+          },
+          "hint": "Use m = F / a.",
+          "explanation": "Line 1: m = F / a. Line 2: m = 48 / 4. Line 3: m = 12 kg."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A toy car starts from rest and a constant net force gives it an acceleration of 4 m/s² for 3 seconds. Calculate its displacement (d).",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Toy Car</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">vi = 0 m/s</text><line x1=\"155.0\" y1=\"34.0\" x2=\"215.0\" y2=\"34.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"225.0,34.0 215.0,39.0 215.0,29.0\" fill=\"#ea580c\"/><text x=\"190\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = 4 m/s²</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">t = 3 s  |  d = ?</text></svg>",
+          "tiles": [
+            "1/2",
+            "a",
+            "·",
+            "F",
+            "m",
+            "t"
+          ],
+          "line1": [
+            {
+              "t": "text",
+              "v": "<span>d =</span>"
+            },
+            {
+              "t": "slot",
+              "id": "s1",
+              "ans": "1/2"
+            },
+            {
+              "t": "slot",
+              "id": "s2",
+              "ans": "·"
+            },
+            {
+              "t": "slot",
+              "id": "s3",
+              "ans": "a"
+            },
+            {
+              "t": "slot",
+              "id": "s4",
+              "ans": "·"
+            },
+            {
+              "t": "text",
+              "v": "<span>t<sup>2</sup></span>"
+            }
+          ],
+          "line2": [
+            {
+              "t": "text",
+              "v": "<span>d =</span>"
+            },
+            {
+              "t": "frac",
+              "num": [
+                {
+                  "t": "text",
+                  "v": "1"
+                }
+              ],
+              "den": [
+                {
+                  "t": "text",
+                  "v": "2"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "<span>·</span>"
+            },
+            {
+              "t": "input",
+              "id": "n1",
+              "ans": [
+                4
+              ]
+            },
+            {
+              "t": "text",
+              "v": "<span>·</span>"
+            },
+            {
+              "t": "input",
+              "id": "n2",
+              "ans": [
+                3
+              ],
+              "sup": "2"
+            }
+          ],
+          "line3": {
+            "label": "d =",
+            "ans": [
+              18
+            ],
+            "unit": "m",
+            "units": [
+              "m",
+              "m/s",
+              "m/s²",
+              "N",
+              "kg"
+            ]
+          },
+          "hint": "Use d = (1/2) · a · t² and square 3 first.",
+          "explanation": "Line 1: d = 1/2 · a · t². Line 2: d = 1/2 · 4 · 3². Line 3: d = 18 m."
+        }
+      ]
+    }
+  ]
+}

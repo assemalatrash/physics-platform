@@ -1,0 +1,536 @@
+{
+  "meta": {
+    "labCode": "Q2-G9-L5-HW",
+    "topic": "Friction",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "Friction — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Friction Force",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">f = μ · N</span></div>"
+      },
+      {
+        "name": "Normal Force (Flat Horizontal Surface)",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">N = m · g</span></div>"
+      },
+      {
+        "name": "Net Force Against Friction",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">F = <span>F<sub>app</sub></span> − f</span></div>"
+      },
+      {
+        "name": "Acceleration from Net Force",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">a =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">F</span></span><span class=\"frac-den\"><span class=\"math-token\">m</span></span></span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>Gravity near Earth:</strong> <span>g = 10 m/s<sup>2</sup></span> (or <span>9.8 m/s<sup>2</sup></span>)",
+      "<strong>Static vs. Kinetic:</strong> Maximum static friction is ALWAYS greater than kinetic friction (<span>f<sub>s,max</sub></span> &gt; <span>f<sub>k</sub></span>)"
+    ],
+    "units": [
+      "<strong>Friction / Normal (f, N):</strong> N • <strong>Coefficient (μ):</strong> Unitless (no unit!) • <strong>Mass (m):</strong> kg"
+    ],
+    "tips": [
+      "Friction ALWAYS acts opposite to the direction of sliding (or attempted sliding).",
+      "Flipping a brick onto its narrow edge does NOT change friction because N and μ stay the same."
+    ]
+  },
+  "parts": [
+    {
+      "title": "Part 1 — Lab Mission: Conceptual Foundations",
+      "items": [
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "In which direction does friction always act on a sliding object?",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Sliding →</text><line x1=\"162.0\" y1=\"81.0\" x2=\"75.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"65.0,81.0 75.0,76.0 75.0,86.0\" fill=\"#dc2626\"/><text x=\"108\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">← Friction</text></svg>",
+          "options": [
+            "Same direction as motion",
+            "Opposite to the direction of motion",
+            "Straight upward",
+            "Straight downward"
+          ],
+          "answer": 1,
+          "hint": "Friction always resists sliding.",
+          "explanation": "Kinetic friction always opposes the direction of motion."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "Which type of friction acts on a heavy crate sitting completely at rest while you push gently?",
+          "options": [
+            "Kinetic friction",
+            "Static friction",
+            "Magnetic friction",
+            "Gravity friction"
+          ],
+          "answer": 1,
+          "hint": "'Static' means stationary.",
+          "explanation": "Static friction keeps a stationary object from starting to slide."
+        },
+        {
+          "type": "tf",
+          "points": 5,
+          "prompt": "True or False: Maximum static friction is always greater than kinetic friction for the same two surfaces.",
+          "answer": "true",
+          "hint": "Remember how much harder it is to start pushing a heavy box than to keep it sliding.",
+          "explanation": "True! Once a box breaks free, kinetic friction is smaller than maximum static friction."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "What two factors determine the magnitude of the friction force (f = μ · N)?",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Crate</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">f = μ · N</text></svg>",
+          "options": [
+            "Speed and surface area",
+            "Coefficient of friction (μ) and Normal Force (N)",
+            "Color and temperature only",
+            "Volume and height"
+          ],
+          "answer": 1,
+          "hint": "Look directly at the two variables in f = μ · N.",
+          "explanation": "Friction depends on μ (surface roughness) and N (normal force)."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "A sled is pulled right with 40 N and slides at a steady constant velocity of 3 m/s. What is the kinetic friction force?",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Sled</text><line x1=\"258.0\" y1=\"81.0\" x2=\"345.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"355.0,81.0 345.0,86.0 345.0,76.0\" fill=\"#16a34a\"/><text x=\"312\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">40 N →</text><line x1=\"162.0\" y1=\"81.0\" x2=\"75.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"65.0,81.0 75.0,76.0 75.0,86.0\" fill=\"#dc2626\"/><text x=\"108\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">← f = ?</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Constant v = 3 m/s</text></svg>",
+          "options": [
+            "0 N",
+            "20 N",
+            "40 N",
+            "80 N"
+          ],
+          "answer": 2,
+          "hint": "Constant velocity means net force = 0 N.",
+          "explanation": "To keep net force at 0 N, kinetic friction must equal 40 N to the left."
+        },
+        {
+          "type": "tf",
+          "points": 5,
+          "prompt": "True or False: Mechanics add motor oil inside engines to reduce the coefficient of friction (μ) and prevent wear.",
+          "answer": "true",
+          "hint": "Oil is a lubricant.",
+          "explanation": "True! Lubricants lower μ and reduce friction and heat."
+        }
+      ]
+    },
+    {
+      "title": "Part 2 — Lab Chamber: Visual & Graph Analysis",
+      "items": [
+        {
+          "type": "numeric",
+          "points": 10,
+          "prompt": "A box sits on a flat floor with N = 80 N and μ = 1/2. Calculate the kinetic friction force f.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Box</text><line x1=\"162.0\" y1=\"81.0\" x2=\"75.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"65.0,81.0 75.0,76.0 75.0,86.0\" fill=\"#dc2626\"/><text x=\"108\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">f = ?</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">N = 80 N   |   μ = 1/2</text></svg>",
+          "prefix": "f =",
+          "unit": "(N)",
+          "answer": [
+            40
+          ],
+          "hint": "Use f = μ · N.",
+          "explanation": "f = (1/2) · 80 = 40 N."
+        },
+        {
+          "type": "numeric",
+          "points": 10,
+          "prompt": "A 10 kg box is pushed right with 60 N while 20 N of kinetic friction opposes it. Calculate its acceleration.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">10 kg Box</text><line x1=\"258.0\" y1=\"81.0\" x2=\"345.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"355.0,81.0 345.0,86.0 345.0,76.0\" fill=\"#16a34a\"/><text x=\"312\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">60 N →</text><line x1=\"162.0\" y1=\"81.0\" x2=\"75.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"65.0,81.0 75.0,76.0 75.0,86.0\" fill=\"#dc2626\"/><text x=\"108\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">← 20 N</text><line x1=\"175.0\" y1=\"28.0\" x2=\"235.0\" y2=\"28.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"245.0,28.0 235.0,33.0 235.0,23.0\" fill=\"#ea580c\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = ?</text></svg>",
+          "prefix": "a =",
+          "unit": "(m/s²)",
+          "answer": [
+            4
+          ],
+          "hint": "Find net force F = 60 − 20 = 40 N first, then divide by 10 kg.",
+          "explanation": "F = 60 − 20 = 40 N; a = 40 / 10 = 4 m/s²."
+        },
+        {
+          "type": "mcq",
+          "points": 10,
+          "prompt": "A student pushes a stationary fridge with 80 N and it doesn't move, then pushes with 100 N and it still doesn't move. How did static friction change?",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Fridge</text><line x1=\"258.0\" y1=\"81.0\" x2=\"345.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"355.0,81.0 345.0,86.0 345.0,76.0\" fill=\"#16a34a\"/><text x=\"312\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">80 N → 100 N</text><line x1=\"162.0\" y1=\"81.0\" x2=\"75.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"65.0,81.0 75.0,76.0 75.0,86.0\" fill=\"#dc2626\"/><text x=\"108\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">← fs = ?</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Still at rest</text></svg>",
+          "options": [
+            "Stayed at 0 N",
+            "Increased from 80 N to 100 N to match the push",
+            "Decreased from 100 N to 80 N",
+            "Pointed in the same direction as the push"
+          ],
+          "answer": 1,
+          "hint": "Static friction adjusts to balance the push until motion begins.",
+          "explanation": "Static friction rises from 80 N to 100 N to keep net force equal to 0 N."
+        }
+      ]
+    },
+    {
+      "title": "Part 3 — Engineering Bench: Guided 3-Line Problem Solving",
+      "items": [
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A heavy crate rests on a warehouse floor with a normal force (N) of 120 N. If μ = 1/2, calculate the kinetic friction force (f).",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Crate</text><line x1=\"162.0\" y1=\"81.0\" x2=\"75.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"65.0,81.0 75.0,76.0 75.0,86.0\" fill=\"#dc2626\"/><text x=\"108\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">f = ?</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">N = 120 N   |   μ = 1/2</text></svg>",
+          "tiles": [
+            "μ",
+            "N",
+            "·",
+            "m",
+            "g",
+            "a"
+          ],
+          "line1": [
+            {
+              "t": "text",
+              "v": "<span>f =</span>"
+            },
+            {
+              "t": "slot",
+              "id": "s1",
+              "ans": "μ"
+            },
+            {
+              "t": "slot",
+              "id": "s2",
+              "ans": "·"
+            },
+            {
+              "t": "slot",
+              "id": "s3",
+              "ans": "N"
+            }
+          ],
+          "line2": [
+            {
+              "t": "text",
+              "v": "<span>f =</span>"
+            },
+            {
+              "t": "frac",
+              "num": [
+                {
+                  "t": "text",
+                  "v": "1"
+                }
+              ],
+              "den": [
+                {
+                  "t": "text",
+                  "v": "2"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "<span>·</span>"
+            },
+            {
+              "t": "input",
+              "id": "n1",
+              "ans": [
+                120
+              ]
+            }
+          ],
+          "line3": {
+            "label": "f =",
+            "ans": [
+              60
+            ],
+            "unit": "N",
+            "units": [
+              "N",
+              "kg",
+              "m/s²",
+              "m",
+              "s"
+            ]
+          },
+          "hint": "Use f = μ · N with μ = 1/2 and N = 120.",
+          "explanation": "Line 1: f = μ · N. Line 2: f = 1/2 · 120. Line 3: f = 60 N."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "An 18 kg table rests on a flat horizontal floor. Calculate the upward normal force (N) acting on the table.",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"62\" width=\"90\" height=\"43\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"210.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">18 kg Table</text><line x1=\"210.0\" y1=\"60.0\" x2=\"210.0\" y2=\"26.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,16.0 215.0,26.0 205.0,26.0\" fill=\"#16a34a\"/><text x=\"275\" y=\"36\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">N = ?</text><line x1=\"210.0\" y1=\"105.0\" x2=\"210.0\" y2=\"124.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"210.0,134.0 205.0,124.0 215.0,124.0\" fill=\"#dc2626\"/><text x=\"285\" y=\"126\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">W = m · g</text></svg>",
+          "tiles": [
+            "m",
+            "g",
+            "·",
+            "μ",
+            "a",
+            "1/2"
+          ],
+          "line1": [
+            {
+              "t": "text",
+              "v": "<span>N =</span>"
+            },
+            {
+              "t": "slot",
+              "id": "s1",
+              "ans": "m"
+            },
+            {
+              "t": "slot",
+              "id": "s2",
+              "ans": "·"
+            },
+            {
+              "t": "slot",
+              "id": "s3",
+              "ans": "g"
+            }
+          ],
+          "line2": [
+            {
+              "t": "text",
+              "v": "<span>N =</span>"
+            },
+            {
+              "t": "input",
+              "id": "n1",
+              "ans": [
+                18
+              ]
+            },
+            {
+              "t": "text",
+              "v": "<span>·</span>"
+            },
+            {
+              "t": "input",
+              "id": "n2",
+              "ans": [
+                10,
+                9.8
+              ]
+            }
+          ],
+          "line3": {
+            "label": "N =",
+            "ans": [
+              180,
+              176.4
+            ],
+            "unit": "N",
+            "units": [
+              "N",
+              "kg",
+              "m/s²",
+              "m",
+              "s"
+            ]
+          },
+          "hint": "On a flat floor, N = m · g.",
+          "explanation": "Line 1: N = m · g. Line 2: N = 18 · 10. Line 3: N = 180 N (or 176.4 N)."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A net force (after subtracting friction) of 36 N acts on a 9 kg box across a rough floor. Calculate the acceleration (a) of the box.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">9 kg Box</text><line x1=\"258.0\" y1=\"81.0\" x2=\"345.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"355.0,81.0 345.0,86.0 345.0,76.0\" fill=\"#16a34a\"/><text x=\"312\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Net F = 36 N</text><line x1=\"175.0\" y1=\"28.0\" x2=\"235.0\" y2=\"28.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"245.0,28.0 235.0,33.0 235.0,23.0\" fill=\"#ea580c\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = ?</text></svg>",
+          "tiles": [
+            "F",
+            "m",
+            "a",
+            "μ",
+            "N"
+          ],
+          "line1": [
+            {
+              "t": "text",
+              "v": "<span>a =</span>"
+            },
+            {
+              "t": "slot",
+              "id": "s1",
+              "ans": "F"
+            },
+            {
+              "t": "text",
+              "v": "<span>/</span>"
+            },
+            {
+              "t": "slot",
+              "id": "s2",
+              "ans": "m"
+            }
+          ],
+          "line2": [
+            {
+              "t": "text",
+              "v": "<span>a =</span>"
+            },
+            {
+              "t": "frac",
+              "num": [
+                {
+                  "t": "input",
+                  "id": "n1",
+                  "ans": [
+                    36
+                  ]
+                }
+              ],
+              "den": [
+                {
+                  "t": "input",
+                  "id": "n2",
+                  "ans": [
+                    9
+                  ]
+                }
+              ]
+            }
+          ],
+          "line3": {
+            "label": "a =",
+            "ans": [
+              4
+            ],
+            "unit": "m/s²",
+            "units": [
+              "m/s²",
+              "N",
+              "kg",
+              "m/s",
+              "s"
+            ]
+          },
+          "hint": "Use a = F / m.",
+          "explanation": "Line 1: a = F / m. Line 2: a = 36 / 9. Line 3: a = 4 m/s²."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A block starts from rest and is pulled across a table with a net acceleration of 2 m/s² for 6 seconds. Calculate its displacement (d).",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Block</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">vi = 0 m/s</text><line x1=\"155.0\" y1=\"34.0\" x2=\"215.0\" y2=\"34.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"225.0,34.0 215.0,39.0 215.0,29.0\" fill=\"#ea580c\"/><text x=\"190\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = 2 m/s²</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">t = 6 s  |  d = ?</text></svg>",
+          "tiles": [
+            "1/2",
+            "a",
+            "·",
+            "F",
+            "m",
+            "t"
+          ],
+          "line1": [
+            {
+              "t": "text",
+              "v": "<span>d =</span>"
+            },
+            {
+              "t": "slot",
+              "id": "s1",
+              "ans": "1/2"
+            },
+            {
+              "t": "slot",
+              "id": "s2",
+              "ans": "·"
+            },
+            {
+              "t": "slot",
+              "id": "s3",
+              "ans": "a"
+            },
+            {
+              "t": "slot",
+              "id": "s4",
+              "ans": "·"
+            },
+            {
+              "t": "text",
+              "v": "<span>t<sup>2</sup></span>"
+            }
+          ],
+          "line2": [
+            {
+              "t": "text",
+              "v": "<span>d =</span>"
+            },
+            {
+              "t": "frac",
+              "num": [
+                {
+                  "t": "text",
+                  "v": "1"
+                }
+              ],
+              "den": [
+                {
+                  "t": "text",
+                  "v": "2"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "<span>·</span>"
+            },
+            {
+              "t": "input",
+              "id": "n1",
+              "ans": [
+                2
+              ]
+            },
+            {
+              "t": "text",
+              "v": "<span>·</span>"
+            },
+            {
+              "t": "input",
+              "id": "n2",
+              "ans": [
+                6
+              ],
+              "sup": "2"
+            }
+          ],
+          "line3": {
+            "label": "d =",
+            "ans": [
+              36
+            ],
+            "unit": "m",
+            "units": [
+              "m",
+              "m/s",
+              "m/s²",
+              "N",
+              "kg"
+            ]
+          },
+          "hint": "Square t = 6 first to get 36, then multiply by 1/2 · 2.",
+          "explanation": "Line 1: d = 1/2 · a · t². Line 2: d = 1/2 · 2 · 6². Line 3: d = 36 m."
+        }
+      ]
+    }
+  ]
+}

@@ -8,255 +8,277 @@
     "title": "Free Fall — Complete Quick Cheat Sheet",
     "formulas": [
       {
-        "name": "Final Speed (Dropped from Rest)",
+        "name": "Velocity Dropped from Rest (<span>v<sub>i</sub></span> = 0)",
         "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>v<sub>f</sub></span> = g · t</span></div>"
       },
       {
-        "name": "Final Speed (Thrown Downward)",
-        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>v<sub>f</sub></span> = <span>v<sub>i</sub></span> + g · t</span></div>"
-      },
-      {
-        "name": "Distance Fallen / Height (Dropped)",
+        "name": "Vertical Distance Dropped from Rest",
         "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">d =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· g · <span>t<sup>2</sup></span></span></div>"
       },
       {
-        "name": "Time of Fall (from Final Speed)",
+        "name": "Time of Fall from Speed",
         "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">t =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>v<sub>f</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\">g</span></span></span></div>"
       },
       {
-        "name": "Time to Reach Peak (Thrown Upward)",
-        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>t<sub>peak</sub></span> =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>v<sub>i</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\">g</span></span></span></div>"
+        "name": "Thrown Straight Downward",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>v<sub>f</sub></span> = <span>v<sub>i</sub></span> + g · t</span></div>"
       }
     ],
     "constants": [
-      "<strong>Gravity (course):</strong> <span>g = 10 m/s<sup>2</sup></span> downward",
-      "<strong>Gravity (exact):</strong> <span>g = 9.8 m/s<sup>2</sup></span> downward (both accepted)",
-      "<strong>Dropped from rest:</strong> <span>v<sub>i</sub> = 0 m/s</span>",
-      "<strong>At highest point (peak):</strong> <span>v = 0 m/s</span>, while <span>g = 10 m/s<sup>2</sup></span> stays downward"
+      "<strong>Gravity near Earth:</strong> <span>g = 10 m/s<sup>2</sup></span> (or <span>9.8 m/s<sup>2</sup></span>) downward",
+      "<strong>Dropped from rest:</strong> <span>v<sub>i</sub></span> = 0 m/s",
+      "<strong>Highest point (thrown up):</strong> v = 0 m/s, but <span>a = g = 10 m/s<sup>2</sup></span> downward"
     ],
     "units": [
-      "<strong>Initial / Final Velocity (<span>v<sub>i</sub></span>, <span>v<sub>f</sub></span>):</strong> m/s (meters per second)",
-      "<strong>Gravity Acceleration (g):</strong> <span>m/s<sup>2</sup></span> (meters per second squared)",
-      "<strong>Vertical Distance / Height (d):</strong> m (meters)",
-      "<strong>Time of Fall (t):</strong> s (seconds)"
+      "<strong>Height/Distance (d):</strong> m • <strong>Time (t):</strong> s • <strong>Speed (v):</strong> m/s • <strong>Gravity (g):</strong> <span>m/s<sup>2</sup></span>"
     ],
     "tips": [
-      "Always follow the 3-Line Math Rule: Formula → Substitution → Answer with units in parentheses.",
-      "Mass never changes free-fall acceleration when air resistance is ignored.",
-      "Square time (<span>t<sup>2</sup></span>) first before multiplying by 1/2 and g.",
-      "At the peak of an upward throw, speed is 0 m/s, but gravity never turns off!"
+      "Without air resistance, heavy and light objects accelerate at the exact same rate g.",
+      "3-Line Method: Line 1 Formula → Line 2 Substitution → Line 3 Value + Unit."
     ]
   },
   "slides": [
     {
-      "badge": "Concept",
-      "title": "The Drop Challenge & Vacuum Test",
+      "badge": "Predict & Test",
+      "title": "Vacuum Chamber Drop Test",
       "bodyHtml": "",
       "ideaCards": [
         {
-          "icon": "🌬️",
-          "label": "Air Resistance",
-          "text": "Flat paper falls slowly because air pushes upward against its wide surface.",
+          "icon": "🎯",
+          "label": "Lab Mission",
+          "text": "Predict which object lands first when all air is pumped out.",
           "tone": "amber"
-        },
-        {
-          "icon": "🪶",
-          "label": "Vacuum Discovery",
-          "text": "Without air, a heavy bowling ball and light feather hit the ground together.",
-          "tone": "blue"
-        },
-        {
-          "icon": "⚖️",
-          "label": "Mass Does Not Matter",
-          "text": "In pure free fall, all objects accelerate at the exact same rate.",
-          "tone": "green"
         }
       ],
-      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"10\" width=\"192\" height=\"165\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" /><text x=\"106\" y=\"29\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">Classroom (With Air)</text><text x=\"65\" y=\"96\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1e40af\">Heavy</text><circle cx=\"65\" cy=\"116\" r=\"12\" fill=\"#3b82f6\" /><line x1=\"65\" y1=\"128\" x2=\"65\" y2=\"150\" stroke=\"#1d4ed8\" stroke-width=\"2.5\" /><polygon points=\"65,158 60,148 70,148\" fill=\"#1d4ed8\" /><text x=\"149\" y=\"59\" text-anchor=\"middle\" font-size=\"10\" fill=\"#92400e\">Flat Paper</text><rect x=\"122\" y=\"66\" width=\"54\" height=\"6\" rx=\"2\" fill=\"#f59e0b\" /><line x1=\"149\" y1=\"106\" x2=\"149\" y2=\"84\" stroke=\"#dc2626\" stroke-width=\"2\" /><polygon points=\"149,76 144,86 154,86\" fill=\"#dc2626\" /><text x=\"149\" y=\"122\" text-anchor=\"middle\" font-size=\"10\" fill=\"#b91c1c\">Air Drag</text><line x1=\"22\" y1=\"164\" x2=\"190\" y2=\"164\" stroke=\"#64748b\" stroke-width=\"2\" /><rect x=\"218\" y=\"10\" width=\"192\" height=\"165\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#93c5fd\" stroke-width=\"1.5\" /><text x=\"314\" y=\"29\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">Vacuum (No Air)</text><text x=\"314\" y=\"52\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#15803d\">Hit Ground Together!</text><line x1=\"245\" y1=\"105\" x2=\"385\" y2=\"105\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"4,3\" /><text x=\"275\" y=\"84\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1e293b\">Ball</text><circle cx=\"275\" cy=\"105\" r=\"12\" fill=\"#1e293b\" /><line x1=\"275\" y1=\"118\" x2=\"275\" y2=\"146\" stroke=\"#16a34a\" stroke-width=\"2.5\" /><polygon points=\"275,154 270,144 280,144\" fill=\"#16a34a\" /><text x=\"353\" y=\"84\" text-anchor=\"middle\" font-size=\"10\" fill=\"#0369a1\">Feather</text><ellipse cx=\"353\" cy=\"105\" rx=\"16\" ry=\"5\" fill=\"#0ea5e9\" /><line x1=\"353\" y1=\"118\" x2=\"353\" y2=\"146\" stroke=\"#16a34a\" stroke-width=\"2.5\" /><polygon points=\"353,154 348,144 358,144\" fill=\"#16a34a\" /><line x1=\"230\" y1=\"164\" x2=\"398\" y2=\"164\" stroke=\"#64748b\" stroke-width=\"2\" /></svg>"
+      "predictTest": {
+        "title": "10 kg Bowling Ball vs. 1 kg Ball in Vacuum",
+        "setup": "A 10 kg bowling ball and a 1 kg ball are released together from the same height in a vacuum.",
+        "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"122\" x2=\"405\" y2=\"122\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"35\" y=\"25\" width=\"55\" height=\"97\" fill=\"#cbd5e1\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"36\" r=\"13\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><line x1=\"150.0\" y1=\"52.0\" x2=\"150.0\" y2=\"98.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"150.0,108.0 145.0,98.0 155.0,98.0\" fill=\"#dc2626\"/><text x=\"195\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">g = 10 m/s²</text><text x=\"62\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\" text-anchor=\"middle\">Vacuum</text><text x=\"325\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Same height h</text><text x=\"325\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">No air resistance</text><text x=\"325\" y=\"86\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">10 kg vs 1 kg</text></svg>",
+        "question": "Which ball reaches the floor first?",
+        "predictions": [
+          "The 10 kg bowling ball lands first because it is heavier",
+          "Both balls hit the floor at the exact same instant",
+          "The 1 kg ball lands first because it is lighter"
+        ],
+        "correctIndex": 1,
+        "runLabel": "▶ Run Vacuum Chamber Drop",
+        "outcomeTitle": "Simultaneous Impact!",
+        "takeaway": "In free fall without air resistance, gravity accelerates all masses equally at <span>g = 10 m/s<sup>2</sup></span>."
+      }
     },
     {
       "badge": "Live Check",
-      "title": "Quick Check: Vacuum Drop",
+      "title": "Moon Drop Concept Check",
       "bodyHtml": "",
       "checkpoint": {
         "type": "mcq",
-        "prompt": "A 2 kg brick and a 10 kg dumbbell are dropped from the same roof in a vacuum. Which hits first?",
+        "prompt": "If a feather and a hammer are dropped from the same height on the Moon (no air), what happens?",
         "options": [
-          "The 10 kg dumbbell hits first",
-          "The 2 kg brick hits first",
-          "Both hit the ground at the exact same time",
-          "Neither object falls in a vacuum"
+          "The hammer hits first",
+          "The feather floats away",
+          "Both hit the Moon's surface at the exact same time",
+          "Neither falls"
         ],
         "answer": 2,
-        "explanation": "Without air resistance, mass does not affect free-fall acceleration, so both hit together."
+        "explanation": "With no air resistance on the Moon, both objects accelerate downward identically."
       }
     },
     {
-      "badge": "Concept",
-      "title": "What Is Free Fall & Gravity (g)?",
+      "badge": "Live Lab",
+      "title": "Interactive Drop Tower Simulator",
       "bodyHtml": "",
       "ideaCards": [
         {
-          "icon": "🌍",
-          "label": "Free Fall Defined",
-          "text": "An object is in free fall when gravity is the only force acting on it.",
+          "icon": "🎛️",
+          "label": "Explore",
+          "text": "Adjust height and gravity; watch impact speed and fall time respond live.",
           "tone": "blue"
-        },
-        {
-          "icon": "⚡",
-          "label": "Gravity Value (g)",
-          "text": "Near Earth, we use <span>g = 10 m/s<sup>2</sup></span> downward (exact value: <span>9.8 m/s<sup>2</sup></span>).",
-          "tone": "purple"
-        },
-        {
-          "icon": "📈",
-          "label": "What It Means",
-          "text": "Every second, a falling object gains 10 m/s of downward speed.",
-          "tone": "green"
-        }
-      ],
-      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\">g = 10 <span>m/s<sup>2</sup></span> (downward)</span></div>",
-      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"10\" width=\"400\" height=\"165\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" /><circle cx=\"140\" cy=\"54\" r=\"16\" fill=\"#475569\" /><text x=\"140\" y=\"58\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#ffffff\">Rock</text><line x1=\"140\" y1=\"72\" x2=\"140\" y2=\"134\" stroke=\"#dc2626\" stroke-width=\"3\" /><polygon points=\"140,142 134,132 146,132\" fill=\"#dc2626\" /><text x=\"122\" y=\"110\" text-anchor=\"end\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\">g = 10 m/s²</text><rect x=\"210\" y=\"34\" width=\"178\" height=\"96\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#93c5fd\" stroke-width=\"1.5\" /><text x=\"299\" y=\"56\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">Constant Gravity</text><text x=\"299\" y=\"78\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e40af\">Course: g = 10 m/s²</text><text x=\"299\" y=\"98\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">Exact: g = 9.8 m/s²</text><text x=\"299\" y=\"118\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#15803d\">+10 m/s every 1 s</text><rect x=\"24\" y=\"152\" width=\"372\" height=\"14\" rx=\"4\" fill=\"#86efac\" stroke=\"#16a34a\" stroke-width=\"1.5\" /><text x=\"210\" y=\"163\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#14532d\">Earth Surface</text></svg>"
-    },
-    {
-      "badge": "Live Check",
-      "title": "Quick Check: Mass & Free Fall",
-      "bodyHtml": "",
-      "checkpoint": {
-        "type": "tf",
-        "prompt": "True or False: In a vacuum, a 20 kg iron sphere has a larger free-fall acceleration than a 2 kg sphere.",
-        "answer": "false",
-        "explanation": "Both spheres share the exact same constant acceleration of <span>g = 10 m/s<sup>2</sup></span> downward."
-      }
-    },
-    {
-      "badge": "Visual",
-      "title": "How Speed Grows Every Second",
-      "bodyHtml": "",
-      "ideaCards": [
-        {
-          "icon": "🛑",
-          "label": "Dropped from Rest",
-          "text": "The word \"dropped\" always means initial velocity is <span>v<sub>i</sub> = 0 m/s</span>.",
-          "tone": "amber"
-        },
-        {
-          "icon": "⏱️",
-          "label": "Steady Increase",
-          "text": "Downward speed rises by 10 m/s each second: 0, 10, 20, 30, 40 m/s.",
-          "tone": "blue"
-        },
-        {
-          "icon": "🧮",
-          "label": "Simple Law",
-          "text": "Multiply gravity (g) by fall time (t) to find final downward speed.",
-          "tone": "green"
-        }
-      ],
-      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\"><span>v<sub>f</sub></span> = g · t</span></div>",
-      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"8\" width=\"400\" height=\"169\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" /><text x=\"210\" y=\"26\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">Dropped from Rest: +10 m/s Every Second</text><text x=\"56\" y=\"44\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#475569\">t = 0 s</text><circle cx=\"56\" cy=\"58\" r=\"8\" fill=\"#3b82f6\" /><text x=\"56\" y=\"164\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e40af\">0 m/s</text><text x=\"133\" y=\"44\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#475569\">t = 1 s</text><circle cx=\"133\" cy=\"58\" r=\"8\" fill=\"#3b82f6\" /><line x1=\"133\" y1=\"66\" x2=\"133\" y2=\"81\" stroke=\"#2563eb\" stroke-width=\"2.5\" /><polygon points=\"133,88 128,79 138,79\" fill=\"#2563eb\" /><text x=\"133\" y=\"164\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e40af\">10 m/s</text><text x=\"210\" y=\"44\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#475569\">t = 2 s</text><circle cx=\"210\" cy=\"58\" r=\"8\" fill=\"#2563eb\" /><line x1=\"210\" y1=\"66\" x2=\"210\" y2=\"99\" stroke=\"#2563eb\" stroke-width=\"2.5\" /><polygon points=\"210,106 205,97 215,97\" fill=\"#2563eb\" /><text x=\"210\" y=\"164\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e40af\">20 m/s</text><text x=\"287\" y=\"44\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#475569\">t = 3 s</text><circle cx=\"287\" cy=\"58\" r=\"8\" fill=\"#1d4ed8\" /><line x1=\"287\" y1=\"66\" x2=\"287\" y2=\"117\" stroke=\"#1d4ed8\" stroke-width=\"2.5\" /><polygon points=\"287,124 282,115 292,115\" fill=\"#1d4ed8\" /><text x=\"287\" y=\"164\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e40af\">30 m/s</text><text x=\"364\" y=\"44\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#475569\">t = 4 s</text><circle cx=\"364\" cy=\"58\" r=\"8\" fill=\"#1e3a8a\" /><line x1=\"364\" y1=\"66\" x2=\"364\" y2=\"135\" stroke=\"#1e3a8a\" stroke-width=\"2.5\" /><polygon points=\"364,142 359,133 369,133\" fill=\"#1e3a8a\" /><text x=\"364\" y=\"164\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e40af\">40 m/s</text></svg>"
-    },
-    {
-      "badge": "Calculation",
-      "title": "Practice: Falling Apple Final Velocity",
-      "bodyHtml": "",
-      "pacingCue": "Take 30 seconds to write all 3 lines on paper — accuracy matters more than speed!",
-      "checkpoint": {
-        "type": "numeric",
-        "prompt": "An apple falls from rest off a tree branch and hits the ground after 3 s. What is its final velocity <span>v<sub>f</sub></span>?",
-        "answer": [
-          30,
-          29.4
-        ],
-        "prefix": "vf =",
-        "unit": "(m/s)",
-        "explanation": "Using <span>v<sub>f</sub> = g · t</span>: <span>10 · 3 = 30 m/s</span> (or <span>29.4 m/s</span> with <span>g = 9.8 m/s<sup>2</sup></span>)."
-      }
-    },
-    {
-      "badge": "Visual",
-      "title": "Distance Fallen Grows Faster Each Second",
-      "bodyHtml": "",
-      "ideaCards": [
-        {
-          "icon": "📏",
-          "label": "Widening Gaps",
-          "text": "Because the falling stone speeds up, it covers a bigger distance each new second.",
-          "tone": "blue"
-        },
-        {
-          "icon": "🕳️",
-          "label": "Well-Depth Pattern",
-          "text": "Dropped from rest: 1 s → 5 m, 2 s → 20 m, 3 s → 45 m.",
-          "tone": "purple"
-        },
-        {
-          "icon": "✏️",
-          "label": "Square Time First",
-          "text": "Use the fraction 1/2 and always square time (<span>t<sup>2</sup></span>) before multiplying.",
-          "tone": "amber"
         }
       ],
       "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\">d =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· g · <span>t<sup>2</sup></span></span></div>",
-      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"6\" width=\"400\" height=\"173\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" /><rect x=\"34\" y=\"24\" width=\"56\" height=\"138\" fill=\"#cbd5e1\" stroke=\"#64748b\" stroke-width=\"1.5\" /><text x=\"62\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">45 m</text><text x=\"62\" y=\"108\" text-anchor=\"middle\" font-size=\"10\" fill=\"#475569\">Tower</text><line x1=\"135\" y1=\"24\" x2=\"135\" y2=\"162\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\" /><circle cx=\"135\" cy=\"24\" r=\"6\" fill=\"#3b82f6\" /><text x=\"154\" y=\"28\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">t = 0 s → d = 0 m</text><circle cx=\"135\" cy=\"42\" r=\"6\" fill=\"#3b82f6\" /><text x=\"154\" y=\"46\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e40af\">t = 1 s → d = 5 m (+5 m)</text><circle cx=\"135\" cy=\"84\" r=\"6\" fill=\"#2563eb\" /><text x=\"154\" y=\"88\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">t = 2 s → d = 20 m (+15 m)</text><circle cx=\"135\" cy=\"154\" r=\"6\" fill=\"#1e3a8a\" /><text x=\"154\" y=\"157\" font-size=\"11\" font-weight=\"bold\" fill=\"#1e3a8a\">t = 3 s → d = 45 m (+25 m)</text><text x=\"378\" y=\"38\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">g</text><line x1=\"378\" y1=\"46\" x2=\"378\" y2=\"96\" stroke=\"#dc2626\" stroke-width=\"2.5\" /><polygon points=\"378,104 373,94 383,94\" fill=\"#dc2626\" /><line x1=\"24\" y1=\"162\" x2=\"396\" y2=\"162\" stroke=\"#16a34a\" stroke-width=\"2.5\" /></svg>"
+      "liveSim": {
+        "scene": "freefall",
+        "title": "Free Fall Drop Tower",
+        "mission": "Drag the sliders or switch planet presets to observe fall time and impact speed.",
+        "sliders": [
+          {
+            "id": "h",
+            "label": "Drop Height (h)",
+            "unit": "m",
+            "min": 5,
+            "max": 125,
+            "step": 5,
+            "value": 45
+          },
+          {
+            "id": "g",
+            "label": "Gravity (g)",
+            "unit": "m/s²",
+            "min": 2,
+            "max": 20,
+            "step": 2,
+            "value": 10
+          }
+        ],
+        "outputs": [
+          {
+            "label": "Fall Time (t)",
+            "unit": "s",
+            "expr": "Math.sqrt(2 * h / g)",
+            "decimals": 2,
+            "maxBar": 8
+          },
+          {
+            "label": "Impact Speed (vf)",
+            "unit": "m/s",
+            "expr": "Math.sqrt(2 * g * h)",
+            "decimals": 1,
+            "maxBar": 55
+          }
+        ],
+        "presets": [
+          {
+            "label": "🌍 Earth (g=10)",
+            "values": {
+              "g": 10,
+              "h": 45
+            }
+          },
+          {
+            "label": "🌙 Moon (g=2)",
+            "values": {
+              "g": 2,
+              "h": 45
+            }
+          }
+        ]
+      }
     },
     {
       "badge": "Calculation",
-      "title": "Practice: Bridge Height Calculation",
+      "title": "Calculate Balcony Height",
       "bodyHtml": "",
-      "pacingCue": "Take 30 seconds to calculate carefully on paper — square time first before multiplying!",
-      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"8\" width=\"400\" height=\"169\" rx=\"10\" fill=\"#f0f9ff\" stroke=\"#bae6fd\" stroke-width=\"1.5\" /><text x=\"100\" y=\"27\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">Bridge Deck (vi = 0 m/s)</text><rect x=\"20\" y=\"34\" width=\"160\" height=\"12\" rx=\"2\" fill=\"#64748b\" /><rect x=\"44\" y=\"46\" width=\"16\" height=\"106\" fill=\"#94a3b8\" /><circle cx=\"195\" cy=\"46\" r=\"7\" fill=\"#475569\" /><line x1=\"195\" y1=\"55\" x2=\"195\" y2=\"142\" stroke=\"#2563eb\" stroke-width=\"2.5\" stroke-dasharray=\"5,3\" /><polygon points=\"195,150 190,140 200,140\" fill=\"#2563eb\" /><text x=\"180\" y=\"102\" text-anchor=\"end\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">d = ?</text><rect x=\"232\" y=\"46\" width=\"158\" height=\"86\" rx=\"8\" fill=\"#ffffff\" stroke=\"#93c5fd\" stroke-width=\"1.5\" /><text x=\"311\" y=\"67\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">Given Data</text><text x=\"311\" y=\"87\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">vi = 0 m/s</text><text x=\"311\" y=\"105\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">t = 4 s</text><text x=\"311\" y=\"123\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">g = 10 m/s²</text><rect x=\"18\" y=\"152\" width=\"384\" height=\"18\" rx=\"4\" fill=\"#38bdf8\" /><text x=\"210\" y=\"165\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#0c4a6e\">River Surface</text></svg>",
+      "pacingCue": "Take 30 seconds — square t = 4 s before multiplying!",
+      "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"122\" x2=\"405\" y2=\"122\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"35\" y=\"25\" width=\"55\" height=\"97\" fill=\"#cbd5e1\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"36\" r=\"13\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><line x1=\"150.0\" y1=\"52.0\" x2=\"150.0\" y2=\"98.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"150.0,108.0 145.0,98.0 155.0,98.0\" fill=\"#dc2626\"/><text x=\"195\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">g = 10 m/s²</text><text x=\"62\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\" text-anchor=\"middle\">Balcony</text><text x=\"325\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">d = ?</text><text x=\"325\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">t = 4 s</text><text x=\"325\" y=\"86\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">vi = 0 m/s</text></svg>",
       "checkpoint": {
         "type": "numeric",
-        "prompt": "A stone is dropped from rest off a bridge and takes 4 s to hit the water. How high is the bridge?",
+        "prompt": "A ball is dropped from rest from a high balcony and takes 4 s to hit the ground. Calculate the height d.",
+        "prefix": "d =",
+        "unit": "(m)",
         "answer": [
           80,
           78.4
         ],
-        "prefix": "d =",
-        "unit": "(m)",
-        "explanation": "Using <span>d = 1/2 · g · t<sup>2</sup></span>: <span>1/2 · 10 · 4<sup>2</sup> = 80 m</span> (or <span>78.4 m</span> with <span>g = 9.8 m/s<sup>2</sup></span>)."
+        "explanation": "d = (1/2) · g · t² = (1/2) · 10 · 4² = 80 m (or 78.4 m with g = 9.8)."
       }
     },
     {
-      "badge": "Simulation",
-      "title": "Free Fall Tower Interactive Lab",
+      "badge": "Compare Lab",
+      "title": "Air vs. Vacuum Chamber",
       "bodyHtml": "",
       "ideaCards": [
         {
-          "icon": "🧪",
-          "label": "Test the Tower Drop",
-          "text": "Set fall time to 3 s with <span>v<sub>i</sub> = 0</span> to match our 45 m tower drop.",
-          "tone": "blue"
-        },
-        {
-          "icon": "🚀",
-          "label": "Compare a Downward Throw",
-          "text": "Slide initial speed above zero to observe how throwing downward boosts speed and distance.",
+          "icon": "⚖️",
+          "label": "Spot the Cause",
+          "text": "Compare dropping paper and a book in a classroom vs. a vacuum.",
           "tone": "green"
         }
       ],
-      "simulation": {
-        "title": "Free Fall Tower Explorer (g = 10 m/s²)",
-        "description": "Drag Fall Time (t) and Initial Downward Speed (vi) to watch final speed and distance respond.",
-        "sliders": [
+      "compareLab": {
+        "title": "Classroom Air vs. Vacuum Chamber",
+        "instruction": "Toggle both tabs to see why flat paper falls slower in air.",
+        "cases": [
           {
-            "id": "t",
-            "label": "Fall Time (t)",
-            "unit": "s",
-            "min": 0,
-            "max": 6,
-            "step": 1,
-            "value": 3
+            "label": "🌬️ Classroom Air",
+            "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"122\" x2=\"405\" y2=\"122\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"35\" y=\"25\" width=\"55\" height=\"97\" fill=\"#cbd5e1\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"36\" r=\"13\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><line x1=\"150.0\" y1=\"52.0\" x2=\"150.0\" y2=\"98.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"150.0,108.0 145.0,98.0 155.0,98.0\" fill=\"#dc2626\"/><text x=\"195\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">g = 10 m/s²</text><text x=\"62\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\" text-anchor=\"middle\">Air</text><text x=\"325\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Book: fast</text><text x=\"325\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Paper: slow</text><text x=\"325\" y=\"86\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Air drag pushes up</text></svg>",
+            "metrics": [
+              {
+                "label": "Book Acceleration",
+                "value": "~10 m/s²",
+                "pct": 98
+              },
+              {
+                "label": "Flat Paper Acceleration",
+                "value": "~2 m/s²",
+                "pct": 20
+              }
+            ],
+            "note": "Upward air resistance strongly opposes the wide flat sheet of paper."
           },
+          {
+            "label": "🧪 Vacuum Chamber",
+            "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"122\" x2=\"405\" y2=\"122\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"35\" y=\"25\" width=\"55\" height=\"97\" fill=\"#cbd5e1\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"36\" r=\"13\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><line x1=\"150.0\" y1=\"52.0\" x2=\"150.0\" y2=\"98.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"150.0,108.0 145.0,98.0 155.0,98.0\" fill=\"#dc2626\"/><text x=\"195\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">g = 10 m/s²</text><text x=\"62\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\" text-anchor=\"middle\">Vacuum</text><text x=\"325\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Book &amp; Paper</text><text x=\"325\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Tie!</text><text x=\"325\" y=\"86\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Zero air drag</text></svg>",
+            "metrics": [
+              {
+                "label": "Book Acceleration",
+                "value": "10 m/s²",
+                "pct": 100
+              },
+              {
+                "label": "Flat Paper Acceleration",
+                "value": "10 m/s²",
+                "pct": 100
+              }
+            ],
+            "note": "With zero air molecules, gravity alone pulls both at 10 m/s²."
+          }
+        ],
+        "insight": "Air resistance—not mass—causes flat paper to fall slower than a heavy book."
+      }
+    },
+    {
+      "badge": "Calculation",
+      "title": "Find the Fall Time",
+      "bodyHtml": "",
+      "pacingCue": "Use t = vf / g — keep it clean!",
+      "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"122\" x2=\"405\" y2=\"122\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"35\" y=\"25\" width=\"55\" height=\"97\" fill=\"#cbd5e1\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"36\" r=\"13\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><line x1=\"150.0\" y1=\"52.0\" x2=\"150.0\" y2=\"98.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"150.0,108.0 145.0,98.0 155.0,98.0\" fill=\"#dc2626\"/><text x=\"195\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">g = 10 m/s²</text><text x=\"62\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\" text-anchor=\"middle\">Canyon</text><text x=\"325\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">vi = 0 m/s</text><text x=\"325\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">t = ?</text><text x=\"325\" y=\"86\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">vf = 60 m/s</text></svg>",
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "A rock dropped from rest reaches a downward speed of 60 m/s just before impact. How many seconds did it fall?",
+        "prefix": "t =",
+        "unit": "(s)",
+        "answer": [
+          6,
+          6.12
+        ],
+        "explanation": "t = vf / g = 60 / 10 = 6 s (or 6.12 s with g = 9.8)."
+      }
+    },
+    {
+      "badge": "Live Lab",
+      "title": "Thrown Downward Speed Lab",
+      "bodyHtml": "",
+      "ideaCards": [
+        {
+          "icon": "🚀",
+          "label": "Head Start",
+          "text": "When thrown downward, initial speed vi adds directly to g · t.",
+          "tone": "blue"
+        }
+      ],
+      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\"><span>v<sub>f</sub></span> = <span>v<sub>i</sub></span> + g · t</span></div>",
+      "liveSim": {
+        "scene": "freefall",
+        "title": "Downward Throw Telemetry",
+        "mission": "Compare dropping from rest (vi = 0) with throwing downward (vi > 0).",
+        "sliders": [
           {
             "id": "vi",
             "label": "Initial Downward Speed (vi)",
             "unit": "m/s",
             "min": 0,
-            "max": 10,
+            "max": 15,
             "step": 1,
-            "value": 0
+            "value": 6
+          },
+          {
+            "id": "t",
+            "label": "Fall Time (t)",
+            "unit": "s",
+            "min": 1,
+            "max": 6,
+            "step": 1,
+            "value": 3
           }
         ],
         "outputs": [
@@ -265,177 +287,89 @@
             "unit": "m/s",
             "expr": "vi + 10 * t",
             "decimals": 1,
-            "maxBar": 70
+            "maxBar": 75
           },
           {
-            "label": "Distance Fallen (d)",
-            "unit": "m",
-            "expr": "vi * t + (1 / 2) * 10 * t * t",
+            "label": "Speed Gained (g·t)",
+            "unit": "m/s",
+            "expr": "10 * t",
             "decimals": 1,
-            "maxBar": 240
+            "maxBar": 60
+          }
+        ],
+        "presets": [
+          {
+            "label": "⬇️ Dropped (vi=0)",
+            "values": {
+              "vi": 0,
+              "t": 3
+            }
+          },
+          {
+            "label": "⚾ Thrown Down (vi=6)",
+            "values": {
+              "vi": 6,
+              "t": 3
+            }
           }
         ]
       }
     },
     {
-      "badge": "Live Check",
-      "title": "Apply What You Observed: Doubling Time",
-      "bodyHtml": "",
-      "checkpoint": {
-        "type": "mcq",
-        "prompt": "For an object dropped from rest (<span>v<sub>i</sub> = 0</span>), what happens to distance fallen when time doubles from 2 s to 4 s?",
-        "options": [
-          "It stays at 20 m",
-          "It doubles from 20 m to 40 m",
-          "It quadruples from 20 m to 80 m",
-          "It increases by only 10 m"
-        ],
-        "answer": 2,
-        "explanation": "Because distance depends on <span>t<sup>2</sup></span>, doubling time multiplies distance by 4 (from 20 m to 80 m)."
-      }
-    },
-    {
-      "badge": "Formula",
-      "title": "Finding Time of Fall from Speed",
-      "bodyHtml": "",
-      "ideaCards": [
-        {
-          "icon": "🔄",
-          "label": "Rearrange the Law",
-          "text": "Divide final downward speed (<span>v<sub>f</sub></span>) by gravity (g) to solve for fall time.",
-          "tone": "blue"
-        },
-        {
-          "icon": "💡",
-          "label": "Quick Sense Check",
-          "text": "Speed increases by 10 m/s each second, so count how many tens fit inside <span>v<sub>f</sub></span>.",
-          "tone": "purple"
-        },
-        {
-          "icon": "⏱️",
-          "label": "Time Unit",
-          "text": "Always record your final calculated fall time in seconds (s).",
-          "tone": "green"
-        }
-      ],
-      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\">t =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>v<sub>f</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\">g</span></span></span></div>"
-    },
-    {
       "badge": "Calculation",
-      "title": "Practice: Flowerpot Fall Time",
+      "title": "Downward Throw Speed",
       "bodyHtml": "",
-      "pacingCue": "Take 25 seconds to apply the 3-Line Math Rule and double-check your division!",
-      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"8\" width=\"400\" height=\"169\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" /><rect x=\"24\" y=\"24\" width=\"66\" height=\"140\" fill=\"#e2e8f0\" stroke=\"#94a3b8\" stroke-width=\"1.5\" /><text x=\"57\" y=\"96\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#475569\">Wall</text><rect x=\"90\" y=\"34\" width=\"24\" height=\"6\" fill=\"#64748b\" /><line x1=\"145\" y1=\"38\" x2=\"145\" y2=\"92\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\" /><polygon points=\"135,96 155,96 151,114 139,114\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"1.5\" /><line x1=\"145\" y1=\"118\" x2=\"145\" y2=\"150\" stroke=\"#dc2626\" stroke-width=\"2.5\" /><polygon points=\"145,158 140,148 150,148\" fill=\"#dc2626\" /><text x=\"160\" y=\"142\" font-size=\"11\" font-weight=\"bold\" fill=\"#b91c1c\">vf = 50 m/s</text><rect x=\"246\" y=\"38\" width=\"144\" height=\"96\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#93c5fd\" stroke-width=\"1.5\" /><text x=\"318\" y=\"60\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">Find Fall Time</text><text x=\"318\" y=\"82\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">vi = 0 m/s</text><text x=\"318\" y=\"100\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">vf = 50 m/s</text><text x=\"318\" y=\"120\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">t = ? (s)</text><line x1=\"24\" y1=\"164\" x2=\"396\" y2=\"164\" stroke=\"#475569\" stroke-width=\"2.5\" /></svg>",
+      "pacingCue": "Add vi = 6 m/s to g · t!",
+      "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"122\" x2=\"405\" y2=\"122\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"35\" y=\"25\" width=\"55\" height=\"97\" fill=\"#cbd5e1\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"36\" r=\"13\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><line x1=\"150.0\" y1=\"52.0\" x2=\"150.0\" y2=\"98.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"150.0,108.0 145.0,98.0 155.0,98.0\" fill=\"#dc2626\"/><text x=\"195\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">g = 10 m/s²</text><text x=\"62\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\" text-anchor=\"middle\">Bridge</text><text x=\"325\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">vi = 6 m/s</text><text x=\"325\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">t = 3 s</text><text x=\"325\" y=\"86\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">vf = ?</text></svg>",
       "checkpoint": {
         "type": "numeric",
-        "prompt": "A flowerpot falls from rest and hits the ground with a downward velocity of 50 m/s. How many seconds did it fall?",
-        "answer": [
-          5,
-          5.1
-        ],
-        "prefix": "t =",
-        "unit": "(s)",
-        "explanation": "Using <span>t = v<sub>f</sub> / g</span>: <span>50 / 10 = 5 s</span> (or <span>5.1 s</span> using <span>g = 9.8 m/s<sup>2</sup></span>)."
-      }
-    },
-    {
-      "badge": "Formula",
-      "title": "Objects Thrown Straight Downward",
-      "bodyHtml": "",
-      "ideaCards": [
-        {
-          "icon": "⬇️",
-          "label": "Non-Zero Start",
-          "text": "When an object is thrown straight downward, initial velocity <span>v<sub>i</sub></span> is greater than zero.",
-          "tone": "amber"
-        },
-        {
-          "icon": "➕",
-          "label": "Add Gravity's Boost",
-          "text": "Start with <span>v<sub>i</sub></span>, then add the extra speed gained from gravity (g · t).",
-          "tone": "blue"
-        },
-        {
-          "icon": "📐",
-          "label": "Order of Operations",
-          "text": "Always multiply g · t first, then add <span>v<sub>i</sub></span> to find <span>v<sub>f</sub></span>.",
-          "tone": "purple"
-        }
-      ],
-      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\"><span>v<sub>f</sub></span> = <span>v<sub>i</sub></span> + g · t</span></div>"
-    },
-    {
-      "badge": "Calculation",
-      "title": "Practice: Ball Thrown Downward",
-      "bodyHtml": "",
-      "pacingCue": "Take 30 seconds on paper — remember to multiply g · t before adding vi!",
-      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"8\" width=\"400\" height=\"169\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" /><text x=\"57\" y=\"28\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">Balcony</text><rect x=\"24\" y=\"36\" width=\"66\" height=\"10\" fill=\"#64748b\" /><rect x=\"24\" y=\"46\" width=\"18\" height=\"118\" fill=\"#94a3b8\" /><circle cx=\"118\" cy=\"42\" r=\"8\" fill=\"#f59e0b\" /><line x1=\"118\" y1=\"52\" x2=\"118\" y2=\"72\" stroke=\"#d97706\" stroke-width=\"2.5\" /><polygon points=\"118,79 113,70 123,70\" fill=\"#d97706\" /><text x=\"134\" y=\"66\" font-size=\"11\" font-weight=\"bold\" fill=\"#b45309\">vi = 5 m/s</text><circle cx=\"118\" cy=\"114\" r=\"8\" fill=\"#2563eb\" /><line x1=\"118\" y1=\"124\" x2=\"118\" y2=\"156\" stroke=\"#1d4ed8\" stroke-width=\"3\" /><polygon points=\"118,164 113,154 123,154\" fill=\"#1d4ed8\" /><text x=\"134\" y=\"148\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">vf = ? (t = 3 s)</text><rect x=\"248\" y=\"38\" width=\"144\" height=\"96\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#93c5fd\" stroke-width=\"1.5\" /><text x=\"320\" y=\"60\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">Given Data</text><text x=\"320\" y=\"82\" text-anchor=\"middle\" font-size=\"11\" fill=\"#b45309\">vi = 5 m/s (down)</text><text x=\"320\" y=\"100\" text-anchor=\"middle\" font-size=\"11\" fill=\"#16a34a\">t = 3 s</text><text x=\"320\" y=\"120\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#1d4ed8\">g = 10 m/s²</text></svg>",
-      "checkpoint": {
-        "type": "numeric",
-        "prompt": "A player throws a ball straight downward from a balcony at <span>v<sub>i</sub> = 5 m/s</span>. What is its speed after 3 s?",
-        "answer": [
-          35,
-          34.4
-        ],
+        "prompt": "A stone is thrown straight downward from a bridge at 6 m/s. Calculate its downward velocity after 3 s.",
         "prefix": "vf =",
         "unit": "(m/s)",
-        "explanation": "Using <span>v<sub>f</sub> = v<sub>i</sub> + g · t</span>: <span>5 + 10 · 3 = 35 m/s</span> (or <span>34.4 m/s</span> with <span>g = 9.8 m/s<sup>2</sup></span>)."
+        "answer": [
+          36,
+          35.4
+        ],
+        "explanation": "vf = vi + g · t = 6 + 10 · 3 = 36 m/s (or 35.4 m/s with g = 9.8)."
       }
     },
     {
-      "badge": "Concept",
-      "title": "Throwing Straight Upward & The Peak",
+      "badge": "Predict & Test",
+      "title": "At the Very Top of a Toss",
       "bodyHtml": "",
       "ideaCards": [
         {
           "icon": "⬆️",
-          "label": "Going Up",
-          "text": "Downward gravity opposes upward motion, slowing the ball by 10 m/s every second.",
-          "tone": "blue"
-        },
-        {
-          "icon": "⏸️",
-          "label": "At the Highest Point",
-          "text": "The ball stops momentarily before turning around, so velocity is <span>v = 0 m/s</span>.",
-          "tone": "purple"
-        },
-        {
-          "icon": "🚨",
-          "label": "Gravity Never Turns Off",
-          "text": "Even at the peak, acceleration remains <span>10 m/s<sup>2</sup></span> downward — never zero!",
-          "tone": "red"
+          "label": "Peak Trap",
+          "text": "Test whether gravity ever turns off at the highest point!",
+          "tone": "amber"
         }
       ],
-      "formulaBoxHtml": "<div class=\"math-line\"><span class=\"math-token\">At Peak: v = 0 m/s, &nbsp; g = 10 <span>m/s<sup>2</sup></span> (downward)</span></div>",
-      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"8\" width=\"400\" height=\"169\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" /><path d=\"M 90 158 Q 210 -65 330 158\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"5,4\" /><text x=\"210\" y=\"28\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#6d28d9\">Peak: v = 0 m/s</text><circle cx=\"210\" cy=\"47\" r=\"9\" fill=\"#7c3aed\" /><line x1=\"210\" y1=\"58\" x2=\"210\" y2=\"96\" stroke=\"#dc2626\" stroke-width=\"2.5\" /><polygon points=\"210,104 205,94 215,94\" fill=\"#dc2626\" /><text x=\"210\" y=\"122\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">g = 10 m/s² (still ON!)</text><circle cx=\"108\" cy=\"128\" r=\"7\" fill=\"#2563eb\" /><line x1=\"108\" y1=\"119\" x2=\"108\" y2=\"91\" stroke=\"#2563eb\" stroke-width=\"2.5\" /><polygon points=\"108,83 103,93 113,93\" fill=\"#2563eb\" /><text x=\"92\" y=\"106\" text-anchor=\"end\" font-size=\"10\" font-weight=\"bold\" fill=\"#1d4ed8\">Slowing</text><text x=\"92\" y=\"120\" text-anchor=\"end\" font-size=\"10\" fill=\"#1d4ed8\">-10 m/s per s</text><circle cx=\"312\" cy=\"118\" r=\"7\" fill=\"#16a34a\" /><line x1=\"312\" y1=\"127\" x2=\"312\" y2=\"153\" stroke=\"#16a34a\" stroke-width=\"2.5\" /><polygon points=\"312,161 307,151 317,151\" fill=\"#16a34a\" /><text x=\"328\" y=\"114\" font-size=\"10\" font-weight=\"bold\" fill=\"#15803d\">Speeding</text><text x=\"328\" y=\"128\" font-size=\"10\" fill=\"#15803d\">+10 m/s per s</text></svg>"
-    },
-    {
-      "badge": "Live Check",
-      "title": "Quick Check: At the Highest Point",
-      "bodyHtml": "",
-      "checkpoint": {
-        "type": "tf",
-        "prompt": "True or False: At the exact highest point of a tossed baseball's path, both its velocity and its acceleration are zero.",
-        "answer": "false",
-        "explanation": "Velocity is 0 m/s for an instant at the top, but gravity keeps acceleration at <span>10 m/s<sup>2</sup></span> downward."
+      "predictTest": {
+        "title": "Upward Toss Peak Sensor",
+        "setup": "A baseball is tossed straight upward at 20 m/s and reaches its highest point after 2 s.",
+        "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"122\" x2=\"405\" y2=\"122\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"35\" y=\"25\" width=\"55\" height=\"97\" fill=\"#cbd5e1\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"170\" cy=\"95\" r=\"14\" fill=\"#f59e0b\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"170.0\" y1=\"78.0\" x2=\"170.0\" y2=\"40.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"170.0,30.0 175.0,40.0 165.0,40.0\" fill=\"#16a34a\"/><line x1=\"220.0\" y1=\"40.0\" x2=\"220.0\" y2=\"78.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"220.0,88.0 215.0,78.0 225.0,78.0\" fill=\"#dc2626\"/><text x=\"258\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">g = 10 m/s²</text><text x=\"62\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\" text-anchor=\"middle\">Toss Up</text><text x=\"325\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Peak: v = 0 m/s</text><text x=\"325\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">t_up = 2 s</text><text x=\"325\" y=\"86\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">a at peak = ?</text></svg>",
+        "question": "At the exact highest point, what are the ball's velocity and acceleration?",
+        "predictions": [
+          "Velocity is 0 m/s and acceleration is 0 m/s²",
+          "Velocity is 0 m/s and acceleration is 10 m/s² downward",
+          "Velocity is 10 m/s upward and acceleration is 0 m/s²"
+        ],
+        "correctIndex": 1,
+        "runLabel": "▶ Freeze Frame at Peak",
+        "outcomeTitle": "Speed Hits Zero, Gravity Never Stops!",
+        "takeaway": "At the peak, v = 0 m/s for an instant, while gravity still pulls downward at <span>g = 10 m/s<sup>2</sup></span>."
       }
     },
     {
-      "badge": "Calculation",
-      "title": "Final Challenge: Deep Canyon Stopwatch",
+      "badge": "Live Check",
+      "title": "True or False: Peak Acceleration",
       "bodyHtml": "",
-      "pacingCue": "Final challenge! Take 30 seconds on paper — square 6 first, then apply 1/2 and g.",
-      "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"8\" width=\"400\" height=\"169\" rx=\"10\" fill=\"#fefce8\" stroke=\"#fde047\" stroke-width=\"1.5\" /><text x=\"210\" y=\"26\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#78350f\">Dropped from Rest (vi = 0 m/s)</text><polygon points=\"10,36 125,36 155,177 10,177\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"1.5\" /><polygon points=\"410,36 295,36 265,177 410,177\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"1.5\" /><circle cx=\"210\" cy=\"42\" r=\"6\" fill=\"#475569\" /><line x1=\"210\" y1=\"50\" x2=\"210\" y2=\"156\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-dasharray=\"5,3\" /><polygon points=\"210,164 205,154 215,154\" fill=\"#dc2626\" /><line x1=\"155\" y1=\"168\" x2=\"265\" y2=\"168\" stroke=\"#78350f\" stroke-width=\"3\" /><text x=\"72\" y=\"98\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#7c2d12\">t = 6 s</text><text x=\"72\" y=\"116\" text-anchor=\"middle\" font-size=\"10\" fill=\"#92400e\">Stopwatch</text><text x=\"348\" y=\"98\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1d4ed8\">d = ? (m)</text><text x=\"348\" y=\"116\" text-anchor=\"middle\" font-size=\"10\" fill=\"#334155\">g = 10 m/s²</text></svg>",
       "checkpoint": {
-        "type": "numeric",
-        "prompt": "An explorer drops a pebble from rest into a deep canyon and sees it hit bottom after 6 s. How deep is the canyon?",
-        "answer": [
-          180,
-          176.4
-        ],
-        "prefix": "d =",
-        "unit": "(m)",
-        "explanation": "Using <span>d = 1/2 · g · t<sup>2</sup></span>: <span>1/2 · 10 · 6<sup>2</sup> = 180 m</span> (or <span>176.4 m</span> with <span>g = 9.8 m/s<sup>2</sup></span>)."
+        "type": "tf",
+        "prompt": "True or False: At the highest point of a tossed ball's path, its acceleration is 0 m/s² because it momentarily stops.",
+        "answer": "false",
+        "explanation": "False! Velocity is momentarily 0 m/s, but gravity still accelerates the ball downward at 10 m/s²."
       }
     }
   ]

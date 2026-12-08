@@ -8,59 +8,58 @@
     "title": "Constant Acceleration — Complete Quick Cheat Sheet",
     "formulas": [
       {
-        "name": "Finding Acceleration",
+        "name": "Acceleration Definition",
         "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">a =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>v<sub>f</sub></span> − <span>v<sub>i</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\">t</span></span></span></div>"
       },
       {
-        "name": "Finding Final Velocity",
+        "name": "Final Velocity",
         "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\"><span>v<sub>f</sub></span> = <span>v<sub>i</sub></span> + a · t</span></div>"
       },
       {
-        "name": "Displacement from Rest (vi = 0)",
+        "name": "Displacement from Rest (<span>v<sub>i</sub></span> = 0)",
         "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">d =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· a · <span>t<sup>2</sup></span></span></div>"
       },
       {
-        "name": "Displacement (Average Velocity)",
+        "name": "Average Velocity Displacement",
         "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">d =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\"><span>v<sub>i</sub></span> + <span>v<sub>f</sub></span></span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· t</span></div>"
       }
     ],
     "constants": [
-      "<strong>Starts from rest:</strong> <span>v<sub>i</sub> = 0 m/s</span>",
-      "<strong>Comes to a complete stop:</strong> <span>v<sub>f</sub> = 0 m/s</span>",
-      "<strong>Constant velocity:</strong> <span>a = 0 m/s<sup>2</sup></span>"
+      "<strong>Starts from rest:</strong> <span>v<sub>i</sub></span> = 0 m/s",
+      "<strong>Comes to a complete stop:</strong> <span>v<sub>f</sub></span> = 0 m/s",
+      "<strong>Constant velocity:</strong> a = 0 <span>m/s<sup>2</sup></span>"
     ],
     "units": [
-      "<strong>Displacement (d):</strong> m • <strong>Time (t):</strong> s • <strong>Velocity (<span>v<sub>i</sub></span>, <span>v<sub>f</sub></span>):</strong> m/s • <strong>Acceleration (a):</strong> <span>m/s<sup>2</sup></span>"
+      "<strong>Velocity (<span>v<sub>i</sub></span>, <span>v<sub>f</sub></span>):</strong> m/s • <strong>Acceleration (a):</strong> <span>m/s<sup>2</sup></span> • <strong>Time (t):</strong> s • <strong>Displacement (d):</strong> m"
     ],
     "tips": [
       "3-Line Method: Line 1 Formula → Line 2 Substitution → Line 3 Value + Unit.",
-      "Positive acceleration (+a) means speeding up forward; negative acceleration (−a) means slowing down (deceleration)."
+      "Negative acceleration on a forward-moving object means it is slowing down (braking)."
     ]
   },
   "parts": [
     {
-      "title": "Part 1 — Conceptual Foundations",
+      "title": "Part 1 — Lab Mission: Conceptual Foundations",
       "items": [
         {
           "type": "mcq",
           "points": 5,
-          "prompt": "What is the physical definition of acceleration?",
-          "svg": "<svg viewBox=\"0 0 420 120\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"120\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><line x1=\"30\" y1=\"85\" x2=\"390\" y2=\"85\" stroke=\"#94a3b8\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"75\" r=\"10\" fill=\"#2563eb\"/><text x=\"60\" y=\"105\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">t=0s (0 m/s)</text><circle cx=\"170\" cy=\"75\" r=\"10\" fill=\"#2563eb\"/><line x1=\"182\" y1=\"75\" x2=\"225\" y2=\"75\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"225,75 215,70 215,80\" fill=\"#16a34a\"/><text x=\"170\" y=\"105\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">t=1s (2 m/s)</text><circle cx=\"290\" cy=\"75\" r=\"10\" fill=\"#2563eb\"/><line x1=\"302\" y1=\"75\" x2=\"375\" y2=\"75\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"375,75 365,70 365,80\" fill=\"#16a34a\"/><text x=\"290\" y=\"105\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">t=2s (4 m/s)</text><text x=\"210\" y=\"28\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">Velocity increases by +2 m/s every second</text></svg>",
+          "prompt": "In our telemetry chamber, what is the physical definition of acceleration?",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Probe</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">vi</text><text x=\"315\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">vf</text><rect x=\"280\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><text x=\"315\" y=\"90\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">Probe</text><line x1=\"155.0\" y1=\"34.0\" x2=\"215.0\" y2=\"34.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"225.0,34.0 215.0,39.0 215.0,29.0\" fill=\"#ea580c\"/><text x=\"190\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = (vf − vi)/t</text></svg>",
           "options": [
-            "The total distance traveled divided by total time",
+            "Total distance divided by total time",
             "The rate of change of velocity over time",
             "The speed of an object moving in a circle",
-            "The position of an object at rest"
+            "The position of an object at t = 0"
           ],
           "answer": 1,
-          "hint": "Look at how the green velocity arrow changes each second in the diagram.",
-          "explanation": "Acceleration measures how quickly an object's velocity changes over time: a = (vf − vi) / t."
+          "hint": "Look at the numerator of the acceleration formula: it measures how velocity changes each second.",
+          "explanation": "Acceleration is defined as the rate of change of velocity over time: a = (vf − vi) / t."
         },
         {
           "type": "mcq",
           "points": 5,
           "prompt": "Which of the following is the standard SI unit for acceleration?",
-          "svg": "<svg viewBox=\"0 0 420 110\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"110\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect x=\"45\" y=\"25\" width=\"120\" height=\"60\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#3b82f6\"/><text x=\"105\" y=\"50\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">Change in Velocity</text><text x=\"105\" y=\"70\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1d4ed8\">(m/s)</text><text x=\"195\" y=\"62\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"bold\" fill=\"#334155\">÷</text><rect x=\"225\" y=\"25\" width=\"90\" height=\"60\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#f59e0b\"/><text x=\"270\" y=\"50\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#92400e\">Time</text><text x=\"270\" y=\"70\" text-anchor=\"middle\" font-size=\"13\" fill=\"#b45309\">(s)</text><text x=\"340\" y=\"62\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"bold\" fill=\"#334155\">=</text><text x=\"375\" y=\"62\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#0f172a\">?</text></svg>",
           "options": [
             "m/s",
             "m",
@@ -68,263 +67,522 @@
             "s²/m"
           ],
           "answer": 2,
-          "hint": "Dividing velocity (m/s) by time (s) puts seconds squared in the denominator.",
-          "explanation": "Since acceleration is change in velocity (m/s) divided by time (s), its SI unit is meters per second squared (m/s²)."
+          "hint": "Velocity (m/s) divided by time (s) gives meters per second squared.",
+          "explanation": "Dividing m/s by s yields m/s², the standard SI unit for acceleration."
         },
         {
           "type": "tf",
           "points": 5,
-          "prompt": "True or False: A car driving on a straight highway at a steady, unchanging velocity of 25 m/s for 10 seconds has an acceleration of 0 m/s².",
-          "svg": "<svg viewBox=\"0 0 420 120\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"120\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><line x1=\"25\" y1=\"90\" x2=\"395\" y2=\"90\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"45\" y=\"62\" width=\"46\" height=\"22\" rx=\"5\" fill=\"#0ea5e9\"/><circle cx=\"57\" cy=\"86\" r=\"5\" fill=\"#1e293b\"/><circle cx=\"79\" cy=\"86\" r=\"5\" fill=\"#1e293b\"/><line x1=\"95\" y1=\"73\" x2=\"145\" y2=\"73\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"145,73 135,68 135,78\" fill=\"#16a34a\"/><text x=\"115\" y=\"62\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#15803d\">25 m/s</text><rect x=\"235\" y=\"62\" width=\"46\" height=\"22\" rx=\"5\" fill=\"#0ea5e9\"/><circle cx=\"247\" cy=\"86\" r=\"5\" fill=\"#1e293b\"/><circle cx=\"269\" cy=\"86\" r=\"5\" fill=\"#1e293b\"/><line x1=\"285\" y1=\"73\" x2=\"335\" y2=\"73\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"335,73 325,68 325,78\" fill=\"#16a34a\"/><text x=\"305\" y=\"62\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#15803d\">25 m/s</text><text x=\"68\" y=\"107\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">t = 0 s</text><text x=\"258\" y=\"107\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">t = 10 s</text><text x=\"210\" y=\"28\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">Steady Velocity (vi = vf = 25 m/s)</text></svg>",
+          "prompt": "True or False: If a physics problem states that a runner 'starts from rest,' then initial velocity is vi = 0 m/s.",
+          "answer": "true",
+          "hint": "Think about what speed an object has before it begins moving.",
+          "explanation": "Starting from rest always means vi = 0 m/s."
+        },
+        {
+          "type": "mcq",
+          "points": 5,
+          "prompt": "A drone cruises straight along a corridor at a constant velocity of 8 m/s for 10 s. What is its acceleration?",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Drone</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">vi = 8 m/s</text><text x=\"315\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">vf = 8 m/s</text><rect x=\"280\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><text x=\"315\" y=\"90\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">Drone</text><line x1=\"155.0\" y1=\"34.0\" x2=\"215.0\" y2=\"34.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"225.0,34.0 215.0,39.0 215.0,29.0\" fill=\"#ea580c\"/><text x=\"190\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = ?</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">t = 10 s</text></svg>",
           "options": [
-            "True",
-            "False"
+            "0 m/s²",
+            "8 m/s²",
+            "10 m/s²",
+            "80 m/s²"
           ],
           "answer": 0,
-          "hint": "Calculate vf − vi when the velocity does not change.",
-          "explanation": "True. Because the velocity is constant (vi = vf = 25 m/s), the change in velocity is zero, so a = (25 − 25) / 10 = 0 m/s²."
+          "hint": "Calculate vf − vi when velocity stays at 8 m/s.",
+          "explanation": "With constant velocity, vf − vi = 8 − 8 = 0, so a = 0 m/s²."
         },
         {
           "type": "mcq",
           "points": 5,
-          "prompt": "In physics word problems, what numerical values correspond to \"starts from rest\" and \"comes to a complete stop\"?",
-          "svg": "<svg viewBox=\"0 0 420 115\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"115\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect x=\"20\" y=\"20\" width=\"175\" height=\"75\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#10b981\"/><text x=\"107\" y=\"46\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#065f46\">Starts from rest</text><text x=\"107\" y=\"72\" text-anchor=\"middle\" font-size=\"12\" fill=\"#047857\">Initial velocity (vi) = ?</text><rect x=\"225\" y=\"20\" width=\"175\" height=\"75\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#ef4444\"/><text x=\"312\" y=\"46\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#991b1b\">Comes to a stop</text><text x=\"312\" y=\"72\" text-anchor=\"middle\" font-size=\"12\" fill=\"#b91c1c\">Final velocity (vf) = ?</text></svg>",
+          "prompt": "When a forward-moving bus applies its brakes and slows down, its acceleration is:",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Bus</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">Moving Right</text><line x1=\"225.0\" y1=\"34.0\" x2=\"165.0\" y2=\"34.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"155.0,34.0 165.0,29.0 165.0,39.0\" fill=\"#dc2626\"/><text x=\"190\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">Braking</text></svg>",
           "options": [
-            "vi = 1 m/s and vf = 0 m/s",
-            "vi = 0 m/s and vf = 0 m/s",
-            "vi = 10 m/s and vf = 10 m/s",
-            "a = 0 m/s² and t = 0 s"
+            "Positive",
+            "Zero",
+            "Negative",
+            "Infinite"
           ],
-          "answer": 1,
-          "hint": "When an object is at rest or completely stopped, how fast is it moving?",
-          "explanation": "\"Starts from rest\" means initial velocity vi = 0 m/s, and \"comes to a complete stop\" means final velocity vf = 0 m/s."
+          "answer": 2,
+          "hint": "Since vf is smaller than vi, what is the sign of (vf − vi)?",
+          "explanation": "Slowing down while moving forward means vf < vi, giving negative acceleration."
         },
         {
           "type": "tf",
           "points": 5,
-          "prompt": "True or False: When a forward-moving bus applies its brakes and slows down, its acceleration is positive.",
-          "svg": "<svg viewBox=\"0 0 420 120\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"120\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><line x1=\"30\" y1=\"95\" x2=\"390\" y2=\"95\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"150\" y=\"52\" width=\"100\" height=\"36\" rx=\"6\" fill=\"#f59e0b\" stroke=\"#b45309\" stroke-width=\"2\"/><circle cx=\"172\" cy=\"90\" r=\"7\" fill=\"#1e293b\"/><circle cx=\"228\" cy=\"90\" r=\"7\" fill=\"#1e293b\"/><line x1=\"260\" y1=\"70\" x2=\"340\" y2=\"70\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"340,70 330,65 330,75\" fill=\"#16a34a\"/><text x=\"300\" y=\"58\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">Motion (+v)</text><line x1=\"140\" y1=\"70\" x2=\"70\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"70,70 80,65 80,75\" fill=\"#dc2626\"/><text x=\"105\" y=\"58\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\">Braking (a)</text><text x=\"210\" y=\"28\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">Bus Slowing Down</text></svg>",
-          "options": [
-            "True",
-            "False"
-          ],
-          "answer": 1,
-          "hint": "Notice that the red braking arrow points opposite to the bus's forward motion, and vf is less than vi.",
-          "explanation": "False. Slowing down while moving forward is deceleration, which gives a negative acceleration (−a) because vf < vi."
-        },
-        {
-          "type": "mcq",
-          "points": 5,
-          "prompt": "A bicycle starts from rest (0 m/s) and has a constant acceleration of 3 m/s². What is its velocity at t = 3 s?",
-          "svg": "<svg viewBox=\"0 0 420 120\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"120\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><line x1=\"45\" y1=\"75\" x2=\"375\" y2=\"75\" stroke=\"#3b82f6\" stroke-width=\"3\"/><polygon points=\"375,75 365,70 365,80\" fill=\"#3b82f6\"/><circle cx=\"60\" cy=\"75\" r=\"6\" fill=\"#1d4ed8\"/><text x=\"60\" y=\"55\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">0 m/s</text><text x=\"60\" y=\"98\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">t = 0 s</text><circle cx=\"155\" cy=\"75\" r=\"6\" fill=\"#1d4ed8\"/><text x=\"155\" y=\"55\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">3 m/s</text><text x=\"155\" y=\"98\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">t = 1 s</text><circle cx=\"250\" cy=\"75\" r=\"6\" fill=\"#1d4ed8\"/><text x=\"250\" y=\"55\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">6 m/s</text><text x=\"250\" y=\"98\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">t = 2 s</text><circle cx=\"345\" cy=\"75\" r=\"6\" fill=\"#dc2626\"/><text x=\"345\" y=\"55\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">? m/s</text><text x=\"345\" y=\"98\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">t = 3 s</text><text x=\"210\" y=\"26\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f172a\">Constant Acceleration: a = 3 m/s²</text></svg>",
-          "options": [
-            "3 m/s",
-            "6 m/s",
-            "9 m/s",
-            "12 m/s"
-          ],
-          "answer": 2,
-          "hint": "Add 3 m/s for every second that passes.",
-          "explanation": "With constant acceleration a = 3 m/s², velocity increases by 3 m/s each second: 0 → 3 → 6 → 9 m/s at t = 3 s."
+          "prompt": "True or False: An object with constant acceleration of 3 m/s² increases its velocity by 3 m/s every single second.",
+          "answer": "true",
+          "hint": "Read the unit m/s² as '(m/s) per second'.",
+          "explanation": "3 m/s² literally means velocity changes by +3 m/s each second."
         }
       ]
     },
     {
-      "title": "Part 2 — Visual & Diagram Analysis",
+      "title": "Part 2 — Lab Chamber: Visual & Graph Analysis",
       "items": [
         {
           "type": "numeric",
           "points": 10,
-          "prompt": "The velocity-time graph below shows a skateboarder starting from rest and accelerating smoothly down a ramp. Calculate the skateboarder's constant acceleration (a).",
-          "svg": "<svg viewBox=\"0 0 420 165\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"165\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><line x1=\"70\" y1=\"130\" x2=\"360\" y2=\"130\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"360,130 350,125 350,135\" fill=\"#334155\"/><line x1=\"70\" y1=\"130\" x2=\"70\" y2=\"22\" stroke=\"#334155\" stroke-width=\"2\"/><polygon points=\"70,22 65,32 75,32\" fill=\"#334155\"/><line x1=\"70\" y1=\"130\" x2=\"310\" y2=\"40\" stroke=\"#2563eb\" stroke-width=\"3\"/><circle cx=\"70\" cy=\"130\" r=\"5\" fill=\"#2563eb\"/><circle cx=\"310\" cy=\"40\" r=\"5\" fill=\"#dc2626\"/><line x1=\"310\" y1=\"40\" x2=\"310\" y2=\"130\" stroke=\"#94a3b8\" stroke-dasharray=\"4,4\"/><line x1=\"70\" y1=\"40\" x2=\"310\" y2=\"40\" stroke=\"#94a3b8\" stroke-dasharray=\"4,4\"/><text x=\"310\" y=\"147\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">4 s</text><text x=\"70\" y=\"147\" text-anchor=\"middle\" font-size=\"12\" fill=\"#475569\">0</text><text x=\"375\" y=\"134\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">t (s)</text><text x=\"55\" y=\"44\" text-anchor=\"end\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">12</text><text x=\"55\" y=\"134\" text-anchor=\"end\" font-size=\"12\" fill=\"#475569\">0</text><text x=\"28\" y=\"25\" text-anchor=\"start\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">v (m/s)</text><text x=\"315\" y=\"33\" text-anchor=\"start\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">(4 s, 12 m/s)</text></svg>",
+          "prompt": "A toy car starts from rest and reaches 10 m/s in 5 s as shown in the track scan. Calculate its constant acceleration.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Toy Car</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">vi = 0 m/s</text><text x=\"315\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">vf = 10 m/s</text><rect x=\"280\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><text x=\"315\" y=\"90\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">Toy Car</text><line x1=\"155.0\" y1=\"34.0\" x2=\"215.0\" y2=\"34.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"225.0,34.0 215.0,39.0 215.0,29.0\" fill=\"#ea580c\"/><text x=\"190\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = ?</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">t = 5 s</text></svg>",
           "prefix": "a =",
           "unit": "(m/s²)",
-          "answer": 3,
-          "hint": "Read vi = 0 m/s, vf = 12 m/s, and t = 4 s from the graph, then use a = (vf − vi) / t.",
-          "explanation": "From the graph: vi = 0 m/s, vf = 12 m/s, t = 4 s. Using a = (vf − vi) / t = (12 − 0) / 4 = 3 m/s²."
-        },
-        {
-          "type": "mcq",
-          "points": 10,
-          "prompt": "An elevator travels upward from the Ground Floor to Floor 10 in three stages as shown below. Which choice correctly identifies the acceleration during Stage 1, Stage 2, and Stage 3?",
-          "svg": "<svg viewBox=\"0 0 420 155\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"155\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><rect x=\"20\" y=\"25\" width=\"115\" height=\"110\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#10b981\"/><text x=\"77\" y=\"46\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#065f46\">Stage 1</text><text x=\"77\" y=\"65\" text-anchor=\"middle\" font-size=\"11\" fill=\"#047857\">Speeds up upward</text><text x=\"77\" y=\"85\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">0 → 3 m/s</text><line x1=\"77\" y1=\"122\" x2=\"77\" y2=\"95\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"77,95 72,105 82,105\" fill=\"#16a34a\"/><rect x=\"152\" y=\"25\" width=\"115\" height=\"110\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#3b82f6\"/><text x=\"210\" y=\"46\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e40af\">Stage 2</text><text x=\"210\" y=\"65\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1d4ed8\">Steady middle floors</text><text x=\"210\" y=\"85\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">3 → 3 m/s</text><circle cx=\"210\" cy=\"110\" r=\"7\" fill=\"#3b82f6\"/><rect x=\"285\" y=\"25\" width=\"115\" height=\"110\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#ef4444\"/><text x=\"342\" y=\"46\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#991b1b\">Stage 3</text><text x=\"342\" y=\"65\" text-anchor=\"middle\" font-size=\"11\" fill=\"#b91c1c\">Slows to Floor 10</text><text x=\"342\" y=\"85\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">3 → 0 m/s</text><line x1=\"342\" y1=\"95\" x2=\"342\" y2=\"122\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"342,122 337,112 347,112\" fill=\"#dc2626\"/></svg>",
-          "options": [
-            "Positive, Zero, Negative",
-            "Zero, Positive, Negative",
-            "Positive, Negative, Zero",
-            "Negative, Zero, Positive"
+          "answer": [
+            2
           ],
-          "answer": 0,
-          "hint": "Match each stage: speeding up = positive, steady velocity = zero, slowing down = negative.",
-          "explanation": "Stage 1 speeds up (positive acceleration), Stage 2 moves at a steady 3 m/s (zero acceleration), and Stage 3 slows to a stop (negative acceleration)."
+          "hint": "Use a = (vf − vi) / t with vi = 0, vf = 10, t = 5.",
+          "explanation": "a = (10 − 0) / 5 = 2 m/s²."
         },
         {
           "type": "numeric",
           "points": 10,
-          "prompt": "A bowling ball rolls down a lane, speeding up smoothly from vi = 2 m/s to vf = 8 m/s in 4 seconds as shown. Calculate the total displacement (d) of the bowling ball.",
-          "svg": "<svg viewBox=\"0 0 420 150\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"150\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><line x1=\"35\" y1=\"100\" x2=\"385\" y2=\"100\" stroke=\"#94a3b8\" stroke-width=\"3\"/><circle cx=\"75\" cy=\"84\" r=\"16\" fill=\"#1e293b\"/><line x1=\"95\" y1=\"84\" x2=\"135\" y2=\"84\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"135,84 125,79 125,89\" fill=\"#16a34a\"/><text x=\"75\" y=\"55\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">vi = 2 m/s</text><circle cx=\"305\" cy=\"84\" r=\"16\" fill=\"#1e293b\"/><line x1=\"325\" y1=\"84\" x2=\"385\" y2=\"84\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"385,84 375,79 375,89\" fill=\"#16a34a\"/><text x=\"305\" y=\"55\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">vf = 8 m/s</text><line x1=\"75\" y1=\"122\" x2=\"305\" y2=\"122\" stroke=\"#2563eb\" stroke-width=\"2\"/><polygon points=\"75,122 85,117 85,127\" fill=\"#2563eb\"/><polygon points=\"305,122 295,117 295,127\" fill=\"#2563eb\"/><text x=\"190\" y=\"140\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">d = ? (in t = 4 s)</text></svg>",
-          "prefix": "d =",
-          "unit": "(m)",
-          "answer": 20,
-          "hint": "Use the average velocity displacement formula: d = ((vi + vf) / 2) · t.",
-          "explanation": "Using d = ((vi + vf) / 2) · t = ((2 + 8) / 2) · 4 = 5 · 4 = 20 m."
+          "prompt": "A train traveling at 30 m/s slows to a complete stop in 6 s. Find its acceleration (include the sign).",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Train</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">vi = 30 m/s</text><text x=\"315\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">vf = 0 m/s</text><rect x=\"280\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><text x=\"315\" y=\"90\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">Train</text><line x1=\"225.0\" y1=\"34.0\" x2=\"165.0\" y2=\"34.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"155.0,34.0 165.0,29.0 165.0,39.0\" fill=\"#dc2626\"/><text x=\"190\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">a = ?</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">t = 6 s</text></svg>",
+          "prefix": "a =",
+          "unit": "(m/s²)",
+          "answer": [
+            -5
+          ],
+          "hint": "Remember vf = 0 and vi = 30, so vf − vi is negative.",
+          "explanation": "a = (0 − 30) / 6 = −5 m/s²."
+        },
+        {
+          "type": "mcq",
+          "points": 10,
+          "prompt": "Observe the velocity-time graph below showing a steady horizontal line at v = 12 m/s. What does this graph tell us?",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Horizontal v(t) Graph: v = 12 m/s</text><line x1=\"65.0\" y1=\"112.0\" x2=\"359.0\" y2=\"112.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"367.0,112.0 359.0,116.0 359.0,108.0\" fill=\"#334155\"/><line x1=\"65.0\" y1=\"112.0\" x2=\"65.0\" y2=\"28.0\" stroke=\"#334155\" stroke-width=\"2\" stroke-linecap=\"round\"/><polygon points=\"65.0,20.0 69.0,28.0 61.0,28.0\" fill=\"#334155\"/><text x=\"373\" y=\"116\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"start\">t (s)</text><text x=\"57\" y=\"24\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"end\">v (m/s)</text><polyline points=\"65.0,62.8 355.0,62.8\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"65.0\" cy=\"62.8\" r=\"4\" fill=\"#16a34a\"/><circle cx=\"355.0\" cy=\"62.8\" r=\"4\" fill=\"#16a34a\"/></svg>",
+          "options": [
+            "The object is at rest",
+            "The object moves at constant velocity with a = 0 m/s²",
+            "The object is speeding up rapidly",
+            "The object is braking"
+          ],
+          "answer": 1,
+          "hint": "Check whether the vertical value v changes as time t moves right.",
+          "explanation": "A flat horizontal v(t) line at 12 m/s means constant velocity and zero acceleration."
         }
       ]
     },
     {
-      "title": "Part 3 — Guided 3-Line Problem Solving",
+      "title": "Part 3 — Engineering Bench: Guided 3-Line Problem Solving",
       "items": [
         {
           "type": "problem3line",
           "points": 10,
-          "stepPoints": [3, 3, 3, 1],
-          "prompt": "A motorcycle starts from rest (0 m/s) and reaches a final velocity of 24 m/s in 6 seconds. Calculate the motorcycle's constant acceleration using the 3-Line Method.",
-          "svg": "<svg viewBox=\"0 0 420 120\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"120\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><line x1=\"30\" y1=\"90\" x2=\"390\" y2=\"90\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"45\" y=\"65\" width=\"45\" height=\"18\" rx=\"5\" fill=\"#dc2626\"/><circle cx=\"55\" cy=\"86\" r=\"6\" fill=\"#0f172a\"/><circle cx=\"80\" cy=\"86\" r=\"6\" fill=\"#0f172a\"/><text x=\"67\" y=\"52\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">vi = 0 m/s</text><line x1=\"110\" y1=\"74\" x2=\"260\" y2=\"74\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><polygon points=\"260,74 250,69 250,79\" fill=\"#2563eb\"/><text x=\"185\" y=\"64\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">t = 6 s, a = ?</text><rect x=\"280\" y=\"65\" width=\"45\" height=\"18\" rx=\"5\" fill=\"#dc2626\"/><circle cx=\"290\" cy=\"86\" r=\"6\" fill=\"#0f172a\"/><circle cx=\"315\" cy=\"86\" r=\"6\" fill=\"#0f172a\"/><line x1=\"330\" y1=\"74\" x2=\"385\" y2=\"74\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"385,74 375,69 375,79\" fill=\"#16a34a\"/><text x=\"302\" y=\"52\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">vf = 24 m/s</text></svg>",
-          "tiles": ["vf", "vi", "t", "d", "a", "1/2"],
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A sprinter starts from rest (0 m/s) and reaches a final velocity of 16 m/s in 4 seconds. Calculate the sprinter's constant acceleration.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Sprinter</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">vi = 0 m/s</text><text x=\"315\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">vf = 16 m/s</text><rect x=\"280\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><text x=\"315\" y=\"90\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">Sprinter</text><line x1=\"155.0\" y1=\"34.0\" x2=\"215.0\" y2=\"34.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"225.0,34.0 215.0,39.0 215.0,29.0\" fill=\"#ea580c\"/><text x=\"190\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = ?</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">t = 4 s</text></svg>",
+          "tiles": [
+            "vf",
+            "vi",
+            "t",
+            "d",
+            "a",
+            "1/2"
+          ],
           "line1": [
-            { "t": "text", "v": "<span>a =</span>" },
             {
-              "t": "frac",
-              "num": [
-                { "t": "slot", "id": "s1", "ans": "vf" },
-                { "t": "text", "v": "<span>−</span>" },
-                { "t": "slot", "id": "s2", "ans": "vi" }
-              ],
-              "den": [
-                { "t": "slot", "id": "s3", "ans": "t" }
-              ]
+              "t": "text",
+              "v": "<span>a = (</span>"
+            },
+            {
+              "t": "slot",
+              "id": "s1",
+              "ans": "vf"
+            },
+            {
+              "t": "text",
+              "v": "<span>−</span>"
+            },
+            {
+              "t": "slot",
+              "id": "s2",
+              "ans": "vi"
+            },
+            {
+              "t": "text",
+              "v": "<span>) /</span>"
+            },
+            {
+              "t": "slot",
+              "id": "s3",
+              "ans": "t"
             }
           ],
           "line2": [
-            { "t": "text", "v": "<span>a =</span>" },
+            {
+              "t": "text",
+              "v": "<span>a =</span>"
+            },
             {
               "t": "frac",
               "num": [
-                { "t": "input", "id": "n1", "ans": [24] },
-                { "t": "text", "v": "<span>−</span>" },
-                { "t": "input", "id": "n2", "ans": [0] }
+                {
+                  "t": "input",
+                  "id": "n1",
+                  "ans": [
+                    16
+                  ]
+                },
+                {
+                  "t": "text",
+                  "v": "<span>−</span>"
+                },
+                {
+                  "t": "input",
+                  "id": "n2",
+                  "ans": [
+                    0
+                  ]
+                }
               ],
               "den": [
-                { "t": "input", "id": "n3", "ans": [6] }
+                {
+                  "t": "input",
+                  "id": "n3",
+                  "ans": [
+                    4
+                  ]
+                }
               ]
             }
           ],
           "line3": {
             "label": "a =",
-            "ans": [4],
+            "ans": [
+              4
+            ],
             "unit": "m/s²",
-            "units": ["m/s²", "m/s", "m", "s", "kg"]
+            "units": [
+              "m/s²",
+              "m/s",
+              "m",
+              "s",
+              "kg"
+            ]
           },
-          "hint": "Use a = (vf − vi) / t with vf = 24 m/s, vi = 0 m/s, and t = 6 s.",
-          "explanation": "Line 1: a = (vf − vi) / t. Line 2: a = (24 − 0) / 6. Line 3: a = 4 m/s²."
+          "hint": "Use a = (vf − vi) / t with vf = 16, vi = 0, and t = 4.",
+          "explanation": "Line 1: a = (vf − vi) / t. Line 2: a = (16 − 0) / 4. Line 3: a = 4 m/s²."
         },
         {
           "type": "problem3line",
           "points": 10,
-          "stepPoints": [3, 3, 3, 1],
-          "prompt": "A skater is moving at an initial velocity of 5 m/s and accelerates at a constant rate of 3 m/s² for 4 seconds. Calculate the skater's final velocity.",
-          "svg": "<svg viewBox=\"0 0 420 120\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"120\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><line x1=\"30\" y1=\"92\" x2=\"390\" y2=\"92\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"76\" r=\"12\" fill=\"#0ea5e9\"/><line x1=\"86\" y1=\"76\" x2=\"125\" y2=\"76\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"125,76 115,71 115,81\" fill=\"#16a34a\"/><text x=\"70\" y=\"52\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">vi = 5 m/s</text><text x=\"205\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">a = 3 m/s² for t = 4 s</text><line x1=\"150\" y1=\"76\" x2=\"260\" y2=\"76\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><polygon points=\"260,76 250,71 250,81\" fill=\"#dc2626\"/><circle cx=\"300\" cy=\"76\" r=\"12\" fill=\"#0ea5e9\"/><line x1=\"316\" y1=\"76\" x2=\"380\" y2=\"76\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"380,76 370,71 370,81\" fill=\"#16a34a\"/><text x=\"300\" y=\"52\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">vf = ?</text></svg>",
-          "tiles": ["vi", "a", "t", "·", "d", "1/2"],
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A cyclist is moving at an initial velocity of 3 m/s and accelerates at 2 m/s² for 5 seconds. Calculate the cyclist's final velocity.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Cyclist</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">vi = 3 m/s</text><text x=\"315\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">vf = ?</text><rect x=\"280\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><text x=\"315\" y=\"90\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">Cyclist</text><line x1=\"155.0\" y1=\"34.0\" x2=\"215.0\" y2=\"34.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"225.0,34.0 215.0,39.0 215.0,29.0\" fill=\"#ea580c\"/><text x=\"190\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = 2 m/s²</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">t = 5 s</text></svg>",
+          "tiles": [
+            "vi",
+            "a",
+            "t",
+            "d",
+            "·",
+            "1/2"
+          ],
           "line1": [
-            { "t": "text", "v": "<span>v<sub>f</sub> =</span>" },
-            { "t": "slot", "id": "s1", "ans": "vi" },
-            { "t": "text", "v": "<span>+</span>" },
-            { "t": "slot", "id": "s2", "ans": "a" },
-            { "t": "slot", "id": "s3", "ans": "·" },
-            { "t": "slot", "id": "s4", "ans": "t" }
+            {
+              "t": "text",
+              "v": "<span>v<sub>f</sub> =</span>"
+            },
+            {
+              "t": "slot",
+              "id": "s1",
+              "ans": "vi"
+            },
+            {
+              "t": "text",
+              "v": "<span>+</span>"
+            },
+            {
+              "t": "slot",
+              "id": "s2",
+              "ans": "a"
+            },
+            {
+              "t": "slot",
+              "id": "s3",
+              "ans": "·"
+            },
+            {
+              "t": "slot",
+              "id": "s4",
+              "ans": "t"
+            }
           ],
           "line2": [
-            { "t": "text", "v": "<span>v<sub>f</sub> =</span>" },
-            { "t": "input", "id": "n1", "ans": [5] },
-            { "t": "text", "v": "<span>+</span>" },
-            { "t": "input", "id": "n2", "ans": [3] },
-            { "t": "text", "v": "<span>·</span>" },
-            { "t": "input", "id": "n3", "ans": [4] }
+            {
+              "t": "text",
+              "v": "<span>v<sub>f</sub> =</span>"
+            },
+            {
+              "t": "input",
+              "id": "n1",
+              "ans": [
+                3
+              ]
+            },
+            {
+              "t": "text",
+              "v": "<span>+</span>"
+            },
+            {
+              "t": "input",
+              "id": "n2",
+              "ans": [
+                2
+              ]
+            },
+            {
+              "t": "text",
+              "v": "<span>·</span>"
+            },
+            {
+              "t": "input",
+              "id": "n3",
+              "ans": [
+                5
+              ]
+            }
           ],
           "line3": {
             "label": "vf =",
-            "ans": [17],
+            "ans": [
+              13
+            ],
             "unit": "m/s",
-            "units": ["m/s", "m/s²", "m", "s", "N"]
+            "units": [
+              "m/s",
+              "m/s²",
+              "m",
+              "s",
+              "N"
+            ]
           },
-          "hint": "Use vf = vi + a · t. Remember to multiply a · t before adding vi.",
-          "explanation": "Line 1: vf = vi + a · t. Line 2: vf = 5 + 3 · 4. Line 3: vf = 17 m/s."
+          "hint": "Multiply a · t first, then add vi.",
+          "explanation": "Line 1: vf = vi + a · t. Line 2: vf = 3 + 2 · 5. Line 3: vf = 13 m/s."
         },
         {
           "type": "problem3line",
           "points": 10,
-          "stepPoints": [3, 3, 3, 1],
-          "prompt": "A go-kart starts from rest (0 m/s) and accelerates along a straight track at a constant rate of 4 m/s² for 5 seconds. Calculate the displacement (d) of the go-kart.",
-          "svg": "<svg viewBox=\"0 0 420 120\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"120\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><line x1=\"30\" y1=\"86\" x2=\"390\" y2=\"86\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"45\" y=\"62\" width=\"50\" height=\"18\" rx=\"4\" fill=\"#16a34a\"/><circle cx=\"56\" cy=\"82\" r=\"6\" fill=\"#0f172a\"/><circle cx=\"84\" cy=\"82\" r=\"6\" fill=\"#0f172a\"/><text x=\"70\" y=\"48\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">vi = 0 m/s</text><text x=\"210\" y=\"34\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">a = 4 m/s², t = 5 s</text><line x1=\"70\" y1=\"104\" x2=\"345\" y2=\"104\" stroke=\"#2563eb\" stroke-width=\"2\"/><polygon points=\"70,104 80,99 80,109\" fill=\"#2563eb\"/><polygon points=\"345,104 335,99 335,109\" fill=\"#2563eb\"/><text x=\"210\" y=\"116\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">d = ?</text><rect x=\"320\" y=\"62\" width=\"50\" height=\"18\" rx=\"4\" fill=\"#16a34a\" opacity=\"0.55\"/><circle cx=\"331\" cy=\"82\" r=\"6\" fill=\"#0f172a\" opacity=\"0.55\"/><circle cx=\"359\" cy=\"82\" r=\"6\" fill=\"#0f172a\" opacity=\"0.55\"/></svg>",
-          "tiles": ["1/2", "a", "·", "vf", "vi", "t"],
-          "line1": [
-            { "t": "text", "v": "<span>d =</span>" },
-            { "t": "slot", "id": "s1", "ans": "1/2" },
-            { "t": "slot", "id": "s2", "ans": "·" },
-            { "t": "slot", "id": "s3", "ans": "a" },
-            { "t": "slot", "id": "s4", "ans": "·" },
-            { "t": "text", "v": "<span>t<sup>2</sup></span>" }
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
           ],
-          "line2": [
-            { "t": "text", "v": "<span>d =</span>" },
-            { "t": "frac", "num": [{ "t": "text", "v": "1" }], "den": [{ "t": "text", "v": "2" }] },
-            { "t": "text", "v": "<span>·</span>" },
-            { "t": "input", "id": "n1", "ans": [4] },
-            { "t": "text", "v": "<span>·</span>" },
-            { "t": "input", "id": "n2", "ans": [5], "sup": "2" }
+          "prompt": "A sled starts from rest (0 m/s) and accelerates at 2 m/s² for 4 seconds. Calculate the displacement (d) of the sled.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Sled</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">vi = 0 m/s</text><line x1=\"155.0\" y1=\"34.0\" x2=\"215.0\" y2=\"34.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"225.0,34.0 215.0,39.0 215.0,29.0\" fill=\"#ea580c\"/><text x=\"190\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = 2 m/s²</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">t = 4 s  |  d = ?</text></svg>",
+          "tiles": [
+            "1/2",
+            "a",
+            "·",
+            "t",
+            "vf",
+            "vi"
           ],
-          "line3": {
-            "label": "d =",
-            "ans": [50],
-            "unit": "m",
-            "units": ["m", "s", "m/s", "m/s²", "kg"]
-          },
-          "hint": "Since the go-kart starts from rest, use d = 1/2 · a · t². Remember to square t = 5 first (5² = 25).",
-          "explanation": "Line 1: d = 1/2 · a · t². Line 2: d = 1/2 · 4 · 5². Line 3: d = 50 m."
-        },
-        {
-          "type": "problem3line",
-          "points": 10,
-          "stepPoints": [3, 3, 3, 1],
-          "prompt": "A car traveling at an initial velocity of 20 m/s applies its brakes and comes to a complete stop (0 m/s) in 4 seconds. Calculate the car's acceleration.",
-          "svg": "<svg viewBox=\"0 0 420 120\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"120\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><line x1=\"30\" y1=\"90\" x2=\"390\" y2=\"90\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"45\" y=\"62\" width=\"54\" height=\"22\" rx=\"5\" fill=\"#3b82f6\"/><circle cx=\"58\" cy=\"86\" r=\"6\" fill=\"#0f172a\"/><circle cx=\"86\" cy=\"86\" r=\"6\" fill=\"#0f172a\"/><line x1=\"104\" y1=\"73\" x2=\"154\" y2=\"73\" stroke=\"#16a34a\" stroke-width=\"3\"/><polygon points=\"154,73 144,68 144,78\" fill=\"#16a34a\"/><text x=\"72\" y=\"50\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">vi = 20 m/s</text><text x=\"220\" y=\"40\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">Braking: t = 4 s</text><line x1=\"250\" y1=\"73\" x2=\"185\" y2=\"73\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"185,73 195,68 195,78\" fill=\"#dc2626\"/><rect x=\"295\" y=\"62\" width=\"54\" height=\"22\" rx=\"5\" fill=\"#3b82f6\"/><circle cx=\"308\" cy=\"86\" r=\"6\" fill=\"#0f172a\"/><circle cx=\"336\" cy=\"86\" r=\"6\" fill=\"#0f172a\"/><text x=\"322\" y=\"50\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#0f172a\">vf = 0 m/s</text></svg>",
-          "tiles": ["vf", "vi", "t", "d", "1/2", "·"],
           "line1": [
-            { "t": "text", "v": "<span>a =</span>" },
             {
-              "t": "frac",
-              "num": [
-                { "t": "slot", "id": "s1", "ans": "vf" },
-                { "t": "text", "v": "<span>−</span>" },
-                { "t": "slot", "id": "s2", "ans": "vi" }
-              ],
-              "den": [
-                { "t": "slot", "id": "s3", "ans": "t" }
-              ]
+              "t": "text",
+              "v": "<span>d =</span>"
+            },
+            {
+              "t": "slot",
+              "id": "s1",
+              "ans": "1/2"
+            },
+            {
+              "t": "slot",
+              "id": "s2",
+              "ans": "·"
+            },
+            {
+              "t": "slot",
+              "id": "s3",
+              "ans": "a"
+            },
+            {
+              "t": "slot",
+              "id": "s4",
+              "ans": "·"
+            },
+            {
+              "t": "text",
+              "v": "<span>t<sup>2</sup></span>"
             }
           ],
           "line2": [
-            { "t": "text", "v": "<span>a =</span>" },
+            {
+              "t": "text",
+              "v": "<span>d =</span>"
+            },
             {
               "t": "frac",
               "num": [
-                { "t": "input", "id": "n1", "ans": [0] },
-                { "t": "text", "v": "<span>−</span>" },
-                { "t": "input", "id": "n2", "ans": [20] }
+                {
+                  "t": "text",
+                  "v": "1"
+                }
               ],
               "den": [
-                { "t": "input", "id": "n3", "ans": [4] }
+                {
+                  "t": "text",
+                  "v": "2"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "v": "<span>·</span>"
+            },
+            {
+              "t": "input",
+              "id": "n1",
+              "ans": [
+                2
+              ]
+            },
+            {
+              "t": "text",
+              "v": "<span>·</span>"
+            },
+            {
+              "t": "input",
+              "id": "n2",
+              "ans": [
+                4
+              ],
+              "sup": "2"
+            }
+          ],
+          "line3": {
+            "label": "d =",
+            "ans": [
+              16
+            ],
+            "unit": "m",
+            "units": [
+              "m",
+              "m/s",
+              "m/s²",
+              "s",
+              "kg"
+            ]
+          },
+          "hint": "Use d = (1/2) · a · t² and square 4 first.",
+          "explanation": "Line 1: d = 1/2 · a · t². Line 2: d = 1/2 · 2 · 4². Line 3: d = 16 m."
+        },
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [
+            3,
+            3,
+            3,
+            1
+          ],
+          "prompt": "A truck traveling at 18 m/s applies its brakes and comes to a complete stop (0 m/s) in 3 seconds. Calculate the truck's acceleration.",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Truck</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">vi = 18 m/s</text><text x=\"315\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">vf = 0 m/s</text><rect x=\"280\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\" stroke-dasharray=\"5,4\"/><text x=\"315\" y=\"90\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">Truck</text><line x1=\"225.0\" y1=\"34.0\" x2=\"165.0\" y2=\"34.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"155.0,34.0 165.0,29.0 165.0,39.0\" fill=\"#dc2626\"/><text x=\"190\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">a = ?</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">t = 3 s</text></svg>",
+          "tiles": [
+            "vf",
+            "vi",
+            "t",
+            "a",
+            "d",
+            "1/2"
+          ],
+          "line1": [
+            {
+              "t": "text",
+              "v": "<span>a = (</span>"
+            },
+            {
+              "t": "slot",
+              "id": "s1",
+              "ans": "vf"
+            },
+            {
+              "t": "text",
+              "v": "<span>−</span>"
+            },
+            {
+              "t": "slot",
+              "id": "s2",
+              "ans": "vi"
+            },
+            {
+              "t": "text",
+              "v": "<span>) /</span>"
+            },
+            {
+              "t": "slot",
+              "id": "s3",
+              "ans": "t"
+            }
+          ],
+          "line2": [
+            {
+              "t": "text",
+              "v": "<span>a =</span>"
+            },
+            {
+              "t": "frac",
+              "num": [
+                {
+                  "t": "input",
+                  "id": "n1",
+                  "ans": [
+                    0
+                  ]
+                },
+                {
+                  "t": "text",
+                  "v": "<span>−</span>"
+                },
+                {
+                  "t": "input",
+                  "id": "n2",
+                  "ans": [
+                    18
+                  ]
+                }
+              ],
+              "den": [
+                {
+                  "t": "input",
+                  "id": "n3",
+                  "ans": [
+                    3
+                  ]
+                }
               ]
             }
           ],
           "line3": {
             "label": "a =",
-            "ans": [-5],
+            "ans": [
+              -6
+            ],
             "unit": "m/s²",
-            "units": ["m/s²", "m/s", "m", "s", "J"]
+            "units": [
+              "m/s²",
+              "m/s",
+              "m",
+              "s",
+              "N"
+            ]
           },
-          "hint": "Because the car stops, vf = 0 m/s and vi = 20 m/s. Do not forget the negative sign for deceleration!",
-          "explanation": "Line 1: a = (vf − vi) / t. Line 2: a = (0 − 20) / 4. Line 3: a = −5 m/s²."
+          "hint": "Stop means vf = 0. Subtract vi from vf to keep the negative sign.",
+          "explanation": "Line 1: a = (vf − vi) / t. Line 2: a = (0 − 18) / 3. Line 3: a = −6 m/s²."
         }
       ]
     }
