@@ -194,6 +194,74 @@
     .fb-msg { font-size: 0.95rem; color: #0f172a; white-space: pre-wrap; margin: 6px 0; line-height: 1.55; }
     .fb-who { font-size: 0.82rem; color: #475569; font-weight: 700; }
 
+  
+    /* v10.1 Microsoft Teams Attendance Sync Modal */
+    .tm-backdrop {
+      position: fixed; inset: 0; z-index: 150;
+      background: rgba(15, 23, 42, 0.58);
+      display: none; align-items: center; justify-content: center;
+      padding: 14px;
+    }
+    .tm-backdrop.open { display: flex; }
+    .tm-modal {
+      background: #ffffff; color: #0f172a;
+      width: 100%; max-width: 680px; max-height: 92vh;
+      border-radius: 14px; border: 2px solid #cbd5e1;
+      box-shadow: 0 22px 54px rgba(15, 23, 42, 0.3);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .tm-head {
+      background: linear-gradient(135deg, #312e81 0%, #4f46e5 100%);
+      color: #ffffff; padding: 13px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .tm-head h3 { font-size: 1.02rem; font-weight: 800; }
+    .tm-close {
+      min-width: 34px; min-height: 34px; border-radius: 8px; border: none;
+      background: rgba(255,255,255,0.18); color: #ffffff;
+      font-size: 1rem; font-weight: 800; cursor: pointer;
+    }
+    .tm-close:hover { background: rgba(255,255,255,0.3); }
+    .tm-body { padding: 16px 18px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+    .tm-guide {
+      font-size: 0.85rem; color: #334155; background: #eef2ff;
+      border: 1px solid #c7d2fe; border-radius: 10px; padding: 10px 12px; line-height: 1.5;
+    }
+    .tm-textarea {
+      width: 100%; min-height: 125px; padding: 10px 12px; border-radius: 10px;
+      border: 1.5px solid #cbd5e1; font-family: inherit; font-size: 0.9rem; resize: vertical;
+    }
+    .tm-textarea:focus { outline: none; border-color: #4f46e5; }
+    .tm-summary {
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+    }
+    .tm-chip {
+      padding: 4px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 800;
+    }
+    .tm-chip.tot { background: #f1f5f9; color: #334155; }
+    .tm-chip.ok { background: #dcfce7; color: #166534; }
+    .tm-chip.abs { background: #fee2e2; color: #991b1b; }
+    .tm-absent-box {
+      border: 1.5px solid #fecaca; background: #fffafa;
+      border-radius: 10px; padding: 10px 12px; max-height: 210px; overflow-y: auto;
+    }
+    .tm-absent-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 6px; margin-top: 8px;
+    }
+    .tm-chk-item {
+      display: flex; align-items: center; gap: 7px; padding: 6px 8px;
+      background: #ffffff; border: 1px solid #fecaca; border-radius: 7px;
+      font-size: 0.84rem; font-weight: 700; color: #7f1d1d; cursor: pointer;
+    }
+    .tm-chk-item input[type="checkbox"] {
+      width: 16px; height: 16px; min-height: 16px; accent-color: #dc2626; cursor: pointer;
+    }
+    .tm-unmatched {
+      font-size: 0.8rem; color: #92400e; background: #fffbeb;
+      border: 1px solid #fde68a; border-radius: 8px; padding: 8px 10px;
+    }
+
   </style>
 </head>
 <body>
@@ -271,6 +339,7 @@
         <button class="btn btn-primary" id="revealBtn" onclick="toggleReveal()">🏆 Reveal 3 Lists</button>
         <button class="btn btn-outline" id="sortOrderBtn" onclick="toggleSortOrder()">⬇️ Newest First</button>
         <button class="btn btn-outline" id="autoRefreshBtn" onclick="toggleAutoRefresh()">⏱️ Auto-Refresh: ON (6s)</button>
+        <button class="btn btn-outline" id="teamsSyncBtn" onclick="openTeamsSyncModal()" title="Paste Microsoft Teams participants list to auto-mark absent students">📋 مطابقة حضور Teams</button>
         <button class="btn btn-outline" onclick="clearAbsences()" id="absentCountBtn" style="display:none;">Restore Absent (0)</button>
       </div>
     </div>
@@ -332,6 +401,47 @@
       </div>
     </section>
   </main>
+
+  
+  <!-- Microsoft Teams Attendance Sync Modal -->
+  <div class="tm-backdrop" id="tmBackdrop" onclick="if(event.target===this) closeTeamsSyncModal()">
+    <div class="tm-modal" role="dialog" aria-modal="true" aria-labelledby="tmTitle">
+      <div class="tm-head">
+        <h3 id="tmTitle">📋 مطابقة حضور Microsoft Teams — Auto-Exclude Absent Students</h3>
+        <button type="button" class="tm-close" onclick="closeTeamsSyncModal()" aria-label="Close">✕</button>
+      </div>
+      <div class="tm-body">
+        <div class="tm-guide" dir="rtl">
+          <strong>طريقة الاستخدام السريعة:</strong><br>
+          1. افتح قائمة المشاركين (<strong>Participants</strong>) في Microsoft Teams، اضغط داخلها ثم <strong>Ctrl + A</strong> ثم <strong>Ctrl + C</strong> (أو انسخ عمود الأسماء من تقرير حضور Teams).<br>
+          2. الصق القائمة في المربع أدناه؛ سيتعرّف النظام تلقائياً على الحاضرين ويحدّد الغائبين لاستبعادهم بضغطة واحدة.
+        </div>
+        <div>
+          <label for="teamsPasteInput" style="display:flex; justify-content:space-between; align-items:center;">
+            <span>Paste Teams Participants List / الصق قائمة أسماء الحاضرين من Teams:</span>
+            <button type="button" onclick="document.getElementById('teamsPasteInput').value=''; previewTeamsAttendance();" style="background:none; border:none; color:#64748b; font-size:0.78rem; font-weight:700; cursor:pointer; text-decoration:underline;">Clear</button>
+          </label>
+          <textarea id="teamsPasteInput" class="tm-textarea" placeholder="مثال:
+In this meeting (24)
+Assem Alatrash (Organizer)
+ARWA ALABD
+ZEYAD ELSAYED
+..." oninput="previewTeamsAttendance()"></textarea>
+        </div>
+
+        <div id="tmPreviewWrap" style="display:none; flex-direction:column; gap:10px;">
+          <div class="tm-summary" id="tmSummaryChips"></div>
+          <div class="tm-absent-box" id="tmAbsentBox"></div>
+          <div class="tm-unmatched" id="tmUnmatchedBox" style="display:none;"></div>
+        </div>
+
+        <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; margin-top:4px;">
+          <button type="button" class="btn btn-outline" onclick="closeTeamsSyncModal()">Cancel / إلغاء</button>
+          <button type="button" class="btn btn-red" id="tmApplyBtn" onclick="applyTeamsAttendance()" disabled>🚫 استبعاد الغائبين الآن (0)</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast"></div>
 
@@ -1042,6 +1152,224 @@
           '</div>' +
         '</div>';
       }).join("");
+    }
+
+
+    // =========================================================================
+    // v10.1 MICROSOFT TEAMS ATTENDANCE AUTO-MATCHER
+    // =========================================================================
+    function normMatchText(str) {
+      return String(str || "")
+        .replace(/<[^>]*>/g, " ")
+        .replace(/\([^)]*\)/g, " ")
+        .replace(/\[[^\]]*\]/g, " ")
+        .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, " ")
+        .replace(/[\u064B-\u065F\u0670]/g, "")
+        .replace(/[أإآ]/g, "ا")
+        .replace(/ة/g, "ه")
+        .replace(/ى/g, "ي")
+        .toUpperCase()
+        .replace(/[^A-Z0-9\u0600-\u06FF\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function editDistance(a, b) {
+      if (a === b) return 0;
+      const al = a.length, bl = b.length;
+      if (Math.abs(al - bl) > 2) return 3;
+      const dp = Array.from({ length: al + 1 }, function(_, i) { return i; });
+      for (let j = 1; j <= bl; j++) {
+        let prev = dp[0];
+        dp[0] = j;
+        for (let i = 1; i <= al; i++) {
+          const temp = dp[i];
+          dp[i] = a[i - 1] === b[j - 1]
+            ? prev
+            : 1 + Math.min(prev, dp[i], dp[i - 1]);
+          prev = temp;
+        }
+      }
+      return dp[al];
+    }
+
+    function tokensClose(t1, t2) {
+      if (t1 === t2) return true;
+      if (t1.length >= 5 && t2.length >= 5 && editDistance(t1, t2) <= 2) return true;
+      if (t1.length >= 4 && t2.length >= 4 && (t1.indexOf(t2) === 0 || t2.indexOf(t1) === 0)) return true;
+      return false;
+    }
+
+    function isRosterStudentInTeams(rosterName, teamsEntries) {
+      const rNorm = normMatchText(rosterName);
+      if (!rNorm) return false;
+      const rTokens = rNorm.split(" ").filter(function(w) { return w.length >= 2; });
+      if (!rTokens.length) return false;
+
+      for (let i = 0; i < teamsEntries.length; i++) {
+        const entry = teamsEntries[i];
+        if (entry.norm === rNorm) return true;
+
+        if (entry.tokens.length >= 2 && rTokens.length >= 2) {
+          const matchedCount = rTokens.filter(function(rt) {
+            return entry.tokens.some(function(et) { return tokensClose(rt, et); });
+          }).length;
+          if (matchedCount === rTokens.length) return true;
+        }
+      }
+      return false;
+    }
+
+    function parseTeamsRawLines(rawText) {
+      const noiseRe = /^(IN THIS MEETING|PRESENTERS?|ATTENDEES?|ORGANIZER|IN THE LOBBY|INVITED|MUTED|UNMUTE|MORE OPTIONS|PARTICIPANTS|FULL NAME|NAME|JOIN TIME|LEAVE TIME|DURATION|EMAIL|ROLE|GUEST|EXTERNAL|\d+)$/i;
+      const lines = String(rawText || "").split(/\r?\n/);
+      const entries = [];
+      const seen = new Set();
+
+      lines.forEach(function(rawLine) {
+        let part = rawLine.split("\t")[0].trim();
+        if (!part) return;
+        const cleaned = normMatchText(part);
+        if (!cleaned || cleaned.length < 3) return;
+        if (noiseRe.test(cleaned)) return;
+        if (/^ASSEM\b/.test(cleaned)) return;
+        if (seen.has(cleaned)) return;
+        seen.add(cleaned);
+        const tokens = cleaned.split(" ").filter(function(w) { return w.length >= 2; });
+        if (tokens.length >= 1) {
+          entries.push({ raw: part, norm: cleaned, tokens: tokens });
+        }
+      });
+      return entries;
+    }
+
+    function getFullClassRosterFromBoard() {
+      if (!lastBoardData) return [];
+      const map = new Map();
+      (lastBoardData.correct || []).forEach(function(s) {
+        map.set(String(s.studentId), { studentId: String(s.studentId), studentName: String(s.studentName), alreadySubmitted: true });
+      });
+      (lastBoardData.incorrect || []).forEach(function(s) {
+        map.set(String(s.studentId), { studentId: String(s.studentId), studentName: String(s.studentName), alreadySubmitted: true });
+      });
+      (lastBoardData.pending || []).forEach(function(s) {
+        if (!map.has(String(s.studentId))) {
+          map.set(String(s.studentId), { studentId: String(s.studentId), studentName: String(s.studentName), alreadySubmitted: false });
+        }
+      });
+      return Array.from(map.values()).sort(function(a, b) {
+        return a.studentName.localeCompare(b.studentName);
+      });
+    }
+
+    async function openTeamsSyncModal() {
+      const p = getParams();
+      if (!p.teacherPin || !p.labCode) {
+        showToast("⚠️ Enter Teacher PIN and connect a session first.");
+        return;
+      }
+      if (!lastBoardData) {
+        await fetchBoard(false);
+      }
+      document.getElementById("tmBackdrop").classList.add("open");
+      const ta = document.getElementById("teamsPasteInput");
+      if (ta) {
+        ta.focus();
+        previewTeamsAttendance();
+      }
+    }
+
+    function closeTeamsSyncModal() {
+      document.getElementById("tmBackdrop").classList.remove("open");
+    }
+
+    function updateTmApplyBtnCount() {
+      const checks = document.querySelectorAll('#tmAbsentBox input[type="checkbox"]:checked');
+      const btn = document.getElementById("tmApplyBtn");
+      if (btn) {
+        btn.disabled = checks.length === 0;
+        btn.textContent = "🚫 استبعاد الغائبين الآن (" + checks.length + ")";
+      }
+    }
+
+    function previewTeamsAttendance() {
+      const raw = document.getElementById("teamsPasteInput").value.trim();
+      const wrap = document.getElementById("tmPreviewWrap");
+      const applyBtn = document.getElementById("tmApplyBtn");
+      if (!raw) {
+        wrap.style.display = "none";
+        if (applyBtn) { applyBtn.disabled = true; applyBtn.textContent = "🚫 استبعاد الغائبين الآن (0)"; }
+        return;
+      }
+
+      const roster = getFullClassRosterFromBoard();
+      if (!roster.length) {
+        wrap.style.display = "flex";
+        document.getElementById("tmSummaryChips").innerHTML = '<span class="tm-chip abs">⚠️ اضغط Connect &amp; Sync أولاً لتحميل كشف طلاب الشعبة.</span>';
+        document.getElementById("tmAbsentBox").innerHTML = "";
+        return;
+      }
+
+      const teamsEntries = parseTeamsRawLines(raw);
+      const presentList = [];
+      const absentCandidates = [];
+
+      roster.forEach(function(stu) {
+        const matched = stu.alreadySubmitted || isRosterStudentInTeams(stu.studentName, teamsEntries);
+        if (matched) {
+          presentList.push(stu);
+        } else {
+          absentCandidates.push(stu);
+        }
+      });
+
+      const unmatchedTeams = teamsEntries.filter(function(entry) {
+        return !roster.some(function(stu) { return isRosterStudentInTeams(stu.studentName, [entry]); });
+      });
+
+      wrap.style.display = "flex";
+      document.getElementById("tmSummaryChips").innerHTML =
+        '<span class="tm-chip tot">👥 كشف الشعبة: ' + roster.length + '</span>' +
+        '<span class="tm-chip ok">🟢 حاضر في Teams: ' + presentList.length + '</span>' +
+        '<span class="tm-chip abs">🚫 غير موجود في Teams: ' + absentCandidates.length + '</span>';
+
+      const absentBox = document.getElementById("tmAbsentBox");
+      if (!absentCandidates.length) {
+        absentBox.innerHTML = '<div style="color:#065f46; font-weight:800; font-size:0.9rem;">🎉 جميع طلاب الشعبة (' + roster.length + ') حاضرون في Teams!</div>';
+      } else {
+        absentBox.innerHTML =
+          '<div style="font-size:0.82rem; font-weight:800; color:#991b1b;">الطلاب غير الموجودين في قائمة Teams (يمكنك إلغاء تحديد أي طالب حضر باسم مستعار):</div>' +
+          '<div class="tm-absent-grid">' +
+          absentCandidates.map(function(stu) {
+            return '<label class="tm-chk-item">' +
+              '<input type="checkbox" value="' + escapeHtmlTd(stu.studentId) + '" checked onchange="updateTmApplyBtnCount()" />' +
+              '<span>' + escapeHtmlTd(stu.studentName) + '</span>' +
+              '</label>';
+          }).join("") +
+          '</div>';
+      }
+
+      const unmBox = document.getElementById("tmUnmatchedBox");
+      if (unmatchedTeams.length > 0 && absentCandidates.length > 0) {
+        unmBox.style.display = "block";
+        unmBox.innerHTML = '<strong>⚠️ أسماء في Teams لم تطابق الكشف (ربما أسماء مستعارة أو من شعبة أخرى):</strong> ' +
+          unmatchedTeams.slice(0, 12).map(function(e) { return escapeHtmlTd(e.raw); }).join(" • ");
+      } else {
+        unmBox.style.display = "none";
+      }
+
+      updateTmApplyBtnCount();
+    }
+
+    function applyTeamsAttendance() {
+      const checks = document.querySelectorAll('#tmAbsentBox input[type="checkbox"]:checked');
+      absentIds.clear();
+      checks.forEach(function(cb) {
+        if (cb.value) absentIds.add(String(cb.value));
+      });
+      closeTeamsSyncModal();
+      renderBoard();
+      showToast("🚫 تم استبعاد " + absentIds.size + " طالب غائب حسب حضور Teams");
     }
 
     loadSavedPin();

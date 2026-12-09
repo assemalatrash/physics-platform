@@ -287,6 +287,20 @@
     .num-input:focus { outline: none; border-color: var(--primary); }
     .num-input.ok { border-color: var(--green); background: var(--green-bg); }
     .num-input.bad { border-color: var(--red); background: var(--red-bg); }
+    .sign-toggle-btn {
+      min-width: 38px; min-height: 42px; padding: 0 9px; margin-left: 4px;
+      border: 1.5px solid #94a3b8; border-radius: 8px;
+      background: #f1f5f9; color: #0f172a;
+      font-size: 1.05rem; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      vertical-align: middle; user-select: none;
+    }
+    .sign-toggle-btn:hover { background: #e2e8f0; border-color: var(--primary); }
+    .sign-toggle-btn:active { transform: translateY(1px); }
+    body[data-theme="space"] .sign-toggle-btn {
+      background: #1e293b; color: #f8fafc; border-color: #475569;
+    }
+
 
     .unit-select {
       min-height: 42px; padding: 6px 10px; border: 1.5px solid #94a3b8;
@@ -1011,10 +1025,40 @@
       return { ok: false, error: lastErr };
     }
 
+    function normalizeNumericText(rawVal) {
+      let s = String(rawVal === null || rawVal === undefined ? "" : rawVal).trim();
+      const arDigits = "٠١٢٣٤٥٦٧٨٩";
+      const faDigits = "۰۱۲۳۴۵۶۷۸۹";
+      s = s.replace(/[٠-٩]/g, function(d) { return String(arDigits.indexOf(d)); });
+      s = s.replace(/[۰-۹]/g, function(d) { return String(faDigits.indexOf(d)); });
+      s = s.replace(/٫/g, ".");
+      s = s.replace(/[−–—‐‑﹣－]/g, "-");
+      s = s.replace(/[,\s]/g, "");
+      if (/^[0-9.]+-$/.test(s)) {
+        s = "-" + s.slice(0, -1);
+      }
+      return s;
+    }
+
+    function toggleNumSign(btn) {
+      const inp = btn && btn.previousElementSibling;
+      if (!inp || inp.disabled || inp.readOnly) return;
+      const v = normalizeNumericText(inp.value);
+      if (v.charAt(0) === "-") {
+        inp.value = v.slice(1);
+      } else if (v.charAt(0) === "+") {
+        inp.value = "-" + v.slice(1);
+      } else {
+        inp.value = "-" + v;
+      }
+      inp.dispatchEvent(new Event("input", { bubbles: true }));
+      inp.focus();
+    }
+
     function isNumMatch(rawVal, accepted, tol) {
       const tolerance = tol !== undefined ? tol : 0.02;
-      const cleaned = String(rawVal === null || rawVal === undefined ? "" : rawVal).trim().replace(/,/g, "");
-      if (cleaned === "") return false;
+      const cleaned = normalizeNumericText(rawVal);
+      if (cleaned === "" || cleaned === "-" || cleaned === "+") return false;
       const num = Number(cleaned);
       if (!Number.isFinite(num)) return false;
       const list = Array.isArray(accepted) ? accepted : [accepted];
@@ -1056,9 +1100,9 @@
           const key = problemKey + "__num__" + tok.id;
           const val = (savedState && savedState[key] !== undefined) ? savedState[key] : "";
           const supHtml = tok.sup ? ("<sup>" + tok.sup + "</sup>") : "";
-          return '<span class="math-token"><input type="text" inputmode="decimal" class="num-input" data-key="' +
+          return '<span class="math-token"><input type="text" inputmode="text" class="num-input" data-key="' +
             key + '" value="' + escapeHtml(val) + '" placeholder="?" oninput="' +
-            onChangeFnName + '(\'' + key + '\', this.value)" />' + supHtml + '</span>';
+            onChangeFnName + '(\'' + key + '\', this.value)" /><button type="button" class="sign-toggle-btn" tabindex="-1" onclick="toggleNumSign(this)" title="Toggle negative/positive sign (±)">±</button>' + supHtml + '</span>';
         }
         return "";
       }).join("");
@@ -1282,7 +1326,7 @@
                 '<div class="step-tag">LINE 3 (FINAL ANSWER + UNIT)</div>' +
                 '<div class="math-line">' +
                   '<span class="math-token">' + (item.line3.label || "Answer =") + '</span>' +
-                  '<input type="text" inputmode="decimal" class="num-input" id="ans_' + qKey + '" value="' + escapeHtml(ansVal) + '" placeholder="?" oninput="saveField(\'' + qKey + '__ans\', this.value)" />' +
+                  '<input type="text" inputmode="text" class="num-input" id="ans_' + qKey + '" value="' + escapeHtml(ansVal) + '" placeholder="?" oninput="saveField(\'' + qKey + '__ans\', this.value)" /><button type="button" class="sign-toggle-btn" tabindex="-1" onclick="toggleNumSign(this)" title="Toggle negative/positive sign (±)">±</button>' +
                   '<select class="unit-select" id="unit_' + qKey + '" onchange="saveField(\'' + qKey + '__unit\', this.value)">' + unitOpts + '</select>' +
                 '</div>' +
               '</div>' +
@@ -1310,7 +1354,7 @@
         body =
           '<div class="math-line">' +
           '<span class="math-token">' + (item.prefix || "Answer =") + '</span>' +
-          '<input type="text" inputmode="decimal" class="num-input" id="num_' + qKey + '" value="' + escapeHtml(saved || "") + '" placeholder="?" oninput="saveField(\'' + qKey + '\', this.value)" />' +
+          '<input type="text" inputmode="text" class="num-input" id="num_' + qKey + '" value="' + escapeHtml(saved || "") + '" placeholder="?" oninput="saveField(\'' + qKey + '\', this.value)" /><button type="button" class="sign-toggle-btn" tabindex="-1" onclick="toggleNumSign(this)" title="Toggle negative/positive sign (±)">±</button>' +
           '<span class="math-token">' + (item.unit || "") + '</span>' +
           '</div>';
       }
