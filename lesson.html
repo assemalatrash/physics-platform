@@ -1473,6 +1473,161 @@
         ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 11px monospace";
         ctx.fillText("t = " + curT.toFixed(2) + " s", gx + 8, gy + 18);
 
+      } else if (
+        scene === "coupled" || scene === "train" || scene === "twocarts" ||
+        (scene === "motion1d" && vars.m1 !== undefined && vars.m2 !== undefined)
+      ) {
+        drawChamberGrid(ctx, W, H, "COUPLED CARTS & TENSION LAB");
+        const m1 = Math.max(0.5, pick(["m1", "front", "mEngine"], 4));
+        const m2 = Math.max(0.5, pick(["m2", "back", "mCar"], 8));
+        const F = Math.max(0, pick(["f", "F", "pull", "force"], 36));
+        const aSys = F / (m1 + m2);
+        const T = m2 * aSys;
+        const ratioPct = F > 0 ? Math.round((T / F) * 100) : 0;
+
+        // Physically scaled cycle: higher acceleration visibly accelerates faster
+        const dTrackMeters = 32;
+        const tTravel = aSys > 0.05
+          ? Math.min(5.2, Math.max(1.4, Math.sqrt((2 * dTrackMeters) / aSys)))
+          : 4.0;
+        const cycle = tTravel + 0.9;
+        const clT = Math.min(t % cycle, tTravel);
+        const dNow = 0.5 * aSys * clT * clT;
+        const vNow = aSys * clT;
+        const dMax = Math.max(0.01, 0.5 * aSys * tTravel * tTravel);
+        const normX = aSys > 0.05 ? Math.max(0, Math.min(1, dNow / dMax)) : 0;
+
+        const trackY = H - 44;
+        // Track rail & sleeper ticks
+        ctx.fillStyle = "#334155";
+        ctx.fillRect(20, trackY + 11, W - 40, 8);
+        ctx.fillStyle = "#475569";
+        for (let tx = 28; tx < W - 28; tx += 22) {
+          ctx.fillRect(tx, trackY + 19, 8, 4);
+        }
+
+        // Proportionally size trailing car (m2) and front engine (m1)
+        const w2 = Math.round(46 + Math.min(12, m2) * 2.0);
+        const h2 = Math.round(24 + Math.min(12, m2) * 1.0);
+        const w1 = Math.round(52 + Math.min(12, m1) * 2.0);
+        const h1 = Math.round(26 + Math.min(12, m1) * 0.9);
+        const ropeLen = 50;
+        const totalW = w2 + ropeLen + w1;
+
+        const startX = 24;
+        const maxStartX = Math.max(startX + 36, W - totalW - 86);
+        const x2 = startX + normX * (maxStartX - startX);
+        const ropeX1 = x2 + w2;
+        const ropeX2 = ropeX1 + ropeLen;
+        const x1 = ropeX2;
+        const frontNoseX = x1 + w1;
+        const ropeY = trackY - 12;
+
+        // Subtle strobe trail behind trailing cart
+        if (aSys > 0.05) {
+          for (let st = 0; st < clT; st += tTravel / 6) {
+            const sd = 0.5 * aSys * st * st;
+            const sx = startX + Math.max(0, Math.min(1, sd / dMax)) * (maxStartX - startX);
+            ctx.fillStyle = "rgba(56, 189, 248, 0.28)";
+            ctx.beginPath(); ctx.arc(sx + 6, trackY - 6, 3.5, 0, 6.28); ctx.fill();
+          }
+        }
+
+        // Connecting rope / coupling between m2 (back cart) and m1 (front engine)
+        const ropeThick = 2.5 + Math.min(3.0, T / 28);
+        ctx.strokeStyle = "#facc15";
+        ctx.lineWidth = ropeThick;
+        ctx.beginPath();
+        ctx.moveTo(ropeX1, ropeY);
+        ctx.lineTo(ropeX2, ropeY);
+        ctx.stroke();
+        ctx.fillStyle = "#fde047";
+        ctx.beginPath(); ctx.arc(ropeX1, ropeY, 3.5, 0, 6.28); ctx.fill();
+        ctx.beginPath(); ctx.arc(ropeX2, ropeY, 3.5, 0, 6.28); ctx.fill();
+
+        // Trailing Cart (m2 — Car)
+        ctx.fillStyle = "#0d9488";
+        ctx.fillRect(x2, trackY - h2, w2, h2);
+        ctx.strokeStyle = "#99f6e4";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x2, trackY - h2, w2, h2);
+        ctx.fillStyle = "#94a3b8";
+        ctx.beginPath(); ctx.arc(x2 + 11, trackY + 6, 5, 0, 6.28); ctx.fill();
+        ctx.beginPath(); ctx.arc(x2 + w2 - 11, trackY + 6, 5, 0, 6.28); ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 11px Segoe UI, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("m2:" + m2 + "kg", x2 + w2 / 2, trackY - h2 / 2 + 4);
+
+        // Front Engine / Lead Cart (m1 — Engine)
+        const cabW = Math.round(w1 * 0.44);
+        ctx.fillStyle = "#0369a1";
+        ctx.fillRect(x1 + 3, trackY - h1 - 11, cabW, 11);
+        ctx.strokeStyle = "#bae6fd";
+        ctx.lineWidth = 1.8;
+        ctx.strokeRect(x1 + 3, trackY - h1 - 11, cabW, 11);
+        ctx.fillStyle = "#7dd3fc";
+        ctx.fillRect(x1 + 7, trackY - h1 - 8, Math.max(8, cabW - 8), 6);
+
+        ctx.fillStyle = "#0284c7";
+        ctx.fillRect(x1, trackY - h1, w1, h1);
+        ctx.strokeStyle = "#e0f2fe";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x1, trackY - h1, w1, h1);
+        // Front headlight
+        ctx.fillStyle = "#fef08a";
+        ctx.fillRect(frontNoseX - 3, trackY - h1 + 5, 4, 7);
+        // Engine wheels
+        ctx.fillStyle = "#cbd5e1";
+        ctx.beginPath(); ctx.arc(x1 + 12, trackY + 6, 5.5, 0, 6.28); ctx.fill();
+        ctx.beginPath(); ctx.arc(x1 + w1 - 12, trackY + 6, 5.5, 0, 6.28); ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 11px Segoe UI, sans-serif";
+        ctx.fillText("m1:" + m1 + "kg", x1 + w1 / 2, trackY - h1 / 2 + 4);
+        ctx.textAlign = "left";
+
+        // Internal Rope Tension Vector T (amber, pulling m2 forward along the coupling)
+        if (T > 0.1) {
+          const tLen = Math.max(18, Math.min(ropeLen - 4, (T / Math.max(1, F)) * (ropeLen - 4)));
+          drawLabArrow(ctx, ropeX1 + 2, ropeY - 12, ropeX1 + 2 + tLen, ropeY - 12, "#fbbf24", "");
+          ctx.fillStyle = "#fde047";
+          ctx.font = "bold 11px monospace";
+          ctx.textAlign = "center";
+          ctx.fillText("T=" + T.toFixed(1) + "N", ropeX1 + ropeLen / 2, ropeY - 22);
+          ctx.textAlign = "left";
+        }
+
+        // External Pull Vector F (green, pulling front engine m1)
+        if (F > 0.1) {
+          const fLen = Math.max(24, Math.min(64, F * 0.65));
+          drawLabArrow(ctx, frontNoseX + 3, ropeY, frontNoseX + 3 + fLen, ropeY, "#10b981", "");
+          ctx.fillStyle = "#34d399";
+          ctx.font = "bold 11px monospace";
+          ctx.fillText("F=" + F.toFixed(0) + "N", frontNoseX + 6, ropeY - 10);
+        }
+
+        // Shared System Acceleration Vector a (orange, centered above coupled system)
+        if (aSys > 0.05) {
+          const midX = x2 + totalW / 2;
+          const topY = trackY - Math.max(h1 + 12, h2) - 18;
+          const aLen = Math.max(24, Math.min(60, aSys * 6));
+          drawLabArrow(ctx, midX - aLen / 2, topY, midX + aLen / 2, topY, "#f97316", "");
+          ctx.fillStyle = "#fb923c";
+          ctx.font = "bold 11px monospace";
+          ctx.textAlign = "center";
+          ctx.fillText("a = " + aSys.toFixed(2) + " m/s²", midX, topY - 8);
+          ctx.textAlign = "left";
+        }
+
+        // Live telemetry readout matching sliders & outputs
+        ctx.fillStyle = "#e2e8f0";
+        ctx.font = "bold 11px monospace";
+        ctx.fillText(
+          "a=" + aSys.toFixed(2) + " m/s²  |  F=" + F.toFixed(0) + "N  |  T=" + T.toFixed(1) + "N (" + ratioPct + "% of F)  |  v=" + vNow.toFixed(1) + " m/s",
+          16,
+          48
+        );
+
       } else if (scene === "motion1d") {
         drawChamberGrid(ctx, W, H, "1D KINEMATICS TRACK");
         const vi = pick(["vi", "v0", "v"], 4);
