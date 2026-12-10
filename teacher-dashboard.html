@@ -339,6 +339,7 @@
         <button class="btn btn-primary" id="revealBtn" onclick="toggleReveal()">🏆 Reveal 3 Lists</button>
         <button class="btn btn-outline" id="sortOrderBtn" onclick="toggleSortOrder()">⬇️ Newest First</button>
         <button class="btn btn-outline" id="autoRefreshBtn" onclick="toggleAutoRefresh()">⏱️ Auto-Refresh: ON (6s)</button>
+        <button class="btn btn-outline" id="startQTimerBtn" onclick="startQuestionTimerFromDashboard()" title="Start or reset question response timer after explaining">⏱️ ابدأ وقت السؤال</button>
         <button class="btn btn-outline" id="teamsSyncBtn" onclick="openTeamsSyncModal()" title="Paste Microsoft Teams participants list to auto-mark absent students">📋 مطابقة حضور Teams</button>
         <button class="btn btn-outline" onclick="clearAbsences()" id="absentCountBtn" style="display:none;">Restore Absent (0)</button>
       </div>
@@ -620,6 +621,8 @@ ZEYAD ELSAYED
       const lesson = isLessonCode(code);
       document.getElementById("slideSelectWrap").style.display = lesson ? "block" : "none";
       document.getElementById("slidePacingControls").style.display = lesson ? "flex" : "none";
+      const qTimerBtn = document.getElementById("startQTimerBtn");
+      if (qTimerBtn) qTimerBtn.style.display = lesson ? "inline-flex" : "none";
 
       if (lesson) {
         await loadSlidesForCurrentLab();
@@ -733,7 +736,7 @@ ZEYAD ELSAYED
             mode: newMode,
             maxSlide: newMaxSlide,
             checkpointSlides: (newMode === "LIVE" && isLessonCode(p.labCode))
-              ? checkpointSlidesInLab.filter(function(n) { return n <= newMaxSlide; })
+              ? checkpointSlidesInLab.filter(function(n) { return n > 1 && n <= newMaxSlide; })
               : [],
             gateCode: ""
           })
@@ -783,6 +786,35 @@ ZEYAD ELSAYED
       const next = Math.max(1, Math.min(totalSlidesInLab, currentMaxSlide + delta));
       revealMode = false;
       pushSessionUpdate("LIVE", next);
+    }
+
+    async function startQuestionTimerFromDashboard() {
+      const p = getParams();
+      if (!p.teacherPin || !p.labCode || !isLessonCode(p.labCode)) {
+        showToast("⚠️ Enter Teacher PIN and select a Lesson first.");
+        return;
+      }
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "startQuestionTimer",
+            teacherPin: p.teacherPin,
+            labCode: p.labCode,
+            className: p.className,
+            slide: String(p.slide)
+          })
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          showToast("⏱️ بدأ وقت السؤال للشريحة " + p.slide + " (" + p.className + ")");
+        } else {
+          showToast("❌ " + ((data && data.error) || "Failed to start question timer"));
+        }
+      } catch (e) {
+        showToast("❌ Network error starting question timer.");
+      }
     }
 
     function connectSession() {

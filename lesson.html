@@ -2193,9 +2193,56 @@
 
     function onPreviewClassChange(newCls) {
       previewTargetClass = newCls;
+      loadLessonProgress();
       SoundFX.click();
       renderCurrentSlide(false);
       fetchPreviewClassSession(true, true);
+    }
+
+    function clearPreviewAnswers() {
+      if (!isTeacherPreview) return;
+      cpState = {};
+      try { localStorage.removeItem(stateStoreKey()); } catch (e) {}
+      SoundFX.click();
+      showXpToast("🧹 تم مسح الحلول لشعبة " + previewTargetClass);
+      renderCurrentSlide(false);
+    }
+
+    async function previewStartQuestionTimer() {
+      if (!isTeacherPreview || previewBusy) return;
+      let pin = "";
+      try { pin = localStorage.getItem(TEACHER_PIN_KEY) || ""; } catch (e) {}
+      if (!pin) {
+        alert("Teacher PIN not found. Please refresh and enter your PIN.");
+        return;
+      }
+      const curNum = currentSlideIdx + 1;
+      previewBusy = true;
+      SoundFX.click();
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "startQuestionTimer",
+            teacherPin: pin,
+            labCode: LAB_CODE,
+            className: previewTargetClass,
+            slide: String(curNum)
+          })
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          SoundFX.correct();
+          showXpToast("⏱️ بدأ وقت السؤال للشريحة " + curNum + " (" + previewTargetClass + ")");
+        } else {
+          alert("Could not start question timer: " + ((data && data.error) || "Check PIN"));
+        }
+      } catch (e) {
+        alert("Network error starting question timer.");
+      } finally {
+        previewBusy = false;
+      }
     }
 
     function schedulePreviewSyncPoll() {
@@ -2217,7 +2264,7 @@
       const clamped = Math.max(1, Math.min(total, Number(targetSlide) || 1));
       const cpSlides = [];
       (LAB_DATA && LAB_DATA.slides ? LAB_DATA.slides : []).forEach(function(s, i) {
-        if (s.checkpoint && (i + 1) <= clamped) cpSlides.push(i + 1);
+        if (s.checkpoint && (i + 1) > 1 && (i + 1) <= clamped) cpSlides.push(i + 1);
       });
 
       previewBusy = true;
@@ -2301,6 +2348,10 @@
             (canLockBack ? ('<button class="btn btn-outline btn-sm" onclick="previewLockPrevSlide()" title="Step back and lock the last opened slide for students">◀ Lock S' + previewClassMaxSlide + '</button>') : '') +
             (canUnlockNext ? ('<button class="btn btn-green btn-sm" onclick="previewUnlockNextSlide()">🔓 Unlock Slide ' + nextNum + ' ▶</button>') : '') +
             (showOpenUpToHere ? ('<button class="btn btn-primary btn-sm" onclick="previewUnlockToSlide(' + curNum + ')">🔓 Open Up To S' + curNum + '</button>') : '') +
+            ((LAB_DATA && LAB_DATA.slides && LAB_DATA.slides[currentSlideIdx] && LAB_DATA.slides[currentSlideIdx].checkpoint)
+              ? ('<button class="btn btn-outline btn-sm" onclick="previewStartQuestionTimer()" title="Start or reset question response timer after explaining">⏱️ ابدأ وقت السؤال</button>')
+              : '') +
+            '<button class="btn btn-outline btn-sm" onclick="clearPreviewAnswers()" title="Clear saved preview answers for this class">🧹 مسح الحلول</button>' +
             '<button class="btn btn-outline btn-sm" onclick="fetchPreviewClassSession(true)" title="Refresh student lock status">🔄 Sync</button>' +
             '<button class="btn btn-outline btn-sm" id="ansKeyToggleBtn" onclick="toggleAnswerKey()">' + (showAnswerKey ? "🙈 Hide Answer Key" : "🔑 Show Answer Key") + '</button>' +
           '</div>' +
@@ -2974,11 +3025,24 @@
     let lessonSubmissionId = "";
     let lessonRecorded = false;
 
-    function stateStoreKey() { return "phys_lesson_" + LAB_CODE; }
+    function stateStoreKey() {
+      if (isTeacherPreview) {
+        return "phys_lesson_preview_" + LAB_CODE + "_" + (previewTargetClass || "default");
+      }
+      return "phys_lesson_" + LAB_CODE + "_" + (identity.studentId || "guest");
+    }
     function metaStoreKey() { return "phys_lesson_meta_" + LAB_CODE + "_" + (identity.studentId || "anon"); }
 
     function loadLessonProgress() {
-      try { cpState = JSON.parse(localStorage.getItem(stateStoreKey()) || "{}"); } catch (e) { cpState = {}; }
+      try {
+        let raw = localStorage.getItem(stateStoreKey());
+        if (!raw && !isTeacherPreview) {
+          raw = localStorage.getItem("phys_lesson_" + LAB_CODE);
+        }
+        cpState = JSON.parse(raw || "{}");
+      } catch (e) {
+        cpState = {};
+      }
     }
 
     function saveLessonProgress() {
@@ -3581,18 +3645,19 @@
       initThemeAndSfx();
       const data = await loadJsonPayload("LESSON");
       if (!data) return;
-      loadLessonProgress();
       loadGamifyState();
       const handledPreview = await tryStartTeacherPreview(function() {
         sessionMode = "LIVE";
         maxOpenSlide = 999;
         initPreviewTargetClass();
+        loadLessonProgress();
         renderCurrentSlide();
         fetchPreviewClassSession(false);
         schedulePreviewSyncPoll();
       });
       if (handledPreview) return;
       initIdentityUI(function(sess, submittedSlides, lessonResult) {
+        loadLessonProgress();
         loadLessonMeta();
         if (lessonResult && lessonResult.recorded) {
           lessonRecorded = true;
