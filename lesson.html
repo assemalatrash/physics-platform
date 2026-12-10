@@ -2495,7 +2495,7 @@
         try { localStorage.setItem(ID_STORE_KEY, JSON.stringify(identity)); } catch (e) {}
         updateSlimIdentityChip();
         toggleDrawer(false);
-        if (onVerifiedCallback) onVerifiedCallback(data.session || null, data.submittedSlides || null);
+        if (onVerifiedCallback) onVerifiedCallback(data.session || null, data.submittedSlides || null, data.lessonResult || null);
         return true;
       } catch (e) {
         isIdentityVerified = false;
@@ -2975,6 +2975,7 @@
     let lessonRecorded = false;
 
     function stateStoreKey() { return "phys_lesson_" + LAB_CODE; }
+    function metaStoreKey() { return "phys_lesson_meta_" + LAB_CODE + "_" + (identity.studentId || "anon"); }
 
     function loadLessonProgress() {
       try { cpState = JSON.parse(localStorage.getItem(stateStoreKey()) || "{}"); } catch (e) { cpState = {}; }
@@ -2982,6 +2983,27 @@
 
     function saveLessonProgress() {
       try { localStorage.setItem(stateStoreKey(), JSON.stringify(cpState)); } catch (e) {}
+    }
+
+    function loadLessonMeta() {
+      try {
+        const m = JSON.parse(localStorage.getItem(metaStoreKey()) || "null");
+        if (m && m.recorded) {
+          lessonRecorded = true;
+          serverVerificationCode = m.verificationCode || serverVerificationCode;
+          lessonSubmissionId = m.submissionId || lessonSubmissionId;
+        }
+      } catch (e) {}
+    }
+
+    function saveLessonMeta() {
+      try {
+        localStorage.setItem(metaStoreKey(), JSON.stringify({
+          recorded: Boolean(lessonRecorded),
+          verificationCode: serverVerificationCode || "",
+          submissionId: lessonSubmissionId || ""
+        }));
+      } catch (e) {}
     }
 
     function updateNavPillsInPlace() {
@@ -3169,6 +3191,7 @@
       cpState[String(slideNum)] = { answer: userAns, submitted: true, correct: isCorrect, synced: false };
       lessonRecorded = false;
       saveLessonProgress();
+      saveLessonMeta();
       recordAnswerStreak(isCorrect);
       if (isCorrect) {
         SoundFX.correct();
@@ -3249,6 +3272,10 @@
         stEl.textContent = "🔒 Lesson submissions have been closed by teacher.";
         return;
       }
+      const finBtn = document.getElementById("finLessonBtn");
+      const retBtn = document.getElementById("retLessonBtn");
+      if (finBtn) finBtn.disabled = true;
+      if (retBtn) retBtn.disabled = true;
       stEl.textContent = "⏳ Recording official lesson participation...";
       const res = await postWithRetry({
         action: "submitResult",
@@ -3265,14 +3292,13 @@
 
       if (res && res.ok) {
         lessonRecorded = true;
+        serverVerificationCode = res.verificationCode || "";
+        serverAttemptNumber = res.attemptNumber || 1;
+        saveLessonMeta();
         SoundFX.celebrate();
         launchConfetti();
         awardXpOnce("lesson_complete", 50, "Lesson Complete!");
-        serverVerificationCode = res.verificationCode || "";
-        serverAttemptNumber = res.attemptNumber || 1;
         stEl.textContent = "✅ Official participation recorded! Server Verification Code: " + serverVerificationCode;
-        const finBtn = document.getElementById("finLessonBtn");
-        const retBtn = document.getElementById("retLessonBtn");
         const certBtn = document.getElementById("certBtn");
         if (finBtn) finBtn.disabled = true;
         if (retBtn) retBtn.disabled = true;
@@ -3280,6 +3306,8 @@
         const vBox = document.getElementById("verifyCodeBox");
         if (vBox) vBox.textContent = "Server Verification Code: " + serverVerificationCode;
       } else {
+        if (finBtn) finBtn.disabled = false;
+        if (retBtn) retBtn.disabled = false;
         stEl.textContent = "❌ Could not record: " + ((res && res.error) || "Network error") + ". Please tap Retry.";
       }
     }
@@ -3564,7 +3592,13 @@
         schedulePreviewSyncPoll();
       });
       if (handledPreview) return;
-      initIdentityUI(function(sess, submittedSlides) {
+      initIdentityUI(function(sess, submittedSlides, lessonResult) {
+        loadLessonMeta();
+        if (lessonResult && lessonResult.recorded) {
+          lessonRecorded = true;
+          if (lessonResult.verificationCode) serverVerificationCode = lessonResult.verificationCode;
+          saveLessonMeta();
+        }
         if (submittedSlides && typeof submittedSlides === "object") {
           Object.keys(submittedSlides).forEach(function(sl) {
             const info = submittedSlides[sl];
