@@ -288,7 +288,7 @@
     .num-input.ok { border-color: var(--green); background: var(--green-bg); }
     .num-input.bad { border-color: var(--red); background: var(--red-bg); }
     .sign-toggle-btn {
-      min-width: 38px; min-height: 42px; padding: 0 9px; margin-left: 4px;
+      min-width: 38px; min-height: 42px; padding: 0 9px; margin-right: 4px;
       border: 1.5px solid #94a3b8; border-radius: 8px;
       background: #f1f5f9; color: #0f172a;
       font-size: 1.05rem; font-weight: 800; cursor: pointer;
@@ -2146,6 +2146,7 @@
     let previewClassMaxSlide = 1;
     let previewBusy = false;
     let previewPollTimer = null;
+    let previewActiveTimers = {};
 
     function getPreviewAllowedClasses() {
       const m = String(LAB_CODE || "").toUpperCase().match(/(?:^|[^A-Z0-9])G(9|10|11|12)(?:[^0-9]|$)/);
@@ -2232,8 +2233,11 @@
         });
         const data = await res.json();
         if (data && data.ok) {
+          const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          previewActiveTimers[previewTargetClass + "__" + curNum] = nowStr;
           SoundFX.correct();
-          showXpToast("⏱️ Question timer started for Slide " + curNum + " (" + previewTargetClass + ")");
+          showXpToast("⏱️ Question timer active for Slide " + curNum + " (" + previewTargetClass + ") at " + nowStr);
+          renderCurrentSlide(false);
         } else {
           alert("Could not start question timer: " + ((data && data.error) || "Check PIN"));
         }
@@ -2285,11 +2289,18 @@
         });
         const data = await res.json();
         if (data && data.ok) {
+          const prevMax = previewClassMaxSlide;
           previewClassMode = (data.mode || "LIVE").toUpperCase();
           previewClassMaxSlide = Number(data.maxSlide) || clamped;
           SoundFX.correct();
           showXpToast("🔓 " + previewTargetClass + " unlocked up to Slide " + previewClassMaxSlide);
-          renderCurrentSlide();
+          if (previewClassMaxSlide > prevMax) {
+            currentSlideIdx = Math.min(totalSlidesCount() - 1, previewClassMaxSlide - 1);
+            renderCurrentSlide(true);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            renderCurrentSlide(false);
+          }
         } else {
           alert("Could not unlock slide: " + ((data && data.error) || "Check PIN"));
         }
@@ -2347,8 +2358,14 @@
             (canLockBack ? ('<button class="btn btn-outline btn-sm" onclick="previewLockPrevSlide()" title="Step back and lock the last opened slide for students">◀ Lock S' + previewClassMaxSlide + '</button>') : '') +
             (canUnlockNext ? ('<button class="btn btn-green btn-sm" onclick="previewUnlockNextSlide()">🔓 Unlock Slide ' + nextNum + ' ▶</button>') : '') +
             (showOpenUpToHere ? ('<button class="btn btn-primary btn-sm" onclick="previewUnlockToSlide(' + curNum + ')">🔓 Open Up To S' + curNum + '</button>') : '') +
-            ((LAB_DATA && LAB_DATA.slides && LAB_DATA.slides[currentSlideIdx] && LAB_DATA.slides[currentSlideIdx].checkpoint)
-              ? ('<button class="btn btn-outline btn-sm" onclick="previewStartQuestionTimer()" title="Start or reset question response timer after explaining">⏱️ Start Question Timer</button>')
+            ((currentSlideIdx < total - 1)
+              ? (function() {
+                  const tAt = previewActiveTimers[previewTargetClass + "__" + curNum];
+                  const isCp = Boolean(LAB_DATA && LAB_DATA.slides && LAB_DATA.slides[currentSlideIdx] && LAB_DATA.slides[currentSlideIdx].checkpoint);
+                  const cls = tAt ? "btn-green" : (isCp ? "btn-portal" : "btn-outline");
+                  const lbl = tAt ? ("⏱️ Timer Active (S" + curNum + " • " + tAt + ")") : ("⏱️ Start Question Timer (S" + curNum + ")");
+                  return '<button class="btn ' + cls + ' btn-sm" onclick="previewStartQuestionTimer()" title="Start or reset question response timer for Slide ' + curNum + ' after explaining">' + lbl + '</button>';
+                })()
               : '') +
             '<button class="btn btn-outline btn-sm" onclick="clearPreviewAnswers()" title="Clear saved preview answers for this class">🧹 Clear Answers</button>' +
             '<button class="btn btn-outline btn-sm" onclick="fetchPreviewClassSession(true)" title="Refresh student lock status">🔄 Sync</button>' +
@@ -2386,7 +2403,7 @@
       }
       if (item.type === "numeric") {
         const ansStr = Array.isArray(item.answer) ? item.answer.join(" or ") : String(item.answer);
-        return "🔑 Answer Key: <strong>" + escapeHtml(ansStr) + " " + (item.unit || "") + "</strong>" +
+        return "🔑 Answer Key: <strong>" + escapeHtml(ansStr) + (item.unit ? (" " + escapeHtml(formatUnitWithParens(item.unit))) : "") + "</strong>" +
           (item.explanation ? (" — <span style=\"font-weight:500;\">" + item.explanation + "</span>") : "");
       }
       if (item.type === "problem3line") {
@@ -2838,7 +2855,7 @@
     }
 
     function toggleNumSign(btn) {
-      const inp = btn && btn.previousElementSibling;
+      const inp = btn && btn.nextElementSibling;
       if (!inp || inp.disabled || inp.readOnly) return;
       const v = normalizeNumericText(inp.value);
       if (v.charAt(0) === "-") {
@@ -2850,6 +2867,14 @@
       }
       inp.dispatchEvent(new Event("input", { bubbles: true }));
       inp.focus();
+    }
+
+    function hasNegativeAnswer(accepted) {
+      const list = Array.isArray(accepted) ? accepted : [accepted];
+      return list.some(function(target) {
+        const t = Number(target);
+        return Number.isFinite(t) && t < 0;
+      });
     }
 
     function isNumMatch(rawVal, accepted, tol) {
@@ -2865,6 +2890,171 @@
         if (t === 0) return Math.abs(num) <= 0.01;
         return Math.abs(num - t) <= Math.abs(t) * tolerance + 1e-9;
       });
+    }
+
+    function isOppositeSignMatch(rawVal, accepted, tol) {
+      if (isNumMatch(rawVal, accepted, tol)) return false;
+      const cleaned = normalizeNumericText(rawVal);
+      if (cleaned === "" || cleaned === "-" || cleaned === "+") return false;
+      const num = Number(cleaned);
+      if (!Number.isFinite(num) || Math.abs(num) <= 0.01) return false;
+      return isNumMatch(String(-num), accepted, tol);
+    }
+
+    function shouldShowSignToggle(itemObj, prefixStr, promptStr, ans) {
+      if (itemObj && typeof itemObj.allowNegative === "boolean") return itemObj.allowNegative;
+      if (hasNegativeAnswer(ans)) return true;
+      const rawPrefix = String(prefixStr || "").replace(/<[^>]*>/g, "").trim();
+      const rawPrompt = String(promptStr || "").replace(/<[^>]*>/g, "").toLowerCase();
+      const symRaw = rawPrefix.replace(/[=:]/g, "").trim();
+      const sym = symRaw.toLowerCase().replace(/\s+/g, "");
+
+      // Explicit positive-only scalar quantities
+      if (/^(t|time|m|m1|m2|m_1|m_2|mass|d|dist|distance|h|height|l|length|r|radius|speed|f|freq|frequency|λ|lambda|wavelength|r_eq|req|resistance|period|ke|k|tension|fn|f_n|n|fk|f_k|fs|f_s|μ|mu|power|area|volume|density|ρ|rho)$/.test(sym)) {
+        return false;
+      }
+      // Uppercase T is Tension or Period unless prompt mentions temperature/celsius
+      if (symRaw === "T" && rawPrompt.indexOf("temp") === -1 && rawPrompt.indexOf("celsius") === -1) {
+        return false;
+      }
+      // If prompt explicitly asks for magnitude and answer is non-negative, hide ±
+      if (rawPrompt.indexOf("magnitude") !== -1) return false;
+
+      // Signed / vector / change quantities that can naturally be positive or negative
+      if (/^(Δ|delta)/.test(sym)) return true;
+      if (/^(a|ax|ay|a_x|a_y|ac|v|vi|vf|v0|vx|vy|v_i|v_f|v_0|v_x|v_y|x|y|xf|xi|yf|yi|dx|dy|w|work|p|j|impulse|fnet|f_net|σf|Σf|fx|fy|f_x|f_y|q|q1|q2|charge|voltage|i|current|τ|tau|torque|ω|omega|α|alpha|di|d_i|t_c)$/.test(sym)) {
+        return true;
+      }
+      return false;
+    }
+
+    function stripUnitParens(u) {
+      let s = String(u === null || u === undefined ? "" : u);
+      s = s.replace(/<sup>\s*2\s*<\/sup>/gi, "²")
+           .replace(/<sup>\s*3\s*<\/sup>/gi, "³")
+           .replace(/<sup>\s*-1\s*<\/sup>/gi, "⁻¹")
+           .replace(/<sup>\s*-2\s*<\/sup>/gi, "⁻²")
+           .replace(/<[^>]*>/g, "")
+           .trim();
+      if (s.charAt(0) === "(" && s.charAt(s.length - 1) === ")") {
+        s = s.slice(1, -1).trim();
+      }
+      return s;
+    }
+
+    function formatUnitWithParens(u) {
+      const clean = stripUnitParens(u);
+      if (!clean || /^(none|unitless|no unit|—|-)$/i.test(clean)) return "";
+      return "(" + clean + ")";
+    }
+
+    function normUnitKey(u) {
+      return stripUnitParens(u)
+        .replace(/\^2/g, "²")
+        .replace(/\^3/g, "³")
+        .replace(/\*-/g, "·-")
+        .replace(/\*/g, "·")
+        .replace(/\s+/g, "")
+        .toLowerCase();
+    }
+
+    function isUnitMatch(selectedVal, expectedUnit) {
+      const exp = normUnitKey(expectedUnit);
+      if (!exp) return true;
+      return normUnitKey(selectedVal) === exp;
+    }
+
+    const UNIT_DISTRACTOR_MAP = {
+      "m/s²": ["m/s", "m", "N"],
+      "m/s": ["m/s²", "m", "s"],
+      "m": ["m/s", "m/s²", "s"],
+      "s": ["m/s", "m", "Hz"],
+      "n": ["kg", "m/s²", "J"],
+      "kg": ["N", "m/s²", "g"],
+      "g": ["kg", "N", "m"],
+      "j": ["W", "N", "N/m"],
+      "w": ["J", "N", "V"],
+      "kg·m/s": ["N", "J", "m/s"],
+      "n·s": ["N", "J", "m/s"],
+      "n/m": ["N", "J", "m"],
+      "n·m": ["N", "N/m", "W"],
+      "hz": ["s", "m/s", "m"],
+      "rad/s": ["rad/s²", "m/s", "Hz"],
+      "rad/s²": ["rad/s", "m/s²", "s"],
+      "a": ["V", "Ω", "W"],
+      "v": ["A", "Ω", "W"],
+      "ω": ["V", "A", "W"],
+      "c": ["A", "V", "N/C"],
+      "n/c": ["C", "V", "N"],
+      "t": ["N", "A", "Wb"],
+      "pa": ["N", "J", "N/m"],
+      "°": ["rad", "m", "m/s"],
+      "deg": ["rad", "m", "m/s"],
+      "rad": ["°", "rad/s", "m"],
+      "cm": ["m", "cm/s", "s"],
+      "km/h": ["m/s", "km", "h"],
+      "km": ["m", "km/h", "h"]
+    };
+
+    function getUnitOptionsForQuestion(expectedUnit, providedUnits, seedKey) {
+      const expFmt = formatUnitWithParens(expectedUnit);
+      if (!expFmt) return [];
+      const expKey = normUnitKey(expectedUnit);
+      const list = [];
+      const seen = {};
+
+      function addOpt(raw) {
+        const fmt = formatUnitWithParens(raw);
+        if (!fmt) return;
+        const k = normUnitKey(fmt);
+        if (seen[k]) return;
+        seen[k] = true;
+        list.push(fmt);
+      }
+
+      // Always ensure the correct unit is included
+      addOpt(expFmt);
+
+      // Pull from providedUnits first (up to 4 total)
+      if (Array.isArray(providedUnits)) {
+        providedUnits.forEach(function(u) {
+          if (list.length < 4) addOpt(u);
+        });
+      }
+
+      // Top up to 4 from domain distractor map
+      const mapped = UNIT_DISTRACTOR_MAP[expKey] || [];
+      mapped.forEach(function(u) {
+        if (list.length < 4) addOpt(u);
+      });
+
+      // Final fallback distractors to guarantee 4 distinct options
+      ["m", "s", "m/s", "m/s²", "N", "kg", "J"].forEach(function(u) {
+        if (list.length < 4) addOpt(u);
+      });
+
+      // Deterministic shuffle using seedKey so correct option is not always first
+      let h = 2166136261;
+      const seed = String(seedKey || expFmt);
+      for (let i = 0; i < seed.length; i++) {
+        h ^= seed.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      for (let i = list.length - 1; i > 0; i--) {
+        h = Math.imul(h ^ (h >>> 13), 1597334677);
+        const j = Math.abs(h) % (i + 1);
+        const tmp = list[i];
+        list[i] = list[j];
+        list[j] = tmp;
+      }
+      return list;
+    }
+
+    function splitNumericPoints(pts, hasUnit) {
+      const total = Number(pts || 0);
+      if (!hasUnit || total < 2) return { numPts: total, unitPts: 0 };
+      const unitPts = Math.max(1, Math.round(total * 0.25));
+      return { numPts: total - unitPts, unitPts: unitPts };
     }
 
     function normTile(s) {
@@ -2897,9 +3087,13 @@
           const key = problemKey + "__num__" + tok.id;
           const val = (savedState && savedState[key] !== undefined) ? savedState[key] : "";
           const supHtml = tok.sup ? ("<sup>" + tok.sup + "</sup>") : "";
-          return '<span class="math-token"><input type="text" inputmode="text" class="num-input" data-key="' +
+          const showSign = (tok.allowNegative === true) || hasNegativeAnswer(tok.ans);
+          const signBtnHtml = showSign
+            ? '<button type="button" class="sign-toggle-btn" tabindex="-1" onclick="toggleNumSign(this)" title="Toggle negative/positive sign (±)">±</button>'
+            : '';
+          return '<span class="math-token">' + signBtnHtml + '<input type="text" inputmode="text" class="num-input" data-key="' +
             key + '" value="' + escapeHtml(val) + '" placeholder="?" oninput="' +
-            onChangeFnName + '(\'' + key + '\', this.value)" /><button type="button" class="sign-toggle-btn" tabindex="-1" onclick="toggleNumSign(this)" title="Toggle negative/positive sign (±)">±</button>' + supHtml + '</span>';
+            onChangeFnName + '(\'' + key + '\', this.value)" />' + supHtml + '</span>';
         }
         return "";
       }).join("");
@@ -3105,7 +3299,12 @@
           updateSessionBadge();
 
           const isNowCurLocked = isSlideLocked(currentSlideIdx);
-          if (newMode !== prevMode || wasCurLocked !== isNowCurLocked) {
+          if (newMode === "LIVE" && newMax > prevMax) {
+            currentSlideIdx = Math.min(totalSlidesCount() - 1, newMax - 1);
+            renderCurrentSlide(true);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            showXpToast("🔓 Slide " + newMax + " unlocked!");
+          } else if (newMode !== prevMode || wasCurLocked !== isNowCurLocked) {
             renderCurrentSlide(false);
           } else {
             updateNavPillsInPlace();
@@ -3237,21 +3436,51 @@
       const cp = slide.checkpoint;
       let userAns = (cpState[String(slideNum)] || {}).answer;
 
+      let userUnit = (cpState[String(slideNum)] || {}).unit || "";
+      let unitOptions = [];
       if (cp.type === "numeric") {
         const inp = document.getElementById("cpNum_" + slideNum);
         userAns = inp ? inp.value.trim() : "";
+        unitOptions = getUnitOptionsForQuestion(cp.unit, cp.units, LAB_CODE + "_s" + slideNum);
+        if (unitOptions.length) {
+          const uSel = document.getElementById("cpUnit_" + slideNum);
+          userUnit = uSel ? uSel.value : "";
+        }
       }
       if (userAns === undefined || userAns === null || userAns === "") {
         alert("Please enter or select an answer first.");
         return;
       }
+      if (cp.type === "numeric" && unitOptions.length && !userUnit) {
+        alert("Please select a unit from the dropdown before submitting.");
+        return;
+      }
 
       let isCorrect = false;
-      if (cp.type === "mcq") isCorrect = Number(userAns) === Number(cp.answer);
-      else if (cp.type === "tf") isCorrect = String(userAns) === String(cp.answer);
-      else if (cp.type === "numeric") isCorrect = isNumMatch(userAns, cp.answer, cp.tolerance || 0.02);
+      let numOk = false;
+      let unitOk = true;
+      let signOpposite = false;
+      if (cp.type === "mcq") {
+        isCorrect = Number(userAns) === Number(cp.answer);
+      } else if (cp.type === "tf") {
+        isCorrect = String(userAns) === String(cp.answer);
+      } else if (cp.type === "numeric") {
+        numOk = isNumMatch(userAns, cp.answer, cp.tolerance || 0.02);
+        unitOk = unitOptions.length ? isUnitMatch(userUnit, cp.unit) : true;
+        signOpposite = !numOk && isOppositeSignMatch(userAns, cp.answer, cp.tolerance || 0.02);
+        isCorrect = numOk && unitOk;
+      }
 
-      cpState[String(slideNum)] = { answer: userAns, submitted: true, correct: isCorrect, synced: false };
+      cpState[String(slideNum)] = {
+        answer: userAns,
+        unit: userUnit,
+        numOk: numOk,
+        unitOk: unitOk,
+        signOpposite: signOpposite,
+        submitted: true,
+        correct: isCorrect,
+        synced: false
+      };
       lessonRecorded = false;
       saveLessonProgress();
       saveLessonMeta();
@@ -3280,7 +3509,7 @@
         labCode: LAB_CODE,
         slide: String(slideNum),
         status: isCorrect ? "CORRECT" : "INCORRECT",
-        answer: String(userAns)
+        answer: String(userUnit ? (userAns + " " + userUnit) : userAns)
       });
 
       if (res && res.ok) {
@@ -3484,23 +3713,66 @@
               return '<button class="' + cls + '" onclick="selectLessonOption(' + slideNum + ', \'' + val + '\')"><span class="opt-letter">' + lbl[0] + '</span><span>' + lbl + '</span></button>';
             }).join("") + '</div>';
           } else if (cp.type === "numeric") {
-            const nCls = st.submitted ? (st.correct ? "num-input ok" : "num-input bad") : "num-input";
+            const unitList = getUnitOptionsForQuestion(cp.unit, cp.units, LAB_CODE + "_s" + slideNum);
+            const showSign = shouldShowSignToggle(cp, cp.prefix, cp.prompt, cp.answer);
+            const numMatched = st.submitted ? (st.numOk !== undefined ? st.numOk : isNumMatch(st.answer, cp.answer, cp.tolerance || 0.02)) : false;
+            const unitMatched = st.submitted ? (st.unitOk !== undefined ? st.unitOk : isUnitMatch(st.unit, cp.unit)) : false;
+            const nCls = st.submitted ? (numMatched ? "num-input ok" : "num-input bad") : "num-input";
+            const uCls = st.submitted ? (unitMatched ? "unit-select ok" : "unit-select bad") : "unit-select";
+            const signBtnHtml = showSign
+              ? '<button type="button" class="sign-toggle-btn" tabindex="-1" onclick="toggleNumSign(this)" title="Toggle negative/positive sign (±)">±</button>'
+              : '';
+            const lockedAttr = (st.submitted && !isTeacherPreview) ? "disabled" : "";
+            const unitDropHtml = unitList.length
+              ? ('<select id="cpUnit_' + slideNum + '" class="' + uCls + '" ' + lockedAttr + '>' +
+                  '<option value="">-- Unit --</option>' +
+                  unitList.map(function(u) {
+                    const sel = (st.unit && normUnitKey(st.unit) === normUnitKey(u)) ? " selected" : "";
+                    return '<option value="' + escapeHtml(u) + '"' + sel + '>' + escapeHtml(u) + '</option>';
+                  }).join("") +
+                '</select>')
+              : (cp.unit ? ('<span class="math-token">' + escapeHtml(formatUnitWithParens(cp.unit)) + '</span>') : '');
             inputHtml =
               '<div class="math-line" style="margin-top:10px;">' +
               '<span class="math-token">' + (cp.prefix || "Answer =") + '</span>' +
-              '<input type="text" inputmode="text" id="cpNum_' + slideNum + '" class="' + nCls + '" value="' + escapeHtml(st.answer || "") + '" placeholder="?" ' + (st.submitted && !isTeacherPreview ? "readonly" : "") + ' /><button type="button" class="sign-toggle-btn" tabindex="-1" onclick="toggleNumSign(this)" title="Toggle negative/positive sign (±)">±</button>' +
-              '<span class="math-token">' + (cp.unit || "") + '</span>' +
+              signBtnHtml +
+              '<input type="text" inputmode="text" id="cpNum_' + slideNum + '" class="' + nCls + '" value="' + escapeHtml(st.answer || "") + '" placeholder="?" ' + (st.submitted && !isTeacherPreview ? "readonly" : "") + ' onkeydown="if(event.key===\'Enter\'){event.preventDefault();submitCheckpoint(' + currentSlideIdx + ');}" />' +
+              unitDropHtml +
               '</div>';
           }
 
           const fbClass = st.correct ? "fb-box fb-ok" : "fb-box fb-try";
-          const fbMsg = st.correct
-            ? ("✅ Spot on! " + (cp.explanation || ""))
-            : ("💡 Great try! Mistakes are how physicists learn—let's review together. " + (cp.explanation || ""));
+          let fbMsg = "";
+          if (st.correct) {
+            fbMsg = "✅ Spot on! " + (cp.explanation || "");
+          } else if (cp.type === "numeric" && st.submitted) {
+            const nOk = st.numOk !== undefined ? st.numOk : isNumMatch(st.answer, cp.answer, cp.tolerance || 0.02);
+            const uOk = st.unitOk !== undefined ? st.unitOk : isUnitMatch(st.unit, cp.unit);
+            const oppSign = st.signOpposite || (!nOk && isOppositeSignMatch(st.answer, cp.answer, cp.tolerance || 0.02));
+            if (nOk && !uOk) {
+              fbMsg = "💡 Your number is correct, but check the unit! " + (cp.explanation || "");
+            } else if (oppSign) {
+              fbMsg = "💡 Right magnitude, but check the sign/direction! " + (cp.explanation || "");
+            } else if (!nOk && uOk && st.unit) {
+              fbMsg = "💡 Correct unit choice — now double-check your calculation! " + (cp.explanation || "");
+            } else {
+              fbMsg = "💡 Great try! Mistakes are how physicists learn—let's review together. " + (cp.explanation || "");
+            }
+          } else {
+            fbMsg = "💡 Great try! Mistakes are how physicists learn—let's review together. " + (cp.explanation || "");
+          }
+
+          const cpTimerAt = isTeacherPreview ? previewActiveTimers[previewTargetClass + "__" + slideNum] : "";
+          const cpTimerBtnHtml = isTeacherPreview
+            ? ('<button type="button" class="btn ' + (cpTimerAt ? "btn-green" : "btn-portal") + ' btn-sm" onclick="previewStartQuestionTimer()" title="Start or reset question timer after explaining this question">' + (cpTimerAt ? ("⏱️ Timer Active (" + cpTimerAt + ")") : "⏱️ Start Question Timer") + '</button>')
+            : '';
 
           cpHtml =
             '<div class="cp-box">' +
-            '<div class="cp-title">⚡ Live Checkpoint — Slide ' + slideNum + '</div>' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">' +
+            '<div class="cp-title" style="margin-bottom:0;">⚡ Live Checkpoint — Slide ' + slideNum + '</div>' +
+            cpTimerBtnHtml +
+            '</div>' +
             (s.pacingCue ? ('<div class="pacing-cue">⏱️ ' + s.pacingCue + '</div>') : "") +
             '<div style="font-weight:700; font-size:1rem;">' + cp.prompt + '</div>' +
             inputHtml +
@@ -3661,14 +3933,36 @@
         if (lessonResult && lessonResult.recorded) {
           lessonRecorded = true;
           if (lessonResult.verificationCode) serverVerificationCode = lessonResult.verificationCode;
-          saveLessonMeta();
+        } else {
+          // If teacher deleted the final lesson result row from Sheets, allow re-recording cleanly
+          lessonRecorded = false;
+          serverVerificationCode = "";
+          lessonSubmissionId = "";
         }
+        saveLessonMeta();
+
         if (submittedSlides && typeof submittedSlides === "object") {
+          // Reconcile deletions: if a previously synced slide is no longer in Google Sheets, reopen it (keep XP intact!)
+          Object.keys(cpState).forEach(function(sl) {
+            if (cpState[sl] && cpState[sl].submitted && cpState[sl].synced && !submittedSlides[sl]) {
+              delete cpState[sl];
+            }
+          });
           Object.keys(submittedSlides).forEach(function(sl) {
             const info = submittedSlides[sl];
             if (!info) return;
+            const rawAns = info.answer !== undefined ? String(info.answer) : "";
+            let parsedNum = rawAns;
+            let parsedUnit = "";
+            const mUnit = rawAns.match(/^(.+?)\s+(\([^)]+\))$/);
+            if (mUnit) {
+              parsedNum = mUnit[1].trim();
+              parsedUnit = mUnit[2].trim();
+            }
+            const prev = cpState[String(sl)] || {};
             cpState[String(sl)] = {
-              answer: info.answer !== undefined ? info.answer : "",
+              answer: parsedNum,
+              unit: parsedUnit || prev.unit || "",
               submitted: true,
               correct: String(info.status).toUpperCase() === "CORRECT",
               synced: true
@@ -3683,6 +3977,21 @@
         }
         renderCurrentSlide();
         scheduleNextPoll();
+      });
+
+      document.addEventListener("keydown", function(ev) {
+        const tag = (ev.target && ev.target.tagName) ? ev.target.tagName.toUpperCase() : "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        const csOpen = document.getElementById("csBackdrop") && document.getElementById("csBackdrop").classList.contains("open");
+        const fbOpen = document.getElementById("fbmBackdrop") && document.getElementById("fbmBackdrop").classList.contains("open");
+        if (csOpen || fbOpen) return;
+        if (ev.key === "ArrowRight") {
+          ev.preventDefault();
+          goSlide(currentSlideIdx + 1);
+        } else if (ev.key === "ArrowLeft") {
+          ev.preventDefault();
+          goSlide(currentSlideIdx - 1);
+        }
       });
     })();
 

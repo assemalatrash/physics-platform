@@ -287,7 +287,7 @@
         </div>
         <div>
           <label for="classSelect">Class / Section</label>
-          <select id="classSelect" onchange="resetAbsences(); fetchBoard(false);">
+          <select id="classSelect" onchange="resetAbsences(); updateDashboardTimerBtnUI(); fetchBoard(false);">
             <option value="G9A">G9A</option>
             <option value="G9B">G9B</option>
             <option value="G10A">G10A</option>
@@ -306,7 +306,7 @@
         </div>
         <div id="slideSelectWrap">
           <label for="slideSelect">Current Question / Slide #</label>
-          <select id="slideSelect" onchange="fetchBoard(false)">
+          <select id="slideSelect" onchange="updateDashboardTimerBtnUI(); fetchBoard(false)">
             <option value="1">Slide 1</option>
           </select>
         </div>
@@ -523,6 +523,22 @@ ZEYAD ELSAYED
     let refreshTimer = null;
     let absentIds = new Set();
     let lastBoardData = null;
+    let activeTimersMap = {};
+
+    function updateDashboardTimerBtnUI() {
+      const btn = document.getElementById("startQTimerBtn");
+      if (!btn) return;
+      const p = getParams();
+      const key = p.className + "__" + p.labCode + "__" + p.slide;
+      const startedAt = activeTimersMap[key];
+      if (startedAt) {
+        btn.className = "btn btn-green";
+        btn.textContent = "⏱️ Timer Active (S" + p.slide + " • " + startedAt + ")";
+      } else {
+        btn.className = "btn btn-outline";
+        btn.textContent = "⏱️ Start Question Timer";
+      }
+    }
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -754,7 +770,7 @@ ZEYAD ELSAYED
             slideSel.value = String(currentMaxSlide);
           }
         }
-        updateModeUI();
+        updateModeUI(); updateDashboardTimerBtnUI();
         const msg = currentMode === "LOCKED"
           ? "🔒 Activity LOCKED (Hidden from students)"
           : currentMode === "REVIEW"
@@ -808,7 +824,10 @@ ZEYAD ELSAYED
         });
         const data = await res.json();
         if (data && data.ok) {
-          showToast("⏱️ Question timer started for Slide " + p.slide + " (" + p.className + ")");
+          const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          activeTimersMap[p.className + "__" + p.labCode + "__" + p.slide] = nowStr;
+          updateDashboardTimerBtnUI();
+          showToast("⏱️ Question timer active for Slide " + p.slide + " (" + p.className + ") at " + nowStr);
         } else {
           showToast("❌ " + ((data && data.error) || "Failed to start question timer"));
         }
@@ -842,7 +861,7 @@ ZEYAD ELSAYED
         if (data.session) {
           currentMode = data.session.mode || "LIVE";
           currentMaxSlide = data.session.maxSlide || 1;
-          updateModeUI();
+          updateModeUI(); updateDashboardTimerBtnUI();
         }
         lastBoardData = data;
         renderBoard();

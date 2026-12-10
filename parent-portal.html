@@ -385,6 +385,17 @@
       background: #0c4a6e; border-color: #38bdf8;
     }
 
+
+    @media print {
+      header, #signInCard, #certCard, #feedbackInlineCard, .main-tabs, .sub-controls, .no-print, .drill-btn, .fbm-backdrop {
+        display: none !important;
+      }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      main { max-width: 100% !important; padding: 0 !important; }
+      .card { border: 1px solid #cbd5e1 !important; box-shadow: none !important; page-break-inside: avoid; }
+      .report-row { page-break-inside: avoid; }
+      .score-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
   </style>
 </head>
 <body>
@@ -399,7 +410,7 @@
   </header>
 
   <main>
-    <section class="card">
+    <section class="card" id="signInCard">
       <h2 style="font-size:1.15rem; color:#1e3a8a;">🔐 Student Report Sign-In / تسجيل الدخول لتقرير الطالب</h2>
       <div class="bilingual-sub">
         <span>Select class, student name, and enter the official Classera Student ID.</span>
@@ -443,7 +454,10 @@
             <h2 id="stuHeader" style="font-size:1.25rem; color:#0f172a;"></h2>
             <p id="stuSub" style="font-size:0.88rem; color:#475569;"></p>
           </div>
-          <button class="btn btn-outline" onclick="fetchParentReport()">🔄 Refresh / تحديث</button>
+          <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-outline" type="button" onclick="window.print()">🖨️ Print / حفظ PDF</button>
+            <button class="btn btn-outline" type="button" onclick="fetchParentReport()">🔄 Refresh / تحديث</button>
+          </div>
         </div>
 
         <div class="kpi-grid" id="kpiGrid"></div>
@@ -467,7 +481,7 @@
       </div>
     </section>
 
-    <section class="card">
+    <section class="card" id="certCard">
       <h3 style="font-size:1.05rem; color:#1e3a8a; margin-bottom:6px;">🏅 Verify Official Certificate Code / التحقق من رمز الشهادة</h3>
       <div class="form-grid" style="margin-top:8px;">
         <div style="grid-column: span 2;">
@@ -480,7 +494,7 @@
       </div>
       <div id="certResult" style="margin-top:10px; font-size:0.9rem; font-weight:700;"></div>
     </section>
-      <div class="fb-inline-card">
+      <div class="fb-inline-card" id="feedbackInlineCard">
       <div>
         <strong style="color:#1e3a8a;">💬 Parent Feedback &amp; Suggestions / ملاحظات واقتراحات أولياء الأمور</strong>
         <div style="font-size:0.86rem; color:#475569;">Share any suggestion or comment directly with Teacher Assem Alatrash. / شارك أي ملاحظة أو اقتراح للمدرس مباشرة.</div>
@@ -809,9 +823,6 @@
 
     function setMainTab(tab) {
       activeMainTab = tab;
-      const lessonEntriesCnt = ov.all.filter(function(x) { return x.stage === "LESSON"; }).length;
-      overviewStageFilter = lessonEntriesCnt > 0 ? "LESSON" : "ALL";
-
       renderTabHeader();
       renderSubControls();
       renderList();
@@ -886,6 +897,9 @@
         '<div class="kpi-card"><div class="kpi-val" style="color:#059669;">' + liveAnswered.length + '</div><div class="kpi-lbl">Answered Slides / شرائح مجابة</div></div>' +
         '<div class="kpi-card"><div class="kpi-val" style="color:#dc2626;">' + liveMissed.length + '</div><div class="kpi-lbl">Missed Slides / لم يشارك</div></div>' +
         '<div class="kpi-card"><div class="kpi-val" style="color:#b45309;">' + outsideCount + '</div><div class="kpi-lbl">Outside Class / خارج الدرس</div></div>';
+
+      const lessonEntriesCnt = ov.all.filter(function(x) { return x.stage === "LESSON"; }).length;
+      overviewStageFilter = lessonEntriesCnt > 0 ? "LESSON" : "ALL";
 
       renderTabHeader();
       renderSubControls();
@@ -1288,6 +1302,13 @@
         studentId: (st && st.studentId) ? st.studentId : ""
       });
     }
+
+    document.getElementById("pId").addEventListener("keydown", function(ev) {
+      if (ev.key === "Enter") { ev.preventDefault(); fetchParentReport(); }
+    });
+    document.getElementById("certCodeInp").addEventListener("keydown", function(ev) {
+      if (ev.key === "Enter") { ev.preventDefault(); verifyCert(); }
+    });
 
   </script>
 </body>

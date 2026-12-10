@@ -288,7 +288,7 @@
     .num-input.ok { border-color: var(--green); background: var(--green-bg); }
     .num-input.bad { border-color: var(--red); background: var(--red-bg); }
     .sign-toggle-btn {
-      min-width: 38px; min-height: 42px; padding: 0 9px; margin-left: 4px;
+      min-width: 38px; min-height: 42px; padding: 0 9px; margin-right: 4px;
       border: 1.5px solid #94a3b8; border-radius: 8px;
       background: #f1f5f9; color: #0f172a;
       font-size: 1.05rem; font-weight: 800; cursor: pointer;
@@ -447,6 +447,7 @@
       <a class="edit-btn" id="backNavBtn" href="index.html" style="text-decoration:none; display:inline-flex; align-items:center;" title="Return to Platform Home">← Home</a>
       <span class="code-pill" id="labCodePill">QUIZ</span>
       <span class="status-chip" id="sessionChip">🎯 Open</span>
+      <span class="status-chip" id="progressChip" style="display:none; background:#eff6ff; color:#1e40af; border-color:#bfdbfe;">✅ Answered: 0 / 0</span>
       <button class="cs-open-btn" id="csOpenBtn" onclick="toggleCheatSheet(true)">📋 Cheat Sheet</button>
     </div>
     <div class="slim-right">
@@ -589,7 +590,7 @@
       }
       if (item.type === "numeric") {
         const ansStr = Array.isArray(item.answer) ? item.answer.join(" or ") : String(item.answer);
-        return "🔑 Answer Key: <strong>" + escapeHtml(ansStr) + " " + (item.unit || "") + "</strong>" +
+        return "🔑 Answer Key: <strong>" + escapeHtml(ansStr) + (item.unit ? (" " + escapeHtml(formatUnitWithParens(item.unit))) : "") + "</strong>" +
           (item.explanation ? (" — <span style=\"font-weight:500;\">" + item.explanation + "</span>") : "");
       }
       if (item.type === "problem3line") {
@@ -611,7 +612,7 @@
         return "🔑 Answer Key:<br>" +
           "• Line 1 Slots: <strong>" + l1.join(" , ") + "</strong><br>" +
           "• Line 2 Inputs: <strong>" + escapeHtml(l2.join(" , ")) + "</strong><br>" +
-          "• Line 3 Final: <strong>" + escapeHtml(l3Num) + " " + escapeHtml(item.line3.unit || "") + "</strong>" +
+          "• Line 3 Final: <strong>" + escapeHtml(l3Num) + (item.line3.unit ? (" " + escapeHtml(formatUnitWithParens(item.line3.unit))) : "") + "</strong>" +
           (item.explanation ? ("<br><span style=\"font-weight:500;\">" + item.explanation + "</span>") : "");
       }
       return "";
@@ -1040,7 +1041,7 @@
     }
 
     function toggleNumSign(btn) {
-      const inp = btn && btn.previousElementSibling;
+      const inp = btn && btn.nextElementSibling;
       if (!inp || inp.disabled || inp.readOnly) return;
       const v = normalizeNumericText(inp.value);
       if (v.charAt(0) === "-") {
@@ -1052,6 +1053,14 @@
       }
       inp.dispatchEvent(new Event("input", { bubbles: true }));
       inp.focus();
+    }
+
+    function hasNegativeAnswer(accepted) {
+      const list = Array.isArray(accepted) ? accepted : [accepted];
+      return list.some(function(target) {
+        const t = Number(target);
+        return Number.isFinite(t) && t < 0;
+      });
     }
 
     function isNumMatch(rawVal, accepted, tol) {
@@ -1067,6 +1076,171 @@
         if (t === 0) return Math.abs(num) <= 0.01;
         return Math.abs(num - t) <= Math.abs(t) * tolerance + 1e-9;
       });
+    }
+
+    function isOppositeSignMatch(rawVal, accepted, tol) {
+      if (isNumMatch(rawVal, accepted, tol)) return false;
+      const cleaned = normalizeNumericText(rawVal);
+      if (cleaned === "" || cleaned === "-" || cleaned === "+") return false;
+      const num = Number(cleaned);
+      if (!Number.isFinite(num) || Math.abs(num) <= 0.01) return false;
+      return isNumMatch(String(-num), accepted, tol);
+    }
+
+    function shouldShowSignToggle(itemObj, prefixStr, promptStr, ans) {
+      if (itemObj && typeof itemObj.allowNegative === "boolean") return itemObj.allowNegative;
+      if (hasNegativeAnswer(ans)) return true;
+      const rawPrefix = String(prefixStr || "").replace(/<[^>]*>/g, "").trim();
+      const rawPrompt = String(promptStr || "").replace(/<[^>]*>/g, "").toLowerCase();
+      const symRaw = rawPrefix.replace(/[=:]/g, "").trim();
+      const sym = symRaw.toLowerCase().replace(/\s+/g, "");
+
+      // Explicit positive-only scalar quantities
+      if (/^(t|time|m|m1|m2|m_1|m_2|mass|d|dist|distance|h|height|l|length|r|radius|speed|f|freq|frequency|λ|lambda|wavelength|r_eq|req|resistance|period|ke|k|tension|fn|f_n|n|fk|f_k|fs|f_s|μ|mu|power|area|volume|density|ρ|rho)$/.test(sym)) {
+        return false;
+      }
+      // Uppercase T is Tension or Period unless prompt mentions temperature/celsius
+      if (symRaw === "T" && rawPrompt.indexOf("temp") === -1 && rawPrompt.indexOf("celsius") === -1) {
+        return false;
+      }
+      // If prompt explicitly asks for magnitude and answer is non-negative, hide ±
+      if (rawPrompt.indexOf("magnitude") !== -1) return false;
+
+      // Signed / vector / change quantities that can naturally be positive or negative
+      if (/^(Δ|delta)/.test(sym)) return true;
+      if (/^(a|ax|ay|a_x|a_y|ac|v|vi|vf|v0|vx|vy|v_i|v_f|v_0|v_x|v_y|x|y|xf|xi|yf|yi|dx|dy|w|work|p|j|impulse|fnet|f_net|σf|Σf|fx|fy|f_x|f_y|q|q1|q2|charge|voltage|i|current|τ|tau|torque|ω|omega|α|alpha|di|d_i|t_c)$/.test(sym)) {
+        return true;
+      }
+      return false;
+    }
+
+    function stripUnitParens(u) {
+      let s = String(u === null || u === undefined ? "" : u);
+      s = s.replace(/<sup>\s*2\s*<\/sup>/gi, "²")
+           .replace(/<sup>\s*3\s*<\/sup>/gi, "³")
+           .replace(/<sup>\s*-1\s*<\/sup>/gi, "⁻¹")
+           .replace(/<sup>\s*-2\s*<\/sup>/gi, "⁻²")
+           .replace(/<[^>]*>/g, "")
+           .trim();
+      if (s.charAt(0) === "(" && s.charAt(s.length - 1) === ")") {
+        s = s.slice(1, -1).trim();
+      }
+      return s;
+    }
+
+    function formatUnitWithParens(u) {
+      const clean = stripUnitParens(u);
+      if (!clean || /^(none|unitless|no unit|—|-)$/i.test(clean)) return "";
+      return "(" + clean + ")";
+    }
+
+    function normUnitKey(u) {
+      return stripUnitParens(u)
+        .replace(/\^2/g, "²")
+        .replace(/\^3/g, "³")
+        .replace(/\*-/g, "·-")
+        .replace(/\*/g, "·")
+        .replace(/\s+/g, "")
+        .toLowerCase();
+    }
+
+    function isUnitMatch(selectedVal, expectedUnit) {
+      const exp = normUnitKey(expectedUnit);
+      if (!exp) return true;
+      return normUnitKey(selectedVal) === exp;
+    }
+
+    const UNIT_DISTRACTOR_MAP = {
+      "m/s²": ["m/s", "m", "N"],
+      "m/s": ["m/s²", "m", "s"],
+      "m": ["m/s", "m/s²", "s"],
+      "s": ["m/s", "m", "Hz"],
+      "n": ["kg", "m/s²", "J"],
+      "kg": ["N", "m/s²", "g"],
+      "g": ["kg", "N", "m"],
+      "j": ["W", "N", "N/m"],
+      "w": ["J", "N", "V"],
+      "kg·m/s": ["N", "J", "m/s"],
+      "n·s": ["N", "J", "m/s"],
+      "n/m": ["N", "J", "m"],
+      "n·m": ["N", "N/m", "W"],
+      "hz": ["s", "m/s", "m"],
+      "rad/s": ["rad/s²", "m/s", "Hz"],
+      "rad/s²": ["rad/s", "m/s²", "s"],
+      "a": ["V", "Ω", "W"],
+      "v": ["A", "Ω", "W"],
+      "ω": ["V", "A", "W"],
+      "c": ["A", "V", "N/C"],
+      "n/c": ["C", "V", "N"],
+      "t": ["N", "A", "Wb"],
+      "pa": ["N", "J", "N/m"],
+      "°": ["rad", "m", "m/s"],
+      "deg": ["rad", "m", "m/s"],
+      "rad": ["°", "rad/s", "m"],
+      "cm": ["m", "cm/s", "s"],
+      "km/h": ["m/s", "km", "h"],
+      "km": ["m", "km/h", "h"]
+    };
+
+    function getUnitOptionsForQuestion(expectedUnit, providedUnits, seedKey) {
+      const expFmt = formatUnitWithParens(expectedUnit);
+      if (!expFmt) return [];
+      const expKey = normUnitKey(expectedUnit);
+      const list = [];
+      const seen = {};
+
+      function addOpt(raw) {
+        const fmt = formatUnitWithParens(raw);
+        if (!fmt) return;
+        const k = normUnitKey(fmt);
+        if (seen[k]) return;
+        seen[k] = true;
+        list.push(fmt);
+      }
+
+      // Always ensure the correct unit is included
+      addOpt(expFmt);
+
+      // Pull from providedUnits first (up to 4 total)
+      if (Array.isArray(providedUnits)) {
+        providedUnits.forEach(function(u) {
+          if (list.length < 4) addOpt(u);
+        });
+      }
+
+      // Top up to 4 from domain distractor map
+      const mapped = UNIT_DISTRACTOR_MAP[expKey] || [];
+      mapped.forEach(function(u) {
+        if (list.length < 4) addOpt(u);
+      });
+
+      // Final fallback distractors to guarantee 4 distinct options
+      ["m", "s", "m/s", "m/s²", "N", "kg", "J"].forEach(function(u) {
+        if (list.length < 4) addOpt(u);
+      });
+
+      // Deterministic shuffle using seedKey so correct option is not always first
+      let h = 2166136261;
+      const seed = String(seedKey || expFmt);
+      for (let i = 0; i < seed.length; i++) {
+        h ^= seed.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      for (let i = list.length - 1; i > 0; i--) {
+        h = Math.imul(h ^ (h >>> 13), 1597334677);
+        const j = Math.abs(h) % (i + 1);
+        const tmp = list[i];
+        list[i] = list[j];
+        list[j] = tmp;
+      }
+      return list;
+    }
+
+    function splitNumericPoints(pts, hasUnit) {
+      const total = Number(pts || 0);
+      if (!hasUnit || total < 2) return { numPts: total, unitPts: 0 };
+      const unitPts = Math.max(1, Math.round(total * 0.25));
+      return { numPts: total - unitPts, unitPts: unitPts };
     }
 
     function normTile(s) {
@@ -1099,9 +1273,13 @@
           const key = problemKey + "__num__" + tok.id;
           const val = (savedState && savedState[key] !== undefined) ? savedState[key] : "";
           const supHtml = tok.sup ? ("<sup>" + tok.sup + "</sup>") : "";
-          return '<span class="math-token"><input type="text" inputmode="text" class="num-input" data-key="' +
+          const showSign = (tok.allowNegative === true) || hasNegativeAnswer(tok.ans);
+          const signBtnHtml = showSign
+            ? '<button type="button" class="sign-toggle-btn" tabindex="-1" onclick="toggleNumSign(this)" title="Toggle negative/positive sign (±)">±</button>'
+            : '';
+          return '<span class="math-token">' + signBtnHtml + '<input type="text" inputmode="text" class="num-input" data-key="' +
             key + '" value="' + escapeHtml(val) + '" placeholder="?" oninput="' +
-            onChangeFnName + '(\'' + key + '\', this.value)" /><button type="button" class="sign-toggle-btn" tabindex="-1" onclick="toggleNumSign(this)" title="Toggle negative/positive sign (±)">±</button>' + supHtml + '</span>';
+            onChangeFnName + '(\'' + key + '\', this.value)" />' + supHtml + '</span>';
         }
         return "";
       }).join("");
@@ -1235,6 +1413,7 @@
       quizState[key] = val;
       submitSucceeded = false;
       try { localStorage.setItem(storeKey(), JSON.stringify(quizState)); } catch (e) {}
+      updateQuizProgressChip();
     }
 
     async function checkSessionLock() {
@@ -1265,14 +1444,22 @@
       btnEl.classList.add("selected");
     }
 
-    function countUnansweredQuiz() {
+    function getQuizProgressStats() {
+      let total = 0;
       let missing = 0;
+      if (!LAB_DATA) return { total: 0, answered: 0, missing: 0 };
       (LAB_DATA.sections || []).forEach(function(sec, sIdx) {
         (sec.items || []).forEach(function(item, qIdx) {
+          total++;
           const qKey = "s" + sIdx + "_q" + qIdx;
-          if (item.type === "mcq" || item.type === "tf" || item.type === "numeric") {
+          if (item.type === "mcq" || item.type === "tf") {
             const v = quizState[qKey];
             if (v === undefined || v === null || String(v).trim() === "") missing++;
+          } else if (item.type === "numeric") {
+            const v = quizState[qKey];
+            const uOpts = getUnitOptionsForQuestion(item.unit, item.units, LAB_CODE + "_" + qKey);
+            const uVal = quizState[qKey + "__unit"];
+            if (v === undefined || v === null || String(v).trim() === "" || (uOpts.length && !uVal)) missing++;
           } else if (item.type === "problem3line") {
             const ans = quizState[qKey + "__ans"];
             const unit = quizState[qKey + "__unit"];
@@ -1280,7 +1467,28 @@
           }
         });
       });
-      return missing;
+      return { total: total, answered: total - missing, missing: missing };
+    }
+
+    function countUnansweredQuiz() {
+      return getQuizProgressStats().missing;
+    }
+
+    function updateQuizProgressChip() {
+      const chip = document.getElementById("progressChip");
+      if (!chip || !LAB_DATA) return;
+      const st = getQuizProgressStats();
+      chip.style.display = st.total > 0 ? "inline-flex" : "none";
+      chip.textContent = "✅ Answered: " + st.answered + " / " + st.total;
+      if (st.total > 0 && st.answered === st.total) {
+        chip.style.background = "#ecfdf5";
+        chip.style.color = "#065f46";
+        chip.style.borderColor = "#a7f3d0";
+      } else {
+        chip.style.background = "#eff6ff";
+        chip.style.color = "#1e40af";
+        chip.style.borderColor = "#bfdbfe";
+      }
     }
 
     function renderQuizItem(item, sIdx, qIdx) {
@@ -1297,10 +1505,16 @@
           return '<span class="tile-chip" draggable="true" ondragstart="handleTileDragStart(event, \'' + enc + '\')" onclick="selectTile(this, \'' + enc + '\')">' + tile + '</span>';
         }).join("");
 
+        const p3UnitList = getUnitOptionsForQuestion(item.line3.unit, item.line3.units, LAB_CODE + "_" + qKey);
         const unitOpts = ['<option value="">-- Unit --</option>']
-          .concat((item.line3.units || []).map(function(u) {
-            return '<option value="' + escapeHtml(u) + '" ' + (unitVal === u ? "selected" : "") + '>' + u + '</option>';
+          .concat(p3UnitList.map(function(u) {
+            const sel = (unitVal && normUnitKey(unitVal) === normUnitKey(u)) ? "selected" : "";
+            return '<option value="' + escapeHtml(u) + '" ' + sel + '>' + escapeHtml(u) + '</option>';
           })).join("");
+        const p3ShowSign = shouldShowSignToggle(item.line3, item.line3.label, item.prompt, item.line3.ans);
+        const p3SignBtn = p3ShowSign
+          ? '<button type="button" class="sign-toggle-btn" tabindex="-1" onclick="toggleNumSign(this)" title="Toggle negative/positive sign (±)">±</button>'
+          : '';
 
         return '<article class="card card-wide" id="card_' + qKey + '">' +
           '<div class="q-top"><span class="q-num" style="background:#dbeafe; color:#1e40af;">Problem ' + (qIdx + 1) + '</span><span class="pts-badge">' + item.points + ' pts</span></div>' +
@@ -1325,7 +1539,8 @@
                 '<div class="step-tag">LINE 3 (FINAL ANSWER + UNIT)</div>' +
                 '<div class="math-line">' +
                   '<span class="math-token">' + (item.line3.label || "Answer =") + '</span>' +
-                  '<input type="text" inputmode="text" class="num-input" id="ans_' + qKey + '" value="' + escapeHtml(ansVal) + '" placeholder="?" oninput="saveField(\'' + qKey + '__ans\', this.value)" /><button type="button" class="sign-toggle-btn" tabindex="-1" onclick="toggleNumSign(this)" title="Toggle negative/positive sign (±)">±</button>' +
+                  p3SignBtn +
+                  '<input type="text" inputmode="text" class="num-input" id="ans_' + qKey + '" value="' + escapeHtml(ansVal) + '" placeholder="?" oninput="saveField(\'' + qKey + '__ans\', this.value)" />' +
                   '<select class="unit-select" id="unit_' + qKey + '" onchange="saveField(\'' + qKey + '__unit\', this.value)">' + unitOpts + '</select>' +
                 '</div>' +
               '</div>' +
@@ -1350,11 +1565,27 @@
             '<span class="opt-letter">' + lbl[0] + '</span><span>' + lbl + '</span></button>';
         }).join("") + '</div>';
       } else if (item.type === "numeric") {
+        const uList = getUnitOptionsForQuestion(item.unit, item.units, LAB_CODE + "_" + qKey);
+        const savedUnit = quizState[qKey + "__unit"] || "";
+        const showSign = shouldShowSignToggle(item, item.prefix, item.prompt, item.answer);
+        const signBtn = showSign
+          ? '<button type="button" class="sign-toggle-btn" tabindex="-1" onclick="toggleNumSign(this)" title="Toggle negative/positive sign (±)">±</button>'
+          : '';
+        const unitHtml = uList.length
+          ? ('<select class="unit-select" id="unit_' + qKey + '" onchange="saveField(\'' + qKey + '__unit\', this.value)">' +
+              '<option value="">-- Unit --</option>' +
+              uList.map(function(u) {
+                const sel = (savedUnit && normUnitKey(savedUnit) === normUnitKey(u)) ? " selected" : "";
+                return '<option value="' + escapeHtml(u) + '"' + sel + '>' + escapeHtml(u) + '</option>';
+              }).join("") +
+            '</select>')
+          : (item.unit ? ('<span class="math-token">' + escapeHtml(formatUnitWithParens(item.unit)) + '</span>') : '');
         body =
           '<div class="math-line">' +
           '<span class="math-token">' + (item.prefix || "Answer =") + '</span>' +
-          '<input type="text" inputmode="text" class="num-input" id="num_' + qKey + '" value="' + escapeHtml(saved || "") + '" placeholder="?" oninput="saveField(\'' + qKey + '\', this.value)" /><button type="button" class="sign-toggle-btn" tabindex="-1" onclick="toggleNumSign(this)" title="Toggle negative/positive sign (±)">±</button>' +
-          '<span class="math-token">' + (item.unit || "") + '</span>' +
+          signBtn +
+          '<input type="text" inputmode="text" class="num-input" id="num_' + qKey + '" value="' + escapeHtml(saved || "") + '" placeholder="?" oninput="saveField(\'' + qKey + '\', this.value)" />' +
+          unitHtml +
           '</div>';
       }
 
@@ -1396,6 +1627,7 @@
         '<div id="summaryWrap"></div>';
 
       document.getElementById("appRoot").innerHTML = html;
+      updateQuizProgressChip();
     }
 
     function gradeQuizSlots(tokens, qKey) {
@@ -1486,20 +1718,38 @@
               : ("❌ Incorrect (0/" + pts + " pts) — Review your choice and try again.");
           } else if (item.type === "numeric") {
             const saved = quizState[qKey] || "";
-            const ok = isNumMatch(saved, item.answer, 0.02);
-            if (ok) earned = pts;
+            const uList = getUnitOptionsForQuestion(item.unit, item.units, LAB_CODE + "_" + qKey);
+            const hasUnit = uList.length > 0;
+            const savedUnit = quizState[qKey + "__unit"] || "";
+            const numOk = isNumMatch(saved, item.answer, 0.02);
+            const unitOk = hasUnit ? isUnitMatch(savedUnit, item.unit) : true;
+            const oppSign = !numOk && shouldShowSignToggle(item, item.prefix, item.prompt, item.answer) && isOppositeSignMatch(saved, item.answer, 0.02);
+
             const inp = document.getElementById("num_" + qKey);
-            if (inp) { inp.classList.remove("ok", "bad"); inp.classList.add(ok ? "ok" : "bad"); }
-            fbMsg = ok
-              ? ("✅ Correct (+" + pts + " pts)")
-              : ("❌ Incorrect (0/" + pts + " pts) — Check your calculation and try again.");
+            const uEl = document.getElementById("unit_" + qKey);
+            if (inp) { inp.classList.remove("ok", "bad"); inp.classList.add(numOk ? "ok" : "bad"); }
+            if (uEl) { uEl.classList.remove("ok", "bad"); uEl.classList.add(unitOk ? "ok" : "bad"); }
+
+            const sp = splitNumericPoints(pts, hasUnit);
+            const signCredit = oppSign ? (sp.numPts >= 4 ? Math.max(1, Math.round(sp.numPts * 0.25)) : (sp.numPts >= 2 ? 1 : 0)) : 0;
+            earned = (numOk ? sp.numPts : signCredit) + (unitOk ? sp.unitPts : 0);
+
+            if (earned === pts) {
+              fbMsg = "✅ Correct value & unit! (+" + pts + " pts)";
+            } else {
+              const wrongParts = [];
+              if (!numOk) wrongParts.push(oppSign ? "Sign / Direction" : "Numeric Calculation");
+              if (hasUnit && !unitOk) wrongParts.push("Unit");
+              fbMsg = "❌ Earned " + earned + "/" + pts + " pts — Please review: " + wrongParts.join(", ") + ".";
+            }
           } else if (item.type === "problem3line") {
             const ok1 = gradeQuizSlots(item.line1, qKey);
             const ok2 = gradeQuizInputs(item.line2, qKey);
             const ansVal = quizState[qKey + "__ans"] || "";
             const unitVal = quizState[qKey + "__unit"] || "";
             const ok3Num = isNumMatch(ansVal, item.line3.ans, 0.02);
-            const ok3Unit = String(unitVal).trim() === String(item.line3.unit).trim();
+            const oppSign3 = !ok3Num && shouldShowSignToggle(item.line3, item.line3.label, item.prompt, item.line3.ans) && isOppositeSignMatch(ansVal, item.line3.ans, 0.02);
+            const ok3Unit = isUnitMatch(unitVal, item.line3.unit);
 
             const ansEl = document.getElementById("ans_" + qKey);
             const unitEl = document.getElementById("unit_" + qKey);
@@ -1507,12 +1757,13 @@
             if (unitEl) { unitEl.classList.remove("ok", "bad"); unitEl.classList.add(ok3Unit ? "ok" : "bad"); }
 
             const w = item.stepPoints || (pts === 8 ? [2, 2, 3, 1] : [Math.floor(pts*0.25), Math.floor(pts*0.25), Math.floor(pts*0.35), pts - 2*Math.floor(pts*0.25) - Math.floor(pts*0.35)]);
-            earned = (ok1 ? w[0] : 0) + (ok2 ? w[1] : 0) + (ok3Num ? w[2] : 0) + (ok3Unit ? w[3] : 0);
+            const signPartial3 = (oppSign3 && w[2] >= 2) ? 1 : 0;
+            earned = (ok1 ? w[0] : 0) + (ok2 ? w[1] : 0) + (ok3Num ? w[2] : signPartial3) + (ok3Unit ? w[3] : 0);
 
             const wrongParts = [];
             if (!ok1) wrongParts.push("Line 1 (Formula)");
             if (!ok2) wrongParts.push("Line 2 (Substitution)");
-            if (!ok3Num) wrongParts.push("Line 3 (Numeric Answer)");
+            if (!ok3Num) wrongParts.push(oppSign3 ? "Line 3 (Sign / Direction)" : "Line 3 (Numeric Answer)");
             if (!ok3Unit) wrongParts.push("Line 3 (Unit)");
 
             fbMsg = earned === pts
