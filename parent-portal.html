@@ -22,6 +22,9 @@
       --red: #dc2626;
       --red-bg: #fef2f2;
       --red-border: #fecaca;
+      --indigo: #4338ca;
+      --indigo-bg: #eef2ff;
+      --indigo-border: #c7d2fe;
       --radius: 14px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -74,6 +77,9 @@
     .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-outline { background: #ffffff; color: var(--text); border-color: #cbd5e1; }
     .btn-outline:hover { background: #f1f5f9; }
+    .btn-sm {
+      min-height: 34px; padding: 5px 12px; font-size: 0.82rem; border-radius: 8px;
+    }
 
     .err-box {
       margin-top: 12px; padding: 10px 14px; border-radius: 10px;
@@ -91,36 +97,84 @@
     }
     .kpi-val { font-size: 1.55rem; font-weight: 900; color: #1e3a8a; }
     .kpi-lbl { font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-top: 2px; }
+    .kpi-sub { font-size: 0.75rem; font-weight: 700; color: var(--indigo); margin-top: 3px; }
 
+    /* Primary Two-Tab Navigation (Overview vs Live Slides Details) */
+    .main-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      background: #f1f5f9; padding: 6px; border-radius: 12px;
+      border: 1.5px solid #cbd5e1; margin: 16px 0 14px;
+    }
+    @media (max-width: 600px) { .main-tabs { grid-template-columns: 1fr; } }
+    .main-tab-btn {
+      min-height: 46px; padding: 10px 14px; border-radius: 9px;
+      border: 1.5px solid transparent; background: transparent;
+      color: #334155; font-size: 0.94rem; font-weight: 800;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      gap: 8px; transition: all 0.15s ease;
+    }
+    .main-tab-btn:hover { background: rgba(255, 255, 255, 0.65); }
+    .main-tab-btn.active {
+      background: #ffffff; color: #1d4ed8; border-color: #bfdbfe;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+    .main-tab-btn .cnt {
+      background: #e2e8f0; color: #1e293b; padding: 2px 9px;
+      border-radius: 999px; font-size: 0.8rem; font-weight: 800;
+    }
+    .main-tab-btn.active .cnt {
+      background: #dbeafe; color: #1e40af;
+    }
+
+    /* Sub-Filter Bar inside each tab */
+    .sub-controls {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
+    }
     .filter-bar {
-      display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 18px;
+      display: flex; gap: 8px; flex-wrap: wrap;
     }
     .filter-pill {
-      min-height: 38px; padding: 6px 14px; border-radius: 999px;
+      min-height: 36px; padding: 5px 13px; border-radius: 999px;
       border: 1.5px solid #cbd5e1; background: #ffffff; color: #334155;
-      font-size: 0.86rem; font-weight: 800; cursor: pointer;
+      font-size: 0.84rem; font-weight: 800; cursor: pointer;
       display: inline-flex; align-items: center; gap: 6px;
     }
     .filter-pill.active { background: #1d4ed8; color: #ffffff; border-color: #1d4ed8; }
     .filter-pill .cnt {
-      background: rgba(15, 23, 42, 0.1); padding: 1px 7px; border-radius: 999px; font-size: 0.78rem;
+      background: rgba(15, 23, 42, 0.1); padding: 1px 7px; border-radius: 999px; font-size: 0.76rem;
     }
     .filter-pill.active .cnt { background: rgba(255, 255, 255, 0.25); }
 
-    .item-list { display: flex; flex-direction: column; gap: 10px; }
+    .lesson-filter-select {
+      min-height: 38px; padding: 6px 12px; border-radius: 10px;
+      border: 1.5px solid #cbd5e1; font-size: 0.86rem; font-weight: 700;
+      width: auto; min-width: 220px; background: #ffffff; color: #0f172a;
+    }
+
+    .item-list { display: flex; flex-direction: column; gap: 12px; }
     .report-row {
       background: #ffffff; border: 1.5px solid var(--border);
-      border-radius: 12px; padding: 14px 16px;
+      border-radius: 12px; padding: 15px 16px;
       display: flex; justify-content: space-between; align-items: flex-start;
       gap: 12px; flex-wrap: wrap;
     }
     .report-row.missed {
       background: #fffafa; border-color: #fecaca;
     }
+    .report-row.in-progress {
+      background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+      border: 1.5px dashed #818cf8;
+    }
     .row-main { flex: 1; min-width: 240px; }
     .row-title { font-size: 1rem; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .row-meta { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
-    .row-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .row-meta { font-size: 0.86rem; color: var(--muted); margin-top: 5px; font-weight: 600; }
+    .row-note {
+      font-size: 0.82rem; color: #3730a3; margin-top: 6px;
+      background: rgba(255, 255, 255, 0.78); padding: 5px 10px;
+      border-radius: 8px; border: 1px solid #c7d2fe; display: inline-block;
+    }
+    .row-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px; align-items: center; }
 
     .pill {
       display: inline-flex; align-items: center; gap: 5px;
@@ -128,6 +182,7 @@
       border: 1px solid transparent;
     }
     .pill-stage { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+    .pill-progress { background: var(--indigo-bg); color: var(--indigo); border-color: var(--indigo-border); }
     .pill-inclass { background: var(--green-bg); color: #065f46; border-color: var(--green-border); }
     .pill-outside { background: var(--amber-bg); color: #92400e; border-color: var(--amber-border); }
     .pill-delay { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
@@ -135,11 +190,20 @@
     .pill-correct { background: var(--green-bg); color: #065f46; border-color: var(--green-border); }
     .pill-try { background: var(--amber-bg); color: #92400e; border-color: var(--amber-border); }
 
+    .drill-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 800;
+      background: #ffffff; color: #1d4ed8; border: 1.5px solid #93c5fd;
+      cursor: pointer; transition: all 0.14s ease;
+    }
+    .drill-btn:hover { background: #eff6ff; border-color: #1d4ed8; }
+
     .score-box {
-      text-align: right; min-width: 140px;
+      text-align: right; min-width: 155px;
     }
     .score-val { font-size: 1.12rem; font-weight: 900; color: #1e3a8a; }
     .score-tier { font-size: 0.8rem; font-weight: 700; color: #059669; }
+    .score-tier.partial { color: #4338ca; }
     .vcode {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.76rem; color: #64748b; margin-top: 4px;
@@ -148,7 +212,7 @@
       text-align: center; padding: 28px; color: var(--muted); font-weight: 700;
       background: #f8fafc; border-radius: 12px; border: 1px dashed #cbd5e1;
     }
-  
+
     /* =========================================================================
        v10 FEEDBACK & SUGGESTIONS MODAL (Bilingual, Accessible, Space-Compatible)
        ========================================================================= */
@@ -285,7 +349,20 @@
 
         <div class="kpi-grid" id="kpiGrid"></div>
 
-        <div class="filter-bar" id="filterBar"></div>
+        <!-- Primary Two-Tab Switcher -->
+        <div class="main-tabs" role="tablist">
+          <button type="button" class="main-tab-btn active" id="tabOverviewBtn" onclick="setMainTab('OVERVIEW')">
+            <span>📊 الملخص العام / Overview</span>
+            <span class="cnt" id="tabOverviewCnt">0</span>
+          </button>
+          <button type="button" class="main-tab-btn" id="tabSlidesBtn" onclick="setMainTab('SLIDES')">
+            <span>⚡ تفاصيل المشاركة في الحصص / Live Slides</span>
+            <span class="cnt" id="tabSlidesCnt">0</span>
+          </button>
+        </div>
+
+        <!-- Sub-filters contextual to active tab -->
+        <div class="sub-controls" id="subControlsBar"></div>
 
         <div class="item-list" id="reportList"></div>
       </div>
@@ -380,7 +457,10 @@
     const API_URL = "https://script.google.com/macros/s/AKfycby9mpCOTNpfOyrEfCMK82lNDtK-Vg9hjys14r4po6O7Qy7IWfB7BraprK5pCIGHIKxV3g/exec";
 
     let reportData = null;
-    let activeFilter = "ALL";
+    let activeMainTab = "OVERVIEW";       // "OVERVIEW" | "SLIDES"
+    let overviewStageFilter = "ALL";      // "ALL" | "LESSON" | "HW" | "QUIZ"
+    let slidesStatusFilter = "ALL";       // "ALL" | "CORRECT" | "ATTEMPTED" | "MISSING"
+    let slidesLessonFilter = "ALL";       // "ALL" | "<LAB_CODE_UPPER>"
 
     function escapeHtml(str) {
       return String(str === null || str === undefined ? "" : str)
@@ -499,10 +579,184 @@
       }
     }
 
-    function setFilter(f) {
-      activeFilter = f;
-      renderFilterBar();
+    // Build combined Overview items: In-Progress Lessons (auto-computed) + Completed Results (LESSON, HW, QUIZ)
+    function buildOverviewEntries() {
+      const results = reportData ? (reportData.results || []) : [];
+      const live = reportData ? (reportData.liveParticipation || []) : [];
+
+      // Precompute average live slide response delay and slide count per lesson labCode
+      const lessonStatsMap = {};
+      live.forEach(function(item) {
+        const lcRaw = String(item.labCode || "").trim();
+        const lcKey = lcRaw.toUpperCase();
+        if (!lcKey) return;
+        if (!lessonStatsMap[lcKey]) {
+          lessonStatsMap[lcKey] = {
+            labCode: lcRaw,
+            items: [],
+            delaySum: 0,
+            delayCount: 0,
+            latestMs: 0,
+            latestIso: ""
+          };
+        }
+        const entry = lessonStatsMap[lcKey];
+        entry.items.push(item);
+
+        const ms = Number(item.sortMs) || (item.timestamp ? Date.parse(item.timestamp) : 0) || 0;
+        if (ms >= entry.latestMs) {
+          entry.latestMs = ms;
+          entry.latestIso = item.timestamp || item.openedAt || entry.latestIso;
+        }
+
+        const isMiss = item.answered === false || item.status === "MISSING";
+        if (!isMiss && item.delaySeconds !== null && item.delaySeconds !== undefined && item.delaySeconds !== "" && !isNaN(Number(item.delaySeconds))) {
+          entry.delaySum += Math.max(0, Number(item.delaySeconds));
+          entry.delayCount += 1;
+        }
+      });
+
+      const completedLessonKeys = {};
+      results.forEach(function(r) {
+        if (r.stage === "LESSON") {
+          completedLessonKeys[String(r.labCode || "").trim().toUpperCase()] = true;
+        }
+      });
+
+      // Build partial summary cards for ongoing lessons (opened checkpoints exist, no final LESSON submission yet)
+      const partialLessons = [];
+      Object.keys(lessonStatsMap).forEach(function(lcKey) {
+        if (completedLessonKeys[lcKey]) return;
+        const st = lessonStatsMap[lcKey];
+        if (!st.items.length) return;
+
+        // Sort slides numerically (S2, S4, S6...)
+        const sortedSlides = st.items.slice().sort(function(a, b) {
+          return (Number(a.slide) || 0) - (Number(b.slide) || 0);
+        });
+
+        const totalOpened = sortedSlides.length;
+        let answeredCnt = 0;
+        let correctCnt = 0;
+        let outsideCnt = 0;
+        const slideTokens = [];
+
+        sortedSlides.forEach(function(it) {
+          const isMiss = it.answered === false || it.status === "MISSING";
+          const sNum = String(it.slide || "").trim();
+          if (isMiss) {
+            slideTokens.push("S" + sNum + ":–");
+          } else {
+            answeredCnt++;
+            if (it.status === "CORRECT") {
+              correctCnt++;
+              slideTokens.push("S" + sNum + ":✓");
+            } else {
+              slideTokens.push("S" + sNum + ":✗");
+            }
+            if (it.timingStatus === "OUTSIDE_CLASS") outsideCnt++;
+          }
+        });
+
+        const partPct = totalOpened > 0 ? Math.round((answeredCnt / totalOpened) * 100) : 0;
+        const accPct = answeredCnt > 0 ? Math.round((correctCnt / answeredCnt) * 100) : 0;
+        const avgDelaySec = st.delayCount > 0 ? (st.delaySum / st.delayCount) : null;
+
+        let timingStatus = "IN_CLASS";
+        if (answeredCnt === 0) timingStatus = "NONE";
+        else if (outsideCnt === answeredCnt) timingStatus = "OUTSIDE_CLASS";
+
+        partialLessons.push({
+          isPartial: true,
+          stage: "LESSON",
+          labCode: st.labCode,
+          timestamp: st.latestIso,
+          sortMs: st.latestMs,
+          totalScore: "Participation: " + partPct + "% | Accuracy: " + accPct + "%",
+          breakdown: "حتى الآن: المشاركة " + answeredCnt + "/" + totalOpened + " (" + partPct + "%) | الدقة " + correctCnt + "/" + Math.max(1, answeredCnt) + " (" + accPct + "%) | " + slideTokens.join(" "),
+          timingStatus: timingStatus,
+          avgDelaySec: avgDelaySec,
+          slideCount: totalOpened
+        });
+      });
+
+      partialLessons.sort(function(a, b) { return (b.sortMs || 0) - (a.sortMs || 0); });
+
+      const officialEntries = results.map(function(r) {
+        const lcKey = String(r.labCode || "").trim().toUpperCase();
+        const st = lessonStatsMap[lcKey];
+        return {
+          isPartial: false,
+          stage: r.stage,
+          labCode: r.labCode,
+          timestamp: r.timestamp,
+          totalScore: r.totalScore,
+          breakdown: r.breakdown,
+          tier: r.tier,
+          verificationCode: r.verificationCode,
+          timingStatus: r.timingStatus,
+          delaySeconds: r.delaySeconds,
+          avgDelaySec: (r.stage === "LESSON" && st && st.delayCount > 0) ? (st.delaySum / st.delayCount) : null,
+          slideCount: (r.stage === "LESSON" && st) ? st.items.length : 0
+        };
+      });
+
+      return {
+        all: partialLessons.concat(officialEntries),
+        partialCount: partialLessons.length,
+        officialCount: officialEntries.length
+      };
+    }
+
+    function setMainTab(tab) {
+      activeMainTab = tab;
+      renderTabHeader();
+      renderSubControls();
       renderList();
+    }
+
+    function setOverviewStageFilter(stage) {
+      overviewStageFilter = stage;
+      renderSubControls();
+      renderList();
+    }
+
+    function setSlidesStatusFilter(st) {
+      slidesStatusFilter = st;
+      renderSubControls();
+      renderList();
+    }
+
+    function setSlidesLessonFilter(lc) {
+      slidesLessonFilter = lc;
+      renderSubControls();
+      renderList();
+    }
+
+    function viewSlidesForLesson(labCode) {
+      activeMainTab = "SLIDES";
+      slidesLessonFilter = String(labCode || "ALL").trim().toUpperCase();
+      slidesStatusFilter = "ALL";
+      renderTabHeader();
+      renderSubControls();
+      renderList();
+      const tabEl = document.getElementById("tabSlidesBtn");
+      if (tabEl) tabEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function renderTabHeader() {
+      const ov = buildOverviewEntries();
+      const live = reportData ? (reportData.liveParticipation || []) : [];
+
+      const ovBtn = document.getElementById("tabOverviewBtn");
+      const slBtn = document.getElementById("tabSlidesBtn");
+      if (ovBtn) ovBtn.classList.toggle("active", activeMainTab === "OVERVIEW");
+      if (slBtn) slBtn.classList.toggle("active", activeMainTab === "SLIDES");
+
+      const ovCnt = document.getElementById("tabOverviewCnt");
+      const slCnt = document.getElementById("tabSlidesCnt");
+      if (ovCnt) ovCnt.textContent = ov.all.length;
+      if (slCnt) slCnt.textContent = live.length;
     }
 
     function renderReport() {
@@ -515,108 +769,193 @@
 
       const results = reportData.results || [];
       const live = reportData.liveParticipation || [];
+      const ov = buildOverviewEntries();
       const liveAnswered = live.filter(function(x) { return x.answered !== false && x.status !== "MISSING"; });
       const liveMissed = live.filter(function(x) { return x.answered === false || x.status === "MISSING"; });
       const outsideCount = results.filter(function(r) { return r.timingStatus === "OUTSIDE_CLASS"; }).length +
         liveAnswered.filter(function(x) { return x.timingStatus === "OUTSIDE_CLASS"; }).length;
 
+      const partialSub = ov.partialCount > 0
+        ? ('<div class="kpi-sub ar">+ ' + ov.partialCount + ' درس قيد الاستكمال</div>')
+        : '';
+
       document.getElementById("kpiGrid").innerHTML =
-        '<div class="kpi-card"><div class="kpi-val">' + results.length + '</div><div class="kpi-lbl">Official Scores / التقييمات</div></div>' +
+        '<div class="kpi-card"><div class="kpi-val">' + results.length + '</div><div class="kpi-lbl">Official Scores / التقييمات الرسمية</div>' + partialSub + '</div>' +
         '<div class="kpi-card"><div class="kpi-val" style="color:#059669;">' + liveAnswered.length + '</div><div class="kpi-lbl">Answered Slides / شرائح مجابة</div></div>' +
         '<div class="kpi-card"><div class="kpi-val" style="color:#dc2626;">' + liveMissed.length + '</div><div class="kpi-lbl">Missed Slides / لم يشارك</div></div>' +
         '<div class="kpi-card"><div class="kpi-val" style="color:#b45309;">' + outsideCount + '</div><div class="kpi-lbl">Outside Class / خارج الدرس</div></div>';
 
-      renderFilterBar();
+      renderTabHeader();
+      renderSubControls();
       renderList();
     }
 
-    function renderFilterBar() {
-      const results = reportData.results || [];
-      const live = reportData.liveParticipation || [];
-      const lessonCnt = results.filter(function(r) { return r.stage === "LESSON"; }).length;
-      const hwCnt = results.filter(function(r) { return r.stage === "HW"; }).length;
-      const quizCnt = results.filter(function(r) { return r.stage === "QUIZ"; }).length;
+    function renderSubControls() {
+      const bar = document.getElementById("subControlsBar");
+      if (!bar || !reportData) return;
 
-      const tabs = [
-        { id: "ALL", label: "All / الكل", count: results.length + live.length },
-        { id: "LIVE", label: "⚡ Live Slides / الشرائح المباشرة", count: live.length },
-        { id: "LESSON", label: "📘 Lessons / الدروس", count: lessonCnt },
-        { id: "HW", label: "📝 Homework / الواجبات", count: hwCnt },
-        { id: "QUIZ", label: "🎯 Quizzes / الكويزات", count: quizCnt }
-      ];
+      if (activeMainTab === "OVERVIEW") {
+        const ov = buildOverviewEntries().all;
+        const lessonCnt = ov.filter(function(x) { return x.stage === "LESSON"; }).length;
+        const hwCnt = ov.filter(function(x) { return x.stage === "HW"; }).length;
+        const quizCnt = ov.filter(function(x) { return x.stage === "QUIZ"; }).length;
 
-      document.getElementById("filterBar").innerHTML = tabs.map(function(t) {
-        return '<button class="filter-pill ' + (activeFilter === t.id ? "active" : "") + '" onclick="setFilter(\'' + t.id + '\')">' +
-          t.label + ' <span class="cnt">' + t.count + '</span></button>';
-      }).join("");
+        const pills = [
+          { id: "ALL", label: "الكل / All", count: ov.length },
+          { id: "LESSON", label: "📘 الدروس / Lessons", count: lessonCnt },
+          { id: "HW", label: "📝 الواجبات / Homework", count: hwCnt },
+          { id: "QUIZ", label: "🎯 الكويزات / Quizzes", count: quizCnt }
+        ];
+
+        bar.innerHTML =
+          '<div class="filter-bar">' +
+            pills.map(function(p) {
+              return '<button type="button" class="filter-pill ' + (overviewStageFilter === p.id ? "active" : "") +
+                '" onclick="setOverviewStageFilter(\'' + p.id + '\')">' +
+                p.label + ' <span class="cnt">' + p.count + '</span></button>';
+            }).join("") +
+          '</div>';
+      } else {
+        const live = reportData.liveParticipation || [];
+        const correctCnt = live.filter(function(x) { return x.answered !== false && x.status === "CORRECT"; }).length;
+        const attemptCnt = live.filter(function(x) { return x.answered !== false && x.status !== "MISSING" && x.status !== "CORRECT"; }).length;
+        const missedCnt = live.filter(function(x) { return x.answered === false || x.status === "MISSING"; }).length;
+
+        // Distinct lesson codes in liveParticipation
+        const lessonCodes = [];
+        const seenLc = {};
+        live.forEach(function(item) {
+          const raw = String(item.labCode || "").trim();
+          const up = raw.toUpperCase();
+          if (up && !seenLc[up]) {
+            seenLc[up] = true;
+            lessonCodes.push({ up: up, label: raw });
+          }
+        });
+
+        const statusPills = [
+          { id: "ALL", label: "الكل / All", count: live.length },
+          { id: "CORRECT", label: "✅ صحيحة / Correct", count: correctCnt },
+          { id: "ATTEMPTED", label: "💡 محاولة / Attempted", count: attemptCnt },
+          { id: "MISSING", label: "❌ لم يشارك / Missed", count: missedCnt }
+        ];
+
+        const lessonSelectHtml = lessonCodes.length > 0
+          ? ('<select class="lesson-filter-select" onchange="setSlidesLessonFilter(this.value)" aria-label="Filter by lesson">' +
+              '<option value="ALL"' + (slidesLessonFilter === "ALL" ? ' selected' : '') + '>📘 كل الدروس / All Lessons (' + live.length + ')</option>' +
+              lessonCodes.map(function(lc) {
+                return '<option value="' + escapeHtml(lc.up) + '"' + (slidesLessonFilter === lc.up ? ' selected' : '') + '>' + escapeHtml(lc.label) + '</option>';
+              }).join("") +
+            '</select>')
+          : '';
+
+        bar.innerHTML =
+          '<div class="filter-bar">' +
+            statusPills.map(function(p) {
+              return '<button type="button" class="filter-pill ' + (slidesStatusFilter === p.id ? "active" : "") +
+                '" onclick="setSlidesStatusFilter(\'' + p.id + '\')">' +
+                p.label + ' <span class="cnt">' + p.count + '</span></button>';
+            }).join("") +
+          '</div>' +
+          '<div>' + lessonSelectHtml + '</div>';
+      }
     }
 
     function renderList() {
-      const results = reportData.results || [];
-      const live = reportData.liveParticipation || [];
+      if (!reportData) return;
       const listEl = document.getElementById("reportList");
       let rowsHtml = "";
 
-      const showResults = activeFilter === "ALL" || activeFilter === "LESSON" || activeFilter === "HW" || activeFilter === "QUIZ";
-      const showLive = activeFilter === "ALL" || activeFilter === "LIVE";
-
-      if (showResults) {
-        const filteredRes = results.filter(function(r) {
-          return activeFilter === "ALL" || r.stage === activeFilter;
-        });
-        // Precompute average live slide response delay per lesson labCode
-        const lessonDelayStats = {};
-        live.forEach(function(item) {
-          const isMiss = item.answered === false || item.status === "MISSING";
-          if (isMiss) return;
-          if (item.delaySeconds === null || item.delaySeconds === undefined || item.delaySeconds === "" || isNaN(Number(item.delaySeconds))) return;
-          const lcKey = String(item.labCode || "").trim().toUpperCase();
-          if (!lcKey) return;
-          if (!lessonDelayStats[lcKey]) lessonDelayStats[lcKey] = { sum: 0, count: 0 };
-          lessonDelayStats[lcKey].sum += Math.max(0, Number(item.delaySeconds));
-          lessonDelayStats[lcKey].count += 1;
+      if (activeMainTab === "OVERVIEW") {
+        const entries = buildOverviewEntries().all.filter(function(e) {
+          return overviewStageFilter === "ALL" || e.stage === overviewStageFilter;
         });
 
-        filteredRes.forEach(function(r) {
+        entries.forEach(function(r) {
           const stageIcon = r.stage === "QUIZ" ? "🎯 QUIZ" : r.stage === "HW" ? "📝 HW" : "📘 LESSON";
-          const timingBadge = r.timingStatus === "OUTSIDE_CLASS"
-            ? '<span class="pill pill-outside ar">🟠 أجاب خارج الدرس (Outside Class)</span>'
-            : '<span class="pill pill-inclass ar">🟢 أثناء الدرس (In-Class)</span>';
-          let delayBadge = "";
-          if (r.stage === "LESSON") {
-            const lcKey = String(r.labCode || "").trim().toUpperCase();
-            const stat = lessonDelayStats[lcKey];
-            if (stat && stat.count > 0) {
-              const avgDelayText = formatDelayArabic(stat.sum / stat.count);
+
+          if (r.isPartial) {
+            const statusBadge = '<span class="pill pill-progress ar">⏳ درس قيد الاستكمال — لم ينتهِ الدرس بعد (In Progress)</span>';
+            let timingBadge = "";
+            if (r.timingStatus === "OUTSIDE_CLASS") {
+              timingBadge = '<span class="pill pill-outside ar">🟠 أجاب خارج الدرس (Outside Class)</span>';
+            } else if (r.timingStatus === "IN_CLASS") {
+              timingBadge = '<span class="pill pill-inclass ar">🟢 أثناء الدرس (In-Class)</span>';
+            }
+            const avgText = formatDelayArabic(r.avgDelaySec);
+            const speedBadge = avgText
+              ? '<span class="pill pill-delay ar">⚡ متوسط سرعة التفاعل: ' + escapeHtml(avgText) + '</span>'
+              : '';
+            const drillBtn = r.slideCount > 0
+              ? '<button type="button" class="drill-btn ar" onclick="viewSlidesForLesson(\'' + escapeHtml(r.labCode) + '\')">🔍 عرض شرائح هذا الدرس (' + r.slideCount + ')</button>'
+              : '';
+
+            rowsHtml +=
+              '<div class="report-row in-progress">' +
+                '<div class="row-main">' +
+                  '<div class="row-title"><span class="pill pill-stage">' + stageIcon + '</span> ' + escapeHtml(r.labCode) + '</div>' +
+                  '<div class="row-meta">' + escapeHtml(r.breakdown) + (r.timestamp ? (' • ' + formatShortDate(r.timestamp)) : '') + '</div>' +
+                  '<div class="row-note ar">📌 نتائج جزئية للشرائح المفتوحة حتى الآن؛ ستصدر النتيجة النهائية ورمز التحقق فور انتهاء الدرس.</div>' +
+                  '<div class="row-badges">' + statusBadge + timingBadge + speedBadge + drillBtn + '</div>' +
+                '</div>' +
+                '<div class="score-box">' +
+                  '<div class="score-val">' + escapeHtml(r.totalScore) + '</div>' +
+                  '<div class="score-tier partial">Partial • قيد الاستكمال</div>' +
+                '</div>' +
+              '</div>';
+          } else {
+            const timingBadge = r.timingStatus === "OUTSIDE_CLASS"
+              ? '<span class="pill pill-outside ar">🟠 أجاب خارج الدرس (Outside Class)</span>'
+              : '<span class="pill pill-inclass ar">🟢 أثناء الدرس (In-Class)</span>';
+
+            let delayBadge = "";
+            if (r.stage === "LESSON") {
+              const avgDelayText = formatDelayArabic(r.avgDelaySec);
               if (avgDelayText) {
                 delayBadge = '<span class="pill pill-delay ar">⚡ متوسط سرعة التفاعل: ' + escapeHtml(avgDelayText) + '</span>';
               }
+            } else {
+              const delayText = formatDelayArabic(r.delaySeconds);
+              if (delayText) {
+                delayBadge = '<span class="pill pill-delay ar">⏱️ بعد فتح النشاط بـ: ' + escapeHtml(delayText) + '</span>';
+              }
             }
-          } else {
-            const delayText = formatDelayArabic(r.delaySeconds);
-            if (delayText) {
-              delayBadge = '<span class="pill pill-delay ar">⏱️ بعد فتح النشاط بـ: ' + escapeHtml(delayText) + '</span>';
-            }
+
+            const drillBtn = (r.stage === "LESSON" && r.slideCount > 0)
+              ? '<button type="button" class="drill-btn ar" onclick="viewSlidesForLesson(\'' + escapeHtml(r.labCode) + '\')">🔍 عرض شرائح هذا الدرس (' + r.slideCount + ')</button>'
+              : '';
+
+            rowsHtml +=
+              '<div class="report-row">' +
+                '<div class="row-main">' +
+                  '<div class="row-title"><span class="pill pill-stage">' + stageIcon + '</span> ' + escapeHtml(r.labCode) + '</div>' +
+                  '<div class="row-meta">' + escapeHtml(r.breakdown || "") + (r.timestamp ? (' • ' + formatShortDate(r.timestamp)) : '') + '</div>' +
+                  '<div class="row-badges">' + timingBadge + delayBadge + drillBtn + '</div>' +
+                '</div>' +
+                '<div class="score-box">' +
+                  '<div class="score-val">' + escapeHtml(r.totalScore) + '</div>' +
+                  '<div class="score-tier">' + escapeHtml(r.tier || "") + '</div>' +
+                  (r.verificationCode ? ('<div class="vcode">' + escapeHtml(r.verificationCode) + '</div>') : '') +
+                '</div>' +
+              '</div>';
           }
-
-          rowsHtml +=
-            '<div class="report-row">' +
-              '<div class="row-main">' +
-                '<div class="row-title"><span class="pill pill-stage">' + stageIcon + '</span> ' + escapeHtml(r.labCode) + '</div>' +
-                '<div class="row-meta">' + escapeHtml(r.breakdown || "") + (r.timestamp ? (' • ' + formatShortDate(r.timestamp)) : '') + '</div>' +
-                '<div class="row-badges">' + timingBadge + delayBadge + '</div>' +
-              '</div>' +
-              '<div class="score-box">' +
-                '<div class="score-val">' + escapeHtml(r.totalScore) + '</div>' +
-                '<div class="score-tier">' + escapeHtml(r.tier || "") + '</div>' +
-                (r.verificationCode ? ('<div class="vcode">' + escapeHtml(r.verificationCode) + '</div>') : '') +
-              '</div>' +
-            '</div>';
         });
-      }
 
-      if (showLive) {
-        live.forEach(function(item) {
+        listEl.innerHTML = rowsHtml || '<div class="empty-box">No completed or active summaries in this category yet / لا توجد ملخصات دروس أو واجبات أو كويزات في هذا القسم بعد.</div>';
+      } else {
+        const live = reportData.liveParticipation || [];
+        const filteredLive = live.filter(function(item) {
+          const isMissing = item.answered === false || item.status === "MISSING";
+          if (slidesLessonFilter !== "ALL" && String(item.labCode || "").trim().toUpperCase() !== slidesLessonFilter) {
+            return false;
+          }
+          if (slidesStatusFilter === "CORRECT") return !isMissing && item.status === "CORRECT";
+          if (slidesStatusFilter === "ATTEMPTED") return !isMissing && item.status !== "CORRECT";
+          if (slidesStatusFilter === "MISSING") return isMissing;
+          return true;
+        });
+
+        filteredLive.forEach(function(item) {
           const isMissing = item.answered === false || item.status === "MISSING";
           const delayText = formatDelayArabic(item.delaySeconds);
           let badges = "";
@@ -644,9 +983,9 @@
               '</div>' +
             '</div>';
         });
-      }
 
-      listEl.innerHTML = rowsHtml || '<div class="empty-box">No records found for this filter / لا توجد سجلات في هذا القسم بعد.</div>';
+        listEl.innerHTML = rowsHtml || '<div class="empty-box">No live slide records match this filter / لا توجد شرائح مطابقة للتصفية المختارة.</div>';
+      }
     }
 
     async function verifyCert() {
