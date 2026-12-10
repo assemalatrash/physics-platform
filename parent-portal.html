@@ -199,14 +199,113 @@
     .drill-btn:hover { background: #eff6ff; border-color: #1d4ed8; }
 
     .score-box {
-      text-align: right; min-width: 155px;
+      min-width: 245px;
+      background: linear-gradient(135deg, #eff6ff 0%, #ecfdf5 100%);
+      border: 2px solid #2563eb;
+      border-radius: 13px;
+      padding: 12px 16px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      align-self: stretch;
     }
-    .score-val { font-size: 1.12rem; font-weight: 900; color: #1e3a8a; }
-    .score-tier { font-size: 0.8rem; font-weight: 700; color: #059669; }
-    .score-tier.partial { color: #4338ca; }
+    .score-box.partial-box {
+      background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);
+      border: 2px dashed #6366f1;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.10);
+    }
+    @media (max-width: 640px) {
+      .score-box { width: 100%; min-width: 100%; }
+    }
+    .score-eyebrow {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #1e40af;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #bfdbfe;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .score-box.partial-box .score-eyebrow {
+      color: #4338ca;
+      border-color: #c7d2fe;
+    }
+    .score-metrics-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+    }
+    .score-metric-chip {
+      flex: 1;
+      min-width: 102px;
+      background: #ffffff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 10px;
+      padding: 6px 10px;
+    }
+    .score-metric-chip.acc {
+      border-color: #6ee7b7;
+      background: #f0fdf4;
+    }
+    .score-metric-lbl {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #475569;
+    }
+    .score-metric-num {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #1e3a8a;
+      line-height: 1.2;
+    }
+    .score-metric-chip.acc .score-metric-num {
+      color: #065f46;
+    }
+    .score-val {
+      font-size: 1.48rem;
+      font-weight: 900;
+      color: #065f46;
+      background: #ffffff;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 10px;
+      padding: 4px 16px;
+      line-height: 1.25;
+    }
+    .score-tier {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #065f46;
+      background: #d1fae5;
+      border: 1px solid #6ee7b7;
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+    .score-tier.partial {
+      color: #4338ca;
+      background: #e0e7ff;
+      border-color: #a5b4fc;
+    }
     .vcode {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.76rem; color: #64748b; margin-top: 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #334155;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #cbd5e1;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-top: 2px;
     }
     .empty-box {
       text-align: center; padding: 28px; color: var(--muted); font-weight: 700;
@@ -710,6 +809,9 @@
 
     function setMainTab(tab) {
       activeMainTab = tab;
+      const lessonEntriesCnt = ov.all.filter(function(x) { return x.stage === "LESSON"; }).length;
+      overviewStageFilter = lessonEntriesCnt > 0 ? "LESSON" : "ALL";
+
       renderTabHeader();
       renderSubControls();
       renderList();
@@ -861,6 +963,43 @@
       }
     }
 
+    function renderScoreBoxHtml(totalScore, tier, verificationCode, isPartial) {
+      const raw = String(totalScore || "").trim();
+      const lessonMatch = raw.match(/Participation:\s*(\d+%?)\s*\|\s*Accuracy:\s*(\d+%?)/i);
+      let mainScoreHtml = "";
+      if (lessonMatch) {
+        mainScoreHtml =
+          '<div class="score-metrics-row">' +
+            '<div class="score-metric-chip">' +
+              '<div class="score-metric-lbl">المشاركة / Participation</div>' +
+              '<div class="score-metric-num">' + escapeHtml(lessonMatch[1]) + '</div>' +
+            '</div>' +
+            '<div class="score-metric-chip acc">' +
+              '<div class="score-metric-lbl">الدقة / Accuracy</div>' +
+              '<div class="score-metric-num">' + escapeHtml(lessonMatch[2]) + '</div>' +
+            '</div>' +
+          '</div>';
+      } else {
+        mainScoreHtml = '<div class="score-val">' + escapeHtml(raw) + '</div>';
+      }
+
+      const eyebrow = isPartial
+        ? '<div class="score-eyebrow ar">⏳ النتيجة الجزئية / Partial Result</div>'
+        : '<div class="score-eyebrow ar">🏆 نتيجة الطالب / Student Result</div>';
+
+      const tierHtml = isPartial
+        ? '<div class="score-tier partial ar">⏳ قيد الاستكمال • In Progress</div>'
+        : (tier ? '<div class="score-tier">⭐ ' + escapeHtml(tier) + '</div>' : '');
+
+      const vcodeHtml = (!isPartial && verificationCode)
+        ? '<div class="vcode">' + escapeHtml(verificationCode) + '</div>'
+        : '';
+
+      return '<div class="score-box' + (isPartial ? ' partial-box' : '') + '">' +
+        eyebrow + mainScoreHtml + tierHtml + vcodeHtml +
+      '</div>';
+    }
+
     function renderList() {
       if (!reportData) return;
       const listEl = document.getElementById("reportList");
@@ -898,10 +1037,7 @@
                   '<div class="row-note ar">📌 نتائج جزئية للشرائح المفتوحة حتى الآن؛ ستصدر النتيجة النهائية ورمز التحقق فور انتهاء الدرس.</div>' +
                   '<div class="row-badges">' + statusBadge + timingBadge + speedBadge + drillBtn + '</div>' +
                 '</div>' +
-                '<div class="score-box">' +
-                  '<div class="score-val">' + escapeHtml(r.totalScore) + '</div>' +
-                  '<div class="score-tier partial">Partial • قيد الاستكمال</div>' +
-                '</div>' +
+                renderScoreBoxHtml(r.totalScore, "", "", true) +
               '</div>';
           } else {
             const timingBadge = r.timingStatus === "OUTSIDE_CLASS"
@@ -932,11 +1068,7 @@
                   '<div class="row-meta">' + escapeHtml(r.breakdown || "") + (r.timestamp ? (' • ' + formatShortDate(r.timestamp)) : '') + '</div>' +
                   '<div class="row-badges">' + timingBadge + delayBadge + drillBtn + '</div>' +
                 '</div>' +
-                '<div class="score-box">' +
-                  '<div class="score-val">' + escapeHtml(r.totalScore) + '</div>' +
-                  '<div class="score-tier">' + escapeHtml(r.tier || "") + '</div>' +
-                  (r.verificationCode ? ('<div class="vcode">' + escapeHtml(r.verificationCode) + '</div>') : '') +
-                '</div>' +
+                renderScoreBoxHtml(r.totalScore, r.tier, r.verificationCode, false) +
               '</div>';
           }
         });

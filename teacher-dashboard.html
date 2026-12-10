@@ -339,8 +339,8 @@
         <button class="btn btn-primary" id="revealBtn" onclick="toggleReveal()">🏆 Reveal 3 Lists</button>
         <button class="btn btn-outline" id="sortOrderBtn" onclick="toggleSortOrder()">⬇️ Newest First</button>
         <button class="btn btn-outline" id="autoRefreshBtn" onclick="toggleAutoRefresh()">⏱️ Auto-Refresh: ON (6s)</button>
-        <button class="btn btn-outline" id="startQTimerBtn" onclick="startQuestionTimerFromDashboard()" title="Start or reset question response timer after explaining">⏱️ ابدأ وقت السؤال</button>
-        <button class="btn btn-outline" id="teamsSyncBtn" onclick="openTeamsSyncModal()" title="Paste Microsoft Teams participants list to auto-mark absent students">📋 مطابقة حضور Teams</button>
+        <button class="btn btn-outline" id="startQTimerBtn" onclick="startQuestionTimerFromDashboard()" title="Start or reset question response timer after explaining">⏱️ Start Question Timer</button>
+        <button class="btn btn-outline" id="teamsSyncBtn" onclick="openTeamsSyncModal()" title="Paste Microsoft Teams participants list to auto-mark absent students">📋 Teams Attendance Sync</button>
         <button class="btn btn-outline" onclick="clearAbsences()" id="absentCountBtn" style="display:none;">Restore Absent (0)</button>
       </div>
     </div>
@@ -387,7 +387,7 @@
     <section class="fb-section" id="feedbackInboxSection">
       <div class="fb-head">
         <h2>
-          <span>💬 Feedback &amp; Suggestions Inbox — الملاحظات والاقتراحات</span>
+          <span>💬 Feedback &amp; Suggestions Inbox</span>
           <span class="fb-new-badge zero" id="fbNewBadge">0 New</span>
         </h2>
         <div class="fb-filters">
@@ -408,21 +408,21 @@
   <div class="tm-backdrop" id="tmBackdrop" onclick="if(event.target===this) closeTeamsSyncModal()">
     <div class="tm-modal" role="dialog" aria-modal="true" aria-labelledby="tmTitle">
       <div class="tm-head">
-        <h3 id="tmTitle">📋 مطابقة حضور Microsoft Teams — Auto-Exclude Absent Students</h3>
+        <h3 id="tmTitle">📋 Microsoft Teams Attendance Sync — Auto-Exclude Absent Students</h3>
         <button type="button" class="tm-close" onclick="closeTeamsSyncModal()" aria-label="Close">✕</button>
       </div>
       <div class="tm-body">
-        <div class="tm-guide" dir="rtl">
-          <strong>طريقة الاستخدام السريعة:</strong><br>
-          1. افتح قائمة المشاركين (<strong>Participants</strong>) في Microsoft Teams، اضغط داخلها ثم <strong>Ctrl + A</strong> ثم <strong>Ctrl + C</strong> (أو انسخ عمود الأسماء من تقرير حضور Teams).<br>
-          2. الصق القائمة في المربع أدناه؛ سيتعرّف النظام تلقائياً على الحاضرين ويحدّد الغائبين لاستبعادهم بضغطة واحدة.
+        <div class="tm-guide">
+          <strong>Quick How-To:</strong><br>
+          1. Open the <strong>Participants</strong> pane in Microsoft Teams, click inside it, and press <strong>Ctrl + A</strong> then <strong>Ctrl + C</strong> (or copy the participant names column from the Teams attendance report).<br>
+          2. Paste the list below; the system automatically matches present students and selects absent ones for one-click exclusion.
         </div>
         <div>
           <label for="teamsPasteInput" style="display:flex; justify-content:space-between; align-items:center;">
-            <span>Paste Teams Participants List / الصق قائمة أسماء الحاضرين من Teams:</span>
+            <span>Paste Microsoft Teams Participants List:</span>
             <button type="button" onclick="document.getElementById('teamsPasteInput').value=''; previewTeamsAttendance();" style="background:none; border:none; color:#64748b; font-size:0.78rem; font-weight:700; cursor:pointer; text-decoration:underline;">Clear</button>
           </label>
-          <textarea id="teamsPasteInput" class="tm-textarea" placeholder="مثال:
+          <textarea id="teamsPasteInput" class="tm-textarea" placeholder="Example:
 In this meeting (24)
 Assem Alatrash (Organizer)
 ARWA ALABD
@@ -437,8 +437,8 @@ ZEYAD ELSAYED
         </div>
 
         <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; margin-top:4px;">
-          <button type="button" class="btn btn-outline" onclick="closeTeamsSyncModal()">Cancel / إلغاء</button>
-          <button type="button" class="btn btn-red" id="tmApplyBtn" onclick="applyTeamsAttendance()" disabled>🚫 استبعاد الغائبين الآن (0)</button>
+          <button type="button" class="btn btn-outline" onclick="closeTeamsSyncModal()">Cancel</button>
+          <button type="button" class="btn btn-red" id="tmApplyBtn" onclick="applyTeamsAttendance()" disabled>🚫 Exclude Absent Students (0)</button>
         </div>
       </div>
     </div>
@@ -808,7 +808,7 @@ ZEYAD ELSAYED
         });
         const data = await res.json();
         if (data && data.ok) {
-          showToast("⏱️ بدأ وقت السؤال للشريحة " + p.slide + " (" + p.className + ")");
+          showToast("⏱️ Question timer started for Slide " + p.slide + " (" + p.className + ")");
         } else {
           showToast("❌ " + ((data && data.error) || "Failed to start question timer"));
         }
@@ -1147,7 +1147,7 @@ ZEYAD ELSAYED
       });
 
       if (!filtered.length) {
-        listEl.innerHTML = '<div class="stu-item" style="justify-content:center; color:#64748b;">No feedback messages in this view. / لا توجد ملاحظات في هذا القسم حالياً.</div>';
+        listEl.innerHTML = '<div class="stu-item" style="justify-content:center; color:#64748b;">No feedback messages in this view.</div>';
         return;
       }
 
@@ -1320,7 +1320,7 @@ ZEYAD ELSAYED
       const btn = document.getElementById("tmApplyBtn");
       if (btn) {
         btn.disabled = checks.length === 0;
-        btn.textContent = "🚫 استبعاد الغائبين الآن (" + checks.length + ")";
+        btn.textContent = "🚫 Exclude Absent Students (" + checks.length + ")";
       }
     }
 
@@ -1330,14 +1330,14 @@ ZEYAD ELSAYED
       const applyBtn = document.getElementById("tmApplyBtn");
       if (!raw) {
         wrap.style.display = "none";
-        if (applyBtn) { applyBtn.disabled = true; applyBtn.textContent = "🚫 استبعاد الغائبين الآن (0)"; }
+        if (applyBtn) { applyBtn.disabled = true; applyBtn.textContent = "🚫 Exclude Absent Students (0)"; }
         return;
       }
 
       const roster = getFullClassRosterFromBoard();
       if (!roster.length) {
         wrap.style.display = "flex";
-        document.getElementById("tmSummaryChips").innerHTML = '<span class="tm-chip abs">⚠️ اضغط Connect &amp; Sync أولاً لتحميل كشف طلاب الشعبة.</span>';
+        document.getElementById("tmSummaryChips").innerHTML = '<span class="tm-chip abs">⚠️ Click Connect &amp; Sync first to load the class student roster.</span>';
         document.getElementById("tmAbsentBox").innerHTML = "";
         return;
       }
@@ -1361,16 +1361,16 @@ ZEYAD ELSAYED
 
       wrap.style.display = "flex";
       document.getElementById("tmSummaryChips").innerHTML =
-        '<span class="tm-chip tot">👥 كشف الشعبة: ' + roster.length + '</span>' +
-        '<span class="tm-chip ok">🟢 حاضر في Teams: ' + presentList.length + '</span>' +
-        '<span class="tm-chip abs">🚫 غير موجود في Teams: ' + absentCandidates.length + '</span>';
+        '<span class="tm-chip tot">👥 Class Roster: ' + roster.length + '</span>' +
+        '<span class="tm-chip ok">🟢 Present in Teams: ' + presentList.length + '</span>' +
+        '<span class="tm-chip abs">🚫 Not in Teams: ' + absentCandidates.length + '</span>';
 
       const absentBox = document.getElementById("tmAbsentBox");
       if (!absentCandidates.length) {
-        absentBox.innerHTML = '<div style="color:#065f46; font-weight:800; font-size:0.9rem;">🎉 جميع طلاب الشعبة (' + roster.length + ') حاضرون في Teams!</div>';
+        absentBox.innerHTML = '<div style="color:#065f46; font-weight:800; font-size:0.9rem;">🎉 All ' + roster.length + ' students in this section are present in Teams!</div>';
       } else {
         absentBox.innerHTML =
-          '<div style="font-size:0.82rem; font-weight:800; color:#991b1b;">الطلاب غير الموجودين في قائمة Teams (يمكنك إلغاء تحديد أي طالب حضر باسم مستعار):</div>' +
+          '<div style="font-size:0.82rem; font-weight:800; color:#991b1b;">Students not found in the Teams list (uncheck any student who joined under an alias):</div>' +
           '<div class="tm-absent-grid">' +
           absentCandidates.map(function(stu) {
             return '<label class="tm-chk-item">' +
@@ -1384,7 +1384,7 @@ ZEYAD ELSAYED
       const unmBox = document.getElementById("tmUnmatchedBox");
       if (unmatchedTeams.length > 0 && absentCandidates.length > 0) {
         unmBox.style.display = "block";
-        unmBox.innerHTML = '<strong>⚠️ أسماء في Teams لم تطابق الكشف (ربما أسماء مستعارة أو من شعبة أخرى):</strong> ' +
+        unmBox.innerHTML = '<strong>⚠️ Unmatched names in Teams (possible aliases or another class section):</strong> ' +
           unmatchedTeams.slice(0, 12).map(function(e) { return escapeHtmlTd(e.raw); }).join(" • ");
       } else {
         unmBox.style.display = "none";
@@ -1401,7 +1401,7 @@ ZEYAD ELSAYED
       });
       closeTeamsSyncModal();
       renderBoard();
-      showToast("🚫 تم استبعاد " + absentIds.size + " طالب غائب حسب حضور Teams");
+      showToast("🚫 Excluded " + absentIds.size + " absent student(s) based on Teams attendance");
     }
 
     loadSavedPin();
