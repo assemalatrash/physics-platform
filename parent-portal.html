@@ -564,15 +564,40 @@
         const filteredRes = results.filter(function(r) {
           return activeFilter === "ALL" || r.stage === activeFilter;
         });
+        // Precompute average live slide response delay per lesson labCode
+        const lessonDelayStats = {};
+        live.forEach(function(item) {
+          const isMiss = item.answered === false || item.status === "MISSING";
+          if (isMiss) return;
+          if (item.delaySeconds === null || item.delaySeconds === undefined || item.delaySeconds === "" || isNaN(Number(item.delaySeconds))) return;
+          const lcKey = String(item.labCode || "").trim().toUpperCase();
+          if (!lcKey) return;
+          if (!lessonDelayStats[lcKey]) lessonDelayStats[lcKey] = { sum: 0, count: 0 };
+          lessonDelayStats[lcKey].sum += Math.max(0, Number(item.delaySeconds));
+          lessonDelayStats[lcKey].count += 1;
+        });
+
         filteredRes.forEach(function(r) {
           const stageIcon = r.stage === "QUIZ" ? "🎯 QUIZ" : r.stage === "HW" ? "📝 HW" : "📘 LESSON";
           const timingBadge = r.timingStatus === "OUTSIDE_CLASS"
             ? '<span class="pill pill-outside ar">🟠 أجاب خارج الدرس (Outside Class)</span>'
             : '<span class="pill pill-inclass ar">🟢 أثناء الدرس (In-Class)</span>';
-          const delayText = formatDelayArabic(r.delaySeconds);
-          const delayBadge = delayText
-            ? '<span class="pill pill-delay ar">⏱️ بعد فتح النشاط بـ: ' + escapeHtml(delayText) + '</span>'
-            : '';
+          let delayBadge = "";
+          if (r.stage === "LESSON") {
+            const lcKey = String(r.labCode || "").trim().toUpperCase();
+            const stat = lessonDelayStats[lcKey];
+            if (stat && stat.count > 0) {
+              const avgDelayText = formatDelayArabic(stat.sum / stat.count);
+              if (avgDelayText) {
+                delayBadge = '<span class="pill pill-delay ar">⚡ متوسط سرعة التفاعل: ' + escapeHtml(avgDelayText) + '</span>';
+              }
+            }
+          } else {
+            const delayText = formatDelayArabic(r.delaySeconds);
+            if (delayText) {
+              delayBadge = '<span class="pill pill-delay ar">⏱️ بعد فتح النشاط بـ: ' + escapeHtml(delayText) + '</span>';
+            }
+          }
 
           rowsHtml +=
             '<div class="report-row">' +
