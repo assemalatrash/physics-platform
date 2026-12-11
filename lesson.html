@@ -2920,12 +2920,134 @@
       // If prompt explicitly asks for magnitude and answer is non-negative, hide ±
       if (rawPrompt.indexOf("magnitude") !== -1) return false;
 
-      // Signed / vector / change quantities that can naturally be positive or negative
+      // Signed / vector / angular / change quantities that can naturally be positive or negative
       if (/^(Δ|delta)/.test(sym)) return true;
-      if (/^(a|ax|ay|a_x|a_y|ac|v|vi|vf|v0|vx|vy|v_i|v_f|v_0|v_x|v_y|x|y|xf|xi|yf|yi|dx|dy|w|work|p|j|impulse|fnet|f_net|σf|Σf|fx|fy|f_x|f_y|q|q1|q2|charge|voltage|i|current|τ|tau|torque|ω|omega|α|alpha|di|d_i|t_c)$/.test(sym)) {
+      if (/^(a|ax|ay|a_x|a_y|a1|a2|ac|v|vi|vf|v0|vx|vy|v_i|v_f|v_0|v_x|v_y|v1|v2|x|y|xf|xi|yf|yi|dx|dy|w|work|p|j|impulse|fnet|f_net|σf|Σf|fx|fy|f_x|f_y|f1|f2|q|q1|q2|charge|voltage|i|current|τ|tau|torque|ω|ωi|ωf|ω0|ω_i|ω_f|ω_0|omega|θ|θi|θf|θ0|θ_i|θ_f|theta|α|alpha|di|d_i|t_c)$/.test(sym)) {
         return true;
       }
+
+      // If prefix is generic ("Answer ="), check prompt for signed vector/rotational quantities
+      if (!sym || sym === "answer") {
+        if (/\b(angular velocity|angular displacement|angular acceleration|velocity|acceleration|displacement|net force|impulse|work|momentum|electric charge|potential difference)\b/.test(rawPrompt)) {
+          return true;
+        }
+      }
       return false;
+    }
+
+    function formatPhysicsMathHtml(rawHtml) {
+      if (!rawHtml) return "";
+      const parts = String(rawHtml).split(/(<[^>]+>)/g);
+      return parts.map(function(part) {
+        if (!part || part.charAt(0) === "<") return part;
+        let s = part;
+        // Convert raw ^2, ^3, ^-1, ^-2 into proper superscripts
+        s = s.replace(/\^(-?\d+)/g, "<sup>$1</sup>");
+        // Format common physics symbols with attached subscripts (ωf, ωi, ω0, vf, vi, v0, vx, vy, ax, ay, ac, Fnet, Fg, Fn, Fk, Fs)
+        s = s.replace(/\b(ω|v|a|x|y|θ)(i|f|0|x|y|c)\b/g, "$1<sub>$2</sub>");
+        s = s.replace(/\bF(net|g|n|k|s)\b/g, "F<sub>$1</sub>");
+        // Clean spacing around '=' when cramped like t=0 -> t = 0
+        s = s.replace(/([A-Za-zωθαΔ0-9])=([A-Za-zωθαΔ0-9\-])/g, "$1 = $2");
+        return s;
+      }).join("");
+    }
+
+    function inferTargetSymbolFromPrompt(promptStr) {
+      const plain = String(promptStr || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+      const mParen = plain.match(/\(([A-Za-zωθαΔ][A-Za-z0-9_]*)\)\s*[?.]?\s*$/);
+      if (mParen) return mParen[1];
+      const mVerb = plain.match(/\b(?:predict|calculate|find|determine|solve for)\s+(?:the\s+)?(?:final\s+|initial\s+|angular\s+|net\s+)?(?:velocity|speed|acceleration|displacement|distance|time|force|tension|torque|work|power|energy|momentum|impulse|current|voltage|resistance|frequency|period)?\s*\(?([A-Za-zωθαΔ][A-Za-z0-9_]*)\)?/i);
+      if (mVerb && mVerb[1] && mVerb[1].length <= 5 && !/^(the|for|at|in|on|to|of|is|it|a|an)$/i.test(mVerb[1])) {
+        return mVerb[1];
+      }
+      return "";
+    }
+
+    function resolveLine3LabelHtml(item) {
+      const rawLbl = (item && item.line3 && item.line3.label) ? String(item.line3.label).trim() : "";
+      if (rawLbl && !/^answer\s*=?$/i.test(rawLbl)) {
+        return formatPhysicsMathHtml(rawLbl);
+      }
+      const sym = inferTargetSymbolFromPrompt(item ? item.prompt : "");
+      if (sym) {
+        return formatPhysicsMathHtml(sym + " =");
+      }
+      return rawLbl ? formatPhysicsMathHtml(rawLbl) : "Answer =";
+    }
+
+    function tokensHaveEquals(tokens) {
+      if (!Array.isArray(tokens)) return false;
+      return tokens.some(function(tok) {
+        if (!tok) return false;
+        if (tok.t === "text" && String(tok.v || "").indexOf("=") !== -1) return true;
+        if (tok.t === "slot") {
+          const a = Array.isArray(tok.ans) ? tok.ans.join(" ") : String(tok.ans || "");
+          if (a.indexOf("=") !== -1) return true;
+        }
+        return false;
+      });
+    }
+
+    function extractInlineDataSeriesTable(plainText) {
+      // Pattern A: t=0 s (5 rad/s), t=1 s (9 rad/s), t=2 s (13 rad/s)...
+      const reA = /t\s*=\s*([0-9.]+)\s*s\s*\(\s*([0-9.+-]+)\s*([^)]+)\)/gi;
+      const rowsA = [];
+      let mA;
+      while ((mA = reA.exec(plainText)) !== null) {
+        rowsA.push({ t: mA[1], val: mA[2], unit: mA[3].trim() });
+      }
+      if (rowsA.length >= 3) {
+        const unit = rowsA[0].unit;
+        const qLabel = /rad\/s²|rad\/s\^2/.test(unit) ? "Angular Accel. α"
+          : /rad\/s/.test(unit) ? "Angular Velocity ω"
+          : /m\/s²|m\/s\^2/.test(unit) ? "Acceleration a"
+          : /m\/s/.test(unit) ? "Velocity v"
+          : /rad/.test(unit) ? "Angle θ"
+          : /m/.test(unit) ? "Position x"
+          : "Value";
+        return '<table class="data-table"><thead><tr><th>Time t (s)</th>' +
+          rowsA.map(function(r) { return "<td><strong>" + escapeHtml(r.t) + "</strong></td>"; }).join("") +
+          '</tr></thead><tbody><tr><th>' + formatPhysicsMathHtml(qLabel + " (" + unit + ")") + '</th>' +
+          rowsA.map(function(r) { return "<td>" + escapeHtml(r.val) + "</td>"; }).join("") +
+          '</tr></tbody></table>';
+      }
+
+      // Pattern B: "24 rad/s at t=0 s to 18 rad/s at t=2 s and 12 rad/s at t=4 s"
+      const reB = /([0-9.+-]+)\s*(rad\/s\^?2?|m\/s\^?2?|rad|m)\s+at\s+t\s*=\s*([0-9.]+)\s*s/gi;
+      const rowsB = [];
+      let mB;
+      while ((mB = reB.exec(plainText)) !== null) {
+        rowsB.push({ val: mB[1], unit: mB[2].trim(), t: mB[3] });
+      }
+      if (rowsB.length >= 3) {
+        const unit = rowsB[0].unit;
+        const qLabel = /rad\/s/.test(unit) ? "Angular Velocity ω"
+          : /m\/s/.test(unit) ? "Velocity v"
+          : "Value";
+        return '<table class="data-table"><thead><tr><th>Time t (s)</th>' +
+          rowsB.map(function(r) { return "<td><strong>" + escapeHtml(r.t) + "</strong></td>"; }).join("") +
+          '</tr></thead><tbody><tr><th>' + formatPhysicsMathHtml(qLabel + " (" + unit + ")") + '</th>' +
+          rowsB.map(function(r) { return "<td>" + escapeHtml(r.val) + "</td>"; }).join("") +
+          '</tr></tbody></table>';
+      }
+      return "";
+    }
+
+    function renderFormattedPromptBlock(item) {
+      const rawPrompt = String((item && item.prompt) || "").trim();
+      if (!rawPrompt) return "";
+      const plain = rawPrompt.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+      const autoTable = (!item.tableHtml) ? extractInlineDataSeriesTable(plain) : "";
+
+      const sentences = rawPrompt.split(/(?<=[.?!])\s+(?=[A-Z0-9<])/);
+      if (sentences.length >= 2) {
+        const askSentence = sentences[sentences.length - 1];
+        const contextText = sentences.slice(0, -1).join(" ");
+        return '<div class="q-context">' + formatPhysicsMathHtml(contextText) + '</div>' +
+          autoTable +
+          '<div class="q-ask-box">' + formatPhysicsMathHtml(askSentence) + '</div>';
+      }
+      return '<div class="q-ask-single">' + formatPhysicsMathHtml(rawPrompt) + '</div>' + autoTable;
     }
 
     function stripUnitParens(u) {
@@ -3774,7 +3896,7 @@
             cpTimerBtnHtml +
             '</div>' +
             (s.pacingCue ? ('<div class="pacing-cue">⏱️ ' + s.pacingCue + '</div>') : "") +
-            '<div style="font-weight:700; font-size:1rem;">' + cp.prompt + '</div>' +
+            '<div style="font-weight:700; font-size:1rem; line-height:1.6;">' + formatPhysicsMathHtml(cp.prompt) + '</div>' +
             inputHtml +
             '<div style="margin-top:12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">' +
             '<button class="btn btn-primary" onclick="submitCheckpoint(' + currentSlideIdx + ')" ' + (st.submitted && !isTeacherPreview ? "disabled" : "") + '>' +

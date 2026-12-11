@@ -314,6 +314,24 @@
     .fb-try { background: var(--amber-bg); color: #92400e; border: 1px solid var(--amber-border); }
     .fb-bad { background: var(--red-bg); color: #991b1b; border: 1px solid var(--red-border); }
 
+    .q-context {
+      font-size: 0.95rem; font-weight: 500; color: var(--muted);
+      line-height: 1.6; margin-bottom: 8px;
+    }
+    .q-ask-box {
+      font-size: 0.99rem; font-weight: 700; color: var(--text);
+      background: #f8fafc; border-left: 3.5px solid var(--primary);
+      padding: 8px 12px; border-radius: 0 8px 8px 0;
+      margin-bottom: 10px; line-height: 1.55;
+    }
+    .q-ask-single {
+      font-size: 0.98rem; font-weight: 600; color: var(--text);
+      line-height: 1.6; margin-bottom: 8px;
+    }
+    body[data-theme="space"] .q-ask-box {
+      background: #1e293b; border-left-color: #38bdf8; color: #f8fafc;
+    }
+
     .hint-box {
       margin-top: 8px; padding: 9px 12px; border-radius: 8px;
       background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
@@ -1749,12 +1767,134 @@
       // If prompt explicitly asks for magnitude and answer is non-negative, hide ±
       if (rawPrompt.indexOf("magnitude") !== -1) return false;
 
-      // Signed / vector / change quantities that can naturally be positive or negative
+      // Signed / vector / angular / change quantities that can naturally be positive or negative
       if (/^(Δ|delta)/.test(sym)) return true;
-      if (/^(a|ax|ay|a_x|a_y|ac|v|vi|vf|v0|vx|vy|v_i|v_f|v_0|v_x|v_y|x|y|xf|xi|yf|yi|dx|dy|w|work|p|j|impulse|fnet|f_net|σf|Σf|fx|fy|f_x|f_y|q|q1|q2|charge|voltage|i|current|τ|tau|torque|ω|omega|α|alpha|di|d_i|t_c)$/.test(sym)) {
+      if (/^(a|ax|ay|a_x|a_y|a1|a2|ac|v|vi|vf|v0|vx|vy|v_i|v_f|v_0|v_x|v_y|v1|v2|x|y|xf|xi|yf|yi|dx|dy|w|work|p|j|impulse|fnet|f_net|σf|Σf|fx|fy|f_x|f_y|f1|f2|q|q1|q2|charge|voltage|i|current|τ|tau|torque|ω|ωi|ωf|ω0|ω_i|ω_f|ω_0|omega|θ|θi|θf|θ0|θ_i|θ_f|theta|α|alpha|di|d_i|t_c)$/.test(sym)) {
         return true;
       }
+
+      // If prefix is generic ("Answer ="), check prompt for signed vector/rotational quantities
+      if (!sym || sym === "answer") {
+        if (/\b(angular velocity|angular displacement|angular acceleration|velocity|acceleration|displacement|net force|impulse|work|momentum|electric charge|potential difference)\b/.test(rawPrompt)) {
+          return true;
+        }
+      }
       return false;
+    }
+
+    function formatPhysicsMathHtml(rawHtml) {
+      if (!rawHtml) return "";
+      const parts = String(rawHtml).split(/(<[^>]+>)/g);
+      return parts.map(function(part) {
+        if (!part || part.charAt(0) === "<") return part;
+        let s = part;
+        // Convert raw ^2, ^3, ^-1, ^-2 into proper superscripts
+        s = s.replace(/\^(-?\d+)/g, "<sup>$1</sup>");
+        // Format common physics symbols with attached subscripts (ωf, ωi, ω0, vf, vi, v0, vx, vy, ax, ay, ac, Fnet, Fg, Fn, Fk, Fs)
+        s = s.replace(/\b(ω|v|a|x|y|θ)(i|f|0|x|y|c)\b/g, "$1<sub>$2</sub>");
+        s = s.replace(/\bF(net|g|n|k|s)\b/g, "F<sub>$1</sub>");
+        // Clean spacing around '=' when cramped like t=0 -> t = 0
+        s = s.replace(/([A-Za-zωθαΔ0-9])=([A-Za-zωθαΔ0-9\-])/g, "$1 = $2");
+        return s;
+      }).join("");
+    }
+
+    function inferTargetSymbolFromPrompt(promptStr) {
+      const plain = String(promptStr || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+      const mParen = plain.match(/\(([A-Za-zωθαΔ][A-Za-z0-9_]*)\)\s*[?.]?\s*$/);
+      if (mParen) return mParen[1];
+      const mVerb = plain.match(/\b(?:predict|calculate|find|determine|solve for)\s+(?:the\s+)?(?:final\s+|initial\s+|angular\s+|net\s+)?(?:velocity|speed|acceleration|displacement|distance|time|force|tension|torque|work|power|energy|momentum|impulse|current|voltage|resistance|frequency|period)?\s*\(?([A-Za-zωθαΔ][A-Za-z0-9_]*)\)?/i);
+      if (mVerb && mVerb[1] && mVerb[1].length <= 5 && !/^(the|for|at|in|on|to|of|is|it|a|an)$/i.test(mVerb[1])) {
+        return mVerb[1];
+      }
+      return "";
+    }
+
+    function resolveLine3LabelHtml(item) {
+      const rawLbl = (item && item.line3 && item.line3.label) ? String(item.line3.label).trim() : "";
+      if (rawLbl && !/^answer\s*=?$/i.test(rawLbl)) {
+        return formatPhysicsMathHtml(rawLbl);
+      }
+      const sym = inferTargetSymbolFromPrompt(item ? item.prompt : "");
+      if (sym) {
+        return formatPhysicsMathHtml(sym + " =");
+      }
+      return rawLbl ? formatPhysicsMathHtml(rawLbl) : "Answer =";
+    }
+
+    function tokensHaveEquals(tokens) {
+      if (!Array.isArray(tokens)) return false;
+      return tokens.some(function(tok) {
+        if (!tok) return false;
+        if (tok.t === "text" && String(tok.v || "").indexOf("=") !== -1) return true;
+        if (tok.t === "slot") {
+          const a = Array.isArray(tok.ans) ? tok.ans.join(" ") : String(tok.ans || "");
+          if (a.indexOf("=") !== -1) return true;
+        }
+        return false;
+      });
+    }
+
+    function extractInlineDataSeriesTable(plainText) {
+      // Pattern A: t=0 s (5 rad/s), t=1 s (9 rad/s), t=2 s (13 rad/s)...
+      const reA = /t\s*=\s*([0-9.]+)\s*s\s*\(\s*([0-9.+-]+)\s*([^)]+)\)/gi;
+      const rowsA = [];
+      let mA;
+      while ((mA = reA.exec(plainText)) !== null) {
+        rowsA.push({ t: mA[1], val: mA[2], unit: mA[3].trim() });
+      }
+      if (rowsA.length >= 3) {
+        const unit = rowsA[0].unit;
+        const qLabel = /rad\/s²|rad\/s\^2/.test(unit) ? "Angular Accel. α"
+          : /rad\/s/.test(unit) ? "Angular Velocity ω"
+          : /m\/s²|m\/s\^2/.test(unit) ? "Acceleration a"
+          : /m\/s/.test(unit) ? "Velocity v"
+          : /rad/.test(unit) ? "Angle θ"
+          : /m/.test(unit) ? "Position x"
+          : "Value";
+        return '<table class="data-table"><thead><tr><th>Time t (s)</th>' +
+          rowsA.map(function(r) { return "<td><strong>" + escapeHtml(r.t) + "</strong></td>"; }).join("") +
+          '</tr></thead><tbody><tr><th>' + formatPhysicsMathHtml(qLabel + " (" + unit + ")") + '</th>' +
+          rowsA.map(function(r) { return "<td>" + escapeHtml(r.val) + "</td>"; }).join("") +
+          '</tr></tbody></table>';
+      }
+
+      // Pattern B: "24 rad/s at t=0 s to 18 rad/s at t=2 s and 12 rad/s at t=4 s"
+      const reB = /([0-9.+-]+)\s*(rad\/s\^?2?|m\/s\^?2?|rad|m)\s+at\s+t\s*=\s*([0-9.]+)\s*s/gi;
+      const rowsB = [];
+      let mB;
+      while ((mB = reB.exec(plainText)) !== null) {
+        rowsB.push({ val: mB[1], unit: mB[2].trim(), t: mB[3] });
+      }
+      if (rowsB.length >= 3) {
+        const unit = rowsB[0].unit;
+        const qLabel = /rad\/s/.test(unit) ? "Angular Velocity ω"
+          : /m\/s/.test(unit) ? "Velocity v"
+          : "Value";
+        return '<table class="data-table"><thead><tr><th>Time t (s)</th>' +
+          rowsB.map(function(r) { return "<td><strong>" + escapeHtml(r.t) + "</strong></td>"; }).join("") +
+          '</tr></thead><tbody><tr><th>' + formatPhysicsMathHtml(qLabel + " (" + unit + ")") + '</th>' +
+          rowsB.map(function(r) { return "<td>" + escapeHtml(r.val) + "</td>"; }).join("") +
+          '</tr></tbody></table>';
+      }
+      return "";
+    }
+
+    function renderFormattedPromptBlock(item) {
+      const rawPrompt = String((item && item.prompt) || "").trim();
+      if (!rawPrompt) return "";
+      const plain = rawPrompt.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+      const autoTable = (!item.tableHtml) ? extractInlineDataSeriesTable(plain) : "";
+
+      const sentences = rawPrompt.split(/(?<=[.?!])\s+(?=[A-Z0-9<])/);
+      if (sentences.length >= 2) {
+        const askSentence = sentences[sentences.length - 1];
+        const contextText = sentences.slice(0, -1).join(" ");
+        return '<div class="q-context">' + formatPhysicsMathHtml(contextText) + '</div>' +
+          autoTable +
+          '<div class="q-ask-box">' + formatPhysicsMathHtml(askSentence) + '</div>';
+      }
+      return '<div class="q-ask-single">' + formatPhysicsMathHtml(rawPrompt) + '</div>' + autoTable;
     }
 
     function stripUnitParens(u) {
@@ -1894,7 +2034,7 @@
       if (!Array.isArray(tokens)) return "";
       return tokens.map(function(tok) {
         if (tok.t === "text") {
-          return '<span class="math-token">' + tok.v + '</span>';
+          return '<span class="math-token">' + formatPhysicsMathHtml(tok.v) + '</span>';
         }
         if (tok.t === "frac") {
           return '<span class="frac"><span class="frac-num">' +
@@ -2149,13 +2289,29 @@
       const hintBtn = item.hint ? ('<button class="btn btn-outline btn-sm" style="margin-top:10px;" onclick="toggleHint(\'' + qKey + '\')">💡 Show Hint</button><div class="hint-box" id="hint_' + qKey + '">' + item.hint + '</div>') : "";
 
       if (item.type === "problem3line") {
-        const line1Html = renderMathTokens(item.line1, qKey, hwState, "saveField");
-        const line2Html = renderMathTokens(item.line2, qKey, hwState, "saveField");
+        const line3LabelHtml = resolveLine3LabelHtml(item);
+        let line1Html = renderMathTokens(item.line1, qKey, hwState, "saveField");
+        if (line1Html && !tokensHaveEquals(item.line1) && !/^answer\s*=?$/i.test(line3LabelHtml.replace(/<[^>]*>/g, ""))) {
+          line1Html = '<span class="math-token">' + line3LabelHtml + '</span>' + line1Html;
+        }
+        const rawLine2 = item.line2 || item.line2Tokens || item.substitution || [];
+        let line2Html = "";
+        if (typeof rawLine2 === "string" && rawLine2.trim()) {
+          const s2 = formatPhysicsMathHtml(rawLine2.trim());
+          line2Html = (s2.indexOf("=") === -1 && !/^answer\s*=?$/i.test(line3LabelHtml.replace(/<[^>]*>/g, "")))
+            ? ('<span class="math-token">' + line3LabelHtml + '</span><span class="math-token">' + s2 + '</span>')
+            : ('<span class="math-token">' + s2 + '</span>');
+        } else if (Array.isArray(rawLine2) && rawLine2.length > 0) {
+          line2Html = renderMathTokens(rawLine2, qKey, hwState, "saveField");
+          if (line2Html && !tokensHaveEquals(rawLine2) && !/^answer\s*=?$/i.test(line3LabelHtml.replace(/<[^>]*>/g, ""))) {
+            line2Html = '<span class="math-token">' + line3LabelHtml + '</span>' + line2Html;
+          }
+        }
         const ansVal = hwState[qKey + "__ans"] || "";
         const unitVal = hwState[qKey + "__unit"] || "";
         const tilesHtml = (item.tiles || []).map(function(tile) {
           const enc = encodeURIComponent(tile);
-          return '<span class="tile-chip" draggable="true" ondragstart="handleTileDragStart(event, \'' + enc + '\')" onclick="selectTile(this, \'' + enc + '\')">' + tile + '</span>';
+          return '<span class="tile-chip" draggable="true" ondragstart="handleTileDragStart(event, \'' + enc + '\')" onclick="selectTile(this, \'' + enc + '\')">' + formatPhysicsMathHtml(tile) + '</span>';
         }).join("");
         const p3UnitList = getUnitOptionsForQuestion(item.line3.unit, item.line3.units, LAB_CODE + "_" + qKey);
         const unitOpts = ['<option value="">-- Unit --</option>']
@@ -2163,7 +2319,7 @@
             const sel = (unitVal && normUnitKey(unitVal) === normUnitKey(u)) ? "selected" : "";
             return '<option value="' + escapeHtml(u) + '" ' + sel + '>' + escapeHtml(u) + '</option>';
           })).join("");
-        const p3ShowSign = shouldShowSignToggle(item.line3, item.line3.label, item.prompt, item.line3.ans);
+        const p3ShowSign = shouldShowSignToggle(item.line3, line3LabelHtml, item.prompt, item.line3.ans);
         const p3SignBtn = p3ShowSign
           ? '<button type="button" class="sign-toggle-btn" tabindex="-1" onclick="toggleNumSign(this)" title="Toggle negative/positive sign (±)">±</button>'
           : '';
@@ -2172,7 +2328,7 @@
           '<div class="q-top"><span class="q-num">Problem ' + (qIdx + 1) + '</span><span class="pts-badge">' + item.points + ' pts</span></div>' +
           '<div class="prob-split">' +
             '<div>' +
-              '<div style="font-size:1rem; font-weight:600; margin-bottom:8px;">' + item.prompt + '</div>' +
+              renderFormattedPromptBlock(item) +
               (item.tableHtml ? item.tableHtml : "") +
               (item.svg ? ('<div class="svg-box">' + item.svg + '</div>') : "") +
               hintBtn +
@@ -2184,14 +2340,16 @@
                 '<div style="font-size:0.78rem; color:#64748b; margin-top:6px;">Drag a tile or tap a tile then tap a box (tap filled box to clear):</div>' +
                 '<div class="tile-bank">' + tilesHtml + '</div>' +
               '</div>' +
-              '<div class="step-box">' +
-                '<div class="step-tag">LINE 2 (SUBSTITUTION)</div>' +
-                '<div class="math-line">' + line2Html + '</div>' +
-              '</div>' +
+              (line2Html ? (
+                '<div class="step-box">' +
+                  '<div class="step-tag">LINE 2 (SUBSTITUTION)</div>' +
+                  '<div class="math-line">' + line2Html + '</div>' +
+                '</div>'
+              ) : '') +
               '<div class="step-box">' +
                 '<div class="step-tag">LINE 3 (FINAL ANSWER + UNIT)</div>' +
                 '<div class="math-line">' +
-                  '<span class="math-token">' + (item.line3.label || "Answer =") + '</span>' +
+                  '<span class="math-token">' + line3LabelHtml + '</span>' +
                   p3SignBtn +
                   '<input type="text" inputmode="text" class="num-input" id="ans_' + qKey + '" value="' + escapeHtml(ansVal) + '" placeholder="?" oninput="saveField(\'' + qKey + '__ans\', this.value)" />' +
                   '<select class="unit-select" id="unit_' + qKey + '" onchange="saveField(\'' + qKey + '__unit\', this.value)">' + unitOpts + '</select>' +
@@ -2209,7 +2367,7 @@
         const letters = ["A", "B", "C", "D", "E"];
         body = '<div class="opt-list">' + item.options.map(function(opt, oi) {
           return '<button class="opt-btn ' + (String(saved) === String(oi) ? "selected" : "") + '" data-q="' + qKey + '" data-val="' + oi + '" onclick="selectChoice(\'' + qKey + '\', ' + oi + ', this)">' +
-            '<span class="opt-letter">' + (letters[oi] || (oi + 1)) + '</span><span>' + opt + '</span></button>';
+            '<span class="opt-letter">' + (letters[oi] || (oi + 1)) + '</span><span>' + formatPhysicsMathHtml(opt) + '</span></button>';
         }).join("") + '</div>';
       } else if (item.type === "tf") {
         body = '<div class="opt-list">' + [["true", "True"], ["false", "False"]].map(function(pair) {
@@ -2235,7 +2393,7 @@
           : (item.unit ? ('<span class="math-token">' + escapeHtml(formatUnitWithParens(item.unit)) + '</span>') : '');
         body =
           '<div class="math-line">' +
-          '<span class="math-token">' + (item.prefix || "Answer =") + '</span>' +
+          '<span class="math-token">' + formatPhysicsMathHtml(item.prefix || resolveLine3LabelHtml(item)) + '</span>' +
           signBtn +
           '<input type="text" inputmode="text" class="num-input" id="num_' + qKey + '" value="' + escapeHtml(saved || "") + '" placeholder="?" oninput="saveField(\'' + qKey + '\', this.value)" />' +
           unitHtml +
@@ -2244,7 +2402,7 @@
 
       return '<article class="card" id="card_' + qKey + '">' +
         '<div class="q-top"><span class="q-num">Question ' + (qIdx + 1) + '</span><span class="pts-badge">' + item.points + ' pts</span></div>' +
-        '<div style="font-size:0.97rem; font-weight:600;">' + item.prompt + '</div>' +
+        renderFormattedPromptBlock(item) +
         (item.tableHtml ? item.tableHtml : "") +
         (item.svg ? ('<div class="svg-box">' + item.svg + '</div>') : "") +
         body + hintBtn +
@@ -2318,7 +2476,8 @@
           if (tok.t === "frac") { collectInputs(tok.num); collectInputs(tok.den); }
         });
       })(tokens);
-      let allOk = inputs.length > 0;
+      if (inputs.length === 0) return true;
+      let allOk = true;
       inputs.forEach(function(tok) {
         const key = qKey + "__num__" + tok.id;
         const val = hwState[key] || "";
@@ -2367,7 +2526,7 @@
               if (String(v) === String(item.answer)) btn.classList.add("correct");
               else if (String(v) === String(saved)) btn.classList.add("wrong");
             });
-            fbText = ok ? ("✅ Correct! (+" + pts + " pts) " + (item.explanation || "")) : ("❌ Review: " + (item.explanation || ""));
+            fbText = ok ? ("✅ Correct! (+" + pts + " pts) " + (formatPhysicsMathHtml(item.explanation || ""))) : ("❌ Review: " + (formatPhysicsMathHtml(item.explanation || "")));
           } else if (item.type === "numeric") {
             const saved = hwState[qKey] || "";
             const uList = getUnitOptionsForQuestion(item.unit, item.units, LAB_CODE + "_" + qKey);
@@ -2387,12 +2546,12 @@
             earned = (numOk ? sp.numPts : signCredit) + (unitOk ? sp.unitPts : 0);
 
             if (earned === pts) {
-              fbText = "✅ Correct value & unit! (+" + pts + " pts) " + (item.explanation || "");
+              fbText = "✅ Correct value & unit! (+" + pts + " pts) " + (formatPhysicsMathHtml(item.explanation || ""));
             } else {
               const issues = [];
               if (!numOk) issues.push(oppSign ? "Sign/Direction (magnitude is right!)" : "Numeric Calculation");
               if (hasUnit && !unitOk) issues.push("Unit Selection");
-              fbText = "💡 Earned " + earned + "/" + pts + " pts — Check: <strong>" + issues.join(", ") + "</strong>. " + (item.explanation || "");
+              fbText = "💡 Earned " + earned + "/" + pts + " pts — Check: <strong>" + issues.join(", ") + "</strong>. " + (formatPhysicsMathHtml(item.explanation || ""));
             }
           } else if (item.type === "problem3line") {
             const ok1 = gradeTokensSlots(item.line1, qKey);
@@ -2413,14 +2572,14 @@
             earned = (ok1 ? w[0] : 0) + (ok2 ? w[1] : 0) + (ok3Num ? w[2] : signPartial3) + (ok3Unit ? w[3] : 0);
 
             if (earned === pts) {
-              fbText = "✅ Perfect 3-line solution! (+" + earned + "/" + pts + " pts) " + (item.explanation || "");
+              fbText = "✅ Perfect 3-line solution! (+" + earned + "/" + pts + " pts) " + (formatPhysicsMathHtml(item.explanation || ""));
             } else {
               const wrongSteps = [];
               if (!ok1) wrongSteps.push("Line 1 (Formula)");
               if (!ok2) wrongSteps.push("Line 2 (Substitution)");
               if (!ok3Num) wrongSteps.push(oppSign3 ? "Line 3 (Sign/Direction — magnitude is right!)" : "Line 3 (Final Value)");
               if (!ok3Unit) wrongSteps.push("Line 3 (Unit)");
-              fbText = "💡 Earned " + earned + "/" + pts + " pts — Check: <strong>" + wrongSteps.join(", ") + "</strong>. " + (item.explanation || "");
+              fbText = "💡 Earned " + earned + "/" + pts + " pts — Check: <strong>" + wrongSteps.join(", ") + "</strong>. " + (formatPhysicsMathHtml(item.explanation || ""));
             }
           }
 
