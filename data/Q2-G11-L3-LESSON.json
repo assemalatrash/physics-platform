@@ -174,6 +174,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Moving Cart m1 = 6 kg, Initial Speed v1 = 6 m/s, and Stationary Cart m2 = 3 kg in the Collision Energy Audit Lab. What KE Lost (Klost) do you observe?",
+        "prefix": "Klost =",
+        "answer": 36,
+        "tolerance": 0.03,
+        "explanation": "Ki = 1/2 · 6 · 6² = 108 J; vf = 36 / 9 = 4 m/s; Kf = 1/2 · 9 · 4² = 72 J; Klost = 108 − 72 = 36 J.",
+        "unit": "(J)",
+        "units": [
+          "(J)",
+          "(W)",
+          "(N)",
+          "(kg·m/s)"
+        ]
       }
     },
     {
@@ -189,7 +204,13 @@
         "answer": [
           100
         ],
-        "explanation": "K = 1/2 · 8 · 5² = 4 · 25 = 100 J."
+        "explanation": "K = 1/2 · 8 · 5² = 4 · 25 = 100 J.",
+        "units": [
+          "(J)",
+          "(W)",
+          "(N)",
+          "(kg·m/s)"
+        ]
       }
     },
     {
@@ -261,6 +282,18 @@
           }
         ],
         "insight": "Momentum is conserved across all three types; only the amount of kinetic energy retained distinguishes them."
+      },
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "Compare Lab Check: Compare all 3 collision types in the Collision Spectrum. What distinguishes Elastic, Inelastic, and Completely Inelastic collisions?",
+        "options": [
+          "Only elastic collisions conserve momentum",
+          "Momentum is conserved in all three; only the fraction of Kinetic Energy retained differs",
+          "Completely inelastic collisions retain 100% of kinetic energy",
+          "Kinetic energy increases in inelastic collisions"
+        ],
+        "answer": 1,
+        "explanation": "Momentum is conserved across all isolated collisions; kinetic energy retention distinguishes them."
       }
     },
     {
@@ -276,7 +309,13 @@
         "answer": [
           54
         ],
-        "explanation": "Klost = Ki − Kf = 162 − 108 = 54 J."
+        "explanation": "Klost = Ki − Kf = 162 − 108 = 54 J.",
+        "units": [
+          "(J)",
+          "(W)",
+          "(N)",
+          "(kg·m/s)"
+        ]
       }
     },
     {
@@ -347,6 +386,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Mass m = 8 kg and Speed v = 5 m/s in the KE & Momentum Comparison lab. What Kinetic Energy (K) do you observe?",
+        "prefix": "K =",
+        "answer": 100,
+        "tolerance": 0.03,
+        "explanation": "Using K = 1/2 · m · v² = 1/2 · 8 · 5² = 100 J.",
+        "unit": "(J)",
+        "units": [
+          "(J)",
+          "(W)",
+          "(N)",
+          "(kg·m/s)"
+        ]
       }
     },
     {
@@ -361,7 +415,13 @@
         "answer": [
           108
         ],
-        "explanation": "Kf = 1/2 · 6 · 6² = 3 · 36 = 108 J."
+        "explanation": "Kf = 1/2 · 6 · 6² = 3 · 36 = 108 J.",
+        "units": [
+          "(J)",
+          "(W)",
+          "(N)",
+          "(kg·m/s)"
+        ]
       }
     },
     {

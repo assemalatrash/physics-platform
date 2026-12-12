@@ -131,7 +131,13 @@
             6
           ],
           "hint": "vf = (4 · 9) / (4 + 2).",
-          "explanation": "vf = 36 / 6 = 6 m/s."
+          "explanation": "vf = 36 / 6 = 6 m/s.",
+          "units": [
+            "(m/s)",
+            "(m/s²)",
+            "(m)",
+            "(s)"
+          ]
         },
         {
           "type": "numeric",
@@ -144,7 +150,13 @@
             36
           ],
           "hint": "Use Kf = 1/2 · 8 · 3².",
-          "explanation": "Kf = 4 · 9 = 36 J."
+          "explanation": "Kf = 4 · 9 = 36 J.",
+          "units": [
+            "(J)",
+            "(W)",
+            "(N)",
+            "(kg·m/s)"
+          ]
         },
         {
           "type": "mcq",
@@ -186,66 +198,70 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "K = "
             },
             {
               "t": "slot",
-              "ans": "1/2"
+              "ans": "1/2",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
               "t": "slot",
-              "ans": "m"
+              "ans": "m",
+              "id": "s2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
               "t": "slot",
-              "ans": "v²"
+              "ans": "v²",
+              "id": "s3"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "K = 1/2 · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 6
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 16,
                 4
-              ]
+              ],
+              "id": "n2"
             }
           ],
           "line3": {
-            "prefix": "K =",
             "ans": [
               48
             ],
-            "unit": "J",
+            "unit": "(J)",
             "units": [
-              "J",
-              "N",
-              "kg·m/s",
-              "m/s",
-              "W"
-            ]
+              "(J)",
+              "(W)",
+              "(N)",
+              "(kg·m/s)"
+            ],
+            "label": "K ="
           },
           "explanation": "K = 1/2 · 6 · 4² = 48 J.",
           "hint": "Use K = 1/2 · m · v²."
@@ -270,47 +286,48 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "vf = (m1 · v1i + m2 · v2i) / (m1 + "
             },
             {
               "t": "slot",
-              "ans": "m2"
+              "ans": "m2",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ")"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "vf = (3 · 8 + 5 · 0) / (3 + "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 5
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ")"
             }
           ],
           "line3": {
-            "prefix": "vf =",
             "ans": [
               3
             ],
-            "unit": "m/s",
+            "unit": "(m/s)",
             "units": [
-              "m/s",
-              "J",
-              "kg·m/s",
-              "kg",
-              "N"
-            ]
+              "(m/s)",
+              "(m/s²)",
+              "(m)",
+              "(s)"
+            ],
+            "label": "vf ="
           },
           "explanation": "vf = 24 / 8 = 3 m/s.",
           "hint": "Divide total momentum 24 by total mass 8."
@@ -335,66 +352,70 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "Kf = "
             },
             {
               "t": "slot",
-              "ans": "1/2"
+              "ans": "1/2",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
               "t": "slot",
-              "ans": "(m1+m2)"
+              "ans": "(m1+m2)",
+              "id": "s2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
               "t": "slot",
-              "ans": "vf²"
+              "ans": "vf²",
+              "id": "s3"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "Kf = 1/2 · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 8
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 9,
                 3
-              ]
+              ],
+              "id": "n2"
             }
           ],
           "line3": {
-            "prefix": "Kf =",
             "ans": [
               36
             ],
-            "unit": "J",
+            "unit": "(J)",
             "units": [
-              "J",
-              "N",
-              "kg·m/s",
-              "m/s",
-              "W"
-            ]
+              "(J)",
+              "(W)",
+              "(N)",
+              "(kg·m/s)"
+            ],
+            "label": "Kf ="
           },
           "explanation": "Kf = 1/2 · 8 · 3² = 36 J.",
           "hint": "Use Kf = 1/2 · (m1+m2) · vf²."
@@ -419,57 +440,60 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "Klost = "
             },
             {
               "t": "slot",
-              "ans": "Ki"
+              "ans": "Ki",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " − "
             },
             {
               "t": "slot",
-              "ans": "Kf"
+              "ans": "Kf",
+              "id": "s2"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "Klost = "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 96
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " − "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 36
-              ]
+              ],
+              "id": "n2"
             }
           ],
           "line3": {
-            "prefix": "Klost =",
             "ans": [
               60
             ],
-            "unit": "J",
+            "unit": "(J)",
             "units": [
-              "J",
-              "N",
-              "kg·m/s",
-              "m/s",
-              "W"
-            ]
+              "(J)",
+              "(W)",
+              "(N)",
+              "(kg·m/s)"
+            ],
+            "label": "Klost ="
           },
           "explanation": "Klost = 96 − 36 = 60 J.",
           "hint": "Subtract Kf from Ki."

@@ -166,6 +166,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Push-Off Force F = 100 N, Skater A Mass m1 = 50 kg, and Skater B Mass m2 = 20 kg. What acceleration (a2) does lighter Skater B experience?",
+        "prefix": "a2 =",
+        "answer": 5,
+        "tolerance": 0.03,
+        "explanation": "Both skaters feel equal 100 N push-off forces, so a2 = 100 / 20 = 5 m/s².",
+        "unit": "(m/s²)",
+        "units": [
+          "(m/s²)",
+          "(m/s)",
+          "(m)",
+          "(N)"
+        ]
       }
     },
     {
@@ -182,7 +197,13 @@
         "answer": [
           3
         ],
-        "explanation": "a = F / m = 120 / 40 = 3 m/s²."
+        "explanation": "a = F / m = 120 / 40 = 3 m/s².",
+        "units": [
+          "(m/s²)",
+          "(m/s)",
+          "(m)",
+          "(N)"
+        ]
       }
     },
     {
@@ -238,6 +259,18 @@
           }
         ],
         "insight": "Mass (kg) never changes with location, while Weight (N) depends on gravity g."
+      },
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "Compare Lab Check: Compare the 10 kg object on Earth vs. the Moon. How do Mass and Weight behave when location changes?",
+        "options": [
+          "Both mass and weight stay constant",
+          "Mass stays 10 kg everywhere, while Weight drops with weaker gravity",
+          "Weight stays 100 N while mass drops to 1.6 kg",
+          "Both mass and weight become zero on the Moon"
+        ],
+        "answer": 1,
+        "explanation": "Mass (kg) is constant everywhere, whereas Weight (W = m · g) depends on local gravity g."
       }
     },
     {
@@ -255,7 +288,13 @@
           150,
           147
         ],
-        "explanation": "W = m · g = 15 · 10 = 150 N (or 147 N with g = 9.8)."
+        "explanation": "W = m · g = 15 · 10 = 150 N (or 147 N with g = 9.8).",
+        "units": [
+          "(N)",
+          "(kg)",
+          "(m/s²)",
+          "(J)"
+        ]
       }
     },
     {
@@ -325,6 +364,21 @@
               "g": 10
             }
           }
+        ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Object Mass m = 14 kg and Gravity g = 10 m/s² in the Equilibrium Monitor. What upward Normal Force (N) balances the weight?",
+        "prefix": "N =",
+        "answer": 140,
+        "tolerance": 0.03,
+        "explanation": "On a flat surface at rest, N = W = m · g = 14 · 10 = 140 N.",
+        "unit": "(N)",
+        "units": [
+          "(N)",
+          "(kg)",
+          "(m/s²)",
+          "(J)"
         ]
       }
     },

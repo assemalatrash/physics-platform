@@ -95,7 +95,7 @@
         {
           "type": "mcq",
           "points": 5,
-          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I1=8, I2=4</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Coupling</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω1=6, ωf=?</text></svg>",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I1=8, I2=4</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Coupling</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω1 = 6 rad/s, ωf=?</text></svg>",
           "prompt": "A turntable (I1 = 8, ω1 = 6 rad/s) locks with a stationary disk (I2 = 4). What is ωf?",
           "options": [
             "2 rad/s",
@@ -123,7 +123,7 @@
         {
           "type": "numeric",
           "points": 10,
-          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I: 12 → 4</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Skater</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω1 = 3, ω2 = ?</text></svg>",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I: 12 → 4</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Skater</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω1 = 3 rad/s, ω2 = ?</text></svg>",
           "prompt": "A skater reduces I from 12 to 4 kg·m² while spinning at 3 rad/s. Find ω2.",
           "prefix": "ω2 =",
           "unit": "(rad/s)",
@@ -131,7 +131,13 @@
             9
           ],
           "hint": "ω2 = (12 · 3) / 4.",
-          "explanation": "ω2 = 36 / 4 = 9 rad/s."
+          "explanation": "ω2 = 36 / 4 = 9 rad/s.",
+          "units": [
+            "(rad/s)",
+            "(rad/s²)",
+            "(rad)",
+            "(s)"
+          ]
         },
         {
           "type": "numeric",
@@ -144,7 +150,13 @@
             50
           ],
           "hint": "Krot = 1/2 · 4 · 5².",
-          "explanation": "Krot = 2 · 25 = 50 J."
+          "explanation": "Krot = 2 · 25 = 50 J.",
+          "units": [
+            "(J)",
+            "(W)",
+            "(N)",
+            "(kg·m/s)"
+          ]
         },
         {
           "type": "mcq",
@@ -176,7 +188,7 @@
             1
           ],
           "prompt": "A skater spins with I1 = 12 kg·m² at ω1 = 3 rad/s and tucks to I2 = 4 kg·m². Calculate ω2.",
-          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I: 12 → 4</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Skater</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω1 = 3, ω2 = ?</text></svg>",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I: 12 → 4</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Skater</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω1 = 3 rad/s, ω2 = ?</text></svg>",
           "tiles": [
             "I1",
             "ω1",
@@ -186,75 +198,80 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "ω2 = ("
             },
             {
               "t": "slot",
-              "ans": "I1"
+              "ans": "I1",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
               "t": "slot",
-              "ans": "ω1"
+              "ans": "ω1",
+              "id": "s2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ") / "
             },
             {
               "t": "slot",
-              "ans": "I2"
+              "ans": "I2",
+              "id": "s3"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "ω2 = ("
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 12
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 3
-              ]
+              ],
+              "id": "n2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ") / "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 4
-              ]
+              ],
+              "id": "n3"
             }
           ],
           "line3": {
-            "prefix": "ω2 =",
             "ans": [
               9
             ],
-            "unit": "rad/s",
+            "unit": "(rad/s)",
             "units": [
-              "rad/s",
-              "kg·m²",
-              "J",
-              "m/s",
-              "kg·m²/s"
-            ]
+              "(rad/s)",
+              "(rad/s²)",
+              "(rad)",
+              "(s)"
+            ],
+            "label": "ω2 ="
           },
           "explanation": "ω2 = 36 / 4 = 9 rad/s.",
           "hint": "Use ω2 = (I1 · ω1) / I2."
@@ -269,7 +286,7 @@
             1
           ],
           "prompt": "A turntable (I1 = 8 kg·m², ω1 = 6 rad/s) locks with a stationary disk (I2 = 4 kg·m²). Calculate ωf.",
-          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I1=8, I2=4</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Turntable</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω1=6, ωf=?</text></svg>",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I1=8, I2=4</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Turntable</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω1 = 6 rad/s, ωf=?</text></svg>",
           "tiles": [
             "I1",
             "ω1",
@@ -279,83 +296,88 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "ωf = ("
             },
             {
               "t": "slot",
-              "ans": "I1"
+              "ans": "I1",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
               "t": "slot",
-              "ans": "ω1"
+              "ans": "ω1",
+              "id": "s2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ") / (I1 + "
             },
             {
               "t": "slot",
-              "ans": "I2"
+              "ans": "I2",
+              "id": "s3"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ")"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "ωf = ("
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 8
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 6
-              ]
+              ],
+              "id": "n2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ") / (8 + "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 4
-              ]
+              ],
+              "id": "n3"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ")"
             }
           ],
           "line3": {
-            "prefix": "ωf =",
             "ans": [
               4
             ],
-            "unit": "rad/s",
+            "unit": "(rad/s)",
             "units": [
-              "rad/s",
-              "kg·m²",
-              "J",
-              "m/s",
-              "kg·m²/s"
-            ]
+              "(rad/s)",
+              "(rad/s²)",
+              "(rad)",
+              "(s)"
+            ],
+            "label": "ωf ="
           },
           "explanation": "ωf = 48 / 12 = 4 rad/s.",
           "hint": "Divide L by (I1 + I2)."
@@ -380,66 +402,70 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "Krot = "
             },
             {
               "t": "slot",
-              "ans": "1/2"
+              "ans": "1/2",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
               "t": "slot",
-              "ans": "I"
+              "ans": "I",
+              "id": "s2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
               "t": "slot",
-              "ans": "ω²"
+              "ans": "ω²",
+              "id": "s3"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "Krot = 1/2 · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 6
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 16,
                 4
-              ]
+              ],
+              "id": "n2"
             }
           ],
           "line3": {
-            "prefix": "Krot =",
             "ans": [
               48
             ],
-            "unit": "J",
+            "unit": "(J)",
             "units": [
-              "J",
-              "kg·m²/s",
-              "rad/s",
-              "N·m",
-              "W"
-            ]
+              "(J)",
+              "(W)",
+              "(N)",
+              "(kg·m/s)"
+            ],
+            "label": "Krot ="
           },
           "explanation": "Krot = 1/2 · 6 · 16 = 48 J.",
           "hint": "Use Krot = 1/2 · I · ω²."
@@ -464,75 +490,80 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "v2 = ("
             },
             {
               "t": "slot",
-              "ans": "v1"
+              "ans": "v1",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
               "t": "slot",
-              "ans": "r1"
+              "ans": "r1",
+              "id": "s2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ") / "
             },
             {
               "t": "slot",
-              "ans": "r2"
+              "ans": "r2",
+              "id": "s3"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "v2 = ("
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 5
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 4
-              ]
+              ],
+              "id": "n2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ") / "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 2
-              ]
+              ],
+              "id": "n3"
             }
           ],
           "line3": {
-            "prefix": "v2 =",
             "ans": [
               10
             ],
-            "unit": "m/s",
+            "unit": "(m/s)",
             "units": [
-              "m/s",
-              "rad/s",
-              "J",
-              "m",
-              "kg·m²/s"
-            ]
+              "(m/s)",
+              "(m/s²)",
+              "(m)",
+              "(s)"
+            ],
+            "label": "v2 ="
           },
           "explanation": "v2 = 20 / 2 = 10 m/s.",
           "hint": "Use v2 = (v1 · r1) / r2."

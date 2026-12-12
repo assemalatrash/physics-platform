@@ -43,7 +43,7 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "Is linear momentum · scalar or · vector quantity?",
+          "prompt": "Is linear momentum a scalar or a vector quantity?",
           "options": [
             "Scalar, because it has no direction",
             "Vector, pointing in the exact same direction as velocity",
@@ -56,7 +56,7 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "If you double the velocity (v) of · moving car while its mass (m) stays constant, what happens to its linear momentum (p · m · v)?",
+          "prompt": "If you double the velocity (v) of a moving car while its mass (m) stays constant, what happens to its linear momentum (p = m · v)?",
           "options": [
             "Its momentum stays the same",
             "Its momentum doubles",
@@ -69,26 +69,26 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A · kg ball rolls to the right at · m/s. What is its momentum?",
+          "prompt": "A 2 kg ball rolls to the right at 9 m/s. What is its momentum?",
           "options": [
-            "4.5 kg · m/s",
-            "11 kg · m/s",
-            "18 kg · m/s",
-            "³6 kg · m/s"
+            "4.5 kg·m/s",
+            "11 kg·m/s",
+            "18 kg·m/s",
+            "36 kg·m/s"
           ],
           "answer": 2,
-          "explanation": "Correct choice: 18 kg · m/s.",
+          "explanation": "Correct choice: 18 kg·m/s.",
           "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">2 kg Ball</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">v = 9 m/s</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">p = ?</text></svg>"
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A runner has · mass of 50 kg and · momentum of 300 kg · m/s. Using · = · / m, what is the runner's velocity?",
+          "prompt": "A runner has a mass of 50 kg and a momentum of 300 kg·m/s. Using v = p / m, what is the runner's velocity?",
           "options": [
             "5 m/s",
             "6 m/s",
             "15 m/s",
-            "²50 m/s"
+            "250 m/s"
           ],
           "answer": 1,
           "explanation": "Correct choice: 6 m/s.",
@@ -97,47 +97,47 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "Which combination of units is mathematically equivalent to · N · s?",
+          "prompt": "Which combination of units is mathematically equivalent to 1 N·s?",
           "options": [
-            "1 kg · m/s",
-            "1 kg · m^2",
-            "1 m/s^2",
-            "1 · / m"
+            "1 kg·m/s",
+            "1 kg·m²",
+            "1 m/s²",
+            "1 N/m"
           ],
           "answer": 0,
-          "explanation": "Correct choice: 1 kg · m/s."
+          "explanation": "Correct choice: 1 kg·m/s."
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A rocket thruster fires with · constant force of 80 · for · seconds. What impulse (J · F · t) does the thruster produce?",
+          "prompt": "A rocket thruster fires with a constant force of 80 N for 5 seconds. What impulse (J = F · t) does the thruster produce?",
           "options": [
-            "16 · . s",
-            "85 · . s",
-            "²00 · . s",
-            "400 · . s"
+            "16 N·s",
+            "85 N·s",
+            "200 N·s",
+            "400 N·s"
           ],
           "answer": 3,
-          "explanation": "Correct choice: 400 · . s.",
+          "explanation": "Correct choice: 400 N·s.",
           "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"155\" y=\"58\" width=\"95\" height=\"47\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"202.5\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Thruster</text><line x1=\"55.0\" y1=\"81.0\" x2=\"140.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"150.0,81.0 140.0,86.0 140.0,76.0\" fill=\"#dc2626\"/><text x=\"100\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">F = 80 N</text><line x1=\"255.0\" y1=\"81.0\" x2=\"350.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"360.0,81.0 350.0,86.0 350.0,76.0\" fill=\"#16a34a\"/><text x=\"310\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">J = ?</text><text x=\"210\" y=\"30\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">t = 5 s</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">J = F · t = Δp</text></svg>"
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A cart starts from rest (pi · 0 kg · m/s) and receives an impulse of · = 35 · . s. What is the cart's final momentum (pf)?",
+          "prompt": "A cart starts from rest (pi = 0 kg·m/s) and receives an impulse of J = 35 N·s. What is the cart's final momentum (pf)?",
           "options": [
-            "0 kg · m/s",
-            "17.5 kg · m/s",
-            "³5 kg · m/s",
-            "70 kg · m/s"
+            "0 kg·m/s",
+            "17.5 kg·m/s",
+            "35 kg·m/s",
+            "70 kg·m/s"
           ],
           "answer": 2,
-          "explanation": "Correct choice: ³5 kg · m/s."
+          "explanation": "Correct choice: 35 kg·m/s."
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "Why do you bend your knees when landing on the ground after jumping off · wall?",
+          "prompt": "Why do you bend your knees when landing on the ground after jumping off a wall?",
           "options": [
             "To decrease the stopping time and increase the force on your legs",
             "To increase the stopping time and decrease the impact force on your legs",
@@ -150,28 +150,28 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "In baseball and tennis, why are players coached to \"follow through\" with their swing so the bat or racket stays in contact with the ball longer?",
+          "prompt": "In baseball and tennis, why are players coached to 'follow through' with their swing so the bat or racket stays in contact with the ball longer?",
           "options": [
-            "Increasing contact time (t) increases the impulse (J · F · t) and gives the ball · greater change in momentum",
+            "Increasing contact time (t) increases the impulse (J = F · t) and gives the ball a greater change in momentum",
             "Increasing contact time makes the ball heavier",
             "Following through reduces the ball's final velocity to zero",
             "Following through turns off friction"
           ],
           "answer": 0,
-          "explanation": "Correct choice: Increasing contact time (t) increases the impulse (J · F · t) and gives the ball · greater change in momentum."
+          "explanation": "Correct choice: Increasing contact time (t) increases the impulse (J = F · t) and gives the ball a greater change in momentum."
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "An object needs an impulse of · = 120 · . · to stop. If padded cushioning increases the stopping time from · second to · seconds, the average stopping force (F · J · t) drops from 120 · to:",
+          "prompt": "An object needs an impulse of J = 120 N·s to stop. If padded cushioning increases the stopping time from 1 second to 4 seconds, the average stopping force (F = J / t) drops from 120 N to:",
           "options": [
             "15 N",
-            "³0 N",
+            "30 N",
             "60 N",
             "480 N"
           ],
           "answer": 1,
-          "explanation": "Correct choice: ³0 N.",
+          "explanation": "Correct choice: 30 N.",
           "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"155\" y=\"58\" width=\"95\" height=\"47\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"202.5\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Cushion</text><line x1=\"55.0\" y1=\"81.0\" x2=\"140.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"150.0,81.0 140.0,86.0 140.0,76.0\" fill=\"#dc2626\"/><text x=\"100\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">F = ?</text><line x1=\"255.0\" y1=\"81.0\" x2=\"350.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"360.0,81.0 350.0,86.0 350.0,76.0\" fill=\"#16a34a\"/><text x=\"310\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">J = 120 N·s</text><text x=\"210\" y=\"30\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">t = 4 s</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">J = F · t = Δp</text></svg>"
         }
       ]
@@ -199,57 +199,60 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "p = "
             },
             {
               "t": "slot",
-              "ans": "m"
+              "ans": "m",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
               "t": "slot",
-              "ans": "v"
+              "ans": "v",
+              "id": "s2"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "p = "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 15
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 4
-              ]
+              ],
+              "id": "n2"
             }
           ],
           "line3": {
-            "prefix": "p =",
             "ans": [
               60
             ],
-            "unit": "kg·m/s",
+            "unit": "(kg·m/s)",
             "units": [
-              "kg·m/s",
-              "N",
-              "m/s",
-              "kg",
-              "m/s²"
-            ]
+              "(kg·m/s)",
+              "(N)",
+              "(J)",
+              "(m/s)"
+            ],
+            "label": "p ="
           },
           "explanation": "p = 15 · 4 = 60 kg·m/s."
         },
@@ -273,57 +276,60 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "J = "
             },
             {
               "t": "slot",
-              "ans": "F"
+              "ans": "F",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
               "t": "slot",
-              "ans": "t"
+              "ans": "t",
+              "id": "s2"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "J = "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 45
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 3
-              ]
+              ],
+              "id": "n2"
             }
           ],
           "line3": {
-            "prefix": "J =",
             "ans": [
               135
             ],
-            "unit": "N·s",
+            "unit": "(N·s)",
             "units": [
-              "N·s",
-              "N",
-              "m/s",
-              "kg",
-              "s"
-            ]
+              "(N·s)",
+              "(N)",
+              "(J)",
+              "(m/s)"
+            ],
+            "label": "J ="
           },
           "explanation": "J = 45 · 3 = 135 N·s."
         },
@@ -347,57 +353,60 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "v = "
             },
             {
               "t": "slot",
-              "ans": "p"
+              "ans": "p",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " / "
             },
             {
               "t": "slot",
-              "ans": "m"
+              "ans": "m",
+              "id": "s2"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "v = "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 48
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " / "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 8
-              ]
+              ],
+              "id": "n2"
             }
           ],
           "line3": {
-            "prefix": "v =",
             "ans": [
               6
             ],
-            "unit": "m/s",
+            "unit": "(m/s)",
             "units": [
-              "m/s",
-              "kg·m/s",
-              "N",
-              "kg",
-              "m/s²"
-            ]
+              "(m/s)",
+              "(m/s²)",
+              "(m)",
+              "(s)"
+            ],
+            "label": "v ="
           },
           "explanation": "v = 48 / 8 = 6 m/s."
         },
@@ -421,57 +430,60 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "F = "
             },
             {
               "t": "slot",
-              "ans": "J"
+              "ans": "J",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " / "
             },
             {
               "t": "slot",
-              "ans": "t"
+              "ans": "t",
+              "id": "s2"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "F = "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 200
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " / "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 4
-              ]
+              ],
+              "id": "n2"
             }
           ],
           "line3": {
-            "prefix": "F =",
             "ans": [
               50
             ],
-            "unit": "N",
+            "unit": "(N)",
             "units": [
-              "N",
-              "N·s",
-              "kg·m/s",
-              "m/s",
-              "s"
-            ]
+              "(N)",
+              "(kg)",
+              "(m/s²)",
+              "(J)"
+            ],
+            "label": "F ="
           },
           "explanation": "F = 200 / 4 = 50 N."
         }
@@ -559,7 +571,14 @@
           "answer": [
             7
           ],
-          "explanation": "m = p / v = 14 / 2 = 7 kg."
+          "explanation": "m = p / v = 14 / 2 = 7 kg.",
+          "units": [
+            "(kg)",
+            "(N)",
+            "(m/s²)",
+            "(m)"
+          ],
+          "tableHtml": "<table class=\"data-table\"><thead><tr><th>Velocity v (m/s)</th><th>Momentum p (kg·m/s)</th></tr></thead><tbody><tr><td>2</td><td>14</td></tr><tr><td>4</td><td>28</td></tr><tr><td>6</td><td>42</td></tr></tbody></table>"
         },
         {
           "type": "numeric",
@@ -571,7 +590,14 @@
           "answer": [
             30
           ],
-          "explanation": "J = F · t = 180 N·s constant, so at t = 6 s, F = 180 / 6 = 30 N."
+          "explanation": "J = F · t = 180 N·s constant, so at t = 6 s, F = 180 / 6 = 30 N.",
+          "units": [
+            "(N)",
+            "(kg)",
+            "(m/s²)",
+            "(J)"
+          ],
+          "tableHtml": "<table class=\"data-table\"><thead><tr><th>Stopping Time t (s)</th><th>Average Force F (N)</th></tr></thead><tbody><tr><td>1</td><td>180</td></tr><tr><td>2</td><td>90</td></tr><tr><td>3</td><td>60</td></tr><tr><td>6</td><td>?</td></tr></tbody></table>"
         },
         {
           "type": "numeric",
@@ -583,7 +609,14 @@
           "answer": [
             105
           ],
-          "explanation": "F = 15 N constant, so J = 15 · 7 = 105 N·s."
+          "explanation": "F = 15 N constant, so J = 15 · 7 = 105 N·s.",
+          "units": [
+            "(N·s)",
+            "(N)",
+            "(J)",
+            "(m/s)"
+          ],
+          "tableHtml": "<table class=\"data-table\"><thead><tr><th>Time t (s)</th><th>Impulse J (N·s)</th></tr></thead><tbody><tr><td>2</td><td>30</td></tr><tr><td>4</td><td>60</td></tr></tbody></table>"
         }
       ]
     }

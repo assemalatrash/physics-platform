@@ -133,7 +133,13 @@
             39.2
           ],
           "hint": "Use vf = g · t with t = 4 s.",
-          "explanation": "vf = g · t = 10 · 4 = 40 m/s (or 39.2 m/s with g = 9.8)."
+          "explanation": "vf = g · t = 10 · 4 = 40 m/s (or 39.2 m/s with g = 9.8).",
+          "units": [
+            "(m/s)",
+            "(m/s²)",
+            "(m)",
+            "(s)"
+          ]
         },
         {
           "type": "numeric",
@@ -147,7 +153,13 @@
             19.6
           ],
           "hint": "Use d = (1/2) · g · t² with t = 2 s.",
-          "explanation": "d = (1/2) · 10 · 2² = 20 m (or 19.6 m with g = 9.8)."
+          "explanation": "d = (1/2) · 10 · 2² = 20 m (or 19.6 m with g = 9.8).",
+          "units": [
+            "(m)",
+            "(m/s)",
+            "(m/s²)",
+            "(s)"
+          ]
         },
         {
           "type": "mcq",
@@ -240,13 +252,12 @@
               20,
               19.6
             ],
-            "unit": "m/s",
+            "unit": "(m/s)",
             "units": [
-              "m/s",
-              "m/s²",
-              "m",
-              "s",
-              "kg"
+              "(m/s)",
+              "(m/s²)",
+              "(m)",
+              "(s)"
             ]
           },
           "hint": "Use vf = g · t with g = 10 (or 9.8) and t = 2.",
@@ -352,13 +363,12 @@
               45,
               44.1
             ],
-            "unit": "m",
+            "unit": "(m)",
             "units": [
-              "m",
-              "m/s",
-              "m/s²",
-              "s",
-              "N"
+              "(m)",
+              "(m/s)",
+              "(m/s²)",
+              "(s)"
             ]
           },
           "hint": "Square t = 3 first to get 9, then multiply by 1/2 · g.",
@@ -436,13 +446,12 @@
               3,
               3.06
             ],
-            "unit": "s",
+            "unit": "(s)",
             "units": [
-              "s",
-              "m",
-              "m/s",
-              "m/s²",
-              "kg"
+              "(s)",
+              "(m/s)",
+              "(m)",
+              "(Hz)"
             ]
           },
           "hint": "Rearrange vf = g · t to t = vf / g.",
@@ -539,13 +548,12 @@
               24,
               23.6
             ],
-            "unit": "m/s",
+            "unit": "(m/s)",
             "units": [
-              "m/s",
-              "m/s²",
-              "m",
-              "s",
-              "N"
+              "(m/s)",
+              "(m/s²)",
+              "(m)",
+              "(s)"
             ]
           },
           "hint": "Compute g · t first, then add vi = 4.",

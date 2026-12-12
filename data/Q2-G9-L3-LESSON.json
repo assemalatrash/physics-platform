@@ -151,6 +151,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Net Force F = 60 N and Mass m = 12 kg in the Dynamics Track. What acceleration (a) do you observe?",
+        "prefix": "a =",
+        "answer": 5,
+        "tolerance": 0.03,
+        "explanation": "By Newton's 2nd Law, a = F / m = 60 / 12 = 5 m/s².",
+        "unit": "(m/s²)",
+        "units": [
+          "(m/s²)",
+          "(m/s)",
+          "(m)",
+          "(N)"
+        ]
       }
     },
     {
@@ -167,7 +182,13 @@
         "answer": [
           40
         ],
-        "explanation": "F = m · a = 8 · 5 = 40 N."
+        "explanation": "F = m · a = 8 · 5 = 40 N.",
+        "units": [
+          "(N)",
+          "(kg)",
+          "(m/s²)",
+          "(J)"
+        ]
       }
     },
     {
@@ -222,6 +243,18 @@
           }
         ],
         "insight": "Acceleration always points in the direction of the net (unbalanced) force."
+      },
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "Compare Lab Check: Compare Balanced and Unbalanced forces in the Tug-of-War Lab. Which statement is always true?",
+        "options": [
+          "Balanced forces produce steady acceleration",
+          "Acceleration always points in the direction of the net (unbalanced) force",
+          "Zero net force requires zero velocity",
+          "Unbalanced forces cancel to zero"
+        ],
+        "answer": 1,
+        "explanation": "Unbalanced net force determines the direction of acceleration."
       }
     },
     {
@@ -238,7 +271,13 @@
         "answer": [
           5
         ],
-        "explanation": "a = F / m = 50 / 10 = 5 m/s²."
+        "explanation": "a = F / m = 50 / 10 = 5 m/s².",
+        "units": [
+          "(m/s²)",
+          "(m/s)",
+          "(m)",
+          "(N)"
+        ]
       }
     },
     {
@@ -321,6 +360,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Push Force = 90 N, Opposing Force = 30 N, and Mass m = 15 kg in the Force & Motion Telemetry lab. What acceleration (a) do you observe?",
+        "prefix": "a =",
+        "answer": 4,
+        "tolerance": 0.03,
+        "explanation": "Fnet = 90 − 30 = 60 N, so a = 60 / 15 = 4 m/s².",
+        "unit": "(m/s²)",
+        "units": [
+          "(m/s²)",
+          "(m/s)",
+          "(m)",
+          "(N)"
+        ]
       }
     },
     {
@@ -337,7 +391,13 @@
         "answer": [
           10
         ],
-        "explanation": "m = F / a = 70 / 7 = 10 kg."
+        "explanation": "m = F / a = 70 / 7 = 10 kg.",
+        "units": [
+          "(kg)",
+          "(N)",
+          "(m/s²)",
+          "(m)"
+        ]
       }
     },
     {

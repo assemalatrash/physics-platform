@@ -79,7 +79,13 @@
           110,
           107.8
         ],
-        "explanation": "W = m · g = 11 · 10 = 110 N (or 107.8 N using g = 9.8 m/s²)."
+        "explanation": "W = m · g = 11 · 10 = 110 N (or 107.8 N using g = 9.8 m/s²).",
+        "units": [
+          "(N)",
+          "(kg)",
+          "(m/s²)",
+          "(J)"
+        ]
       }
     },
     {
@@ -149,6 +155,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Spring Constant k = 50 N/m and Displacement x = 2.0 m in the Spring Force Telemetry lab. What Spring Force (Fs) do you observe?",
+        "prefix": "Fs =",
+        "answer": 100,
+        "tolerance": 0.03,
+        "explanation": "By Hooke's Law, Fs = k · x = 50 · 2.0 = 100 N.",
+        "unit": "(N)",
+        "units": [
+          "(N)",
+          "(kg)",
+          "(m/s²)",
+          "(J)"
+        ]
       }
     },
     {
@@ -164,7 +185,13 @@
         "answer": [
           30
         ],
-        "explanation": "Fs = k · x = 60 · (1/2) = 30 N."
+        "explanation": "Fs = k · x = 60 · (1/2) = 30 N.",
+        "units": [
+          "(N)",
+          "(kg)",
+          "(m/s²)",
+          "(J)"
+        ]
       }
     },
     {
@@ -209,6 +236,18 @@
           }
         ],
         "insight": "Every force in mechanics belongs to either Contact Forces (touch required) or Field Forces (acts at a distance)."
+      },
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "Compare Lab Check: Compare Contact Forces and Field Forces. Which force acts across empty space without physical touch?",
+        "options": [
+          "Normal Force (N)",
+          "Tension (T)",
+          "Gravity / Weight (W)",
+          "Kinetic Friction (fk)"
+        ],
+        "answer": 2,
+        "explanation": "Gravity is a field force that acts at a distance without touching."
       }
     },
     {
@@ -290,6 +329,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Normal Force N = 80 N and Coefficient μ = 0.5 in the Kinetic Friction Telemetry lab. What Kinetic Friction (f) do you observe?",
+        "prefix": "f =",
+        "answer": 40,
+        "tolerance": 0.03,
+        "explanation": "Using fk = μ · N = 0.5 · 80 = 40 N.",
+        "unit": "(N)",
+        "units": [
+          "(N)",
+          "(kg)",
+          "(m/s²)",
+          "(J)"
+        ]
       }
     },
     {
@@ -305,7 +359,13 @@
         "answer": [
           45
         ],
-        "explanation": "f = μ · N = (1/2) · 90 = 45 N."
+        "explanation": "f = μ · N = (1/2) · 90 = 45 N.",
+        "units": [
+          "(N)",
+          "(kg)",
+          "(m/s²)",
+          "(J)"
+        ]
       }
     },
     {

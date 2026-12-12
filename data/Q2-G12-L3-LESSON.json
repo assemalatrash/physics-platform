@@ -78,7 +78,13 @@
         "answer": [
           90
         ],
-        "explanation": "fs,max = μs · N = (1/2) · 180 = 90 N."
+        "explanation": "fs,max = μs · N = (1/2) · 180 = 90 N.",
+        "units": [
+          "(N)",
+          "(kg)",
+          "(m/s²)",
+          "(J)"
+        ]
       }
     },
     {
@@ -166,6 +172,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Weight W = 120 N, Kinetic μk = 0.5, and Ramp Angle θ = 60° in the Ramp Friction Telemetry lab. What Kinetic Friction (fk) do you observe?",
+        "prefix": "fk =",
+        "answer": 30,
+        "tolerance": 0.03,
+        "explanation": "N = 120 · cos(60°) = 60 N, so fk = 0.5 · 60 = 30 N.",
+        "unit": "(N)",
+        "units": [
+          "(N)",
+          "(kg)",
+          "(m/s²)",
+          "(J)"
+        ]
       }
     },
     {
@@ -181,7 +202,13 @@
         "answer": [
           40
         ],
-        "explanation": "fk = μk · W · cos θ = (1/2) · 100 · (4/5) = 40 N."
+        "explanation": "fk = μk · W · cos θ = (1/2) · 100 · (4/5) = 40 N.",
+        "units": [
+          "(N)",
+          "(kg)",
+          "(m/s²)",
+          "(J)"
+        ]
       }
     },
     {
@@ -227,6 +254,18 @@
           }
         ],
         "insight": "Because both friction and inertia scale with mass m, flat-road skid deceleration a = μk · g depends ONLY on μk and g."
+      },
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "Compare Lab Check: Compare Dry Asphalt (μk = 1/2) and an Icy Road (μk = 1/5). Why does flat-road skid deceleration (a = μk · g) NOT depend on the car's mass?",
+        "options": [
+          "Friction is zero on flat roads",
+          "Both friction force and inertia scale with mass m, so m cancels out",
+          "Gravity cancels μk",
+          "Heavier cars always decelerate faster"
+        ],
+        "answer": 1,
+        "explanation": "a = (μk · m · g) / m = μk · g, so mass cancels cleanly."
       }
     },
     {
@@ -243,7 +282,13 @@
           2,
           1.96
         ],
-        "explanation": "a = μk · g = (1/5) · 10 = 2 m/s² (or 1.96 m/s² with g = 9.8)."
+        "explanation": "a = μk · g = (1/5) · 10 = 2 m/s² (or 1.96 m/s² with g = 9.8).",
+        "units": [
+          "(m/s²)",
+          "(m/s)",
+          "(m)",
+          "(N)"
+        ]
       }
     },
     {
@@ -325,6 +370,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Applied Force Fapp = 100 N, Kinetic Friction fk = 20 N, and Mass m = 20 kg in the Rough Surface Dynamics lab. What Acceleration (a) do you observe?",
+        "prefix": "a =",
+        "answer": 4,
+        "tolerance": 0.03,
+        "explanation": "Fnet = 100 − 20 = 80 N, so a = 80 / 20 = 4 m/s².",
+        "unit": "(m/s²)",
+        "units": [
+          "(m/s²)",
+          "(m/s)",
+          "(m)",
+          "(N)"
+        ]
       }
     },
     {
@@ -340,7 +400,13 @@
         "answer": [
           4
         ],
-        "explanation": "a = (95 − 35) / 15 = 60 / 15 = 4 m/s²."
+        "explanation": "a = (95 − 35) / 15 = 60 / 15 = 4 m/s².",
+        "units": [
+          "(m/s²)",
+          "(m/s)",
+          "(m)",
+          "(N)"
+        ]
       }
     },
     {

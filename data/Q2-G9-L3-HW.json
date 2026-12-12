@@ -137,7 +137,13 @@
             15
           ],
           "hint": "Use F = m · a.",
-          "explanation": "F = 5 · 3 = 15 N."
+          "explanation": "F = 5 · 3 = 15 N.",
+          "units": [
+            "(N)",
+            "(kg)",
+            "(m/s²)",
+            "(J)"
+          ]
         },
         {
           "type": "numeric",
@@ -150,7 +156,13 @@
             5
           ],
           "hint": "Use a = F / m.",
-          "explanation": "a = 20 / 4 = 5 m/s²."
+          "explanation": "a = 20 / 4 = 5 m/s².",
+          "units": [
+            "(m/s²)",
+            "(m/s)",
+            "(m)",
+            "(N)"
+          ]
         },
         {
           "type": "numeric",
@@ -163,7 +175,13 @@
             5
           ],
           "hint": "Use m = F / a.",
-          "explanation": "m = 30 / 6 = 5 kg."
+          "explanation": "m = 30 / 6 = 5 kg.",
+          "units": [
+            "(kg)",
+            "(N)",
+            "(m/s²)",
+            "(m)"
+          ]
         }
       ]
     },
@@ -239,13 +257,12 @@
             "ans": [
               36
             ],
-            "unit": "N",
+            "unit": "(N)",
             "units": [
-              "N",
-              "kg",
-              "m/s²",
-              "m/s",
-              "m"
+              "(N)",
+              "(kg)",
+              "(m/s²)",
+              "(J)"
             ]
           },
           "hint": "Multiply mass by acceleration using F = m · a.",
@@ -321,13 +338,12 @@
             "ans": [
               3
             ],
-            "unit": "m/s²",
+            "unit": "(m/s²)",
             "units": [
-              "m/s²",
-              "N",
-              "kg",
-              "m/s",
-              "s"
+              "(m/s²)",
+              "(m/s)",
+              "(m)",
+              "(N)"
             ]
           },
           "hint": "Divide F by m using a = F / m.",
@@ -403,13 +419,12 @@
             "ans": [
               12
             ],
-            "unit": "kg",
+            "unit": "(kg)",
             "units": [
-              "kg",
-              "N",
-              "m/s²",
-              "m",
-              "s"
+              "(kg)",
+              "(N)",
+              "(m/s²)",
+              "(m)"
             ]
           },
           "hint": "Use m = F / a.",
@@ -513,13 +528,12 @@
             "ans": [
               18
             ],
-            "unit": "m",
+            "unit": "(m)",
             "units": [
-              "m",
-              "m/s",
-              "m/s²",
-              "N",
-              "kg"
+              "(m)",
+              "(m/s)",
+              "(m/s²)",
+              "(s)"
             ]
           },
           "hint": "Use d = (1/2) · a · t² and square 3 first.",

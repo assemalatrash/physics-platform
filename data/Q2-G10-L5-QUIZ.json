@@ -52,34 +52,34 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "Two identical carts collide on · track. Cart · is moving at · m/s and Cart · is at rest. If they have an elastic collision, what happens?",
+          "prompt": "Two identical carts collide on a track. Cart 1 is moving at 4 m/s and Cart 2 is at rest. If they have an elastic collision, what happens?",
           "options": [
             "They stick together",
-            "Cart · stops and transfers all its speed/momentum to Cart 2",
+            "Cart 1 stops and transfers all its speed/momentum to Cart 2",
             "Both carts stop instantly",
-            "Cart · moves backward"
+            "Cart 1 moves backward"
           ],
           "answer": 1,
-          "explanation": "Correct choice: Cart · stops and transfers all its speed/momentum to Cart 2."
+          "explanation": "Correct choice: Cart 1 stops and transfers all its speed/momentum to Cart 2."
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A · kg cart moving at · m/s collides and sticks to · 3 kg stationary cart. What is their combined final velocity?",
+          "prompt": "A 2 kg cart moving at 5 m/s collides and sticks to a 3 kg stationary cart. What is their combined final velocity?",
           "options": [
             "1 m/s",
-            "² m/s",
-            "³ m/s",
+            "2 m/s",
+            "3 m/s",
             "5 m/s"
           ],
           "answer": 1,
-          "explanation": "Correct choice: ² m/s.",
+          "explanation": "Correct choice: 2 m/s.",
           "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">2 kg</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">5 m/s</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">3 kg</text><text x=\"324\" y=\"50\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">0 m/s</text><text x=\"210\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Stick Together</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>"
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "Why does · cannon recoil (kick backward) when firing · cannonball forward?",
+          "prompt": "Why does a cannon recoil (kick backward) when firing a cannonball forward?",
           "options": [
             "To conserve total momentum, since initial momentum was zero, the forward momentum of the ball must be balanced by backward momentum of the cannon",
             "Because air pushes the cannon backward",
@@ -105,11 +105,11 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A · kg rifle fires · 0.02 kg bullet at · speed of 200 m/s. Using · = m_rifle · v_rifle · m_bullet · v_bullet, what is the recoil speed of the rifle?",
+          "prompt": "A 4 kg rifle fires a 0.02 kg bullet at a speed of 200 m/s. Using 0 = m1 · v1 + m2 · v2, what is the recoil speed of the rifle?",
           "options": [
-            "1/2 m/s",
+            "0.5 m/s",
             "1.0 m/s",
-            "².0 m/s",
+            "2.0 m/s",
             "4.0 m/s"
           ],
           "answer": 1,
@@ -119,23 +119,23 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A · kg cart moving right at · m/s collides with · 2 kg cart moving left at · m/s (-2 m/s). What is the total initial momentum of the system?",
+          "prompt": "A 3 kg cart moving right at +4 m/s collides with a 2 kg cart moving left at 2 m/s (−2 m/s). What is the total initial momentum of the system?",
           "options": [
-            "+2 kg · m/s",
-            "+8 kg · m/s",
-            "+10 kg · m/s",
-            "+16 kg · m/s"
+            "+2 kg·m/s",
+            "+8 kg·m/s",
+            "+10 kg·m/s",
+            "+16 kg·m/s"
           ],
           "answer": 1,
-          "explanation": "Correct choice: +8 kg · m/s.",
+          "explanation": "Correct choice: +8 kg·m/s.",
           "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">3 kg</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">+4 m/s</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">2 kg</text><line x1=\"280.0\" y1=\"83.0\" x2=\"228.0\" y2=\"83.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"218.0,83.0 228.0,78.0 228.0,88.0\" fill=\"#dc2626\"/><text x=\"249\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">−2 m/s</text><text x=\"210\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Head-On</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>"
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A hockey player with mass 80 kg skating at · m/s collides head-on with · 40 kg player skating toward him at · m/s. If they grab hold of each other and lock together, what is their shared final velocity?",
+          "prompt": "A hockey player with mass 80 kg skating at +7 m/s collides head-on with a 40 kg player skating toward him at −2 m/s. If they grab hold of each other and lock together, what is their shared final velocity?",
           "options": [
-            "² m/s in the first player's direction",
+            "2 m/s in the first player's direction",
             "4 m/s in the first player's direction",
             "5 m/s",
             "9 m/s"
@@ -146,29 +146,29 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A bullet of mass 0.01 kg is fired into · stationary wooden block of mass 0.99 kg (total mass · 1.0 kg). If the bullet travels at 300 m/s before impact, what is the initial momentum of the bullet?",
+          "prompt": "A bullet of mass 0.01 kg is fired into a stationary wooden block of mass 0.99 kg (total mass = 1.0 kg). If the bullet travels at 300 m/s before impact, what is the initial momentum of the bullet?",
           "options": [
-            "0.3 kg · m/s",
-            "³.0 kg · m/s",
-            "³0.0 kg · m/s",
-            "³00.0 kg · m/s"
+            "0.3 kg·m/s",
+            "3.0 kg·m/s",
+            "30.0 kg·m/s",
+            "300.0 kg·m/s"
           ],
           "answer": 1,
-          "explanation": "Correct choice: ³.0 kg · m/s.",
+          "explanation": "Correct choice: 3.0 kg·m/s.",
           "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"55\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"94.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">0.01 kg</text><line x1=\"138.0\" y1=\"83.0\" x2=\"190.0\" y2=\"83.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"200.0,83.0 190.0,88.0 190.0,78.0\" fill=\"#16a34a\"/><text x=\"169\" y=\"70\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">300 m/s</text><rect x=\"285\" y=\"62\" width=\"78\" height=\"43\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"324.0\" y=\"88.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">0.99 kg</text><text x=\"324\" y=\"50\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">0 m/s</text><text x=\"210\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Embeds in Block</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">Isolated System (Total p Conserved)</text></svg>"
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "Using the bullet and block from Question · (initial momentum · 3.0 kg · m/s, total mass · 1.0 kg), what is the combined final velocity (vf) of the bullet and block sliding together?",
+          "prompt": "Using the bullet and block from Question 9 (initial momentum = 3.0 kg·m/s, total mass = 1.0 kg), what is the combined final velocity (vf) of the bullet and block sliding together?",
           "options": [
             "1.0 m/s",
-            "².0 m/s",
-            "³.0 m/s",
-            "³0.0 m/s"
+            "2.0 m/s",
+            "3.0 m/s",
+            "30.0 m/s"
           ],
           "answer": 2,
-          "explanation": "Correct choice: ³.0 m/s."
+          "explanation": "Correct choice: 3.0 m/s."
         }
       ]
     },
@@ -195,39 +195,40 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "m1 · v1i + m2 · v2i = (m1 + m2) · "
             },
             {
               "t": "slot",
-              "ans": "vf"
+              "ans": "vf",
+              "id": "s1"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "4 · 5 + 6 · 0 = (4 + 6) · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 2
-              ]
+              ],
+              "id": "n1"
             }
           ],
           "line3": {
-            "prefix": "vf =",
             "ans": [
               2
             ],
-            "unit": "m/s",
+            "unit": "(m/s)",
             "units": [
-              "m/s",
-              "kg·m/s",
-              "N·s",
-              "kg",
-              "m/s²"
-            ]
+              "(m/s)",
+              "(m/s²)",
+              "(m)",
+              "(s)"
+            ],
+            "label": "vf ="
           },
           "explanation": "20 = 10 · vf → vf = 2 m/s."
         },
@@ -251,41 +252,42 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "0 = m1 · v1f + m2 · "
             },
             {
               "t": "slot",
-              "ans": "v2f"
+              "ans": "v2f",
+              "id": "s1"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "0 = 70 · v1f + 10 · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 4
-              ]
+              ],
+              "id": "n1"
             }
           ],
           "line3": {
-            "prefix": "v1f =",
             "ans": [
               -0.57,
               -0.571,
               -0.6
             ],
-            "unit": "m/s",
+            "unit": "(m/s)",
             "units": [
-              "m/s",
-              "kg·m/s",
-              "N",
-              "kg",
-              "m/s²"
-            ]
+              "(m/s)",
+              "(m/s²)",
+              "(m)",
+              "(s)"
+            ],
+            "label": "v1f ="
           },
           "explanation": "0 = 70 · v1f + 40 → v1f = −40/70 ≈ −0.57 m/s."
         },
@@ -309,39 +311,40 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "m1 · v1i + m2 · v2i = m1 · v1f + m2 · "
             },
             {
               "t": "slot",
-              "ans": "v2f"
+              "ans": "v2f",
+              "id": "s1"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "4 · 8 + 4 · 0 = 4 · 0 + 4 · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 8
-              ]
+              ],
+              "id": "n1"
             }
           ],
           "line3": {
-            "prefix": "v2f =",
             "ans": [
               8
             ],
-            "unit": "m/s",
+            "unit": "(m/s)",
             "units": [
-              "m/s",
-              "kg·m/s",
-              "N·s",
-              "kg",
-              "m/s²"
-            ]
+              "(m/s)",
+              "(m/s²)",
+              "(m)",
+              "(s)"
+            ],
+            "label": "v2f ="
           },
           "explanation": "32 = 4 · v2f → v2f = 8 m/s."
         },
@@ -365,43 +368,44 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "m1 · v1i + m2 · v2i = (m1 + "
             },
             {
               "t": "slot",
-              "ans": "m2"
+              "ans": "m2",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ") · vf"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "5000 · 4 + 5000 · 0 = (5000 + 5000) · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 2
-              ]
+              ],
+              "id": "n1"
             }
           ],
           "line3": {
-            "prefix": "vf =",
             "ans": [
               2
             ],
-            "unit": "m/s",
+            "unit": "(m/s)",
             "units": [
-              "m/s",
-              "kg·m/s",
-              "N",
-              "kg",
-              "m/s²"
-            ]
+              "(m/s)",
+              "(m/s²)",
+              "(m)",
+              "(s)"
+            ],
+            "label": "vf ="
           },
           "explanation": "20000 = 10000 · vf → vf = 2 m/s."
         }
@@ -489,7 +493,13 @@
           "answer": [
             4
           ],
-          "explanation": "12 = (2 + m2) · 2 → 2 + m2 = 6 → m2 = 4 kg."
+          "explanation": "12 = (2 + m2) · 2 → 2 + m2 = 6 → m2 = 4 kg.",
+          "units": [
+            "(kg)",
+            "(N)",
+            "(m/s²)",
+            "(m)"
+          ]
         },
         {
           "type": "numeric",
@@ -501,7 +511,13 @@
           "answer": [
             8
           ],
-          "explanation": "Total p = 18 − 6 = +12 kg·m/s, so p2' = 12 − 4 = +8 kg·m/s."
+          "explanation": "Total p = 18 − 6 = +12 kg·m/s, so p2' = 12 − 4 = +8 kg·m/s.",
+          "units": [
+            "(kg·m/s)",
+            "(N)",
+            "(J)",
+            "(m/s)"
+          ]
         },
         {
           "type": "numeric",
@@ -513,7 +529,14 @@
           "answer": [
             2
           ],
-          "explanation": "p = 10 kg·m/s constant, so v = 10 / 5 = 2 m/s."
+          "explanation": "p = 10 kg·m/s constant, so v = 10 / 5 = 2 m/s.",
+          "units": [
+            "(m/s)",
+            "(m/s²)",
+            "(m)",
+            "(s)"
+          ],
+          "tableHtml": "<table class=\"data-table\"><thead><tr><th>Ball Mass m (kg)</th><th>Exit Speed v (m/s)</th></tr></thead><tbody><tr><td>1</td><td>10</td></tr><tr><td>2</td><td>5</td></tr><tr><td>5</td><td>?</td></tr></tbody></table>"
         }
       ]
     }

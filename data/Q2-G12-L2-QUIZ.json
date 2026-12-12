@@ -43,7 +43,7 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "Why can you NOT accelerate · stalled car forward by sitting inside the driver's seat and pushing forward on the dashboard?",
+          "prompt": "Why can you NOT accelerate a stalled car forward by sitting inside the driver's seat and pushing forward on the dashboard?",
           "options": [
             "Because your hands are too weak",
             "Because your push on the dashboard is an internal force inside the car-driver system and cancels out by Newton's Third Law",
@@ -56,103 +56,103 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A firework rocket follows · parabolic arc through the air and explodes mid-flight into dozens of pieces (ignore air resistance). What is the downward acceleration of the center of mass of all the pieces right after the explosion?",
+          "prompt": "A firework rocket follows a parabolic arc through the air and explodes mid-flight into dozens of pieces (ignore air resistance). What is the downward acceleration of the center of mass of all the pieces right after the explosion?",
           "options": [
-            "0 m/s^2",
-            "10 m/s^2 (unchanged, because internal explosion forces cannot alter center-of-mass motion)",
-            "²0 m/s^2",
+            "0 m/s²",
+            "10 m/s² (unchanged, because internal explosion forces cannot alter center-of-mass motion)",
+            "20 m/s²",
             "Infinite"
           ],
           "answer": 1,
-          "explanation": "Correct choice: 10 m/s^2 (unchanged, because internal explosion forces cannot alter center-of-mass motion).",
+          "explanation": "Correct choice: 10 m/s² (unchanged, because internal explosion forces cannot alter center-of-mass motion).",
           "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">m1 + m2</text><line x1=\"258.0\" y1=\"81.0\" x2=\"345.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"355.0,81.0 345.0,86.0 345.0,76.0\" fill=\"#16a34a\"/><text x=\"312\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">F</text></svg>"
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "Three blocks of masses · kg, · kg, and · kg are connected in · line on · frictionless floor and pulled horizontally with · force of · = 40 N. Using · = · / mtotal, what is their shared acceleration?",
+          "prompt": "Three blocks of masses 2 kg, 3 kg, and 5 kg are connected in a line on a frictionless floor and pulled horizontally with a force of F = 40 N. Using a = F / mtotal, what is their shared acceleration?",
           "options": [
-            "² m/s^2",
-            "4 m/s^2",
-            "8 m/s^2",
-            "10 m/s^2"
+            "2 m/s²",
+            "4 m/s²",
+            "8 m/s²",
+            "10 m/s²"
           ],
           "answer": 1,
-          "explanation": "Correct choice: 4 m/s^2."
+          "explanation": "Correct choice: 4 m/s²."
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "Two blocks touching side by side on · frictionless floor (Block · = · kg on the left, Block · = · kg on the right) are pushed to the right with · = 30 · (so · = · m/s^2). What is the contact force between Block · and Block B?",
+          "prompt": "Two blocks touching side by side on a frictionless floor (Block A = 8 kg on the left, Block B = 2 kg on the right) are pushed to the right with F = 30 N (so a = 3 m/s²). What is the contact force between Block A and Block B?",
           "options": [
-            "6 · (since Block · only needs to push the · kg Block B)",
-            "²4 N",
-            "³0 N",
+            "6 N (since Block A only needs to push the 2 kg Block B)",
+            "24 N",
+            "30 N",
             "60 N"
           ],
           "answer": 0,
-          "explanation": "Correct choice: 6 · (since Block · only needs to push the · kg Block B)."
+          "explanation": "Correct choice: 6 N (since Block A only needs to push the 2 kg Block B)."
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "Now reverse the push in Question 4: push Block · (2 kg) to the left with the exact same · = 30 · so both blocks accelerate left at · = · m/s^2. What is the new contact force between Block · and Block A?",
+          "prompt": "Now reverse the push in Question 4: push Block B (2 kg) to the left with the exact same F = 30 N so both blocks accelerate left at a = 3 m/s². What is the new contact force between Block B and Block A?",
           "options": [
             "6 N",
-            "²4 · (since Block · must push the heavier · kg Block A)",
-            "³0 N",
+            "24 N (since Block B must push the heavier 8 kg Block A)",
+            "30 N",
             "0 N"
           ],
           "answer": 1,
-          "explanation": "Correct choice: ²4 · (since Block · must push the heavier · kg Block A).",
+          "explanation": "Correct choice: 24 N (since Block B must push the heavier 8 kg Block A).",
           "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"35\" y=\"68\" width=\"230\" height=\"16\" fill=\"#cbd5e1\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"272\" cy=\"64\" r=\"12\" fill=\"#94a3b8\" stroke=\"#334155\" stroke-width=\"2\"/><line x1=\"175\" y1=\"52\" x2=\"272\" y2=\"52\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"284\" y1=\"64\" x2=\"284\" y2=\"95\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"115\" y=\"34\" width=\"60\" height=\"34\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"145.0\" y=\"56.0\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">m1</text><rect x=\"256\" y=\"95\" width=\"56\" height=\"34\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"284.0\" y=\"117.0\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">m2</text><line x1=\"180.0\" y1=\"44.0\" x2=\"230.0\" y2=\"44.0\" stroke=\"#16a34a\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><polygon points=\"240.0,44.0 230.0,49.0 230.0,39.0\" fill=\"#16a34a\"/><text x=\"210\" y=\"34\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">T</text></svg>"
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "In · Modified Atwood Machine, m1 · 5 kg sits on · frictionless table and m2 · 5 kg hangs off the edge (use · = 10 m/s^2). Using · = (m2 · g) · (m1 · m2), what is the acceleration of the system?",
+          "prompt": "In a Modified Atwood Machine, m1 = 5 kg sits on a frictionless table and m2 = 5 kg hangs off the edge (use g = 10 m/s²). Using a = (m2 · g) / (m1 + m2), what is the acceleration of the system?",
           "options": [
-            "² m/s^2",
-            "5 m/s^2",
-            "10 m/s^2",
-            "50 m/s^2"
+            "2 m/s²",
+            "5 m/s²",
+            "10 m/s²",
+            "50 m/s²"
           ],
           "answer": 1,
-          "explanation": "Correct choice: 5 m/s^2."
+          "explanation": "Correct choice: 5 m/s²."
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "For the Modified Atwood Machine in Question · (m1 · 5 kg on the table accelerating at · = · m/s^2), what is the tension (T · m1 .",
+          "prompt": "For the Modified Atwood Machine in Question 6 (m1 = 5 kg on the table accelerating at a = 5 m/s²), what is the tension (T = m1 · a) in the connecting string?",
           "options": [
-            "in the connecting string?a) · N",
-            "²5 N",
+            "0 N",
+            "25 N",
             "50 N",
             "100 N"
           ],
           "answer": 1,
-          "explanation": "Correct choice: ²5 N.",
+          "explanation": "Correct choice: 25 N.",
           "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"150\" y1=\"14\" x2=\"270\" y2=\"14\" stroke=\"#475569\" stroke-width=\"4\"/><line x1=\"210\" y1=\"14\" x2=\"210\" y2=\"34\" stroke=\"#475569\" stroke-width=\"3\"/><circle cx=\"210\" cy=\"40\" r=\"18\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"2.5\"/><line x1=\"192\" y1=\"40\" x2=\"192\" y2=\"82\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"228\" y1=\"40\" x2=\"228\" y2=\"96\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"164\" y=\"82\" width=\"56\" height=\"34\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"192.0\" y=\"104.0\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">m1</text><rect x=\"200\" y=\"96\" width=\"56\" height=\"34\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"228.0\" y=\"118.0\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">m2</text><line x1=\"145.0\" y1=\"110.0\" x2=\"145.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><polygon points=\"145.0,72.0 150.0,82.0 140.0,82.0\" fill=\"#16a34a\"/><line x1=\"275.0\" y1=\"86.0\" x2=\"275.0\" y2=\"114.0\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><polygon points=\"275.0,124.0 270.0,114.0 280.0,114.0\" fill=\"#dc2626\"/></svg>"
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "In · Standard Vertical Atwood Machine, m1 · 6 kg and m2 · 6 kg hang on opposite sides of · frictionless pulley (use · = 10 m/s^2). What is the system's acceleration (",
+          "prompt": "In a Standard Vertical Atwood Machine, m1 = 6 kg and m2 = 6 kg hang on opposite sides of a frictionless pulley (use g = 10 m/s²). What is the system's acceleration (a) and rope tension (T)?",
           "options": [
-            "and rope tension (T)?a) · = · m/s^2 and · = 60 N",
-            "a · 10 m/s^2 and · = · N",
-            "a · 5 m/s^2 and · = 120 N",
-            "a · 0 m/s^2 and · = 120 N"
+            "a = 0 m/s² and T = 60 N",
+            "a = 10 m/s² and T = 0 N",
+            "a = 5 m/s² and T = 120 N",
+            "a = 0 m/s² and T = 120 N"
           ],
           "answer": 0,
-          "explanation": "Correct choice: and rope tension (T)?a) · = · m/s^2 and · = 60 N."
+          "explanation": "Correct choice: a = 0 m/s² and T = 60 N."
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "In · Standard Vertical Atwood Machine with m1 · 6 kg (W1 · 60 N) and m2 · 4 kg (W2 · 40 N), the system accelerates at · = · m/s^2 (m2 rises, m1 falls). Using · = m2 · g · m2 · a, what is the tension (T) in the string?",
+          "prompt": "In a Standard Vertical Atwood Machine with m1 = 6 kg (W1 = 60 N) and m2 = 4 kg (W2 = 40 N), the system accelerates at a = 2 m/s² (m2 rises, m1 falls). Using T = m2 · g + m2 · a, what is the tension (T) in the string?",
           "options": [
-            "³2 N",
+            "32 N",
             "40 N",
             "48 N",
             "60 N"
@@ -164,15 +164,15 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "Two connected crates on · rough floor (m1 · 4 kg, m2 · 6 kg) are pulled right by · = 70 · while total kinetic friction opposing the system is ftotal · 20 N. Using · = (F · ftotal) · (m1 · m2), what is the system's acceleration?",
+          "prompt": "Two connected crates on a rough floor (m1 = 4 kg, m2 = 6 kg) are pulled right by F = 70 N while total kinetic friction opposing the system is ftotal = 20 N. Using a = (F − ftotal) / (m1 + m2), what is the system's acceleration?",
           "options": [
-            "² m/s^2",
-            "5 m/s^2",
-            "7 m/s^2",
-            "9 m/s^2"
+            "2 m/s²",
+            "5 m/s²",
+            "7 m/s²",
+            "9 m/s²"
           ],
           "answer": 1,
-          "explanation": "Correct choice: 5 m/s^2."
+          "explanation": "Correct choice: 5 m/s²."
         }
       ]
     },
@@ -199,47 +199,48 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "a = F / (m1 + "
             },
             {
               "t": "slot",
-              "ans": "m2"
+              "ans": "m2",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ")"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "a = 72 / (5 + "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 7
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ")"
             }
           ],
           "line3": {
-            "prefix": "a =",
             "ans": [
               6
             ],
-            "unit": "m/s²",
+            "unit": "(m/s²)",
             "units": [
-              "m/s²",
-              "N",
-              "kg",
-              "m/s",
-              "m"
-            ]
+              "(m/s²)",
+              "(m/s)",
+              "(m)",
+              "(N)"
+            ],
+            "label": "a ="
           },
           "explanation": "a = 72 / 12 = 6 m/s²."
         },
@@ -263,39 +264,40 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "T = m2 · "
             },
             {
               "t": "slot",
-              "ans": "a"
+              "ans": "a",
+              "id": "s1"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "T = 8 · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 3
-              ]
+              ],
+              "id": "n1"
             }
           ],
           "line3": {
-            "prefix": "T =",
             "ans": [
               24
             ],
-            "unit": "N",
+            "unit": "(N)",
             "units": [
-              "N",
-              "kg",
-              "m/s²",
-              "m/s",
-              "J"
-            ]
+              "(N)",
+              "(kg)",
+              "(m/s²)",
+              "(J)"
+            ],
+            "label": "T ="
           },
           "explanation": "T = 8 · 3 = 24 N."
         },
@@ -319,48 +321,49 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "a = (m2 · "
             },
             {
               "t": "slot",
-              "ans": "g"
+              "ans": "g",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ") / (m1 + m2)"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "a = (3 · 10) / (7 + "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 3
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ")"
             }
           ],
           "line3": {
-            "prefix": "a =",
             "ans": [
               3,
               2.94
             ],
-            "unit": "m/s²",
+            "unit": "(m/s²)",
             "units": [
-              "m/s²",
-              "N",
-              "kg",
-              "m/s",
-              "m"
-            ]
+              "(m/s²)",
+              "(m/s)",
+              "(m)",
+              "(N)"
+            ],
+            "label": "a ="
           },
           "explanation": "a = 30 / 10 = 3 m/s² (or 2.94 m/s² with g = 9.8)."
         },
@@ -384,48 +387,49 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "a = ((m1 − "
             },
             {
               "t": "slot",
-              "ans": "m2"
+              "ans": "m2",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ") · g) / (m1 + m2)"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "a = ((8 − 2) · 10) / (8 + "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 2
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ")"
             }
           ],
           "line3": {
-            "prefix": "a =",
             "ans": [
               6,
               5.88
             ],
-            "unit": "m/s²",
+            "unit": "(m/s²)",
             "units": [
-              "m/s²",
-              "N",
-              "kg",
-              "m/s",
-              "m"
-            ]
+              "(m/s²)",
+              "(m/s)",
+              "(m)",
+              "(N)"
+            ],
+            "label": "a ="
           },
           "explanation": "a = 60 / 10 = 6 m/s² (or 5.88 m/s² with g = 9.8)."
         }
@@ -513,7 +517,13 @@
           "answer": [
             6
           ],
-          "explanation": "20 / (m1 + 2) = 2.5 → m1 + 2 = 8 → m1 = 6 kg."
+          "explanation": "20 / (m1 + 2) = 2.5 → m1 + 2 = 8 → m1 = 6 kg.",
+          "units": [
+            "(kg)",
+            "(N)",
+            "(m/s²)",
+            "(m)"
+          ]
         },
         {
           "type": "numeric",
@@ -525,12 +535,18 @@
           "answer": [
             6
           ],
-          "explanation": "Total mass = 45 / 5 = 9 kg, so m2 = 9 − 3 = 6 kg."
+          "explanation": "Total mass = 45 / 5 = 9 kg, so m2 = 9 − 3 = 6 kg.",
+          "units": [
+            "(kg)",
+            "(N)",
+            "(m/s²)",
+            "(m)"
+          ]
         },
         {
           "type": "numeric",
           "points": 6,
-          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"150\" y1=\"14\" x2=\"270\" y2=\"14\" stroke=\"#475569\" stroke-width=\"4\"/><line x1=\"210\" y1=\"14\" x2=\"210\" y2=\"34\" stroke=\"#475569\" stroke-width=\"3\"/><circle cx=\"210\" cy=\"40\" r=\"18\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"2.5\"/><line x1=\"192\" y1=\"40\" x2=\"192\" y2=\"82\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"228\" y1=\"40\" x2=\"228\" y2=\"96\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"164\" y=\"82\" width=\"56\" height=\"34\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"192.0\" y=\"104.0\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">9 kg</text><rect x=\"200\" y=\"96\" width=\"56\" height=\"34\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"228.0\" y=\"118.0\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">1 kg</text><line x1=\"145.0\" y1=\"110.0\" x2=\"145.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><polygon points=\"145.0,72.0 150.0,82.0 140.0,82.0\" fill=\"#16a34a\"/><line x1=\"275.0\" y1=\"86.0\" x2=\"275.0\" y2=\"114.0\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><polygon points=\"275.0,124.0 270.0,114.0 280.0,114.0\" fill=\"#dc2626\"/><text x=\"345\" y=\"58\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Find a (g=10)</text></svg>",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"150\" y1=\"14\" x2=\"270\" y2=\"14\" stroke=\"#475569\" stroke-width=\"4\"/><line x1=\"210\" y1=\"14\" x2=\"210\" y2=\"34\" stroke=\"#475569\" stroke-width=\"3\"/><circle cx=\"210\" cy=\"40\" r=\"18\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"2.5\"/><line x1=\"192\" y1=\"40\" x2=\"192\" y2=\"82\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"228\" y1=\"40\" x2=\"228\" y2=\"96\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"164\" y=\"82\" width=\"56\" height=\"34\" rx=\"6\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"2\"/><text x=\"192.0\" y=\"104.0\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">9 kg</text><rect x=\"200\" y=\"96\" width=\"56\" height=\"34\" rx=\"6\" fill=\"#0d9488\" stroke=\"#115e59\" stroke-width=\"2\"/><text x=\"228.0\" y=\"118.0\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">1 kg</text><line x1=\"145.0\" y1=\"110.0\" x2=\"145.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><polygon points=\"145.0,72.0 150.0,82.0 140.0,82.0\" fill=\"#16a34a\"/><line x1=\"275.0\" y1=\"86.0\" x2=\"275.0\" y2=\"114.0\" stroke=\"#dc2626\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><polygon points=\"275.0,124.0 270.0,114.0 280.0,114.0\" fill=\"#dc2626\"/><text x=\"345\" y=\"58\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Find a (g = 10 m/s²)</text></svg>",
           "prompt": "Vertical Atwood data: (6,4)→2 m/s², (7,3)→4 m/s², (8,2)→6 m/s². Predict a for (9 kg, 1 kg).",
           "prefix": "a =",
           "unit": "(m/s²)",
@@ -538,7 +554,14 @@
             8,
             7.84
           ],
-          "explanation": "((9 − 1) · 10) / 10 = 8 m/s² (or 7.84 m/s² with g = 9.8)."
+          "explanation": "((9 − 1) · 10) / 10 = 8 m/s² (or 7.84 m/s² with g = 9.8).",
+          "units": [
+            "(m/s²)",
+            "(m/s)",
+            "(m)",
+            "(N)"
+          ],
+          "tableHtml": "<table class=\"data-table\"><thead><tr><th>Masses (m1, m2) (kg)</th><th>Acceleration a (m/s²)</th></tr></thead><tbody><tr><td>6 kg, 4 kg</td><td>2</td></tr><tr><td>7 kg, 3 kg</td><td>4</td></tr><tr><td>8 kg, 2 kg</td><td>6</td></tr><tr><td>9 kg, 1 kg</td><td>?</td></tr></tbody></table>"
         }
       ]
     }

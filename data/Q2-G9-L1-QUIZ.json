@@ -249,13 +249,12 @@
             "ans": [
               4
             ],
-            "unit": "m/s²",
+            "unit": "(m/s²)",
             "units": [
-              "m/s²",
-              "m/s",
-              "m",
-              "s",
-              "kg"
+              "(m/s²)",
+              "(m/s)",
+              "(m)",
+              "(N)"
             ]
           }
         },
@@ -317,13 +316,12 @@
             "ans": [
               17
             ],
-            "unit": "m/s",
+            "unit": "(m/s)",
             "units": [
-              "m/s",
-              "m/s²",
-              "m",
-              "s",
-              "N"
+              "(m/s)",
+              "(m/s²)",
+              "(m)",
+              "(s)"
             ]
           }
         },
@@ -426,13 +424,12 @@
             "ans": [
               50
             ],
-            "unit": "m",
+            "unit": "(m)",
             "units": [
-              "m",
-              "m/s",
-              "m/s²",
-              "s",
-              "kg"
+              "(m)",
+              "(m/s)",
+              "(m/s²)",
+              "(s)"
             ]
           }
         },
@@ -511,13 +508,12 @@
             "ans": [
               -5
             ],
-            "unit": "m/s²",
+            "unit": "(m/s²)",
             "units": [
-              "m/s²",
-              "m/s",
-              "m",
-              "s",
-              "N"
+              "(m/s²)",
+              "(m/s)",
+              "(m)",
+              "(N)"
             ]
           }
         }
@@ -564,7 +560,7 @@
           "type": "mcq",
           "points": 4,
           "prompt": "Car A and Car B both start from rest. Car A accelerates at 2 m/s² and Car B accelerates at 6 m/s². After 3 s, which car is moving faster?",
-          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Car B vs Car A</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><line x1=\"155.0\" y1=\"34.0\" x2=\"215.0\" y2=\"34.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"225.0,34.0 215.0,39.0 215.0,29.0\" fill=\"#ea580c\"/><text x=\"190\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">6 m/s² vs 2 m/s²</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Both start at vi = 0</text></svg>",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Car B vs Car A</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><line x1=\"155.0\" y1=\"34.0\" x2=\"215.0\" y2=\"34.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"225.0,34.0 215.0,39.0 215.0,29.0\" fill=\"#ea580c\"/><text x=\"190\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">6 m/s² vs 2 m/s²</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">Both start at vi = 0 m/s</text></svg>",
           "options": [
             "Car A",
             "Car B",
@@ -595,6 +591,12 @@
           "unit": "(m/s)",
           "answer": [
             12
+          ],
+          "units": [
+            "(m/s)",
+            "(m/s²)",
+            "(m)",
+            "(s)"
           ]
         },
         {
@@ -606,6 +608,12 @@
           "unit": "(m/s)",
           "answer": [
             10
+          ],
+          "units": [
+            "(m/s)",
+            "(m/s²)",
+            "(m)",
+            "(s)"
           ]
         },
         {

@@ -131,7 +131,13 @@
             5
           ],
           "hint": "a = (80 − 20) / 12.",
-          "explanation": "a = 60 / 12 = 5 m/s²."
+          "explanation": "a = 60 / 12 = 5 m/s².",
+          "units": [
+            "(m/s²)",
+            "(m/s)",
+            "(m)",
+            "(N)"
+          ]
         },
         {
           "type": "numeric",
@@ -144,12 +150,18 @@
             12
           ],
           "hint": "m = Fnet / a.",
-          "explanation": "m = 72 / 6 = 12 kg."
+          "explanation": "m = 72 / 6 = 12 kg.",
+          "units": [
+            "(kg)",
+            "(N)",
+            "(m/s²)",
+            "(m)"
+          ]
         },
         {
           "type": "mcq",
           "points": 10,
-          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Cart</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">vi = 0</text><line x1=\"155.0\" y1=\"34.0\" x2=\"215.0\" y2=\"34.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"225.0,34.0 215.0,39.0 215.0,29.0\" fill=\"#ea580c\"/><text x=\"190\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = 6 m/s²</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">t = 4 s, d = ?</text></svg>",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Cart</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">vi = 0 m/s</text><line x1=\"155.0\" y1=\"34.0\" x2=\"215.0\" y2=\"34.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"225.0,34.0 215.0,39.0 215.0,29.0\" fill=\"#ea580c\"/><text x=\"190\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = 6 m/s²</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">t = 4 s, d = ?</text></svg>",
           "prompt": "A cart starts from rest with a = 6 m/s² for 4 s. How far does it travel?",
           "options": [
             "12 m",
@@ -186,57 +198,60 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "Fnet = "
             },
             {
               "t": "slot",
-              "ans": "m"
+              "ans": "m",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
               "t": "slot",
-              "ans": "a"
+              "ans": "a",
+              "id": "s2"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "Fnet = "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 15
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 4
-              ]
+              ],
+              "id": "n2"
             }
           ],
           "line3": {
-            "prefix": "Fnet =",
             "ans": [
               60
             ],
-            "unit": "N",
+            "unit": "(N)",
             "units": [
-              "N",
-              "kg",
-              "m/s²",
-              "m/s",
-              "J"
-            ]
+              "(N)",
+              "(kg)",
+              "(m/s²)",
+              "(J)"
+            ],
+            "label": "Fnet ="
           },
           "explanation": "Fnet = 15 · 4 = 60 N.",
           "hint": "Use Fnet = m · a."
@@ -261,75 +276,80 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "a = ("
             },
             {
               "t": "slot",
-              "ans": "F1"
+              "ans": "F1",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " − "
             },
             {
               "t": "slot",
-              "ans": "F2"
+              "ans": "F2",
+              "id": "s2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ") / "
             },
             {
               "t": "slot",
-              "ans": "m"
+              "ans": "m",
+              "id": "s3"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "a = ("
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 80
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " − "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 20
-              ]
+              ],
+              "id": "n2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ") / "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 12
-              ]
+              ],
+              "id": "n3"
             }
           ],
           "line3": {
-            "prefix": "a =",
             "ans": [
               5
             ],
-            "unit": "m/s²",
+            "unit": "(m/s²)",
             "units": [
-              "m/s²",
-              "N",
-              "kg",
-              "m/s",
-              "m"
-            ]
+              "(m/s²)",
+              "(m/s)",
+              "(m)",
+              "(N)"
+            ],
+            "label": "a ="
           },
           "explanation": "a = (80 − 20) / 12 = 5 m/s².",
           "hint": "Subtract F2 from F1, then divide by m."
@@ -354,57 +374,60 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "m = "
             },
             {
               "t": "slot",
-              "ans": "Fnet"
+              "ans": "Fnet",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " / "
             },
             {
               "t": "slot",
-              "ans": "a"
+              "ans": "a",
+              "id": "s2"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "m = "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 72
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " / "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 6
-              ]
+              ],
+              "id": "n2"
             }
           ],
           "line3": {
-            "prefix": "m =",
             "ans": [
               12
             ],
-            "unit": "kg",
+            "unit": "(kg)",
             "units": [
-              "kg",
-              "N",
-              "m/s²",
-              "m",
-              "s"
-            ]
+              "(kg)",
+              "(N)",
+              "(m/s²)",
+              "(m)"
+            ],
+            "label": "m ="
           },
           "explanation": "m = 72 / 6 = 12 kg.",
           "hint": "Use m = Fnet / a."
@@ -419,7 +442,7 @@
             1
           ],
           "prompt": "A cart starts from rest with a = 6 m/s² for t = 4 s. Calculate its displacement (d).",
-          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Cart</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">vi = 0</text><line x1=\"155.0\" y1=\"34.0\" x2=\"215.0\" y2=\"34.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"225.0,34.0 215.0,39.0 215.0,29.0\" fill=\"#ea580c\"/><text x=\"190\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = 6 m/s²</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">t = 4 s, d = ?</text></svg>",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Cart</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">vi = 0 m/s</text><line x1=\"155.0\" y1=\"34.0\" x2=\"215.0\" y2=\"34.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"225.0,34.0 215.0,39.0 215.0,29.0\" fill=\"#ea580c\"/><text x=\"190\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = 6 m/s²</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">t = 4 s, d = ?</text></svg>",
           "tiles": [
             "1/2",
             "a",
@@ -429,66 +452,70 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "d = "
             },
             {
               "t": "slot",
-              "ans": "1/2"
+              "ans": "1/2",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
               "t": "slot",
-              "ans": "a"
+              "ans": "a",
+              "id": "s2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
               "t": "slot",
-              "ans": "t²"
+              "ans": "t²",
+              "id": "s3"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "d = 1/2 · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 6
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 16,
                 4
-              ]
+              ],
+              "id": "n2"
             }
           ],
           "line3": {
-            "prefix": "d =",
             "ans": [
               48
             ],
-            "unit": "m",
+            "unit": "(m)",
             "units": [
-              "m",
-              "m/s",
-              "m/s²",
-              "N",
-              "s"
-            ]
+              "(m)",
+              "(m/s)",
+              "(m/s²)",
+              "(s)"
+            ],
+            "label": "d ="
           },
           "explanation": "d = 1/2 · 6 · 4² = 48 m.",
           "hint": "Use d = 1/2 · a · t²."

@@ -167,6 +167,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Crate Mass m = 8 kg, Friction Coeff μ = 0.5, and Applied Push = 80 N in the Friction Chamber. What kinetic friction force (f) do you observe?",
+        "prefix": "f =",
+        "answer": 40,
+        "tolerance": 0.03,
+        "explanation": "With N = m · g = 80 N, kinetic friction is f = μ · N = 0.5 · 80 = 40 N.",
+        "unit": "(N)",
+        "units": [
+          "(N)",
+          "(kg)",
+          "(m/s²)",
+          "(J)"
+        ]
       }
     },
     {
@@ -183,7 +198,13 @@
         "answer": [
           80
         ],
-        "explanation": "f = μ · N = (1/2) · 160 = 80 N."
+        "explanation": "f = μ · N = (1/2) · 160 = 80 N.",
+        "units": [
+          "(N)",
+          "(kg)",
+          "(m/s²)",
+          "(J)"
+        ]
       }
     },
     {
@@ -238,6 +259,18 @@
           }
         ],
         "insight": "Friction depends ONLY on μ and Normal Force N—not on contact surface area."
+      },
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "Compare Lab Check: Compare dragging the block on its Wide Flat Face vs. Narrow Side Edge. What happens to kinetic friction?",
+        "options": [
+          "It decreases on the narrow edge",
+          "It increases on the wide face",
+          "It stays exactly 15 N because friction depends only on μ and N, not surface area",
+          "It drops to zero on the narrow edge"
+        ],
+        "answer": 2,
+        "explanation": "Kinetic friction f = μ · N is independent of contact surface area."
       }
     },
     {
@@ -255,7 +288,13 @@
           220,
           215.6
         ],
-        "explanation": "N = m · g = 22 · 10 = 220 N (or 215.6 N with g = 9.8)."
+        "explanation": "N = m · g = 22 · 10 = 220 N (or 215.6 N with g = 9.8).",
+        "units": [
+          "(N)",
+          "(kg)",
+          "(m/s²)",
+          "(J)"
+        ]
       }
     },
     {
@@ -338,6 +377,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Applied Force = 80 N, Kinetic Friction f = 20 N, and Mass m = 15 kg. What acceleration (a) do you observe?",
+        "prefix": "a =",
+        "answer": 4,
+        "tolerance": 0.03,
+        "explanation": "Net force is 80 − 20 = 60 N, so a = 60 / 15 = 4 m/s².",
+        "unit": "(m/s²)",
+        "units": [
+          "(m/s²)",
+          "(m/s)",
+          "(m)",
+          "(N)"
+        ]
       }
     },
     {
@@ -354,7 +408,13 @@
         "answer": [
           3
         ],
-        "explanation": "a = F / m = 45 / 15 = 3 m/s²."
+        "explanation": "a = F / m = 45 / 15 = 3 m/s².",
+        "units": [
+          "(m/s²)",
+          "(m/s)",
+          "(m)",
+          "(N)"
+        ]
       }
     },
     {

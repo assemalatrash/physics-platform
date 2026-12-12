@@ -163,6 +163,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set vi = 6 m/s, a = 4 m/s², and t = 5 s in the Linear Accelerator Track. What final velocity (vf) do you observe?",
+        "prefix": "vf =",
+        "answer": 26,
+        "tolerance": 0.03,
+        "explanation": "Using vf = vi + a · t = 6 + 4 · 5 = 26 m/s.",
+        "unit": "(m/s)",
+        "units": [
+          "(m/s)",
+          "(m/s²)",
+          "(m)",
+          "(s)"
+        ]
       }
     },
     {
@@ -179,7 +194,13 @@
         "answer": [
           17
         ],
-        "explanation": "vf = vi + a · t = 5 + 3 · 4 = 17 m/s."
+        "explanation": "vf = vi + a · t = 5 + 3 · 4 = 17 m/s.",
+        "units": [
+          "(m/s)",
+          "(m/s²)",
+          "(m)",
+          "(s)"
+        ]
       }
     },
     {
@@ -235,6 +256,18 @@
           }
         ],
         "insight": "A negative acceleration on a forward-moving vehicle means it is decelerating (slowing down)."
+      },
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "Compare Lab Check: After exploring both tabs, what does a negative acceleration (a = −6 m/s²) mean for a forward-moving vehicle?",
+        "options": [
+          "It moves backward immediately",
+          "It is decelerating (slowing down toward 0 m/s)",
+          "Its velocity stays constant",
+          "Its mass is decreasing"
+        ],
+        "answer": 1,
+        "explanation": "When acceleration opposes forward velocity, the vehicle decelerates."
       }
     },
     {
@@ -251,7 +284,13 @@
         "answer": [
           -5
         ],
-        "explanation": "a = (vf − vi) / t = (0 − 20) / 4 = −5 m/s²."
+        "explanation": "a = (vf − vi) / t = (0 − 20) / 4 = −5 m/s².",
+        "units": [
+          "(m/s²)",
+          "(m/s)",
+          "(m)",
+          "(N)"
+        ]
       }
     },
     {
@@ -323,6 +362,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set a = 6 m/s² and t = 4 s in the Go-Kart Track Distance Lab. What total displacement (d) do you observe?",
+        "prefix": "d =",
+        "answer": 48,
+        "tolerance": 0.03,
+        "explanation": "From rest, d = 1/2 · a · t² = 1/2 · 6 · 4² = 48 m.",
+        "unit": "(m)",
+        "units": [
+          "(m)",
+          "(m/s)",
+          "(m/s²)",
+          "(s)"
+        ]
       }
     },
     {
@@ -339,7 +393,13 @@
         "answer": [
           50
         ],
-        "explanation": "d = (1/2) · a · t² = (1/2) · 4 · 5² = 2 · 25 = 50 m."
+        "explanation": "d = (1/2) · a · t² = (1/2) · 4 · 5² = 2 · 25 = 50 m.",
+        "units": [
+          "(m)",
+          "(m/s)",
+          "(m/s²)",
+          "(s)"
+        ]
       }
     },
     {

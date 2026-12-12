@@ -150,6 +150,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Heavy Mass m1 = 7 kg and Light Mass m2 = 3 kg in the Atwood Machine Telemetry lab. What Acceleration (a) do you observe?",
+        "prefix": "a =",
+        "answer": 4,
+        "tolerance": 0.03,
+        "explanation": "a = (m1 − m2) · g / (m1 + m2) = (7 − 3) · 10 / 10 = 4 m/s².",
+        "unit": "(m/s²)",
+        "units": [
+          "(m/s²)",
+          "(m/s)",
+          "(m)",
+          "(N)"
+        ]
       }
     },
     {
@@ -166,7 +181,13 @@
           6,
           5.88
         ],
-        "explanation": "a = ((8 − 2) · 10) / (8 + 2) = 60 / 10 = 6 m/s² (or 5.88 m/s² with g = 9.8)."
+        "explanation": "a = ((8 − 2) · 10) / (8 + 2) = 60 / 10 = 6 m/s² (or 5.88 m/s² with g = 9.8).",
+        "units": [
+          "(m/s²)",
+          "(m/s)",
+          "(m)",
+          "(N)"
+        ]
       }
     },
     {
@@ -221,6 +242,18 @@
           }
         ],
         "insight": "In every coupled system, identify ONLY the external forces along the string, then divide by (m1 + m2)."
+      },
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "Compare Lab Check: Compare the Modified Atwood and Standard Vertical Atwood using 7 kg and 3 kg masses. Why does the Standard Vertical Atwood accelerate faster here (4 m/s² vs. 3 m/s²)?",
+        "options": [
+          "Its total mass is smaller",
+          "Its net external driving force is larger (70 N − 30 N = 40 N vs. 30 N)",
+          "Gravity is stronger in a vertical Atwood",
+          "Tension adds to the net force"
+        ],
+        "answer": 1,
+        "explanation": "Both systems have total mass 10 kg, but the vertical Atwood has 40 N net driving force vs. 30 N."
       }
     },
     {
@@ -236,7 +269,13 @@
         "answer": [
           6
         ],
-        "explanation": "a = 72 / (5 + 7) = 72 / 12 = 6 m/s²."
+        "explanation": "a = 72 / (5 + 7) = 72 / 12 = 6 m/s².",
+        "units": [
+          "(m/s²)",
+          "(m/s)",
+          "(m)",
+          "(N)"
+        ]
       }
     },
     {
@@ -318,6 +357,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Front Cart m1 = 5 kg, Back Cart m2 = 3 kg, and External Pull F = 48 N in the Train Coupling Tension Lab. What Connecting Tension (T) do you observe?",
+        "prefix": "T =",
+        "answer": 18,
+        "tolerance": 0.03,
+        "explanation": "System acceleration a = 48 / (5 + 3) = 6 m/s², so T = m2 · a = 3 · 6 = 18 N.",
+        "unit": "(N)",
+        "units": [
+          "(N)",
+          "(kg)",
+          "(m/s²)",
+          "(J)"
+        ]
       }
     },
     {
@@ -333,7 +387,13 @@
         "answer": [
           24
         ],
-        "explanation": "Only tension pulls the trailing cart: T = m2 · a = 8 · 3 = 24 N."
+        "explanation": "Only tension pulls the trailing cart: T = m2 · a = 8 · 3 = 24 N.",
+        "units": [
+          "(N)",
+          "(kg)",
+          "(m/s²)",
+          "(J)"
+        ]
       }
     },
     {

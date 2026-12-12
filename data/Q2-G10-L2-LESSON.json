@@ -52,7 +52,7 @@
       "predictTest": {
         "title": "Missing-Time Challenge",
         "setup": "A wheel starts from rest with α = 2 rad/s² and turns through θ = 9 rad. Time t is not given.",
-        "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Wheel</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ωi = 0, ωf = ?</text><text x=\"305\" y=\"66\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">α = 2 rad/s²</text><text x=\"305\" y=\"94\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">θ = 9 rad (no t)</text></svg>",
+        "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Wheel</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ωi = 0 rad/s, ωf = ?</text><text x=\"305\" y=\"66\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">α = 2 rad/s²</text><text x=\"305\" y=\"94\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">θ = 9 rad (no t)</text></svg>",
         "question": "Which equation solves directly for ωf without needing time t?",
         "predictions": [
           "ωf = ωi + α · t",
@@ -167,6 +167,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Initial ωi = 4 rad/s, Angular Accel α = 5 rad/s², and Time t = 6 s in the Turbine Kinematics Lab. What final angular velocity (ωf) do you observe?",
+        "prefix": "ωf =",
+        "answer": 34,
+        "tolerance": 0.03,
+        "explanation": "Using ωf = ωi + α · t = 4 + 5 · 6 = 34 rad/s.",
+        "unit": "(rad/s)",
+        "units": [
+          "(rad/s)",
+          "(rad/s²)",
+          "(rad)",
+          "(s)"
+        ]
       }
     },
     {
@@ -183,7 +198,13 @@
         "answer": [
           21
         ],
-        "explanation": "ωf = 6 + 3 · 5 = 21 rad/s."
+        "explanation": "ωf = 6 + 3 · 5 = 21 rad/s.",
+        "units": [
+          "(rad/s)",
+          "(rad/s²)",
+          "(rad)",
+          "(s)"
+        ]
       }
     },
     {
@@ -239,6 +260,18 @@
           }
         ],
         "insight": "Whenever α is constant, total angle is simply average angular velocity multiplied by time."
+      },
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "Compare Lab Check: Compare Cooling Fan Speed-Up and Roulette Braking. When α is constant, how is total angle θ found directly from average angular velocity?",
+        "options": [
+          "θ = (ωf − ωi) · t",
+          "θ = average ω multiplied by time t",
+          "θ = α / t",
+          "θ = ωi · ωf"
+        ],
+        "answer": 1,
+        "explanation": "Whenever α is constant, θ = ((ωi + ωf) / 2) · t."
       }
     },
     {
@@ -254,7 +287,13 @@
         "answer": [
           40
         ],
-        "explanation": "Average ω = (2 + 14)/2 = 8 rad/s; θ = 8 · 5 = 40 rad."
+        "explanation": "Average ω = (2 + 14)/2 = 8 rad/s; θ = 8 · 5 = 40 rad.",
+        "units": [
+          "(rad)",
+          "(rad/s)",
+          "(rad/s²)",
+          "(s)"
+        ]
       }
     },
     {
@@ -326,6 +365,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Angular Accel α = 4 rad/s² and Angle θ = 18 rad in the No-Time Speed Calculator. What final angular velocity (ωf) do you observe?",
+        "prefix": "ωf =",
+        "answer": 12,
+        "tolerance": 0.03,
+        "explanation": "Using ωf = √(2 · α · θ) = √(2 · 4 · 18) = √144 = 12 rad/s.",
+        "unit": "(rad/s)",
+        "units": [
+          "(rad/s)",
+          "(rad/s²)",
+          "(rad)",
+          "(s)"
+        ]
       }
     },
     {
@@ -341,7 +395,13 @@
         "answer": [
           -7
         ],
-        "explanation": "α = (0 − 28) / 4 = −7 rad/s²."
+        "explanation": "α = (0 − 28) / 4 = −7 rad/s².",
+        "units": [
+          "(rad/s²)",
+          "(rad/s)",
+          "(rad)",
+          "(s)"
+        ]
       }
     },
     {

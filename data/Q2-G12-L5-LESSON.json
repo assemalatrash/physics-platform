@@ -78,7 +78,13 @@
         "answer": [
           10
         ],
-        "explanation": "v2 = (v1 · r1) / r2 = (6 · 5) / 3 = 10 m/s."
+        "explanation": "v2 = (v1 · r1) / r2 = (6 · 5) / 3 = 10 m/s.",
+        "units": [
+          "(m/s)",
+          "(m/s²)",
+          "(m)",
+          "(s)"
+        ]
       }
     },
     {
@@ -173,6 +179,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Initial I1 = 12 kg·m², Initial ω1 = 5 rad/s, and Tucked I2 = 6 kg·m² in the Skater Tuck Energy Audit lab. What Final Rotational KE (Krot2) do you observe?",
+        "prefix": "Krot2 =",
+        "answer": 300,
+        "tolerance": 0.03,
+        "explanation": "ω2 = (12 · 5) / 6 = 10 rad/s, so Krot2 = 1/2 · 6 · 10² = 300 J (double the initial 150 J!).",
+        "unit": "(J)",
+        "units": [
+          "(J)",
+          "(W)",
+          "(N)",
+          "(kg·m/s)"
+        ]
       }
     },
     {
@@ -188,7 +209,13 @@
         "answer": [
           36
         ],
-        "explanation": "Krot = 1/2 · 8 · 3² = 4 · 9 = 36 J."
+        "explanation": "Krot = 1/2 · 8 · 3² = 4 · 9 = 36 J.",
+        "units": [
+          "(J)",
+          "(W)",
+          "(N)",
+          "(kg·m/s)"
+        ]
       }
     },
     {
@@ -243,13 +270,25 @@
           }
         ],
         "insight": "Zero external torque ALWAYS conserves L, but internal work (muscles or friction) changes Krot."
+      },
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "Compare Lab Check: Compare Gymnast Tucks vs. Disk Drops. Both conserve Angular Momentum L, so why does Krot rise in one and drop in the other?",
+        "options": [
+          "External torque acts in both cases",
+          "Internal work changes Krot: muscles do positive work in a tuck (+Krot), while friction converts Krot to heat in a disk drop",
+          "Moment of inertia stays constant in both",
+          "Angular momentum is not conserved when Krot changes"
+        ],
+        "answer": 1,
+        "explanation": "Zero external torque conserves L, while internal work (muscles vs. friction) alters Krot."
       }
     },
     {
       "badge": "Calculation",
       "title": "Coupled Turntable Final Spin",
       "bodyHtml": "",
-      "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I1=10, I2=5</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Lab Turntable</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω1=9, ωf=?</text></svg>",
+      "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I1=10, I2=5</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Lab Turntable</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω1 = 9 rad/s, ωf=?</text></svg>",
       "checkpoint": {
         "type": "numeric",
         "prompt": "A turntable (I1 = 10 kg·m², ω1 = 9 rad/s) locks with a stationary disk (I2 = 5 kg·m²). Find ωf.",
@@ -258,7 +297,13 @@
         "answer": [
           6
         ],
-        "explanation": "ωf = (10 · 9) / (10 + 5) = 90 / 15 = 6 rad/s."
+        "explanation": "ωf = (10 · 9) / (10 + 5) = 90 / 15 = 6 rad/s.",
+        "units": [
+          "(rad/s)",
+          "(rad/s²)",
+          "(rad)",
+          "(s)"
+        ]
       }
     },
     {
@@ -340,13 +385,28 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Outer Radius r1 = 8 m, Outer Speed v1 = 3 m/s, and Inner Radius r2 = 2 m in the Central-Force Orbit lab. What Inner Speed (v2) do you observe?",
+        "prefix": "v2 =",
+        "answer": 12,
+        "tolerance": 0.03,
+        "explanation": "Conserving v · r gives v2 = (3 · 8) / 2 = 12 m/s.",
+        "unit": "(m/s)",
+        "units": [
+          "(m/s)",
+          "(m/s²)",
+          "(m)",
+          "(s)"
+        ]
       }
     },
     {
       "badge": "Calculation",
       "title": "Gymnast Tuck Spin Check",
       "bodyHtml": "",
-      "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I: 15 → 5</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Gymnast</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω1 = 4, ω2 = ?</text></svg>",
+      "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I: 15 → 5</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Gymnast</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω1 = 4 rad/s, ω2 = ?</text></svg>",
       "checkpoint": {
         "type": "numeric",
         "prompt": "A gymnast spins with I1 = 15 kg·m² at ω1 = 4 rad/s and tucks to I2 = 5 kg·m². Find ω2.",
@@ -355,7 +415,13 @@
         "answer": [
           12
         ],
-        "explanation": "ω2 = (15 · 4) / 5 = 12 rad/s."
+        "explanation": "ω2 = (15 · 4) / 5 = 12 rad/s.",
+        "units": [
+          "(rad/s)",
+          "(rad/s²)",
+          "(rad)",
+          "(s)"
+        ]
       }
     },
     {

@@ -131,7 +131,13 @@
             20
           ],
           "hint": "fk = (1/4) · 100 · (4/5).",
-          "explanation": "fk = 25 · (4/5) = 20 N."
+          "explanation": "fk = 25 · (4/5) = 20 N.",
+          "units": [
+            "(N)",
+            "(kg)",
+            "(m/s²)",
+            "(J)"
+          ]
         },
         {
           "type": "numeric",
@@ -144,7 +150,13 @@
             5
           ],
           "hint": "a = (80 − 20) / 12.",
-          "explanation": "a = 60 / 12 = 5 m/s²."
+          "explanation": "a = 60 / 12 = 5 m/s².",
+          "units": [
+            "(m/s²)",
+            "(m/s)",
+            "(m)",
+            "(N)"
+          ]
         },
         {
           "type": "mcq",
@@ -186,47 +198,49 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "fs,max = "
             },
             {
               "t": "slot",
-              "ans": "μs"
+              "ans": "μs",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
               "t": "slot",
-              "ans": "N"
+              "ans": "N",
+              "id": "s2"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "fs,max = 1/2 · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 140
-              ]
+              ],
+              "id": "n1"
             }
           ],
           "line3": {
-            "prefix": "fs,max =",
             "ans": [
               70
             ],
-            "unit": "N",
+            "unit": "(N)",
             "units": [
-              "N",
-              "kg",
-              "m/s²",
-              "J",
-              "m"
-            ]
+              "(N)",
+              "(kg)",
+              "(m/s²)",
+              "(J)"
+            ],
+            "label": "fs,max ="
           },
           "explanation": "fs,max = 1/2 · 140 = 70 N.",
           "hint": "Use fs,max = μs · N."
@@ -251,49 +265,51 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "a = "
             },
             {
               "t": "slot",
-              "ans": "μk"
+              "ans": "μk",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
               "t": "slot",
-              "ans": "g"
+              "ans": "g",
+              "id": "s2"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "a = 1/2 · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 10,
                 9.8
-              ]
+              ],
+              "id": "n1"
             }
           ],
           "line3": {
-            "prefix": "a =",
             "ans": [
               5,
               4.9
             ],
-            "unit": "m/s²",
+            "unit": "(m/s²)",
             "units": [
-              "m/s²",
-              "N",
-              "kg",
-              "m/s",
-              "m"
-            ]
+              "(m/s²)",
+              "(m/s)",
+              "(m)",
+              "(N)"
+            ],
+            "label": "a ="
           },
           "explanation": "a = 1/2 · 10 = 5 m/s² (or 4.9 m/s² with g = 9.8).",
           "hint": "Use a = μk · g."
@@ -318,65 +334,69 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "fk = "
             },
             {
               "t": "slot",
-              "ans": "μk"
+              "ans": "μk",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
               "t": "slot",
-              "ans": "W"
+              "ans": "W",
+              "id": "s2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
               "t": "slot",
-              "ans": "cos θ"
+              "ans": "cos θ",
+              "id": "s3"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "fk = 1/4 · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 100
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 0.8
-              ]
+              ],
+              "id": "n2"
             }
           ],
           "line3": {
-            "prefix": "fk =",
             "ans": [
               20
             ],
-            "unit": "N",
+            "unit": "(N)",
             "units": [
-              "N",
-              "kg",
-              "m/s²",
-              "J",
-              "m"
-            ]
+              "(N)",
+              "(kg)",
+              "(m/s²)",
+              "(J)"
+            ],
+            "label": "fk ="
           },
           "explanation": "fk = 1/4 · 100 · (4/5) = 20 N.",
           "hint": "Use fk = μk · W · cos θ."
@@ -401,75 +421,80 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "a = ("
             },
             {
               "t": "slot",
-              "ans": "Fapp"
+              "ans": "Fapp",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " − "
             },
             {
               "t": "slot",
-              "ans": "fk"
+              "ans": "fk",
+              "id": "s2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ") / "
             },
             {
               "t": "slot",
-              "ans": "m"
+              "ans": "m",
+              "id": "s3"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "a = ("
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 80
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " − "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 20
-              ]
+              ],
+              "id": "n2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ") / "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 12
-              ]
+              ],
+              "id": "n3"
             }
           ],
           "line3": {
-            "prefix": "a =",
             "ans": [
               5
             ],
-            "unit": "m/s²",
+            "unit": "(m/s²)",
             "units": [
-              "m/s²",
-              "N",
-              "kg",
-              "m/s",
-              "m"
-            ]
+              "(m/s²)",
+              "(m/s)",
+              "(m)",
+              "(N)"
+            ],
+            "label": "a ="
           },
           "explanation": "a = (80 − 20) / 12 = 5 m/s².",
           "hint": "Use a = (Fapp − fk) / m."

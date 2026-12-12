@@ -127,7 +127,13 @@
             100
           ],
           "hint": "Use J = 1/2 · Fmax · t.",
-          "explanation": "J = 1/2 · 50 · 4 = 100 N·s."
+          "explanation": "J = 1/2 · 50 · 4 = 100 N·s.",
+          "units": [
+            "(N·s)",
+            "(N)",
+            "(J)",
+            "(m/s)"
+          ]
         },
         {
           "type": "numeric",
@@ -140,7 +146,13 @@
             8
           ],
           "hint": "Find Δp = 4 · 10 = 40, then divide by t = 5.",
-          "explanation": "F = 40 / 5 = 8 N."
+          "explanation": "F = 40 / 5 = 8 N.",
+          "units": [
+            "(N)",
+            "(kg)",
+            "(m/s²)",
+            "(J)"
+          ]
         },
         {
           "type": "mcq",
@@ -182,65 +194,69 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "J = "
             },
             {
               "t": "slot",
-              "ans": "1/2"
+              "ans": "1/2",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
               "t": "slot",
-              "ans": "Fmax"
+              "ans": "Fmax",
+              "id": "s2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
               "t": "slot",
-              "ans": "t"
+              "ans": "t",
+              "id": "s3"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "J = 1/2 · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 20
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 4
-              ]
+              ],
+              "id": "n2"
             }
           ],
           "line3": {
-            "prefix": "J =",
             "ans": [
               40
             ],
-            "unit": "N·s",
+            "unit": "(N·s)",
             "units": [
-              "N·s",
-              "N",
-              "m/s",
-              "kg",
-              "s"
-            ]
+              "(N·s)",
+              "(N)",
+              "(J)",
+              "(m/s)"
+            ],
+            "label": "J ="
           },
           "explanation": "J = 1/2 · 20 · 4 = 40 N·s.",
           "hint": "Use J = 1/2 · Fmax · t."
@@ -265,83 +281,88 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "Δp = "
             },
             {
               "t": "slot",
-              "ans": "m"
+              "ans": "m",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · ("
             },
             {
               "t": "slot",
-              "ans": "vf"
+              "ans": "vf",
+              "id": "s2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " − "
             },
             {
               "t": "slot",
-              "ans": "vi"
+              "ans": "vi",
+              "id": "s3"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ")"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "Δp = "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 6
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · ("
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 8
-              ]
+              ],
+              "id": "n2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " − "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 3
-              ]
+              ],
+              "id": "n3"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ")"
             }
           ],
           "line3": {
-            "prefix": "Δp =",
             "ans": [
               30
             ],
-            "unit": "kg·m/s",
+            "unit": "(kg·m/s)",
             "units": [
-              "kg·m/s",
-              "N",
-              "m/s",
-              "kg",
-              "m/s²"
-            ]
+              "(kg·m/s)",
+              "(N)",
+              "(J)",
+              "(m/s)"
+            ],
+            "label": "Δp ="
           },
           "explanation": "Δp = 6 · (8 − 3) = 30 kg·m/s.",
           "hint": "Use Δp = m · (vf − vi)."
@@ -366,83 +387,88 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "Δp = "
             },
             {
               "t": "slot",
-              "ans": "m"
+              "ans": "m",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · ("
             },
             {
               "t": "slot",
-              "ans": "vf"
+              "ans": "vf",
+              "id": "s2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " − "
             },
             {
               "t": "slot",
-              "ans": "vi"
+              "ans": "vi",
+              "id": "s3"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ")"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "Δp = "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 2
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · ("
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 -6
-              ]
+              ],
+              "id": "n2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " − "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 6
-              ]
+              ],
+              "id": "n3"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ")"
             }
           ],
           "line3": {
-            "prefix": "Δp =",
             "ans": [
               -24
             ],
-            "unit": "kg·m/s",
+            "unit": "(kg·m/s)",
             "units": [
-              "kg·m/s",
-              "N",
-              "m/s",
-              "kg",
-              "s"
-            ]
+              "(kg·m/s)",
+              "(N)",
+              "(J)",
+              "(m/s)"
+            ],
+            "label": "Δp ="
           },
           "explanation": "Δp = 2 · (−6 − 6) = −24 kg·m/s.",
           "hint": "Keep the negative sign on vf = −6 m/s!"
@@ -467,93 +493,100 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "F = ("
             },
             {
               "t": "slot",
-              "ans": "m"
+              "ans": "m",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · ("
             },
             {
               "t": "slot",
-              "ans": "vf"
+              "ans": "vf",
+              "id": "s2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " − "
             },
             {
               "t": "slot",
-              "ans": "vi"
+              "ans": "vi",
+              "id": "s3"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ")) / "
             },
             {
               "t": "slot",
-              "ans": "t"
+              "ans": "t",
+              "id": "s4"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "F = ("
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 5
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · ("
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 16
-              ]
+              ],
+              "id": "n2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " − "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 4
-              ]
+              ],
+              "id": "n3"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ")) / "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 3
-              ]
+              ],
+              "id": "n4"
             }
           ],
           "line3": {
-            "prefix": "F =",
             "ans": [
               20
             ],
-            "unit": "N",
+            "unit": "(N)",
             "units": [
-              "N",
-              "N·s",
-              "kg·m/s",
-              "m/s",
-              "s"
-            ]
+              "(N)",
+              "(kg)",
+              "(m/s²)",
+              "(J)"
+            ],
+            "label": "F ="
           },
           "explanation": "F = (5 · 12) / 3 = 20 N.",
           "hint": "Use F = m · (vf − vi) / t."

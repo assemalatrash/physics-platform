@@ -132,7 +132,13 @@
             2
           ],
           "hint": "Use a = (vf − vi) / t with vi = 0, vf = 10, t = 5.",
-          "explanation": "a = (10 − 0) / 5 = 2 m/s²."
+          "explanation": "a = (10 − 0) / 5 = 2 m/s².",
+          "units": [
+            "(m/s²)",
+            "(m/s)",
+            "(m)",
+            "(N)"
+          ]
         },
         {
           "type": "numeric",
@@ -145,7 +151,13 @@
             -5
           ],
           "hint": "Remember vf = 0 and vi = 30, so vf − vi is negative.",
-          "explanation": "a = (0 − 30) / 6 = −5 m/s²."
+          "explanation": "a = (0 − 30) / 6 = −5 m/s².",
+          "units": [
+            "(m/s²)",
+            "(m/s)",
+            "(m)",
+            "(N)"
+          ]
         },
         {
           "type": "mcq",
@@ -258,13 +270,12 @@
             "ans": [
               4
             ],
-            "unit": "m/s²",
+            "unit": "(m/s²)",
             "units": [
-              "m/s²",
-              "m/s",
-              "m",
-              "s",
-              "kg"
+              "(m/s²)",
+              "(m/s)",
+              "(m)",
+              "(N)"
             ]
           },
           "hint": "Use a = (vf − vi) / t with vf = 16, vi = 0, and t = 4.",
@@ -359,13 +370,12 @@
             "ans": [
               13
             ],
-            "unit": "m/s",
+            "unit": "(m/s)",
             "units": [
-              "m/s",
-              "m/s²",
-              "m",
-              "s",
-              "N"
+              "(m/s)",
+              "(m/s²)",
+              "(m)",
+              "(s)"
             ]
           },
           "hint": "Multiply a · t first, then add vi.",
@@ -469,13 +479,12 @@
             "ans": [
               16
             ],
-            "unit": "m",
+            "unit": "(m)",
             "units": [
-              "m",
-              "m/s",
-              "m/s²",
-              "s",
-              "kg"
+              "(m)",
+              "(m/s)",
+              "(m/s²)",
+              "(s)"
             ]
           },
           "hint": "Use d = (1/2) · a · t² and square 4 first.",
@@ -572,13 +581,12 @@
             "ans": [
               -6
             ],
-            "unit": "m/s²",
+            "unit": "(m/s²)",
             "units": [
-              "m/s²",
-              "m/s",
-              "m",
-              "s",
-              "N"
+              "(m/s²)",
+              "(m/s)",
+              "(m)",
+              "(N)"
             ]
           },
           "hint": "Stop means vf = 0. Subtract vi from vf to keep the negative sign.",

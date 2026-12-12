@@ -132,7 +132,13 @@
             1.96
           ],
           "hint": "a = (2 · 10) / (8 + 2).",
-          "explanation": "a = 20 / 10 = 2 m/s² (or 1.96 m/s² with g = 9.8)."
+          "explanation": "a = 20 / 10 = 2 m/s² (or 1.96 m/s² with g = 9.8).",
+          "units": [
+            "(m/s²)",
+            "(m/s)",
+            "(m)",
+            "(N)"
+          ]
         },
         {
           "type": "numeric",
@@ -146,7 +152,13 @@
             3.92
           ],
           "hint": "a = ((7 − 3) · 10) / (7 + 3).",
-          "explanation": "a = 40 / 10 = 4 m/s² (or 3.92 m/s² with g = 9.8)."
+          "explanation": "a = 40 / 10 = 4 m/s² (or 3.92 m/s² with g = 9.8).",
+          "units": [
+            "(m/s²)",
+            "(m/s)",
+            "(m)",
+            "(N)"
+          ]
         },
         {
           "type": "mcq",
@@ -188,83 +200,88 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "a = "
             },
             {
               "t": "slot",
-              "ans": "F"
+              "ans": "F",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " / ("
             },
             {
               "t": "slot",
-              "ans": "m1"
+              "ans": "m1",
+              "id": "s2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " + "
             },
             {
               "t": "slot",
-              "ans": "m2"
+              "ans": "m2",
+              "id": "s3"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ")"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "a = "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 50
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " / ("
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 3
-              ]
+              ],
+              "id": "n2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " + "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 7
-              ]
+              ],
+              "id": "n3"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ")"
             }
           ],
           "line3": {
-            "prefix": "a =",
             "ans": [
               5
             ],
-            "unit": "m/s²",
+            "unit": "(m/s²)",
             "units": [
-              "m/s²",
-              "N",
-              "kg",
-              "m/s",
-              "m"
-            ]
+              "(m/s²)",
+              "(m/s)",
+              "(m)",
+              "(N)"
+            ],
+            "label": "a ="
           },
           "explanation": "a = 50 / 10 = 5 m/s².",
           "hint": "Divide F by total mass (m1 + m2)."
@@ -289,57 +306,60 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "T = "
             },
             {
               "t": "slot",
-              "ans": "m2"
+              "ans": "m2",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
               "t": "slot",
-              "ans": "a"
+              "ans": "a",
+              "id": "s2"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "T = "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 5
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 4
-              ]
+              ],
+              "id": "n2"
             }
           ],
           "line3": {
-            "prefix": "T =",
             "ans": [
               20
             ],
-            "unit": "N",
+            "unit": "(N)",
             "units": [
-              "N",
-              "kg",
-              "m/s²",
-              "m/s",
-              "J"
-            ]
+              "(N)",
+              "(kg)",
+              "(m/s²)",
+              "(J)"
+            ],
+            "label": "T ="
           },
           "explanation": "T = 5 · 4 = 20 N.",
           "hint": "Use T = m2 · a."
@@ -364,77 +384,81 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "a = ("
             },
             {
               "t": "slot",
-              "ans": "m2"
+              "ans": "m2",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
               "t": "slot",
-              "ans": "g"
+              "ans": "g",
+              "id": "s2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ") / (m1 + m2)"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "a = ("
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 2
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 10,
                 9.8
-              ]
+              ],
+              "id": "n2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ") / (8 + "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 2
-              ]
+              ],
+              "id": "n3"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ")"
             }
           ],
           "line3": {
-            "prefix": "a =",
             "ans": [
               2,
               1.96
             ],
-            "unit": "m/s²",
+            "unit": "(m/s²)",
             "units": [
-              "m/s²",
-              "N",
-              "kg",
-              "m/s",
-              "m"
-            ]
+              "(m/s²)",
+              "(m/s)",
+              "(m)",
+              "(N)"
+            ],
+            "label": "a ="
           },
           "explanation": "a = 20 / 10 = 2 m/s² (or 1.96 m/s² with g = 9.8).",
           "hint": "Use a = (m2 · g) / (m1 + m2)."
@@ -459,77 +483,81 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "a = (("
             },
             {
               "t": "slot",
-              "ans": "m1"
+              "ans": "m1",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " − "
             },
             {
               "t": "slot",
-              "ans": "m2"
+              "ans": "m2",
+              "id": "s2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ") · g) / (m1 + m2)"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "a = (("
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 7
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " − "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 3
-              ]
+              ],
+              "id": "n2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ") · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 10,
                 9.8
-              ]
+              ],
+              "id": "n3"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ") / (7 + 3)"
             }
           ],
           "line3": {
-            "prefix": "a =",
             "ans": [
               4,
               3.92
             ],
-            "unit": "m/s²",
+            "unit": "(m/s²)",
             "units": [
-              "m/s²",
-              "N",
-              "kg",
-              "m/s",
-              "m"
-            ]
+              "(m/s²)",
+              "(m/s)",
+              "(m)",
+              "(N)"
+            ],
+            "label": "a ="
           },
           "explanation": "a = 40 / 10 = 4 m/s² (or 3.92 m/s² with g = 9.8).",
           "hint": "Use a = ((m1 − m2) · g) / (m1 + m2)."

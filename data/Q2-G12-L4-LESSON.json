@@ -78,7 +78,13 @@
         "answer": [
           16
         ],
-        "explanation": "ac = v² / r = 8² / 4 = 64 / 4 = 16 m/s²."
+        "explanation": "ac = v² / r = 8² / 4 = 64 / 4 = 16 m/s².",
+        "units": [
+          "(m/s²)",
+          "(m/s)",
+          "(m)",
+          "(N)"
+        ]
       }
     },
     {
@@ -166,6 +172,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Mass m = 4 kg, Speed v = 6 m/s, and Radius r = 3 m in the Centripetal Force Telemetry lab. What Centripetal Force (Fc) do you observe?",
+        "prefix": "Fc =",
+        "answer": 48,
+        "tolerance": 0.03,
+        "explanation": "Using Fc = m · v² / r = 4 · 6² / 3 = 48 N.",
+        "unit": "(N)",
+        "units": [
+          "(N)",
+          "(kg)",
+          "(m/s²)",
+          "(J)"
+        ]
       }
     },
     {
@@ -181,7 +202,13 @@
         "answer": [
           60
         ],
-        "explanation": "Fc = (3 · 10²) / 5 = 300 / 5 = 60 N."
+        "explanation": "Fc = (3 · 10²) / 5 = 300 / 5 = 60 N.",
+        "units": [
+          "(N)",
+          "(kg)",
+          "(m/s²)",
+          "(J)"
+        ]
       }
     },
     {
@@ -227,6 +254,18 @@
           }
         ],
         "insight": "At the bottom of any vertical curve, N = W + Fc makes riders feel pressed heavily into their seats."
+      },
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "Compare Lab Check: Compare the Bottom of a Dive vs. Flat Level Flight for a 500 N rider (Fc = 300 N). Why does the rider feel heavier at the bottom of the curve?",
+        "options": [
+          "Gravity increases at the bottom",
+          "The seat must supply BOTH weight and upward centripetal force (N = W + Fc = 800 N)",
+          "The rider's mass increases",
+          "Normal force equals W − Fc"
+        ],
+        "answer": 1,
+        "explanation": "At the bottom of a vertical curve, N = W + Fc = 500 + 300 = 800 N."
       }
     },
     {
@@ -242,7 +281,13 @@
         "answer": [
           800
         ],
-        "explanation": "N = W + Fc = 500 + 300 = 800 N."
+        "explanation": "N = W + Fc = 500 + 300 = 800 N.",
+        "units": [
+          "(N)",
+          "(kg)",
+          "(m/s²)",
+          "(J)"
+        ]
       }
     },
     {
@@ -306,13 +351,28 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Tire Grip μs = 0.4 and Turn Radius r = 40 m in the Exit Ramp Safety Calculator. What Max Safe Speed (v) do you observe?",
+        "prefix": "v =",
+        "answer": 12.6,
+        "tolerance": 0.04,
+        "explanation": "Using v = √(μs · g · r) = √(0.4 · 10 · 40) = √160 ≈ 12.6 m/s.",
+        "unit": "(m/s)",
+        "units": [
+          "(m/s)",
+          "(m/s²)",
+          "(m)",
+          "(s)"
+        ]
       }
     },
     {
       "badge": "Calculation",
       "title": "Go-Kart Max Safe Speed",
       "bodyHtml": "",
-      "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"140\" cy=\"74\" r=\"46\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><circle cx=\"140\" cy=\"74\" r=\"4\" fill=\"#0f172a\"/><circle cx=\"140\" cy=\"28\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"152.0\" y1=\"28.0\" x2=\"198.0\" y2=\"28.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"208.0,28.0 198.0,33.0 198.0,23.0\" fill=\"#16a34a\"/><text x=\"182\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">vmax = ?</text><line x1=\"140.0\" y1=\"40.0\" x2=\"140.0\" y2=\"58.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"140.0,68.0 135.0,58.0 145.0,58.0\" fill=\"#dc2626\"/><line x1=\"140\" y1=\"74\" x2=\"186\" y2=\"74\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"164\" y=\"90\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">r = 5 m</text><text x=\"315\" y=\"45\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Go-Kart</text><text x=\"315\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">μs = 1/2, g = 10</text></svg>",
+      "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"140\" cy=\"74\" r=\"46\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\"/><circle cx=\"140\" cy=\"74\" r=\"4\" fill=\"#0f172a\"/><circle cx=\"140\" cy=\"28\" r=\"11\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"152.0\" y1=\"28.0\" x2=\"198.0\" y2=\"28.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"208.0,28.0 198.0,33.0 198.0,23.0\" fill=\"#16a34a\"/><text x=\"182\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">vmax = ?</text><line x1=\"140.0\" y1=\"40.0\" x2=\"140.0\" y2=\"58.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"140.0,68.0 135.0,58.0 145.0,58.0\" fill=\"#dc2626\"/><line x1=\"140\" y1=\"74\" x2=\"186\" y2=\"74\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"164\" y=\"90\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">r = 5 m</text><text x=\"315\" y=\"45\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Go-Kart</text><text x=\"315\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">μs = 1/2, g = 10 m/s²</text></svg>",
       "checkpoint": {
         "type": "numeric",
         "prompt": "A go-kart rounds a flat turn of radius r = 5 m with μs = 1/2 (g = 10 m/s²). Calculate max safe speed v.",
@@ -322,7 +382,13 @@
           5,
           4.95
         ],
-        "explanation": "v = √(1/2 · 10 · 5) = √25 = 5 m/s (or 4.95 m/s with g = 9.8)."
+        "explanation": "v = √(1/2 · 10 · 5) = √25 = 5 m/s (or 4.95 m/s with g = 9.8).",
+        "units": [
+          "(m/s)",
+          "(m/s²)",
+          "(m)",
+          "(s)"
+        ]
       }
     },
     {

@@ -167,6 +167,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Force F = 60 N, Time t = 4 s, and Mass m = 8 kg in the Rocket Thruster Chamber. What Final Speed (v) do you observe?",
+        "prefix": "v =",
+        "answer": 30,
+        "tolerance": 0.03,
+        "explanation": "Impulse J = 60 · 4 = 240 N·s, so v = J / m = 240 / 8 = 30 m/s.",
+        "unit": "(m/s)",
+        "units": [
+          "(m/s)",
+          "(m/s²)",
+          "(m)",
+          "(s)"
+        ]
       }
     },
     {
@@ -182,7 +197,13 @@
         "answer": [
           135
         ],
-        "explanation": "J = F · t = 45 · 3 = 135 N·s."
+        "explanation": "J = F · t = 45 · 3 = 135 N·s.",
+        "units": [
+          "(N·s)",
+          "(N)",
+          "(J)",
+          "(m/s)"
+        ]
       }
     },
     {
@@ -228,6 +249,18 @@
           }
         ],
         "insight": "A light object moving fast can carry the exact same momentum as a heavy object moving slowly."
+      },
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "Compare Lab Check: Compare the Heavy Sled and Fast Ball. What key principle does their equal momentum (60 kg·m/s) demonstrate?",
+        "options": [
+          "Only heavy objects can have large momentum",
+          "A light object moving fast can carry the exact same momentum as a heavy object moving slowly",
+          "Velocity does not affect momentum",
+          "Momentum depends only on mass"
+        ],
+        "answer": 1,
+        "explanation": "Because p = m · v, small mass × high speed can equal large mass × low speed."
       }
     },
     {
@@ -309,6 +342,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Required Impulse J = 180 N·s and Stopping Time t = 3 s in the Stunt Safety Net lab. What Average Force (F) do you observe?",
+        "prefix": "F =",
+        "answer": 60,
+        "tolerance": 0.03,
+        "explanation": "Using F = J / t = 180 / 3 = 60 N.",
+        "unit": "(N)",
+        "units": [
+          "(N)",
+          "(kg)",
+          "(m/s²)",
+          "(J)"
+        ]
       }
     },
     {
@@ -324,7 +372,13 @@
         "answer": [
           50
         ],
-        "explanation": "F = J / t = 200 / 4 = 50 N."
+        "explanation": "F = J / t = 200 / 4 = 50 N.",
+        "units": [
+          "(N)",
+          "(kg)",
+          "(m/s²)",
+          "(J)"
+        ]
       }
     },
     {

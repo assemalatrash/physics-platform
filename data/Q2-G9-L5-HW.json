@@ -131,7 +131,13 @@
             40
           ],
           "hint": "Use f = μ · N.",
-          "explanation": "f = (1/2) · 80 = 40 N."
+          "explanation": "f = (1/2) · 80 = 40 N.",
+          "units": [
+            "(N)",
+            "(kg)",
+            "(m/s²)",
+            "(J)"
+          ]
         },
         {
           "type": "numeric",
@@ -144,7 +150,13 @@
             4
           ],
           "hint": "Find net force F = 60 − 20 = 40 N first, then divide by 10 kg.",
-          "explanation": "F = 60 − 20 = 40 N; a = 40 / 10 = 4 m/s²."
+          "explanation": "F = 60 − 20 = 40 N; a = 40 / 10 = 4 m/s².",
+          "units": [
+            "(m/s²)",
+            "(m/s)",
+            "(m)",
+            "(N)"
+          ]
         },
         {
           "type": "mcq",
@@ -243,13 +255,12 @@
             "ans": [
               60
             ],
-            "unit": "N",
+            "unit": "(N)",
             "units": [
-              "N",
-              "kg",
-              "m/s²",
-              "m",
-              "s"
+              "(N)",
+              "(kg)",
+              "(m/s²)",
+              "(J)"
             ]
           },
           "hint": "Use f = μ · N with μ = 1/2 and N = 120.",
@@ -326,13 +337,12 @@
               180,
               176.4
             ],
-            "unit": "N",
+            "unit": "(N)",
             "units": [
-              "N",
-              "kg",
-              "m/s²",
-              "m",
-              "s"
+              "(N)",
+              "(kg)",
+              "(m/s²)",
+              "(J)"
             ]
           },
           "hint": "On a flat floor, N = m · g.",
@@ -408,13 +418,12 @@
             "ans": [
               4
             ],
-            "unit": "m/s²",
+            "unit": "(m/s²)",
             "units": [
-              "m/s²",
-              "N",
-              "kg",
-              "m/s",
-              "s"
+              "(m/s²)",
+              "(m/s)",
+              "(m)",
+              "(N)"
             ]
           },
           "hint": "Use a = F / m.",
@@ -518,13 +527,12 @@
             "ans": [
               36
             ],
-            "unit": "m",
+            "unit": "(m)",
             "units": [
-              "m",
-              "m/s",
-              "m/s²",
-              "N",
-              "kg"
+              "(m)",
+              "(m/s)",
+              "(m/s²)",
+              "(s)"
             ]
           },
           "hint": "Square t = 6 first to get 36, then multiply by 1/2 · 2.",

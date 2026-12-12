@@ -132,7 +132,13 @@
             88.2
           ],
           "hint": "Use W = m · g.",
-          "explanation": "W = 9 · 10 = 90 N (or 88.2 N with g = 9.8)."
+          "explanation": "W = 9 · 10 = 90 N (or 88.2 N with g = 9.8).",
+          "units": [
+            "(N)",
+            "(kg)",
+            "(m/s²)",
+            "(J)"
+          ]
         },
         {
           "type": "numeric",
@@ -145,7 +151,13 @@
             50
           ],
           "hint": "On a flat surface at rest, upward N balances downward W.",
-          "explanation": "Since the book is at rest on a flat desk, N = W = 50 N."
+          "explanation": "Since the book is at rest on a flat desk, N = W = 50 N.",
+          "units": [
+            "(N)",
+            "(kg)",
+            "(m/s²)",
+            "(J)"
+          ]
         },
         {
           "type": "numeric",
@@ -158,7 +170,13 @@
             2
           ],
           "hint": "Use a = F / m.",
-          "explanation": "a = 60 / 30 = 2 m/s²."
+          "explanation": "a = 60 / 30 = 2 m/s².",
+          "units": [
+            "(m/s²)",
+            "(m/s)",
+            "(m)",
+            "(N)"
+          ]
         }
       ]
     },
@@ -236,13 +254,12 @@
               60,
               58.8
             ],
-            "unit": "N",
+            "unit": "(N)",
             "units": [
-              "N",
-              "kg",
-              "m/s²",
-              "m",
-              "s"
+              "(N)",
+              "(kg)",
+              "(m/s²)",
+              "(J)"
             ]
           },
           "hint": "Multiply mass by gravity using W = m · g.",
@@ -318,13 +335,12 @@
             "ans": [
               2
             ],
-            "unit": "m/s²",
+            "unit": "(m/s²)",
             "units": [
-              "m/s²",
-              "N",
-              "kg",
-              "m/s",
-              "s"
+              "(m/s²)",
+              "(m/s)",
+              "(m)",
+              "(N)"
             ]
           },
           "hint": "Use a = F / m.",
@@ -399,13 +415,12 @@
             "ans": [
               100
             ],
-            "unit": "N",
+            "unit": "(N)",
             "units": [
-              "N",
-              "kg",
-              "m/s²",
-              "m",
-              "s"
+              "(N)",
+              "(kg)",
+              "(m/s²)",
+              "(J)"
             ]
           },
           "hint": "Use F = m · a.",
@@ -509,13 +524,12 @@
             "ans": [
               16
             ],
-            "unit": "m",
+            "unit": "(m)",
             "units": [
-              "m",
-              "m/s",
-              "m/s²",
-              "N",
-              "kg"
+              "(m)",
+              "(m/s)",
+              "(m/s²)",
+              "(s)"
             ]
           },
           "hint": "Square t = 4 first, then multiply by 1/2 · a.",

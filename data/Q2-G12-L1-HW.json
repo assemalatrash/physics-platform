@@ -131,7 +131,13 @@
             5
           ],
           "hint": "a = (70 − 20) / 10.",
-          "explanation": "a = 50 / 10 = 5 m/s²."
+          "explanation": "a = 50 / 10 = 5 m/s².",
+          "units": [
+            "(m/s²)",
+            "(m/s)",
+            "(m)",
+            "(N)"
+          ]
         },
         {
           "type": "numeric",
@@ -144,7 +150,13 @@
             160
           ],
           "hint": "N = W · cos θ.",
-          "explanation": "N = 200 · (4/5) = 160 N."
+          "explanation": "N = 200 · (4/5) = 160 N.",
+          "units": [
+            "(N)",
+            "(kg)",
+            "(m/s²)",
+            "(J)"
+          ]
         },
         {
           "type": "mcq",
@@ -186,75 +198,80 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "a = ("
             },
             {
               "t": "slot",
-              "ans": "Fapp"
+              "ans": "Fapp",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " − "
             },
             {
               "t": "slot",
-              "ans": "f"
+              "ans": "f",
+              "id": "s2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ") / "
             },
             {
               "t": "slot",
-              "ans": "m"
+              "ans": "m",
+              "id": "s3"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "a = ("
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 50
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " − "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 18
-              ]
+              ],
+              "id": "n2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ") / "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 8
-              ]
+              ],
+              "id": "n3"
             }
           ],
           "line3": {
-            "prefix": "a =",
             "ans": [
               4
             ],
-            "unit": "m/s²",
+            "unit": "(m/s²)",
             "units": [
-              "m/s²",
-              "N",
-              "kg",
-              "m/s",
-              "m"
-            ]
+              "(m/s²)",
+              "(m/s)",
+              "(m)",
+              "(N)"
+            ],
+            "label": "a ="
           },
           "explanation": "a = (50 − 18) / 8 = 4 m/s².",
           "hint": "Use a = (Fapp − f) / m."
@@ -279,75 +296,80 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "T = "
             },
             {
               "t": "slot",
-              "ans": "W"
+              "ans": "W",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " + "
             },
             {
               "t": "slot",
-              "ans": "m"
+              "ans": "m",
+              "id": "s2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
               "t": "slot",
-              "ans": "a"
+              "ans": "a",
+              "id": "s3"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "T = "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 50
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " + "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 5
-              ]
+              ],
+              "id": "n2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 4
-              ]
+              ],
+              "id": "n3"
             }
           ],
           "line3": {
-            "prefix": "T =",
             "ans": [
               70
             ],
-            "unit": "N",
+            "unit": "(N)",
             "units": [
-              "N",
-              "kg",
-              "m/s²",
-              "m/s",
-              "J"
-            ]
+              "(N)",
+              "(kg)",
+              "(m/s²)",
+              "(J)"
+            ],
+            "label": "T ="
           },
           "explanation": "T = 50 + 5 · 4 = 70 N.",
           "hint": "Use T = W + m · a."
@@ -372,57 +394,60 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "Wp = "
             },
             {
               "t": "slot",
-              "ans": "W"
+              "ans": "W",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
               "t": "slot",
-              "ans": "sin θ"
+              "ans": "sin θ",
+              "id": "s2"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "Wp = "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 60
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 0.5
-              ]
+              ],
+              "id": "n2"
             }
           ],
           "line3": {
-            "prefix": "Wp =",
             "ans": [
               30
             ],
-            "unit": "N",
+            "unit": "(N)",
             "units": [
-              "N",
-              "kg",
-              "m/s²",
-              "J",
-              "m"
-            ]
+              "(N)",
+              "(kg)",
+              "(m/s²)",
+              "(J)"
+            ],
+            "label": "Wp ="
           },
           "explanation": "Wp = 60 · (1/2) = 30 N.",
           "hint": "Use Wp = W · sin θ."
@@ -447,57 +472,60 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "N = "
             },
             {
               "t": "slot",
-              "ans": "W"
+              "ans": "W",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
               "t": "slot",
-              "ans": "cos θ"
+              "ans": "cos θ",
+              "id": "s2"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "N = "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 100
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 0.8
-              ]
+              ],
+              "id": "n2"
             }
           ],
           "line3": {
-            "prefix": "N =",
             "ans": [
               80
             ],
-            "unit": "N",
+            "unit": "(N)",
             "units": [
-              "N",
-              "kg",
-              "m/s²",
-              "J",
-              "m"
-            ]
+              "(N)",
+              "(kg)",
+              "(m/s²)",
+              "(J)"
+            ],
+            "label": "N ="
           },
           "explanation": "N = 100 · (4/5) = 80 N.",
           "hint": "Use N = W · cos θ."

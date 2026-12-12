@@ -74,7 +74,13 @@
         "answer": [
           -30
         ],
-        "explanation": "Δp = m · (vf − vi) = 3 · (−5 − 5) = −30 kg·m/s."
+        "explanation": "Δp = m · (vf − vi) = 3 · (−5 − 5) = −30 kg·m/s.",
+        "units": [
+          "(kg·m/s)",
+          "(N)",
+          "(J)",
+          "(m/s)"
+        ]
       }
     },
     {
@@ -151,6 +157,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Peak Force Fmax = 40 N and Contact Time t = 5 s in the Spring Bumper F-t Integrator. What Impulse Area (J) do you observe?",
+        "prefix": "J =",
+        "answer": 100,
+        "tolerance": 0.03,
+        "explanation": "For a triangular pulse, J = 1/2 · Fmax · t = 1/2 · 40 · 5 = 100 N·s.",
+        "unit": "(N·s)",
+        "units": [
+          "(N·s)",
+          "(N)",
+          "(J)",
+          "(m/s)"
+        ]
       }
     },
     {
@@ -166,7 +187,13 @@
         "answer": [
           90
         ],
-        "explanation": "J = 1/2 · Fmax · t = 1/2 · 30 · 6 = 90 N·s."
+        "explanation": "J = 1/2 · Fmax · t = 1/2 · 30 · 6 = 90 N·s.",
+        "units": [
+          "(N·s)",
+          "(N)",
+          "(J)",
+          "(m/s)"
+        ]
       }
     },
     {
@@ -211,6 +238,18 @@
           }
         ],
         "insight": "A triangular force pulse delivers exactly 1/2 the impulse of a constant pulse with the same peak force and duration."
+      },
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "Compare Lab Check: Compare the Constant Rectangular Pulse and the Triangular Pulse with the same peak force and duration. How do their impulses compare?",
+        "options": [
+          "Both deliver 160 N·s",
+          "The triangular pulse delivers exactly 1/2 the impulse of the constant rectangular pulse",
+          "The triangular pulse delivers twice the impulse",
+          "The triangular pulse delivers zero impulse"
+        ],
+        "answer": 1,
+        "explanation": "A triangle's area (1/2 · base · height) is exactly half of the rectangle's area."
       }
     },
     {
@@ -304,6 +343,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Cart Mass m = 5 kg, Velocity Change Δv = 12 m/s, and Time Interval t = 3 s in the Impulse-Force lab. What Average Force (F) do you observe?",
+        "prefix": "F =",
+        "answer": 20,
+        "tolerance": 0.03,
+        "explanation": "Δp = 5 · 12 = 60 kg·m/s, so F = Δp / t = 60 / 3 = 20 N.",
+        "unit": "(N)",
+        "units": [
+          "(N)",
+          "(kg)",
+          "(m/s²)",
+          "(J)"
+        ]
       }
     },
     {
@@ -319,7 +373,13 @@
         "answer": [
           18
         ],
-        "explanation": "F = m · (vf − vi) / t = 6 · (14 − 2) / 4 = 72 / 4 = 18 N."
+        "explanation": "F = m · (vf − vi) / t = 6 · (14 − 2) / 4 = 72 / 4 = 18 N.",
+        "units": [
+          "(N)",
+          "(kg)",
+          "(m/s²)",
+          "(J)"
+        ]
       }
     },
     {
@@ -362,7 +422,13 @@
         "answer": [
           28
         ],
-        "explanation": "Δp = 4 · (12 − 5) = 4 · 7 = 28 kg·m/s."
+        "explanation": "Δp = 4 · (12 − 5) = 4 · 7 = 28 kg·m/s.",
+        "units": [
+          "(kg·m/s)",
+          "(N)",
+          "(J)",
+          "(m/s)"
+        ]
       }
     }
   ]

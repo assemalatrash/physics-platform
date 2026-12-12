@@ -131,7 +131,13 @@
             6
           ],
           "hint": "Use v = p / m.",
-          "explanation": "v = 240 / 40 = 6 m/s."
+          "explanation": "v = 240 / 40 = 6 m/s.",
+          "units": [
+            "(m/s)",
+            "(m/s²)",
+            "(m)",
+            "(s)"
+          ]
         },
         {
           "type": "numeric",
@@ -144,7 +150,13 @@
             45
           ],
           "hint": "Impulse equals change in momentum: J = pf − pi.",
-          "explanation": "pf = 0 + 45 = 45 kg·m/s."
+          "explanation": "pf = 0 + 45 = 45 kg·m/s.",
+          "units": [
+            "(kg·m/s)",
+            "(N)",
+            "(J)",
+            "(m/s)"
+          ]
         },
         {
           "type": "mcq",
@@ -186,57 +198,60 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "p = "
             },
             {
               "t": "slot",
-              "ans": "m"
+              "ans": "m",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
               "t": "slot",
-              "ans": "v"
+              "ans": "v",
+              "id": "s2"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "p = "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 12
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 5
-              ]
+              ],
+              "id": "n2"
             }
           ],
           "line3": {
-            "prefix": "p =",
             "ans": [
               60
             ],
-            "unit": "kg·m/s",
+            "unit": "(kg·m/s)",
             "units": [
-              "kg·m/s",
-              "N",
-              "m/s",
-              "kg",
-              "m/s²"
-            ]
+              "(kg·m/s)",
+              "(N)",
+              "(J)",
+              "(m/s)"
+            ],
+            "label": "p ="
           },
           "explanation": "p = 12 · 5 = 60 kg·m/s.",
           "hint": "Use p = m · v."
@@ -261,57 +276,60 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "J = "
             },
             {
               "t": "slot",
-              "ans": "F"
+              "ans": "F",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
               "t": "slot",
-              "ans": "t"
+              "ans": "t",
+              "id": "s2"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "J = "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 30
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 2
-              ]
+              ],
+              "id": "n2"
             }
           ],
           "line3": {
-            "prefix": "J =",
             "ans": [
               60
             ],
-            "unit": "N·s",
+            "unit": "(N·s)",
             "units": [
-              "N·s",
-              "N",
-              "m/s",
-              "kg",
-              "s"
-            ]
+              "(N·s)",
+              "(N)",
+              "(J)",
+              "(m/s)"
+            ],
+            "label": "J ="
           },
           "explanation": "J = 30 · 2 = 60 N·s.",
           "hint": "Use J = F · t."
@@ -336,57 +354,60 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "v = "
             },
             {
               "t": "slot",
-              "ans": "p"
+              "ans": "p",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " / "
             },
             {
               "t": "slot",
-              "ans": "m"
+              "ans": "m",
+              "id": "s2"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "v = "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 42
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " / "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 6
-              ]
+              ],
+              "id": "n2"
             }
           ],
           "line3": {
-            "prefix": "v =",
             "ans": [
               7
             ],
-            "unit": "m/s",
+            "unit": "(m/s)",
             "units": [
-              "m/s",
-              "kg·m/s",
-              "N",
-              "kg",
-              "m/s²"
-            ]
+              "(m/s)",
+              "(m/s²)",
+              "(m)",
+              "(s)"
+            ],
+            "label": "v ="
           },
           "explanation": "v = 42 / 6 = 7 m/s.",
           "hint": "Use v = p / m."
@@ -411,57 +432,60 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "F = "
             },
             {
               "t": "slot",
-              "ans": "J"
+              "ans": "J",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " / "
             },
             {
               "t": "slot",
-              "ans": "t"
+              "ans": "t",
+              "id": "s2"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "F = "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 180
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " / "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 3
-              ]
+              ],
+              "id": "n2"
             }
           ],
           "line3": {
-            "prefix": "F =",
             "ans": [
               60
             ],
-            "unit": "N",
+            "unit": "(N)",
             "units": [
-              "N",
-              "N·s",
-              "kg·m/s",
-              "m/s",
-              "s"
-            ]
+              "(N)",
+              "(kg)",
+              "(m/s²)",
+              "(J)"
+            ],
+            "label": "F ="
           },
           "explanation": "F = 180 / 3 = 60 N.",
           "hint": "Use F = J / t."

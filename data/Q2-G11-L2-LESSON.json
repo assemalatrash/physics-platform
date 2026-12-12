@@ -52,7 +52,7 @@
       "predictTest": {
         "title": "Two-Disk Rotational Coupling",
         "setup": "Turntable 1 (I1 = 6 kg·m²) spins at ω1 = 8 rad/s. A stationary disk (I2 = 2 kg·m²) drops onto it and locks.",
-        "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I: 6 → 8</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Turntable Coupling</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω1 = 8, ωf = ?</text></svg>",
+        "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I: 6 → 8</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Turntable Coupling</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω1 = 8 rad/s, ωf = ?</text></svg>",
         "question": "What happens to the turntable's spin speed after the disks lock?",
         "predictions": [
           "It speeds up because mass increased",
@@ -69,7 +69,7 @@
       "badge": "Live Check",
       "title": "Turntable Coupling Check",
       "bodyHtml": "",
-      "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I1=12, I2=3</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Lab Turntable</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω1=5, ωf=?</text></svg>",
+      "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I1=12, I2=3</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Lab Turntable</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω1 = 5 rad/s, ωf=?</text></svg>",
       "checkpoint": {
         "type": "numeric",
         "prompt": "A turntable (I1 = 12 kg·m²) spins at 5 rad/s. A stationary disk (I2 = 3 kg·m²) locks onto it. Find ωf.",
@@ -78,7 +78,13 @@
         "answer": [
           4
         ],
-        "explanation": "ωf = (12 · 5) / (12 + 3) = 60 / 15 = 4 rad/s."
+        "explanation": "ωf = (12 · 5) / (12 + 3) = 60 / 15 = 4 rad/s.",
+        "units": [
+          "(rad/s)",
+          "(rad/s²)",
+          "(rad)",
+          "(s)"
+        ]
       }
     },
     {
@@ -166,6 +172,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Turntable I1 = 10 kg·m², Initial ω1 = 6 rad/s, and Dropped Disk I2 = 5 kg·m² in the Dual-Disk Coupling Lab. What Shared Spin (ωf) do you observe?",
+        "prefix": "ωf =",
+        "answer": 4,
+        "tolerance": 0.03,
+        "explanation": "Conserved L = 10 · 6 = 60 kg·m²/s; shared ωf = 60 / (10 + 5) = 4 rad/s.",
+        "unit": "(rad/s)",
+        "units": [
+          "(rad/s)",
+          "(rad/s²)",
+          "(rad)",
+          "(s)"
+        ]
       }
     },
     {
@@ -181,7 +202,13 @@
         "answer": [
           48
         ],
-        "explanation": "I = 1/2 · 6 · 4² = 3 · 16 = 48 kg·m²."
+        "explanation": "I = 1/2 · 6 · 4² = 3 · 16 = 48 kg·m².",
+        "units": [
+          "(kg·m²)",
+          "(kg·m²/s)",
+          "(kg·m/s)",
+          "(N·m)"
+        ]
       }
     },
     {
@@ -236,6 +263,18 @@
           }
         ],
         "insight": "In every isolated rotational event, ω changes inversely with total moment of inertia I."
+      },
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "Compare Lab Check: Compare Skater Tucks vs. Disk Drops. With zero external torque, how does spin speed ω respond when total Moment of Inertia I changes?",
+        "options": [
+          "ω changes inversely with I (smaller I → faster ω; larger I → slower ω)",
+          "ω always stays constant",
+          "ω increases when I increases",
+          "L changes in proportion to I"
+        ],
+        "answer": 0,
+        "explanation": "Because L = I · ω is constant, ω is inversely proportional to I."
       }
     },
     {
@@ -250,7 +289,13 @@
         "answer": [
           45
         ],
-        "explanation": "L = I · ω = 9 · 5 = 45 kg·m²/s."
+        "explanation": "L = I · ω = 9 · 5 = 45 kg·m²/s.",
+        "units": [
+          "(kg·m²/s)",
+          "(kg·m²)",
+          "(N·m)",
+          "(rad/s)"
+        ]
       }
     },
     {
@@ -332,13 +377,28 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Initial I1 = 12 kg·m², Initial ω1 = 4 rad/s, and Tucked I2 = 6 kg·m² in the Diver Spin-Rate Controller. What Tucked Spin (ω2) do you observe?",
+        "prefix": "ω2 =",
+        "answer": 8,
+        "tolerance": 0.03,
+        "explanation": "Conserved L = 12 · 4 = 48 kg·m²/s gives ω2 = 48 / 6 = 8 rad/s.",
+        "unit": "(rad/s)",
+        "units": [
+          "(rad/s)",
+          "(rad/s²)",
+          "(rad)",
+          "(s)"
+        ]
       }
     },
     {
       "badge": "Calculation",
       "title": "Diver Tuck Speed",
       "bodyHtml": "",
-      "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I: 10 → 3</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Olympic Diver</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω1 = 6, ω2 = ?</text></svg>",
+      "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"158\" y=\"63\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">I: 10 → 3</text><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Olympic Diver</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ω1 = 6 rad/s, ω2 = ?</text></svg>",
       "checkpoint": {
         "type": "numeric",
         "prompt": "A diver spins with I1 = 10 kg·m² at ω1 = 6 rad/s and tucks to I2 = 3 kg·m². Calculate ω2.",
@@ -347,7 +407,13 @@
         "answer": [
           20
         ],
-        "explanation": "ω2 = (10 · 6) / 3 = 20 rad/s."
+        "explanation": "ω2 = (10 · 6) / 3 = 20 rad/s.",
+        "units": [
+          "(rad/s)",
+          "(rad/s²)",
+          "(rad)",
+          "(s)"
+        ]
       }
     },
     {

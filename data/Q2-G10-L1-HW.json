@@ -132,7 +132,13 @@
             21
           ],
           "hint": "Multiply radius r by angular velocity ω.",
-          "explanation": "v = r · ω = 3 · 7 = 21 m/s."
+          "explanation": "v = r · ω = 3 · 7 = 21 m/s.",
+          "units": [
+            "(m/s)",
+            "(m/s²)",
+            "(m)",
+            "(s)"
+          ]
         },
         {
           "type": "numeric",
@@ -145,7 +151,13 @@
             4
           ],
           "hint": "Slope of the ω-t graph is α = (ωf − ωi) / t.",
-          "explanation": "α = (24 − 0) / 6 = 4 rad/s²."
+          "explanation": "α = (24 − 0) / 6 = 4 rad/s².",
+          "units": [
+            "(rad/s²)",
+            "(rad/s)",
+            "(rad)",
+            "(s)"
+          ]
         },
         {
           "type": "mcq",
@@ -187,57 +199,60 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "ω = "
             },
             {
               "t": "slot",
-              "ans": "θ"
+              "ans": "θ",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " / "
             },
             {
               "t": "slot",
-              "ans": "t"
+              "ans": "t",
+              "id": "s2"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "ω = "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 30
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " / "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 5
-              ]
+              ],
+              "id": "n2"
             }
           ],
           "line3": {
-            "prefix": "ω =",
             "ans": [
               6
             ],
-            "unit": "rad/s",
+            "unit": "(rad/s)",
             "units": [
-              "rad/s",
-              "rad",
-              "rad/s²",
-              "m/s",
-              "s"
-            ]
+              "(rad/s)",
+              "(rad/s²)",
+              "(rad)",
+              "(s)"
+            ],
+            "label": "ω ="
           },
           "explanation": "ω = θ / t = 30 / 5 = 6 rad/s.",
           "hint": "Use ω = θ / t."
@@ -262,57 +277,60 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "v = "
             },
             {
               "t": "slot",
-              "ans": "r"
+              "ans": "r",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
               "t": "slot",
-              "ans": "ω"
+              "ans": "ω",
+              "id": "s2"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "v = "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 3
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 2
-              ]
+              ],
+              "id": "n2"
             }
           ],
           "line3": {
-            "prefix": "v =",
             "ans": [
               6
             ],
-            "unit": "m/s",
+            "unit": "(m/s)",
             "units": [
-              "m/s",
-              "rad/s",
-              "m",
-              "rad",
-              "m/s²"
-            ]
+              "(m/s)",
+              "(m/s²)",
+              "(m)",
+              "(s)"
+            ],
+            "label": "v ="
           },
           "explanation": "v = r · ω = 3 · 2 = 6 m/s.",
           "hint": "Multiply radius by angular velocity: v = r · ω."
@@ -337,75 +355,80 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "α = ("
             },
             {
               "t": "slot",
-              "ans": "ωf"
+              "ans": "ωf",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " − "
             },
             {
               "t": "slot",
-              "ans": "ωi"
+              "ans": "ωi",
+              "id": "s2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ") / "
             },
             {
               "t": "slot",
-              "ans": "t"
+              "ans": "t",
+              "id": "s3"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "α = ("
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 20
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " − "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 0
-              ]
+              ],
+              "id": "n2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ") / "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 4
-              ]
+              ],
+              "id": "n3"
             }
           ],
           "line3": {
-            "prefix": "α =",
             "ans": [
               5
             ],
-            "unit": "rad/s²",
+            "unit": "(rad/s²)",
             "units": [
-              "rad/s²",
-              "rad/s",
-              "rad",
-              "m/s²",
-              "s"
-            ]
+              "(rad/s²)",
+              "(rad/s)",
+              "(rad)",
+              "(s)"
+            ],
+            "label": "α ="
           },
           "explanation": "α = (20 − 0) / 4 = 5 rad/s².",
           "hint": "Use α = (ωf − ωi) / t."
@@ -420,7 +443,7 @@
             1
           ],
           "prompt": "A flywheel starts from rest and accelerates at α = 4 rad/s² for 3 s. Calculate its angular displacement (θ).",
-          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Flywheel</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ωi = 0</text><text x=\"305\" y=\"66\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">α = 4 rad/s²</text><text x=\"305\" y=\"94\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">t = 3 s, θ = ?</text></svg>",
+          "svg": "<svg viewBox=\"0 0 420 145\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"145\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><circle cx=\"135\" cy=\"70\" r=\"46\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"3\"/><circle cx=\"135\" cy=\"70\" r=\"5\" fill=\"#0f172a\"/><line x1=\"135\" y1=\"70\" x2=\"181\" y2=\"70\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><line x1=\"135.0\" y1=\"24.0\" x2=\"175.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"185.0,24.0 175.0,29.0 175.0,19.0\" fill=\"#16a34a\"/><text x=\"135\" y=\"132\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Flywheel</text><text x=\"305\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">ωi = 0 rad/s</text><text x=\"305\" y=\"66\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">α = 4 rad/s²</text><text x=\"305\" y=\"94\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">t = 3 s, θ = ?</text></svg>",
           "tiles": [
             "1/2",
             "α",
@@ -430,66 +453,70 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "θ = "
             },
             {
               "t": "slot",
-              "ans": "1/2"
+              "ans": "1/2",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
               "t": "slot",
-              "ans": "α"
+              "ans": "α",
+              "id": "s2"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
               "t": "slot",
-              "ans": "t²"
+              "ans": "t²",
+              "id": "s3"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "θ = 1/2 · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 4
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 9,
                 3
-              ]
+              ],
+              "id": "n2"
             }
           ],
           "line3": {
-            "prefix": "θ =",
             "ans": [
               18
             ],
-            "unit": "rad",
+            "unit": "(rad)",
             "units": [
-              "rad",
-              "rad/s",
-              "rad/s²",
-              "m",
-              "s"
-            ]
+              "(rad)",
+              "(rad/s)",
+              "(rad/s²)",
+              "(s)"
+            ],
+            "label": "θ ="
           },
           "explanation": "θ = 1/2 · 4 · 3² = 18 rad.",
           "hint": "Use θ = 1/2 · α · t²."

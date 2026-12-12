@@ -43,15 +43,15 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A spinning turntable takes · period of · = 1/2 · to complete one full revolution. Using · = · / T, what is its frequency (f) in Hertz?",
+          "prompt": "A spinning turntable takes a period of T = 1/2 s to complete one full revolution. Using f = 1 / T, what is its frequency (f) in Hertz?",
           "options": [
             "1/2 Hz",
             "1 Hz",
-            "² Hz",
+            "2 Hz",
             "4 Hz"
           ],
           "answer": 2,
-          "explanation": "Correct choice: ² Hz."
+          "explanation": "Correct choice: 2 Hz."
         },
         {
           "type": "mcq",
@@ -70,7 +70,7 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "If you double the speed (2 · v) of an object moving in · circle while keeping its mass (m) and radius (r) constant, how does the required centripetal force (Fc · (m · v^2) · r) change?",
+          "prompt": "If you double the speed (2 · v) of an object moving in a circle while keeping its mass (m) and radius (r) constant, how does the required centripetal force (Fc = (m · v²) / r) change?",
           "options": [
             "It doubles (2 times larger)",
             "It quadruples (4 times larger)",
@@ -83,7 +83,7 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "If you double the radius (2 · r) of · circular turn while keeping mass (m) and speed (v) constant, how does the required centripetal force (Fc · (m · v^2) · r) change?",
+          "prompt": "If you double the radius (2 · r) of a circular turn while keeping mass (m) and speed (v) constant, how does the required centripetal force (Fc = (m · v²) / r) change?",
           "options": [
             "It doubles (2 times larger)",
             "It quadruples (4 times larger)",
@@ -96,10 +96,10 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A · kg ball moves in · horizontal circle of radius · = · m at · speed of · = · m/s. What is the centripetal force (Fc · (m · v^2) · r) acting on the ball?",
+          "prompt": "A 4 kg ball moves in a horizontal circle of radius r = 2 m at a speed of v = 6 m/s. What is the centripetal force (Fc = (m · v²) / r) acting on the ball?",
           "options": [
             "12 N",
-            "³6 N",
+            "36 N",
             "72 N",
             "144 N"
           ],
@@ -110,25 +110,25 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "Two cars with identical tires (same μs) drive around the exact same flat highway curve (same r). Car · has twice the mass of Car A. How does Car B's maximum safe turning speed compare to Car A's?",
+          "prompt": "Two cars with identical tires (same μs) drive around the exact same flat highway curve (same r). Car B has twice the mass of Car A. How does Car B's maximum safe turning speed compare to Car A's?",
           "options": [
-            "Car · has twice the maximum safe speed",
-            "Car · has half the maximum safe speed",
-            "Both cars have the exact same maximum safe speed because mass cancels out in · = sqrt(μs · g · r)",
-            "Car · cannot turn at all"
+            "Car B has twice the maximum safe speed",
+            "Car B has half the maximum safe speed",
+            "Both cars have the exact same maximum safe speed because mass cancels out in v = √(μs · g · r)",
+            "Car B cannot turn at all"
           ],
           "answer": 2,
-          "explanation": "Correct choice: Both cars have the exact same maximum safe speed because mass cancels out in · = sqrt(μs · g · r)."
+          "explanation": "Correct choice: Both cars have the exact same maximum safe speed because mass cancels out in v = √(μs · g · r)."
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A car drives around · flat icy turn of radius · = 18 · where μs · 1/5 (use · = 10 m/s^2). Using · = sqrt(μs · g · r), what is its maximum safe speed?",
+          "prompt": "A car drives around a flat icy turn of radius r = 18 m where μs = 1/5 (use g = 10 m/s²). Using v = √(μs · g · r), what is its maximum safe speed?",
           "options": [
             "6 m/s",
             "9 m/s",
             "18 m/s",
-            "³6 m/s"
+            "36 m/s"
           ],
           "answer": 0,
           "explanation": "Correct choice: 6 m/s.",
@@ -137,28 +137,28 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "At the very top of · vertical circular loop, what is the direction of the Normal Force (N) from the track and the rider's Weight (W)?",
+          "prompt": "At the very top of a vertical circular loop, what is the direction of the Normal Force (N) from the track and the rider's Weight (W)?",
           "options": [
-            "Both · and · point straight downward toward the center of the loop",
-            "N points upward and · points downward",
-            "Both · and · point straight upward",
+            "Both N and W point straight downward toward the center of the loop",
+            "N points upward and W points downward",
+            "Both N and W point straight upward",
             "N points tangent to the track"
           ],
           "answer": 0,
-          "explanation": "Correct choice: Both · and · point straight downward toward the center of the loop."
+          "explanation": "Correct choice: Both N and W point straight downward toward the center of the loop."
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A rider of weight · = 500 · passes over the top of · vertical loop where the required downward centripetal force is Fc · 800 N. Using · = Fc · W, what is the downward Normal Force (N) from the track?",
+          "prompt": "A rider of weight W = 500 N passes over the top of a vertical loop where the required downward centripetal force is Fc = 800 N. Using N = Fc − W, what is the downward Normal Force (N) from the track?",
           "options": [
-            "³00 N",
+            "300 N",
             "500 N",
             "800 N",
             "1300 N"
           ],
           "answer": 0,
-          "explanation": "Correct choice: ³00 N.",
+          "explanation": "Correct choice: 300 N.",
           "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"172\" y=\"54\" width=\"76\" height=\"40\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"79.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Vertical Loop</text><line x1=\"210.0\" y1=\"52.0\" x2=\"210.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,14.0 215.0,24.0 205.0,24.0\" fill=\"#16a34a\"/><text x=\"222\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"start\">N</text><line x1=\"210.0\" y1=\"96.0\" x2=\"210.0\" y2=\"124.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,134.0 205.0,124.0 215.0,124.0\" fill=\"#dc2626\"/><text x=\"222\" y=\"126\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"start\">W</text></svg>"
         },
         {
@@ -199,43 +199,44 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "ac = "
             },
             {
               "t": "slot",
-              "ans": "v²"
+              "ans": "v²",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " / r"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "ac = 8² / "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 4
-              ]
+              ],
+              "id": "n1"
             }
           ],
           "line3": {
-            "prefix": "ac =",
             "ans": [
               16
             ],
-            "unit": "m/s²",
+            "unit": "(m/s²)",
             "units": [
-              "m/s²",
-              "N",
-              "m/s",
-              "m",
-              "kg"
-            ]
+              "(m/s²)",
+              "(m/s)",
+              "(m)",
+              "(N)"
+            ],
+            "label": "ac ="
           },
           "explanation": "ac = 64 / 4 = 16 m/s²."
         },
@@ -259,43 +260,44 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "Fc = (m · "
             },
             {
               "t": "slot",
-              "ans": "v²"
+              "ans": "v²",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ") / r"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "Fc = (3 · 10²) / "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 5
-              ]
+              ],
+              "id": "n1"
             }
           ],
           "line3": {
-            "prefix": "Fc =",
             "ans": [
               60
             ],
-            "unit": "N",
+            "unit": "(N)",
             "units": [
-              "N",
-              "m/s²",
-              "m/s",
-              "kg",
-              "J"
-            ]
+              "(N)",
+              "(kg)",
+              "(m/s²)",
+              "(J)"
+            ],
+            "label": "Fc ="
           },
           "explanation": "Fc = 300 / 5 = 60 N."
         },
@@ -319,48 +321,49 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "v = √(μs · g · "
             },
             {
               "t": "slot",
-              "ans": "r"
+              "ans": "r",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ")"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "v = √(1/2 · 10 · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 5
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ")"
             }
           ],
           "line3": {
-            "prefix": "v =",
             "ans": [
               5,
               4.95
             ],
-            "unit": "m/s",
+            "unit": "(m/s)",
             "units": [
-              "m/s",
-              "m/s²",
-              "N",
-              "m",
-              "kg"
-            ]
+              "(m/s)",
+              "(m/s²)",
+              "(m)",
+              "(s)"
+            ],
+            "label": "v ="
           },
           "explanation": "v = √25 = 5 m/s (or 4.95 m/s with g = 9.8)."
         },
@@ -384,39 +387,40 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "N = W + "
             },
             {
               "t": "slot",
-              "ans": "Fc"
+              "ans": "Fc",
+              "id": "s1"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "N = 500 + "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 300
-              ]
+              ],
+              "id": "n1"
             }
           ],
           "line3": {
-            "prefix": "N =",
             "ans": [
               800
             ],
-            "unit": "N",
+            "unit": "(N)",
             "units": [
-              "N",
-              "kg",
-              "m/s²",
-              "m/s",
-              "J"
-            ]
+              "(N)",
+              "(kg)",
+              "(m/s²)",
+              "(J)"
+            ],
+            "label": "N ="
           },
           "explanation": "N = 500 + 300 = 800 N."
         }
@@ -504,7 +508,14 @@
           "answer": [
             2
           ],
-          "explanation": "r = v² / ac = 4 / 2 = 2 m."
+          "explanation": "r = v² / ac = 4 / 2 = 2 m.",
+          "units": [
+            "(m)",
+            "(m/s)",
+            "(m/s²)",
+            "(s)"
+          ],
+          "tableHtml": "<table class=\"data-table\"><thead><tr><th>Speed v (m/s)</th><th>Centripetal Accel ac (m/s²)</th></tr></thead><tbody><tr><td>2</td><td>2</td></tr><tr><td>4</td><td>8</td></tr><tr><td>6</td><td>18</td></tr></tbody></table>"
         },
         {
           "type": "numeric",
@@ -516,7 +527,14 @@
           "answer": [
             63
           ],
-          "explanation": "ac = 9 m/s² constant, so Fc = 7 · 9 = 63 N."
+          "explanation": "ac = 9 m/s² constant, so Fc = 7 · 9 = 63 N.",
+          "units": [
+            "(N)",
+            "(kg)",
+            "(m/s²)",
+            "(J)"
+          ],
+          "tableHtml": "<table class=\"data-table\"><thead><tr><th>Mass m (kg)</th><th>Centripetal Force Fc (N)</th></tr></thead><tbody><tr><td>2</td><td>18</td></tr><tr><td>4</td><td>36</td></tr></tbody></table>"
         },
         {
           "type": "numeric",
@@ -528,7 +546,14 @@
           "answer": [
             15
           ],
-          "explanation": "μs · g = 5, so v = √(5 · 45) = √225 = 15 m/s."
+          "explanation": "μs · g = 5, so v = √(5 · 45) = √225 = 15 m/s.",
+          "units": [
+            "(m/s)",
+            "(m/s²)",
+            "(m)",
+            "(s)"
+          ],
+          "tableHtml": "<table class=\"data-table\"><thead><tr><th>Radius r (m)</th><th>Speed v (m/s)</th></tr></thead><tbody><tr><td>5</td><td>5</td></tr><tr><td>20</td><td>10</td></tr></tbody></table>"
         }
       ]
     }

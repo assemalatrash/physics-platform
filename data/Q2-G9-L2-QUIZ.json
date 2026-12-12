@@ -46,7 +46,7 @@
           "type": "mcq",
           "points": 3,
           "prompt": "In free fall (ignoring air resistance), how much downward speed does a dropped object gain every second near Earth's surface?",
-          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"122\" x2=\"405\" y2=\"122\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"35\" y=\"25\" width=\"55\" height=\"97\" fill=\"#cbd5e1\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"36\" r=\"13\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><line x1=\"150.0\" y1=\"52.0\" x2=\"150.0\" y2=\"98.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"150.0,108.0 145.0,98.0 155.0,98.0\" fill=\"#dc2626\"/><text x=\"195\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">g = 10 m/s²</text><text x=\"62\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\" text-anchor=\"middle\">Earth</text><text x=\"325\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">vi = 0</text><text x=\"325\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Every 1 s</text></svg>",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"122\" x2=\"405\" y2=\"122\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"35\" y=\"25\" width=\"55\" height=\"97\" fill=\"#cbd5e1\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"36\" r=\"13\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><line x1=\"150.0\" y1=\"52.0\" x2=\"150.0\" y2=\"98.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"150.0,108.0 145.0,98.0 155.0,98.0\" fill=\"#dc2626\"/><text x=\"195\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">g = 10 m/s²</text><text x=\"62\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\" text-anchor=\"middle\">Earth</text><text x=\"325\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">vi = 0 m/s</text><text x=\"325\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">Every 1 s</text></svg>",
           "options": [
             "1 m/s",
             "5 m/s",
@@ -71,7 +71,7 @@
           "type": "mcq",
           "points": 3,
           "prompt": "A marble is dropped from rest and falls freely for 3 seconds. What is its final velocity (using g = 10 m/s²)?",
-          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"122\" x2=\"405\" y2=\"122\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"35\" y=\"25\" width=\"55\" height=\"97\" fill=\"#cbd5e1\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"36\" r=\"13\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><line x1=\"150.0\" y1=\"52.0\" x2=\"150.0\" y2=\"98.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"150.0,108.0 145.0,98.0 155.0,98.0\" fill=\"#dc2626\"/><text x=\"195\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">g = 10 m/s²</text><text x=\"62\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\" text-anchor=\"middle\">Marble</text><text x=\"325\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">vi = 0</text><text x=\"325\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">t = 3 s</text><text x=\"325\" y=\"86\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">vf = ?</text></svg>",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"122\" x2=\"405\" y2=\"122\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"35\" y=\"25\" width=\"55\" height=\"97\" fill=\"#cbd5e1\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"36\" r=\"13\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><line x1=\"150.0\" y1=\"52.0\" x2=\"150.0\" y2=\"98.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"150.0,108.0 145.0,98.0 155.0,98.0\" fill=\"#dc2626\"/><text x=\"195\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">g = 10 m/s²</text><text x=\"62\" y=\"78\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\" text-anchor=\"middle\">Marble</text><text x=\"325\" y=\"38\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">vi = 0 m/s</text><text x=\"325\" y=\"62\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">t = 3 s</text><text x=\"325\" y=\"86\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">vf = ?</text></svg>",
           "options": [
             "10 m/s",
             "15 m/s",
@@ -245,13 +245,12 @@
               50,
               49
             ],
-            "unit": "m/s",
+            "unit": "(m/s)",
             "units": [
-              "m/s",
-              "m/s²",
-              "m",
-              "s",
-              "kg"
+              "(m/s)",
+              "(m/s²)",
+              "(m)",
+              "(s)"
             ]
           }
         },
@@ -356,13 +355,12 @@
               80,
               78.4
             ],
-            "unit": "m",
+            "unit": "(m)",
             "units": [
-              "m",
-              "m/s",
-              "m/s²",
-              "s",
-              "N"
+              "(m)",
+              "(m/s)",
+              "(m/s²)",
+              "(s)"
             ]
           }
         },
@@ -438,13 +436,12 @@
               6,
               6.12
             ],
-            "unit": "s",
+            "unit": "(s)",
             "units": [
-              "s",
-              "m",
-              "m/s",
-              "m/s²",
-              "kg"
+              "(s)",
+              "(m/s)",
+              "(m)",
+              "(Hz)"
             ]
           }
         },
@@ -519,13 +516,12 @@
               36,
               35.4
             ],
-            "unit": "m/s",
+            "unit": "(m/s)",
             "units": [
-              "m/s",
-              "m/s²",
-              "m",
-              "s",
-              "N"
+              "(m/s)",
+              "(m/s²)",
+              "(m)",
+              "(s)"
             ]
           }
         }
@@ -604,6 +600,12 @@
           "answer": [
             40,
             39.2
+          ],
+          "units": [
+            "(m/s)",
+            "(m/s²)",
+            "(m)",
+            "(s)"
           ]
         },
         {
@@ -616,6 +618,12 @@
           "answer": [
             10,
             10.4
+          ],
+          "units": [
+            "(m/s)",
+            "(m/s²)",
+            "(m)",
+            "(s)"
           ]
         },
         {

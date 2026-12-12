@@ -43,15 +43,15 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "According to Newton's First Law, if the net external force acting on · moving spaceship is · N, what is its acceleration?",
+          "prompt": "According to Newton's First Law, if the net external force acting on a moving spaceship is 0 N, what is its acceleration?",
           "options": [
-            "0 m/s^2 (it continues at · constant velocity in · straight line)",
-            "10 m/s^2 downward",
+            "0 m/s² (it continues at a constant velocity in a straight line)",
+            "10 m/s² downward",
             "Equal to its mass in kg",
             "Negative until it stops immediately"
           ],
           "answer": 0,
-          "explanation": "Correct choice: 0 m/s^2 (it continues at · constant velocity in · straight line)."
+          "explanation": "Correct choice: 0 m/s² (it continues at a constant velocity in a straight line)."
         },
         {
           "type": "mcq",
@@ -69,7 +69,7 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A · kg block sits on · table on Earth (where · = 10 m/s^2). What is its weight (W · m · g)?",
+          "prompt": "A 7 kg block sits on a table on Earth (where g = 10 m/s²). What is its weight (W = m · g)?",
           "options": [
             "7 N",
             "17 N",
@@ -83,9 +83,9 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "In which direction does an object's acceleration vector (",
+          "prompt": "In which direction does an object's acceleration vector (a) ALWAYS point?",
           "options": [
-            "ALWAYS point?a) Opposite to the net force",
+            "Opposite to the net force",
             "In the exact same direction as the net external force (Fnet)",
             "Always straight downward",
             "Always perpendicular to the net force"
@@ -96,21 +96,21 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "Two workers push · 10 kg crate in the same direction to the right: Worker · pushes with 25 · and Worker · pushes with 35 · (ignore friction). What is the acceleration of the crate?",
+          "prompt": "Two workers push a 10 kg crate in the same direction to the right: Worker 1 pushes with 25 N and Worker 2 pushes with 35 N (ignore friction). What is the acceleration of the crate?",
           "options": [
-            "1 m/s^2",
-            "6 m/s^2",
-            "10 m/s^2",
-            "60 m/s^2"
+            "1 m/s²",
+            "6 m/s²",
+            "10 m/s²",
+            "60 m/s²"
           ],
           "answer": 1,
-          "explanation": "Correct choice: 6 m/s^2.",
+          "explanation": "Correct choice: 6 m/s².",
           "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"165\" y=\"58\" width=\"90\" height=\"47\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">m</text><line x1=\"258.0\" y1=\"81.0\" x2=\"345.0\" y2=\"81.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"355.0,81.0 345.0,86.0 345.0,76.0\" fill=\"#16a34a\"/><text x=\"312\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Fnet</text><line x1=\"175.0\" y1=\"28.0\" x2=\"235.0\" y2=\"28.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"245.0,28.0 235.0,33.0 235.0,23.0\" fill=\"#ea580c\"/><text x=\"210\" y=\"18\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = Fnet / m</text></svg>"
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A net force of 54 · acts on an object and causes it to accelerate at · m/s^2. Using · = Fnet · a, what is the mass of the object?",
+          "prompt": "A net force of 54 N acts on an object and causes it to accelerate at 9 m/s². Using m = Fnet / a, what is the mass of the object?",
           "options": [
             "6 kg",
             "9 kg",
@@ -123,9 +123,9 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "Two perpendicular ropes pull · heavy crate: Rope · pulls East with Fx · 6 · and Rope · pulls North with Fy · 8 · (a 3-4-5 scaled right triangle). What is the magnitude of the net force?",
+          "prompt": "Two perpendicular ropes pull a heavy crate: Rope 1 pulls East with Fx = 6 N and Rope 2 pulls North with Fy = 8 N (a 3-4-5 scaled right triangle). What is the magnitude of the net force?",
           "options": [
-            "² N",
+            "2 N",
             "10 N",
             "14 N",
             "48 N"
@@ -137,42 +137,42 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "In Question 7, if the crate has · mass of · = · kg and experiences that 10 · net force, what is the magnitude of its acceleration (a · Fnet · m)?",
+          "prompt": "In Question 7, if the crate has a mass of m = 2 kg and experiences that 10 N net force, what is the magnitude of its acceleration (a = Fnet / m)?",
           "options": [
-            "² m/s^2",
-            "5 m/s^2",
-            "12 m/s^2",
-            "²0 m/s^2"
+            "2 m/s²",
+            "5 m/s²",
+            "12 m/s²",
+            "20 m/s²"
           ],
           "answer": 1,
-          "explanation": "Correct choice: 5 m/s^2."
+          "explanation": "Correct choice: 5 m/s²."
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "Why does · rocket accelerate faster and faster during launch even when its engines produce · steady upward thrust force?",
+          "prompt": "Why does a rocket accelerate faster and faster during launch even when its engines produce a steady upward thrust force?",
           "options": [
-            "Because burning fuel reduces the rocket's mass (m), which increases acceleration (a · Fnet · m)",
+            "Because burning fuel reduces the rocket's mass (m), which increases acceleration (a = Fnet / m)",
             "Because gravity increases as the rocket goes higher",
             "Because inertia turns off above the clouds",
             "Because air resistance pushes the rocket upward"
           ],
           "answer": 0,
-          "explanation": "Correct choice: Because burning fuel reduces the rocket's mass (m), which increases acceleration (a · Fnet · m).",
-          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Cart</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">vi = 0</text><line x1=\"155.0\" y1=\"34.0\" x2=\"215.0\" y2=\"34.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"225.0,34.0 215.0,39.0 215.0,29.0\" fill=\"#ea580c\"/><text x=\"190\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">d = 1/2·a·t²</text></svg>"
+          "explanation": "Correct choice: Because burning fuel reduces the rocket's mass (m), which increases acceleration (a = Fnet / m).",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Cart</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">vi = 0 m/s</text><line x1=\"155.0\" y1=\"34.0\" x2=\"215.0\" y2=\"34.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"225.0,34.0 215.0,39.0 215.0,29.0\" fill=\"#ea580c\"/><text x=\"190\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">d = 1/2·a·t²</text></svg>"
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A · kg cart is pushed from rest with · net force of · N (so · = · m/s^2) for · seconds. Using · = 1/2 · a · t^2, how far does the cart move?",
+          "prompt": "A 4 kg cart is pushed from rest with a net force of 8 N (so a = 2 m/s²) for 5 seconds. Using d = 1/2 · a · t², how far does the cart move?",
           "options": [
             "10 m",
-            "²0 m",
-            "²5 m",
+            "20 m",
+            "25 m",
             "50 m"
           ],
           "answer": 2,
-          "explanation": "Correct choice: ²5 m."
+          "explanation": "Correct choice: 25 m."
         }
       ]
     },
@@ -199,39 +199,40 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "Fnet = m · "
             },
             {
               "t": "slot",
-              "ans": "a"
+              "ans": "a",
+              "id": "s1"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "Fnet = 20 · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 4
-              ]
+              ],
+              "id": "n1"
             }
           ],
           "line3": {
-            "prefix": "Fnet =",
             "ans": [
               80
             ],
-            "unit": "N",
+            "unit": "(N)",
             "units": [
-              "N",
-              "kg",
-              "m/s²",
-              "m/s",
-              "J"
-            ]
+              "(N)",
+              "(kg)",
+              "(m/s²)",
+              "(J)"
+            ],
+            "label": "Fnet ="
           },
           "explanation": "Fnet = 20 · 4 = 80 N."
         },
@@ -255,43 +256,44 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "a = (F1 − "
             },
             {
               "t": "slot",
-              "ans": "F2"
+              "ans": "F2",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ") / m"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "a = (95 − 35) / "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 15
-              ]
+              ],
+              "id": "n1"
             }
           ],
           "line3": {
-            "prefix": "a =",
             "ans": [
               4
             ],
-            "unit": "m/s²",
+            "unit": "(m/s²)",
             "units": [
-              "m/s²",
-              "N",
-              "kg",
-              "m/s",
-              "m"
-            ]
+              "(m/s²)",
+              "(m/s)",
+              "(m)",
+              "(N)"
+            ],
+            "label": "a ="
           },
           "explanation": "a = 60 / 15 = 4 m/s²."
         },
@@ -315,43 +317,44 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "m = "
             },
             {
               "t": "slot",
-              "ans": "Fnet"
+              "ans": "Fnet",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " / a"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "m = 90 / "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 5
-              ]
+              ],
+              "id": "n1"
             }
           ],
           "line3": {
-            "prefix": "m =",
             "ans": [
               18
             ],
-            "unit": "kg",
+            "unit": "(kg)",
             "units": [
-              "kg",
-              "N",
-              "m/s²",
-              "m",
-              "s"
-            ]
+              "(kg)",
+              "(N)",
+              "(m/s²)",
+              "(m)"
+            ],
+            "label": "m ="
           },
           "explanation": "m = 90 / 5 = 18 kg."
         },
@@ -365,7 +368,7 @@
             1
           ],
           "prompt": "A test sled starts from rest (vi = 0 m/s) when a constant net force produces an acceleration of a = 4 m/s² for t = 6 seconds. Calculate the displacement (d) of the sled.",
-          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Test Sled</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">vi = 0</text><line x1=\"155.0\" y1=\"34.0\" x2=\"215.0\" y2=\"34.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"225.0,34.0 215.0,39.0 215.0,29.0\" fill=\"#ea580c\"/><text x=\"190\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = 4 m/s²</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">t = 6 s, d = ?</text></svg>",
+          "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"65\" y=\"65\" width=\"70\" height=\"40\" rx=\"6\" fill=\"#0ea5e9\" stroke=\"#0369a1\" stroke-width=\"2\"/><text x=\"100.0\" y=\"90.0\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Test Sled</text><line x1=\"140.0\" y1=\"82.0\" x2=\"235.0\" y2=\"82.0\" stroke=\"#16a34a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"245.0,82.0 235.0,87.0 235.0,77.0\" fill=\"#16a34a\"/><text x=\"100\" y=\"52\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">vi = 0 m/s</text><line x1=\"155.0\" y1=\"34.0\" x2=\"215.0\" y2=\"34.0\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"225.0,34.0 215.0,39.0 215.0,29.0\" fill=\"#ea580c\"/><text x=\"190\" y=\"22\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ea580c\" text-anchor=\"middle\">a = 4 m/s²</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">t = 6 s, d = ?</text></svg>",
           "tiles": [
             "1/2",
             "a",
@@ -375,43 +378,44 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "d = 1/2 · a · "
             },
             {
               "t": "slot",
-              "ans": "t²"
+              "ans": "t²",
+              "id": "s1"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "d = 1/2 · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 4
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " · 6²"
             }
           ],
           "line3": {
-            "prefix": "d =",
             "ans": [
               72
             ],
-            "unit": "m",
+            "unit": "(m)",
             "units": [
-              "m",
-              "m/s",
-              "m/s²",
-              "N",
-              "s"
-            ]
+              "(m)",
+              "(m/s)",
+              "(m/s²)",
+              "(s)"
+            ],
+            "label": "d ="
           },
           "explanation": "d = 1/2 · 4 · 36 = 72 m."
         }
@@ -499,7 +503,14 @@
           "answer": [
             9
           ],
-          "explanation": "m = F / a = 18 / 2 = 9 kg."
+          "explanation": "m = F / a = 18 / 2 = 9 kg.",
+          "units": [
+            "(kg)",
+            "(N)",
+            "(m/s²)",
+            "(m)"
+          ],
+          "tableHtml": "<table class=\"data-table\"><thead><tr><th>Acceleration a (m/s²)</th><th>Net Force F (N)</th></tr></thead><tbody><tr><td>2</td><td>18</td></tr><tr><td>4</td><td>36</td></tr><tr><td>6</td><td>54</td></tr></tbody></table>"
         },
         {
           "type": "numeric",
@@ -511,7 +522,13 @@
           "answer": [
             44
           ],
-          "explanation": "Fnet = 6 · 5 = 30 N, so F1 = 30 + 14 = 44 N."
+          "explanation": "Fnet = 6 · 5 = 30 N, so F1 = 30 + 14 = 44 N.",
+          "units": [
+            "(N)",
+            "(kg)",
+            "(m/s²)",
+            "(J)"
+          ]
         },
         {
           "type": "numeric",
@@ -523,7 +540,14 @@
           "answer": [
             4
           ],
-          "explanation": "Fnet = 48 N constant, so a = 48 / 12 = 4 m/s²."
+          "explanation": "Fnet = 48 N constant, so a = 48 / 12 = 4 m/s².",
+          "units": [
+            "(m/s²)",
+            "(m/s)",
+            "(m)",
+            "(N)"
+          ],
+          "tableHtml": "<table class=\"data-table\"><thead><tr><th>Mass m (kg)</th><th>Acceleration a (m/s²)</th></tr></thead><tbody><tr><td>4</td><td>12</td></tr><tr><td>6</td><td>8</td></tr><tr><td>12</td><td>?</td></tr></tbody></table>"
         }
       ]
     }

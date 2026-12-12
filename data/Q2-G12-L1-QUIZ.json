@@ -56,10 +56,10 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A hockey puck slides to the right at · steady, constant velocity across completely frictionless ice. Which forces should appear on its Free Body Diagram?",
+          "prompt": "A hockey puck slides to the right at a steady, constant velocity across completely frictionless ice. Which forces should appear on its Free Body Diagram?",
           "options": [
             "Downward Weight (W) and equal upward Normal Force (N) only",
-            "Weight down, Normal Force up, and · forward pushing force to the right",
+            "Weight down, Normal Force up, and a forward pushing force to the right",
             "Weight down, Normal Force up, and friction to the left",
             "Zero forces at all"
           ],
@@ -70,7 +70,7 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A skydiver falls straight downward at · constant terminal velocity (a · 0 m/s^2). How does the upward Air Resistance arrow compare to the downward Weight arrow on the skydiver's FBD?",
+          "prompt": "A skydiver falls straight downward at a constant terminal velocity (a = 0 m/s²). How does the upward Air Resistance arrow compare to the downward Weight arrow on the skydiver's FBD?",
           "options": [
             "Weight is much longer than Air Resistance",
             "Air Resistance is much longer than Weight",
@@ -83,74 +83,74 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A · kg lamp (weight · = 40 N) is lowered by · rope with · downward acceleration of · = · m/s^2. Using · = · - · . a, what is the upward tension (T) in the rope?",
+          "prompt": "A 4 kg lamp (weight W = 40 N) is lowered by a rope with a downward acceleration of a = 3 m/s². Using T = W − m · a, what is the upward tension (T) in the rope?",
           "options": [
             "12 N",
-            "²8 N",
+            "28 N",
             "40 N",
             "52 N"
           ],
           "answer": 1,
-          "explanation": "Correct choice: ²8 N."
+          "explanation": "Correct choice: 28 N."
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A 20 · box rests motionless on · table while · student presses straight downward on top of the box with · hand force of 10 N. What is the magnitude of the upward Normal Force (N) arrow on the box's FBD?",
+          "prompt": "A 20 N box rests motionless on a table while a student presses straight downward on top of the box with a hand force of 10 N. What is the magnitude of the upward Normal Force (N) arrow on the box's FBD?",
           "options": [
             "10 N",
-            "²0 N",
-            "³0 N",
-            "²00 N"
+            "20 N",
+            "30 N",
+            "200 N"
           ],
           "answer": 2,
-          "explanation": "Correct choice: ³0 N.",
+          "explanation": "Correct choice: 30 N.",
           "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"172\" y=\"54\" width=\"76\" height=\"40\" rx=\"6\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"210.0\" y=\"79.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Elevator</text><line x1=\"210.0\" y1=\"52.0\" x2=\"210.0\" y2=\"24.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,14.0 215.0,24.0 205.0,24.0\" fill=\"#16a34a\"/><text x=\"222\" y=\"26\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"start\">T</text><line x1=\"210.0\" y1=\"96.0\" x2=\"210.0\" y2=\"124.0\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"210.0,134.0 205.0,124.0 215.0,124.0\" fill=\"#dc2626\"/><text x=\"222\" y=\"126\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"start\">W</text></svg>"
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A Free Body Diagram of · floating barge (viewed from above) shows two perpendicular horizontal pulls: Fx · 15 · East and Fy · 20 · North (a scaled 3-4-5 right triangle). What is the magnitude of the net force (Fnet)?",
+          "prompt": "A Free Body Diagram of a floating barge (viewed from above) shows two perpendicular horizontal pulls: Fx = 15 N East and Fy = 20 N North (a scaled 3-4-5 right triangle). What is the magnitude of the net force (Fnet)?",
           "options": [
             "5 N",
-            "²5 N",
-            "³5 N",
-            "³00 N"
+            "25 N",
+            "35 N",
+            "300 N"
           ],
           "answer": 1,
-          "explanation": "Correct choice: ²5 N."
+          "explanation": "Correct choice: 25 N."
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A 10 kg block (weight · = 100 N) slides down · frictionless 30 degree ramp (sin(30 degrees) · 1/2), so its downhill force is Wp · 50 N. Using · = Wp · m, what is the block's acceleration down the ramp?",
+          "prompt": "A 10 kg block (weight W = 100 N) slides down a frictionless 30° ramp (sin 30° = 1/2), so its downhill force is Wp = 50 N. Using a = Wp / m, what is the block's acceleration down the ramp?",
           "options": [
-            "² m/s^2",
-            "5 m/s^2",
-            "10 m/s^2",
-            "50 m/s^2"
+            "2 m/s²",
+            "5 m/s²",
+            "10 m/s²",
+            "50 m/s²"
           ],
           "answer": 1,
-          "explanation": "Correct choice: 5 m/s^2.",
+          "explanation": "Correct choice: 5 m/s².",
           "svg": "<svg viewBox=\"0 0 420 148\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"148\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><polygon points=\"60,122 330,122 330,36\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"115\" y=\"114\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">θ</text><g transform=\"translate(195,74) rotate(-17.7)\"><rect x=\"-28\" y=\"-20\" width=\"56\" height=\"32\" rx=\"4\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"0\" y=\"0\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Crate</text></g><line x1=\"178.0\" y1=\"86.0\" x2=\"135.5\" y2=\"99.9\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"126.0,103.0 134.0,95.1 137.1,104.6\" fill=\"#dc2626\"/><text x=\"110\" y=\"74\" font-family=\"system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">Wp = W·sin θ</text></svg>"
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "How does the Normal Force (N) acting on · box resting on · tilted ramp compare to the box's Weight (W)?",
+          "prompt": "How does the Normal Force (N) acting on a box resting on a tilted ramp compare to the box's Weight (W)?",
           "options": [
-            "N is always greater than · on · ramp",
-            "N is always less than · on · ramp (since · = · . cosθ)",
-            "N is always equal to · on any ramp",
-            "N is always zero on · ramp"
+            "N is always greater than W on a ramp",
+            "N is always less than W on a ramp (since N = W · cos θ)",
+            "N is always equal to W on any ramp",
+            "N is always zero on a ramp"
           ],
           "answer": 1,
-          "explanation": "Correct choice: N is always less than · on · ramp (since · = · . cosθ)."
+          "explanation": "Correct choice: N is always less than W on a ramp (since N = W · cos θ)."
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "Why does the tension (T) in · string connecting two blocks disappear when drawing the Free Body Diagram of the combined two-block system?",
+          "prompt": "Why does the tension (T) in a string connecting two blocks disappear when drawing the Free Body Diagram of the combined two-block system?",
           "options": [
             "Because internal tension forces form an equal and opposite Newton's Third Law pair that cancels within the system",
             "Because strings cannot exert tension when two blocks move together",
@@ -164,15 +164,15 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "Two blocks (m1 · 2 kg and m2 · 3 kg) are pushed together across · frictionless floor by · horizontal force of · = 30 N. Using · = · / (m1 · m2), what is their shared acceleration?",
+          "prompt": "Two blocks (m1 = 2 kg and m2 = 3 kg) are pushed together across a frictionless floor by a horizontal force of F = 30 N. Using a = F / (m1 + m2), what is their shared acceleration?",
           "options": [
-            "³ m/s^2",
-            "5 m/s^2",
-            "6 m/s^2",
-            "15 m/s^2"
+            "3 m/s²",
+            "5 m/s²",
+            "6 m/s²",
+            "15 m/s²"
           ],
           "answer": 2,
-          "explanation": "Correct choice: 6 m/s^2."
+          "explanation": "Correct choice: 6 m/s²."
         }
       ]
     },
@@ -199,43 +199,44 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "a = (Fapp − "
             },
             {
               "t": "slot",
-              "ans": "f"
+              "ans": "f",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ") / m"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "a = (85 − 25) / "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 12
-              ]
+              ],
+              "id": "n1"
             }
           ],
           "line3": {
-            "prefix": "a =",
             "ans": [
               5
             ],
-            "unit": "m/s²",
+            "unit": "(m/s²)",
             "units": [
-              "m/s²",
-              "N",
-              "kg",
-              "m/s",
-              "m"
-            ]
+              "(m/s²)",
+              "(m/s)",
+              "(m)",
+              "(N)"
+            ],
+            "label": "a ="
           },
           "explanation": "a = 60 / 12 = 5 m/s²."
         },
@@ -259,39 +260,40 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "T = W + m · "
             },
             {
               "t": "slot",
-              "ans": "a"
+              "ans": "a",
+              "id": "s1"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "T = 80 + 8 · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 3
-              ]
+              ],
+              "id": "n1"
             }
           ],
           "line3": {
-            "prefix": "T =",
             "ans": [
               104
             ],
-            "unit": "N",
+            "unit": "(N)",
             "units": [
-              "N",
-              "kg",
-              "m/s²",
-              "m/s",
-              "J"
-            ]
+              "(N)",
+              "(kg)",
+              "(m/s²)",
+              "(J)"
+            ],
+            "label": "T ="
           },
           "explanation": "T = 80 + 24 = 104 N."
         },
@@ -315,39 +317,40 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "Wp = W · "
             },
             {
               "t": "slot",
-              "ans": "sin θ"
+              "ans": "sin θ",
+              "id": "s1"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "Wp = 120 · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 0.5
-              ]
+              ],
+              "id": "n1"
             }
           ],
           "line3": {
-            "prefix": "Wp =",
             "ans": [
               60
             ],
-            "unit": "N",
+            "unit": "(N)",
             "units": [
-              "N",
-              "kg",
-              "m/s²",
-              "J",
-              "m"
-            ]
+              "(N)",
+              "(kg)",
+              "(m/s²)",
+              "(J)"
+            ],
+            "label": "Wp ="
           },
           "explanation": "Wp = 120 · (1/2) = 60 N."
         },
@@ -371,39 +374,40 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "N = W · "
             },
             {
               "t": "slot",
-              "ans": "cos θ"
+              "ans": "cos θ",
+              "id": "s1"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "N = 150 · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 0.8
-              ]
+              ],
+              "id": "n1"
             }
           ],
           "line3": {
-            "prefix": "N =",
             "ans": [
               120
             ],
-            "unit": "N",
+            "unit": "(N)",
             "units": [
-              "N",
-              "kg",
-              "m/s²",
-              "J",
-              "m"
-            ]
+              "(N)",
+              "(kg)",
+              "(m/s²)",
+              "(J)"
+            ],
+            "label": "N ="
           },
           "explanation": "N = 150 · (4/5) = 120 N."
         }
@@ -491,7 +495,14 @@
           "answer": [
             80
           ],
-          "explanation": "W = 50 N and m = (60−50)/2 = 5 kg, so T = 50 + 5 · 6 = 80 N."
+          "explanation": "W = 50 N and m = (60−50)/2 = 5 kg, so T = 50 + 5 · 6 = 80 N.",
+          "units": [
+            "(N)",
+            "(kg)",
+            "(m/s²)",
+            "(J)"
+          ],
+          "tableHtml": "<table class=\"data-table\"><thead><tr><th>Upward Accel a (m/s²)</th><th>Tension T (N)</th></tr></thead><tbody><tr><td>0</td><td>50</td></tr><tr><td>2</td><td>60</td></tr><tr><td>6</td><td>?</td></tr></tbody></table>"
         },
         {
           "type": "numeric",
@@ -503,7 +514,13 @@
           "answer": [
             150
           ],
-          "explanation": "90 = W · (3/5) → W = 90 · 5 / 3 = 150 N."
+          "explanation": "90 = W · (3/5) → W = 90 · 5 / 3 = 150 N.",
+          "units": [
+            "(N)",
+            "(kg)",
+            "(m/s²)",
+            "(J)"
+          ]
         },
         {
           "type": "numeric",
@@ -515,7 +532,13 @@
           "answer": [
             42
           ],
-          "explanation": "Fapp = m · a + f = 24 + 18 = 42 N."
+          "explanation": "Fapp = m · a + f = 24 + 18 = 42 N.",
+          "units": [
+            "(N)",
+            "(kg)",
+            "(m/s²)",
+            "(J)"
+          ]
         }
       ]
     }

@@ -152,6 +152,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Drop Height h = 80 m and Gravity g = 10 m/s² in the Free Fall Drop Tower. What fall time (t) do you observe?",
+        "prefix": "t =",
+        "answer": 4,
+        "tolerance": 0.03,
+        "explanation": "Using t = √(2 · h / g) = √(160 / 10) = 4 s.",
+        "unit": "(s)",
+        "units": [
+          "(s)",
+          "(m/s)",
+          "(m)",
+          "(Hz)"
+        ]
       }
     },
     {
@@ -169,7 +184,13 @@
           80,
           78.4
         ],
-        "explanation": "d = (1/2) · g · t² = (1/2) · 10 · 4² = 80 m (or 78.4 m with g = 9.8)."
+        "explanation": "d = (1/2) · g · t² = (1/2) · 10 · 4² = 80 m (or 78.4 m with g = 9.8).",
+        "units": [
+          "(m)",
+          "(m/s)",
+          "(m/s²)",
+          "(s)"
+        ]
       }
     },
     {
@@ -224,6 +245,18 @@
           }
         ],
         "insight": "Air resistance—not mass—causes flat paper to fall slower than a heavy book."
+      },
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "Compare Lab Check: Compare Classroom Air and the Vacuum Chamber. Why does a flat sheet of paper fall slower than a heavy book in the classroom?",
+        "options": [
+          "Gravity pulls harder on heavier objects",
+          "Upward air resistance opposes the wide flat paper",
+          "The paper has zero gravity acting on it",
+          "A vacuum increases the paper's mass"
+        ],
+        "answer": 1,
+        "explanation": "In a vacuum both fall at 10 m/s²; air resistance causes the difference in air."
       }
     },
     {
@@ -241,7 +274,13 @@
           6,
           6.12
         ],
-        "explanation": "t = vf / g = 60 / 10 = 6 s (or 6.12 s with g = 9.8)."
+        "explanation": "t = vf / g = 60 / 10 = 6 s (or 6.12 s with g = 9.8).",
+        "units": [
+          "(s)",
+          "(m/s)",
+          "(m)",
+          "(Hz)"
+        ]
       }
     },
     {
@@ -313,6 +352,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Initial Downward Speed vi = 5 m/s and Fall Time t = 4 s in the Downward Throw Telemetry lab. What final speed (vf) do you observe?",
+        "prefix": "vf =",
+        "answer": 45,
+        "tolerance": 0.03,
+        "explanation": "Using vf = vi + g · t = 5 + 10 · 4 = 45 m/s.",
+        "unit": "(m/s)",
+        "units": [
+          "(m/s)",
+          "(m/s²)",
+          "(m)",
+          "(s)"
+        ]
       }
     },
     {
@@ -330,7 +384,13 @@
           36,
           35.4
         ],
-        "explanation": "vf = vi + g · t = 6 + 10 · 3 = 36 m/s (or 35.4 m/s with g = 9.8)."
+        "explanation": "vf = vi + g · t = 6 + 10 · 3 = 36 m/s (or 35.4 m/s with g = 9.8).",
+        "units": [
+          "(m/s)",
+          "(m/s²)",
+          "(m)",
+          "(s)"
+        ]
       }
     },
     {

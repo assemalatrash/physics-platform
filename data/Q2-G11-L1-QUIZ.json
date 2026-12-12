@@ -39,37 +39,37 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A constant net force of · = 15 · acts on · box for · = · seconds (forming · rectangle on an · vs. · graph). What is the impulse (J · F · t) delivered to the box?",
+          "prompt": "A constant net force of F = 15 N acts on a box for t = 4 seconds (forming a rectangle on an F vs. t graph). What is the impulse (J = F · t) delivered to the box?",
           "options": [
-            "19 · . s",
-            "³0 · . s",
-            "60 · . s",
-            "120 · . s"
+            "19 N·s",
+            "30 N·s",
+            "60 N·s",
+            "120 N·s"
           ],
           "answer": 2,
-          "explanation": "Correct choice: 60 · . s."
+          "explanation": "Correct choice: 60 N·s."
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A variable push creates · triangular Force vs. Time graph with Fmax · 50 · over · = · seconds. Using · = 1/2 · Fmax · t, what is the impulse (J)?",
+          "prompt": "A variable push creates a triangular Force vs. Time graph with Fmax = 50 N over t = 2 seconds. Using J = 1/2 · Fmax · t, what is the impulse (J)?",
           "options": [
-            "²5 · . s",
-            "50 · . s",
-            "100 · . s",
-            "²00 · . s"
+            "25 N·s",
+            "50 N·s",
+            "100 N·s",
+            "200 N·s"
           ],
           "answer": 1,
-          "explanation": "Correct choice: 50 · . s."
+          "explanation": "Correct choice: 50 N·s."
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A · kg ball starts from rest (vi · 0 m/s) and receives an impulse of · = 24 · . s. Using vf · J · m, what is the ball's final velocity?",
+          "prompt": "A 3 kg ball starts from rest (vi = 0 m/s) and receives an impulse of J = 24 N·s. Using vf = J / m, what is the ball's final velocity?",
           "options": [
             "6 m/s",
             "8 m/s",
-            "²1 m/s",
+            "21 m/s",
             "72 m/s"
           ],
           "answer": 1,
@@ -79,60 +79,60 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A · kg hockey puck slides right at vi · +3 m/s, hits the boards, and bounces back left at vf · -3 m/s. What is the puck's change in momentum (Δ · = · . (vf · vi))?",
+          "prompt": "A 4 kg hockey puck slides right at vi = +3 m/s, hits the boards, and bounces back left at vf = −3 m/s. What is the puck's change in momentum (Δp = m · (vf − vi))?",
           "options": [
-            "0 kg · m/s",
-            "-12 kg · m/s",
-            "-24 kg · m/s",
-            "+24 kg · m/s"
+            "0 kg·m/s",
+            "−12 kg·m/s",
+            "−24 kg·m/s",
+            "+24 kg·m/s"
           ],
           "answer": 2,
-          "explanation": "Correct choice: -24 kg · m/s."
+          "explanation": "Correct choice: −24 kg·m/s."
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A · kg ball hits · brick wall at +4 m/s and sticks to the wall (vf · 0 m/s). What is the magnitude of its change in momentum?",
+          "prompt": "A 5 kg ball hits a brick wall at +4 m/s and sticks to the wall (vf = 0 m/s). What is the magnitude of its change in momentum?",
           "options": [
-            "0 kg · m/s",
-            "10 kg · m/s",
-            "²0 kg · m/s",
-            "40 kg · m/s"
+            "0 kg·m/s",
+            "10 kg·m/s",
+            "20 kg·m/s",
+            "40 kg·m/s"
           ],
           "answer": 2,
-          "explanation": "Correct choice: ²0 kg · m/s."
+          "explanation": "Correct choice: 20 kg·m/s."
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "Why do car engineers build front \"crumple zones\" that crush slowly during · crash instead of making car frames completely rigid?",
+          "prompt": "Why do car engineers build front 'crumple zones' that crush slowly during a crash instead of making car frames completely rigid?",
           "options": [
-            "Crumple zones increase collision time (t), which reduces the average impact force (F · Δ · / t) on passengers",
+            "Crumple zones increase collision time (t), which reduces the average impact force (F = Δp / t) on passengers",
             "Crumple zones make the car's mass equal to zero",
             "Crumple zones shorten the collision time to zero",
             "Crumple zones double the car's change in momentum"
           ],
           "answer": 0,
-          "explanation": "Correct choice: Crumple zones increase collision time (t), which reduces the average impact force (F · Δ · / t) on passengers.",
+          "explanation": "Correct choice: Crumple zones increase collision time (t), which reduces the average impact force (F = Δp / t) on passengers.",
           "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"155\" y=\"58\" width=\"95\" height=\"47\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"202.5\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Rebound vs Stop</text><line x1=\"55.0\" y1=\"81.0\" x2=\"140.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"150.0,81.0 140.0,86.0 140.0,76.0\" fill=\"#dc2626\"/><text x=\"100\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">Wall Impact</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">J = F · t = Δp</text></svg>"
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "In golf and baseball, why does \"following through\" with the swing launch the ball at · higher speed?",
+          "prompt": "In golf and baseball, why does 'following through' with the swing launch the ball at a higher speed?",
           "options": [
-            "Pushing with · large force over · longer contact time (t) delivers · greater impulse (J · F · t) and larger momentum change",
+            "Pushing with a large force over a longer contact time (t) delivers a greater impulse (J = F · t) and larger momentum change",
             "Following through decreases contact time to zero",
             "Following through reduces the mass of the ball",
             "Following through creates negative impulse"
           ],
           "answer": 0,
-          "explanation": "Correct choice: Pushing with · large force over · longer contact time (t) delivers · greater impulse (J · F · t) and larger momentum change."
+          "explanation": "Correct choice: Pushing with a large force over a longer contact time (t) delivers a greater impulse (J = F · t) and larger momentum change."
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "An airbag brings · crash-test dummy to rest by applying an impulse magnitude of · = 360 · . · over · stopping time of · = · seconds (in · slow test). Using · = · / t, what is the average force exerted by the airbag?",
+          "prompt": "An airbag brings a crash-test dummy to rest by applying an impulse magnitude of J = 360 N·s over a stopping time of t = 4 seconds (in a slow test). Using F = J / t, what is the average force exerted by the airbag?",
           "options": [
             "45 N",
             "90 N",
@@ -146,12 +146,12 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A · kg toy car speeds up from vi · 5 m/s to vf · 15 m/s in · = · seconds. Using · = (m · (vf · vi)) · t, what average net force pushed the car?",
+          "prompt": "A 2 kg toy car speeds up from vi = 5 m/s to vf = 15 m/s in t = 5 seconds. Using F = (m · (vf − vi)) / t, what average net force pushed the car?",
           "options": [
-            "² N",
+            "2 N",
             "4 N",
             "10 N",
-            "²0 N"
+            "20 N"
           ],
           "answer": 1,
           "explanation": "Correct choice: 4 N."
@@ -159,15 +159,15 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "If an object receives · net impulse of · = +18 · . · while its initial momentum is pi · +12 kg · m/s, what is its final momentum (pf · pi · J)?",
+          "prompt": "If an object receives a net impulse of J = +18 N·s while its initial momentum is pi = +12 kg·m/s, what is its final momentum (pf = pi + J)?",
           "options": [
-            "6 kg · m/s",
-            "18 kg · m/s",
-            "³0 kg · m/s",
-            "²16 kg · m/s"
+            "6 kg·m/s",
+            "18 kg·m/s",
+            "30 kg·m/s",
+            "216 kg·m/s"
           ],
           "answer": 2,
-          "explanation": "Correct choice: ³0 kg · m/s.",
+          "explanation": "Correct choice: 30 kg·m/s.",
           "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><line x1=\"15\" y1=\"105\" x2=\"405\" y2=\"105\" stroke=\"#64748b\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"155\" y=\"58\" width=\"95\" height=\"47\" rx=\"6\" fill=\"#6366f1\" stroke=\"#4338ca\" stroke-width=\"2\"/><text x=\"202.5\" y=\"86.5\" font-family=\"system-ui,sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Cushion</text><line x1=\"55.0\" y1=\"81.0\" x2=\"140.0\" y2=\"81.0\" stroke=\"#dc2626\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><polygon points=\"150.0,81.0 140.0,86.0 140.0,76.0\" fill=\"#dc2626\"/><text x=\"100\" y=\"68\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\" text-anchor=\"middle\">F = Δp / t</text><text x=\"210\" y=\"128\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">J = F · t = Δp</text></svg>"
         }
       ]
@@ -195,39 +195,40 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "J = 1/2 · Fmax · "
             },
             {
               "t": "slot",
-              "ans": "t"
+              "ans": "t",
+              "id": "s1"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "J = 1/2 · 30 · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 6
-              ]
+              ],
+              "id": "n1"
             }
           ],
           "line3": {
-            "prefix": "J =",
             "ans": [
               90
             ],
-            "unit": "N·s",
+            "unit": "(N·s)",
             "units": [
-              "N·s",
-              "N",
-              "m/s",
-              "kg",
-              "s"
-            ]
+              "(N·s)",
+              "(N)",
+              "(J)",
+              "(m/s)"
+            ],
+            "label": "J ="
           },
           "explanation": "J = 1/2 · 30 · 6 = 90 N·s."
         },
@@ -251,47 +252,48 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "Δp = m · (vf − "
             },
             {
               "t": "slot",
-              "ans": "vi"
+              "ans": "vi",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ")"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "Δp = 4 · (12 − "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 5
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ")"
             }
           ],
           "line3": {
-            "prefix": "Δp =",
             "ans": [
               28
             ],
-            "unit": "kg·m/s",
+            "unit": "(kg·m/s)",
             "units": [
-              "kg·m/s",
-              "N",
-              "m/s",
-              "kg",
-              "m/s²"
-            ]
+              "(kg·m/s)",
+              "(N)",
+              "(J)",
+              "(m/s)"
+            ],
+            "label": "Δp ="
           },
           "explanation": "Δp = 4 · (12 − 5) = 28 kg·m/s."
         },
@@ -315,47 +317,48 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "Δp = m · ("
             },
             {
               "t": "slot",
-              "ans": "vf"
+              "ans": "vf",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": " − vi)"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "Δp = 3 · (−5 − "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 5
-              ]
+              ],
+              "id": "n1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ")"
             }
           ],
           "line3": {
-            "prefix": "Δp =",
             "ans": [
               -30
             ],
-            "unit": "kg·m/s",
+            "unit": "(kg·m/s)",
             "units": [
-              "kg·m/s",
-              "N",
-              "m/s",
-              "kg",
-              "s"
-            ]
+              "(kg·m/s)",
+              "(N)",
+              "(J)",
+              "(m/s)"
+            ],
+            "label": "Δp ="
           },
           "explanation": "Δp = 3 · (−5 − 5) = −30 kg·m/s."
         },
@@ -379,43 +382,44 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "F = (m · (vf − "
             },
             {
               "t": "slot",
-              "ans": "vi"
+              "ans": "vi",
+              "id": "s1"
             },
             {
-              "t": "txt",
+              "t": "text",
               "v": ")) / t"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "F = (6 · (14 − 2)) / "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 4
-              ]
+              ],
+              "id": "n1"
             }
           ],
           "line3": {
-            "prefix": "F =",
             "ans": [
               18
             ],
-            "unit": "N",
+            "unit": "(N)",
             "units": [
-              "N",
-              "N·s",
-              "kg·m/s",
-              "m/s",
-              "s"
-            ]
+              "(N)",
+              "(kg)",
+              "(m/s²)",
+              "(J)"
+            ],
+            "label": "F ="
           },
           "explanation": "F = (6 · 12) / 4 = 18 N."
         }
@@ -503,7 +507,14 @@
           "answer": [
             20
           ],
-          "explanation": "1/2 · Fmax · 2 = 20 → Fmax = 20 N."
+          "explanation": "1/2 · Fmax · 2 = 20 → Fmax = 20 N.",
+          "units": [
+            "(N)",
+            "(kg)",
+            "(m/s²)",
+            "(J)"
+          ],
+          "tableHtml": "<table class=\"data-table\"><thead><tr><th>Time t (s)</th><th>Impulse J (N·s)</th></tr></thead><tbody><tr><td>2</td><td>20</td></tr><tr><td>4</td><td>40</td></tr><tr><td>6</td><td>60</td></tr></tbody></table>"
         },
         {
           "type": "numeric",
@@ -515,7 +526,14 @@
           "answer": [
             9
           ],
-          "explanation": "Δp over 2 s is 3 · 6 = 18 kg·m/s, so F = 18 / 2 = 9 N."
+          "explanation": "Δp over 2 s is 3 · 6 = 18 kg·m/s, so F = 18 / 2 = 9 N.",
+          "units": [
+            "(N)",
+            "(kg)",
+            "(m/s²)",
+            "(J)"
+          ],
+          "tableHtml": "<table class=\"data-table\"><thead><tr><th>Time t (s)</th><th>Velocity v (m/s)</th></tr></thead><tbody><tr><td>0</td><td>4</td></tr><tr><td>2</td><td>10</td></tr><tr><td>4</td><td>16</td></tr></tbody></table>"
         },
         {
           "type": "numeric",
@@ -527,7 +545,14 @@
           "answer": [
             40
           ],
-          "explanation": "|Δp| = 8 · m, so for m = 5 kg, |Δp| = 40 kg·m/s."
+          "explanation": "|Δp| = 8 · m, so for m = 5 kg, |Δp| = 40 kg·m/s.",
+          "units": [
+            "(kg·m/s)",
+            "(N)",
+            "(J)",
+            "(m/s)"
+          ],
+          "tableHtml": "<table class=\"data-table\"><thead><tr><th>Mass m (kg)</th><th>|Δp| (kg·m/s)</th></tr></thead><tbody><tr><td>2</td><td>16</td></tr><tr><td>3</td><td>24</td></tr></tbody></table>"
         }
       ]
     }

@@ -168,6 +168,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Radius r = 5 m, Angular Velocity ω = 6 rad/s, and Time t = 4 s in the Rigid Disk Telemetry lab. What linear speed (v) do you observe?",
+        "prefix": "v =",
+        "answer": 30,
+        "tolerance": 0.03,
+        "explanation": "Using v = r · ω = 5 · 6 = 30 m/s.",
+        "unit": "(m/s)",
+        "units": [
+          "(m/s)",
+          "(m/s²)",
+          "(m)",
+          "(s)"
+        ]
       }
     },
     {
@@ -184,7 +199,13 @@
         "answer": [
           12
         ],
-        "explanation": "v = r · ω = 4 · 3 = 12 m/s."
+        "explanation": "v = r · ω = 4 · 3 = 12 m/s.",
+        "units": [
+          "(m/s)",
+          "(m/s²)",
+          "(m)",
+          "(s)"
+        ]
       }
     },
     {
@@ -257,6 +278,18 @@
           }
         ],
         "insight": "Angular acceleration α is the rate at which angular velocity ω changes each second."
+      },
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "Compare Lab Check: After exploring all 3 Angular Acceleration Modes, which mode has an angular acceleration of α = 0 rad/s²?",
+        "options": [
+          "Speeding Up (+α)",
+          "Braking (−α)",
+          "Steady Spin (constant angular velocity ω)",
+          "All three modes"
+        ],
+        "answer": 2,
+        "explanation": "Steady spin means ω is not changing, so α = 0 rad/s²."
       }
     },
     {
@@ -339,6 +372,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Angular Accel α = 6 rad/s² and Time t = 4 s in the Flywheel Spin-Up Simulator. What angular displacement (θ) do you observe?",
+        "prefix": "θ =",
+        "answer": 48,
+        "tolerance": 0.03,
+        "explanation": "Starting from rest, θ = 1/2 · α · t² = 1/2 · 6 · 4² = 48 rad.",
+        "unit": "(rad)",
+        "units": [
+          "(rad)",
+          "(rad/s)",
+          "(rad/s²)",
+          "(s)"
+        ]
       }
     },
     {
@@ -355,7 +403,13 @@
         "answer": [
           25
         ],
-        "explanation": "θ = 1/2 · α · t² = 1/2 · 2 · 5² = 25 rad."
+        "explanation": "θ = 1/2 · α · t² = 1/2 · 2 · 5² = 25 rad.",
+        "units": [
+          "(rad)",
+          "(rad/s)",
+          "(rad/s²)",
+          "(s)"
+        ]
       }
     },
     {

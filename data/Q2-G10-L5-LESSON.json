@@ -163,6 +163,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Cart 1 Mass m1 = 6 kg, Speed v1i = 5 m/s, and Stationary Cart 2 Mass m2 = 4 kg. What Combined Speed (vf) do you observe?",
+        "prefix": "vf =",
+        "answer": 3,
+        "tolerance": 0.03,
+        "explanation": "Total p = 6 · 5 = 30 kg·m/s divided by total mass (6 + 4 = 10 kg) gives vf = 3 m/s.",
+        "unit": "(m/s)",
+        "units": [
+          "(m/s)",
+          "(m/s²)",
+          "(m)",
+          "(s)"
+        ]
       }
     },
     {
@@ -178,7 +193,13 @@
         "answer": [
           2
         ],
-        "explanation": "vf = (4 · 5) / (4 + 6) = 20 / 10 = 2 m/s."
+        "explanation": "vf = (4 · 5) / (4 + 6) = 20 / 10 = 2 m/s.",
+        "units": [
+          "(m/s)",
+          "(m/s²)",
+          "(m)",
+          "(s)"
+        ]
       }
     },
     {
@@ -233,6 +254,18 @@
           }
         ],
         "insight": "Momentum is ALWAYS conserved in isolated collisions; Kinetic Energy is conserved ONLY in elastic collisions."
+      },
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "Compare Lab Check: Compare Elastic and Perfectly Inelastic collisions. Which quantity is conserved in BOTH isolated collision types?",
+        "options": [
+          "Kinetic Energy only",
+          "Total Linear Momentum (p) is conserved in both",
+          "Neither momentum nor kinetic energy",
+          "Speed of each individual cart"
+        ],
+        "answer": 1,
+        "explanation": "Momentum is ALWAYS conserved in isolated collisions; KE is conserved only in elastic collisions."
       }
     },
     {
@@ -325,6 +358,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Left Cart Mass m1 = 4 kg, Rightward Speed +v1 = 5 m/s, and Leftward Speed −v2 = 4 m/s (with m2 = 2 kg). What Net Initial Momentum (p) do you observe?",
+        "prefix": "p =",
+        "answer": 12,
+        "tolerance": 0.03,
+        "explanation": "Net p = (4 · 5) − (2 · 4) = 20 − 8 = +12 kg·m/s.",
+        "unit": "(kg·m/s)",
+        "units": [
+          "(kg·m/s)",
+          "(N)",
+          "(J)",
+          "(m/s)"
+        ]
       }
     },
     {
@@ -340,7 +388,13 @@
         "answer": [
           8
         ],
-        "explanation": "p = 3 · 4 + 2 · (−2) = 12 − 4 = +8 kg·m/s."
+        "explanation": "p = 3 · 4 + 2 · (−2) = 12 − 4 = +8 kg·m/s.",
+        "units": [
+          "(kg·m/s)",
+          "(N)",
+          "(J)",
+          "(m/s)"
+        ]
       }
     },
     {

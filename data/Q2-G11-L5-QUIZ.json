@@ -56,7 +56,7 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A student presses · flat notebook horizontally to the left against · vertical wall. In which direction does the wall exert · Normal Force (N) on the notebook?",
+          "prompt": "A student presses a flat notebook horizontally to the left against a vertical wall. In which direction does the wall exert a Normal Force (N) on the notebook?",
           "options": [
             "Straight upward",
             "Straight downward",
@@ -70,9 +70,9 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A 60 · box rests on · flat floor. You pull straight UPWARD on the box with · rope tension of · = 20 · (not enough to lift it off the floor). Using · = · - T, what is the upward Normal Force (N) exerted by the floor?",
+          "prompt": "A 60 N box rests on a flat floor. You pull straight UPWARD on the box with a rope tension of T = 20 N (not enough to lift it off the floor). Using N = W − T, what is the upward Normal Force (N) exerted by the floor?",
           "options": [
-            "²0 N",
+            "20 N",
             "40 N",
             "60 N",
             "80 N"
@@ -83,7 +83,7 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "An · kg lamp hangs motionless from · single vertical rope attached to the ceiling (use · = 10 m/s^2). What is the upward tension (T) in the rope?",
+          "prompt": "An 8 kg lamp hangs motionless from a single vertical rope attached to the ceiling (use g = 10 m/s²). What is the upward tension (T) in the rope?",
           "options": [
             "8 N",
             "40 N",
@@ -96,9 +96,9 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "If the 80 · lamp in Question · is instead hung motionless from TWO identical vertical ropes sharing the load equally (T · 1/2 · W), what is the tension in each rope?",
+          "prompt": "If the 80 N lamp in Question 4 is instead hung motionless from TWO identical vertical ropes sharing the load equally (T = 1/2 · W), what is the tension in each rope?",
           "options": [
-            "²0 N",
+            "20 N",
             "40 N",
             "80 N",
             "160 N"
@@ -110,7 +110,7 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "Which type of friction prevents · parked car on · sloped driveway from starting to roll downhill?",
+          "prompt": "Which type of friction prevents a parked car on a sloped driveway from starting to roll downhill?",
           "options": [
             "Kinetic friction",
             "Static friction",
@@ -123,21 +123,21 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A sled slides across · flat surface with an upward normal force of · = 100 · and · coefficient of kinetic friction of · = 1/5. Using · = · . N, what is the kinetic friction force (f)?",
+          "prompt": "A sled slides across a flat surface with an upward normal force of N = 100 N and a coefficient of kinetic friction of μk = 1/5. Using fk = μk · N, what is the kinetic friction force (fk)?",
           "options": [
-            "²0 N",
-            "²5 N",
+            "20 N",
+            "25 N",
             "50 N",
             "500 N"
           ],
           "answer": 0,
-          "explanation": "Correct choice: ²0 N.",
+          "explanation": "Correct choice: 20 N.",
           "svg": "<svg viewBox=\"0 0 420 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"140\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"35\" y=\"34\" width=\"14\" height=\"72\" fill=\"#64748b\"/><polyline points=\"49,70 68,52 84,88 100,52 116,88 132,52 148,88 162,70\" fill=\"none\" stroke=\"#334155\" stroke-width=\"3\" stroke-linejoin=\"round\"/><rect x=\"162\" y=\"48\" width=\"74\" height=\"44\" rx=\"6\" fill=\"#8b5cf6\" stroke=\"#6d28d9\" stroke-width=\"2\"/><text x=\"199.0\" y=\"75.0\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\" text-anchor=\"middle\">Hooke's Law</text><line x1=\"240.0\" y1=\"70.0\" x2=\"315.0\" y2=\"70.0\" stroke=\"#16a34a\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"325.0,70.0 315.0,75.0 315.0,65.0\" fill=\"#16a34a\"/><text x=\"285\" y=\"58\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#15803d\" text-anchor=\"middle\">Fs = k · x</text><text x=\"105\" y=\"32\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\" text-anchor=\"middle\">k</text><text x=\"210\" y=\"122\" font-family=\"system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#334155\" text-anchor=\"middle\">x</text></svg>"
         },
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "Spring · has · spring constant of · = 30 N/m, and Spring · has · spring constant of · = 90 N/m. Which spring is stiffer (harder to stretch)?",
+          "prompt": "Spring A has a spring constant of k = 30 N/m, and Spring B has a spring constant of k = 90 N/m. Which spring is stiffer (harder to stretch)?",
           "options": [
             "Spring A",
             "Spring B",
@@ -150,12 +150,12 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A coil spring with spring constant · = 25 N/m is stretched by · = · m. Using Fs · k · x, what is the magnitude of the spring restoring force?",
+          "prompt": "A coil spring with spring constant k = 25 N/m is stretched by x = 4 m. Using Fs = k · x, what is the magnitude of the spring restoring force?",
           "options": [
-            "²9 N",
+            "29 N",
             "50 N",
             "100 N",
-            "²00 N"
+            "200 N"
           ],
           "answer": 2,
           "explanation": "Correct choice: 100 N.",
@@ -164,15 +164,15 @@
         {
           "type": "mcq",
           "points": 3,
-          "prompt": "A 60 · force stretches · laboratory spring by · = · m from its equilibrium length. Using · = Fs · x, what is the spring constant (k) of this spring?",
+          "prompt": "A 60 N force stretches a laboratory spring by x = 3 m from its equilibrium length. Using k = Fs / x, what is the spring constant (k) of this spring?",
           "options": [
-            "²0 N/m",
+            "20 N/m",
             "57 N/m",
             "63 N/m",
             "180 N/m"
           ],
           "answer": 0,
-          "explanation": "Correct choice: ²0 N/m."
+          "explanation": "Correct choice: 20 N/m."
         }
       ]
     },
@@ -199,41 +199,42 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "W = m · "
             },
             {
               "t": "slot",
-              "ans": "g"
+              "ans": "g",
+              "id": "s1"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "W = 11 · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 10,
                 9.8
-              ]
+              ],
+              "id": "n1"
             }
           ],
           "line3": {
-            "prefix": "W =",
             "ans": [
               110,
               107.8
             ],
-            "unit": "N",
+            "unit": "(N)",
             "units": [
-              "N",
-              "kg",
-              "N/m",
-              "m/s²",
-              "J"
-            ]
+              "(N)",
+              "(kg)",
+              "(m/s²)",
+              "(J)"
+            ],
+            "label": "W ="
           },
           "explanation": "W = 11 · 10 = 110 N (or 107.8 N with g = 9.8 m/s²)."
         },
@@ -257,39 +258,40 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "T = 1/2 · "
             },
             {
               "t": "slot",
-              "ans": "W"
+              "ans": "W",
+              "id": "s1"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "T = 1/2 · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 160
-              ]
+              ],
+              "id": "n1"
             }
           ],
           "line3": {
-            "prefix": "T =",
             "ans": [
               80
             ],
-            "unit": "N",
+            "unit": "(N)",
             "units": [
-              "N",
-              "kg",
-              "N/m",
-              "m",
-              "J"
-            ]
+              "(N)",
+              "(kg)",
+              "(m/s²)",
+              "(J)"
+            ],
+            "label": "T ="
           },
           "explanation": "T = 1/2 · 160 = 80 N."
         },
@@ -313,39 +315,40 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "f = μ · "
             },
             {
               "t": "slot",
-              "ans": "N"
+              "ans": "N",
+              "id": "s1"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "f = 1/2 · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 90
-              ]
+              ],
+              "id": "n1"
             }
           ],
           "line3": {
-            "prefix": "f =",
             "ans": [
               45
             ],
-            "unit": "N",
+            "unit": "(N)",
             "units": [
-              "N",
-              "kg",
-              "N/m",
-              "m/s²",
-              "J"
-            ]
+              "(N)",
+              "(kg)",
+              "(m/s²)",
+              "(J)"
+            ],
+            "label": "f ="
           },
           "explanation": "f = 1/2 · 90 = 45 N."
         },
@@ -369,39 +372,40 @@
           ],
           "line1": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "Fs = k · "
             },
             {
               "t": "slot",
-              "ans": "x"
+              "ans": "x",
+              "id": "s1"
             }
           ],
           "line2": [
             {
-              "t": "txt",
+              "t": "text",
               "v": "Fs = 60 · "
             },
             {
-              "t": "num",
+              "t": "input",
               "ans": [
                 0.5
-              ]
+              ],
+              "id": "n1"
             }
           ],
           "line3": {
-            "prefix": "Fs =",
             "ans": [
               30
             ],
-            "unit": "N",
+            "unit": "(N)",
             "units": [
-              "N",
-              "N/m",
-              "m",
-              "kg",
-              "J"
-            ]
+              "(N)",
+              "(kg)",
+              "(m/s²)",
+              "(J)"
+            ],
+            "label": "Fs ="
           },
           "explanation": "Fs = 60 · (1/2) = 30 N."
         }
@@ -489,7 +493,14 @@
           "answer": [
             25
           ],
-          "explanation": "k = Fs / x = 25 / 1 = 25 N/m."
+          "explanation": "k = Fs / x = 25 / 1 = 25 N/m.",
+          "units": [
+            "(N/m)",
+            "(N)",
+            "(J)",
+            "(m)"
+          ],
+          "tableHtml": "<table class=\"data-table\"><thead><tr><th>Stretch x (m)</th><th>Spring Force Fs (N)</th></tr></thead><tbody><tr><td>1</td><td>25</td></tr><tr><td>2</td><td>50</td></tr><tr><td>3</td><td>75</td></tr></tbody></table>"
         },
         {
           "type": "numeric",
@@ -501,7 +512,14 @@
           "answer": [
             30
           ],
-          "explanation": "μ = 12 / 40 = 0.3, so f = 0.3 · 100 = 30 N."
+          "explanation": "μ = 12 / 40 = 0.3, so f = 0.3 · 100 = 30 N.",
+          "units": [
+            "(N)",
+            "(kg)",
+            "(m/s²)",
+            "(J)"
+          ],
+          "tableHtml": "<table class=\"data-table\"><thead><tr><th>Normal Force N (N)</th><th>Friction f (N)</th></tr></thead><tbody><tr><td>40</td><td>12</td></tr><tr><td>80</td><td>24</td></tr><tr><td>100</td><td>?</td></tr></tbody></table>"
         },
         {
           "type": "numeric",
@@ -513,7 +531,14 @@
           "answer": [
             4
           ],
-          "explanation": "g = W / m = 20 / 5 = 4 m/s²."
+          "explanation": "g = W / m = 20 / 5 = 4 m/s².",
+          "units": [
+            "(m/s²)",
+            "(m/s)",
+            "(m)",
+            "(N)"
+          ],
+          "tableHtml": "<table class=\"data-table\"><thead><tr><th>Mass m (kg)</th><th>Weight W (N)</th></tr></thead><tbody><tr><td>5</td><td>20</td></tr><tr><td>10</td><td>40</td></tr></tbody></table>"
         }
       ]
     }

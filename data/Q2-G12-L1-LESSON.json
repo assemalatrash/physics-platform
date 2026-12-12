@@ -150,6 +150,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Weight W = 160 N and Ramp Angle θ = 30° in the Ramp Weight Resolver. What Parallel Downhill Force (Wp) do you observe?",
+        "prefix": "Wp =",
+        "answer": 80,
+        "tolerance": 0.03,
+        "explanation": "Using Wp = W · sin(30°) = 160 · 1/2 = 80 N.",
+        "unit": "(N)",
+        "units": [
+          "(N)",
+          "(kg)",
+          "(m/s²)",
+          "(J)"
+        ]
       }
     },
     {
@@ -165,7 +180,13 @@
         "answer": [
           60
         ],
-        "explanation": "Wp = W · sin(30°) = 120 · (1/2) = 60 N."
+        "explanation": "Wp = W · sin(30°) = 120 · (1/2) = 60 N.",
+        "units": [
+          "(N)",
+          "(kg)",
+          "(m/s²)",
+          "(J)"
+        ]
       }
     },
     {
@@ -220,6 +241,18 @@
           }
         ],
         "insight": "As ramp angle θ increases, Normal Force N = W · cos θ decreases while downhill component Wp = W · sin θ increases."
+      },
+      "checkpoint": {
+        "type": "mcq",
+        "prompt": "Compare Lab Check: Compare the Flat Floor (θ = 0°) and the 3-4-5 Ramp for a 100 N crate. As ramp angle θ increases, how do N and Wp change?",
+        "options": [
+          "Both N and Wp increase",
+          "Normal Force N decreases while downhill component Wp increases",
+          "Normal Force N stays 100 N while Wp decreases",
+          "Both N and Wp become zero"
+        ],
+        "answer": 1,
+        "explanation": "N = W · cos θ decreases as θ grows, while Wp = W · sin θ increases."
       }
     },
     {
@@ -235,7 +268,13 @@
         "answer": [
           120
         ],
-        "explanation": "N = W · cos θ = 150 · (4/5) = 120 N."
+        "explanation": "N = W · cos θ = 150 · (4/5) = 120 N.",
+        "units": [
+          "(N)",
+          "(kg)",
+          "(m/s²)",
+          "(J)"
+        ]
       }
     },
     {
@@ -317,6 +356,21 @@
             }
           }
         ]
+      },
+      "checkpoint": {
+        "type": "numeric",
+        "prompt": "Lab Mission: Set Applied Pull Fapp = 90 N, Friction f = 30 N, and Mass m = 10 kg in the Warehouse Crate FBD Lab. What Acceleration (a) do you observe?",
+        "prefix": "a =",
+        "answer": 6,
+        "tolerance": 0.03,
+        "explanation": "Fnet = 90 − 30 = 60 N, so a = 60 / 10 = 6 m/s².",
+        "unit": "(m/s²)",
+        "units": [
+          "(m/s²)",
+          "(m/s)",
+          "(m)",
+          "(N)"
+        ]
       }
     },
     {
@@ -332,7 +386,13 @@
         "answer": [
           5
         ],
-        "explanation": "a = (85 − 25) / 12 = 60 / 12 = 5 m/s²."
+        "explanation": "a = (85 − 25) / 12 = 60 / 12 = 5 m/s².",
+        "units": [
+          "(m/s²)",
+          "(m/s)",
+          "(m)",
+          "(N)"
+        ]
       }
     },
     {
