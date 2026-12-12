@@ -622,7 +622,7 @@
         const l2 = [];
         (function c2(arr) {
           (arr || []).forEach(function(t) {
-            if (t.t === "input") l2.push("[" + (Array.isArray(t.ans) ? t.ans.join(" or ") : t.ans) + "]");
+            if (t.t === "input" || t.t === "num") l2.push("[" + (Array.isArray(t.ans) ? t.ans.join(" or ") : t.ans) + "]");
             if (t.t === "frac") { c2(t.num); c2(t.den); }
           });
         })(item.line2);
@@ -1147,9 +1147,10 @@
         let s = part;
         // Convert raw ^2, ^3, ^-1, ^-2 into proper superscripts
         s = s.replace(/\^(-?\d+)/g, "<sup>$1</sup>");
-        // Format common physics symbols with attached subscripts (ωf, ωi, ω0, vf, vi, v0, vx, vy, ax, ay, ac, Fnet, Fg, Fn, Fk, Fs)
-        s = s.replace(/\b(ω|v|a|x|y|θ)(i|f|0|x|y|c)\b/g, "$1<sub>$2</sub>");
-        s = s.replace(/\bF(net|g|n|k|s)\b/g, "F<sub>$1</sub>");
+        // Unicode-safe subscript formatting for Greek & Latin physics variables (ωf, ωi, ω1, θi, vf, vi, ac, Fnet, Krot, I1, m1, μs, μk)
+        s = s.replace(/(^|[^A-Za-z0-9_ωθαμΔτ])(ω|θ)(i|f|0|1|2)(?![A-Za-z0-9_])/g, "$1$2<sub>$3</sub>");
+        s = s.replace(/(^|[^A-Za-z0-9_ωθαμΔτ])(v|a|x|y|m|r|I|L|p)(i|f|0|x|y|c|1|2|1i|1f|2i|2f)(?![A-Za-z0-9_])/g, "$1$2<sub>$3</sub>");
+        s = s.replace(/(^|[^A-Za-z0-9_ωθαμΔτ])(F|f|K|τ|μ)(net|g|n|k|s|c|rot|app|max|total|avg|opp|lost)(?![A-Za-z0-9_])/g, "$1$2<sub>$3</sub>");
         // Clean spacing around '=' when cramped like t=0 -> t = 0
         s = s.replace(/([A-Za-zωθαΔ0-9])=([A-Za-zωθαΔ0-9\-])/g, "$1 = $2");
         return s;
@@ -1168,7 +1169,7 @@
     }
 
     function resolveLine3LabelHtml(item) {
-      const rawLbl = (item && item.line3 && item.line3.label) ? String(item.line3.label).trim() : "";
+      const rawLbl = (item && item.line3 && (item.line3.label || item.line3.prefix)) ? String(item.line3.label || item.line3.prefix).trim() : "";
       if (rawLbl && !/^answer\s*=?$/i.test(rawLbl)) {
         return formatPhysicsMathHtml(rawLbl);
       }
@@ -1183,7 +1184,7 @@
       if (!Array.isArray(tokens)) return false;
       return tokens.some(function(tok) {
         if (!tok) return false;
-        if (tok.t === "text" && String(tok.v || "").indexOf("=") !== -1) return true;
+        if ((tok.t === "text" || tok.t === "txt") && String(tok.v || "").indexOf("=") !== -1) return true;
         if (tok.t === "slot") {
           const a = Array.isArray(tok.ans) ? tok.ans.join(" ") : String(tok.ans || "");
           if (a.indexOf("=") !== -1) return true;
@@ -1387,30 +1388,36 @@
       return String(s || "").replace(/\s+/g, "").toLowerCase();
     }
 
-    function renderMathTokens(tokens, problemKey, savedState, onChangeFnName) {
+    function renderMathTokens(tokens, problemKey, savedState, onChangeFnName, _ctx) {
       if (!Array.isArray(tokens)) return "";
+      const ctx = _ctx || { sIdx: 0, nIdx: 0 };
       return tokens.map(function(tok) {
-        if (tok.t === "text") {
+        if (!tok) return "";
+        if (tok.t === "text" || tok.t === "txt") {
           return '<span class="math-token">' + formatPhysicsMathHtml(tok.v) + '</span>';
         }
         if (tok.t === "frac") {
           return '<span class="frac"><span class="frac-num">' +
-            renderMathTokens(tok.num, problemKey, savedState, onChangeFnName) +
+            renderMathTokens(tok.num, problemKey, savedState, onChangeFnName, ctx) +
             '</span><span class="frac-den">' +
-            renderMathTokens(tok.den, problemKey, savedState, onChangeFnName) +
+            renderMathTokens(tok.den, problemKey, savedState, onChangeFnName, ctx) +
             '</span></span>';
         }
         if (tok.t === "slot") {
-          const key = problemKey + "__slot__" + tok.id;
+          ctx.sIdx++;
+          const sid = tok.id || ("s" + ctx.sIdx);
+          const key = problemKey + "__slot__" + sid;
           const val = (savedState && savedState[key]) ? savedState[key] : "";
           return '<span class="drop-slot ' + (val ? "filled" : "") + '" data-key="' + key +
             '" onclick="handleSlotClick(this, \'' + key + '\', ' + onChangeFnName + ')"' +
             ' ondragover="event.preventDefault()"' +
             ' ondrop="handleSlotDrop(event, this, \'' + key + '\', ' + onChangeFnName + ')">' +
-            (val || "?") + '</span>';
+            (val ? formatPhysicsMathHtml(val) : "?") + '</span>';
         }
-        if (tok.t === "input") {
-          const key = problemKey + "__num__" + tok.id;
+        if (tok.t === "input" || tok.t === "num") {
+          ctx.nIdx++;
+          const nid = tok.id || ("n" + ctx.nIdx);
+          const key = problemKey + "__num__" + nid;
           const val = (savedState && savedState[key] !== undefined) ? savedState[key] : "";
           const supHtml = tok.sup ? ("<sup>" + tok.sup + "</sup>") : "";
           const showSign = (tok.allowNegative === true) || hasNegativeAnswer(tok.ans);
@@ -1797,8 +1804,8 @@
         });
       })(tokens);
       let allOk = slots.length > 0;
-      slots.forEach(function(tok) {
-        const key = qKey + "__slot__" + tok.id;
+      slots.forEach(function(tok, idx) {
+        const key = qKey + "__slot__" + (tok.id || ("s" + (idx + 1)));
         const val = quizState[key] || "";
         const accepted = Array.isArray(tok.ans) ? tok.ans : [tok.ans];
         const ok = accepted.some(function(a) { return normTile(a) === normTile(val); });
@@ -1813,14 +1820,14 @@
       let inputs = [];
       (function collectInputs(arr) {
         (arr || []).forEach(function(tok) {
-          if (tok.t === "input") inputs.push(tok);
+          if (tok.t === "input" || tok.t === "num") inputs.push(tok);
           if (tok.t === "frac") { collectInputs(tok.num); collectInputs(tok.den); }
         });
       })(tokens);
       if (inputs.length === 0) return true;
       let allOk = true;
-      inputs.forEach(function(tok) {
-        const key = qKey + "__num__" + tok.id;
+      inputs.forEach(function(tok, idx) {
+        const key = qKey + "__num__" + (tok.id || ("n" + (idx + 1)));
         const val = quizState[key] || "";
         const ok = isNumMatch(val, tok.ans, 0.02);
         const el = document.querySelector('[data-key="' + key + '"]');

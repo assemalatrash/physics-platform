@@ -1358,6 +1358,17 @@
         }
       });
       if (isUserDrag) {
+        const wasMoved = !!labInteracted["simMoved_" + slideIdx];
+        labInteracted["simMoved_" + slideIdx] = true;
+        if (!wasMoved) {
+          const badge = document.getElementById("labTaskStatus_" + (slideIdx + 1));
+          if (badge) {
+            badge.textContent = "🎚️ Lab controls adjusted — ready to submit your observation!";
+            badge.style.background = "#ecfdf5";
+            badge.style.color = "#065f46";
+            badge.style.borderColor = "#a7f3d0";
+          }
+        }
         SoundFX.tick();
         awardXpOnce("lab_" + slideIdx, 15, "Lab Explorer");
       }
@@ -1981,23 +1992,79 @@
       renderCurrentSlide();
     }
 
-    function runPredictExperiment(slideIdx) {
+    async function runPredictExperiment(slideIdx) {
+      if (!ensureIdentity()) return;
       const slide = LAB_DATA.slides[slideIdx];
       const pt = slide && slide.predictTest;
       if (!pt) return;
+      const slideNum = slideIdx + 1;
       const st = labInteracted["pt_" + slideIdx] || {};
       if (st.choice === undefined) {
         alert("Choose your prediction first before running the experiment!");
         return;
       }
       const matched = Number(st.choice) === Number(pt.correctIndex);
+      const chosenText = (pt.predictions && pt.predictions[st.choice] !== undefined) ? String(pt.predictions[st.choice]) : String(st.choice);
       labInteracted["pt_" + slideIdx] = { choice: st.choice, ran: true, matched: matched };
+
+      // Record as tracked live participation for this slide (if slide has no separate checkpoint)
+      if (!slide.checkpoint) {
+        cpState[String(slideNum)] = {
+          answer: String(st.choice),
+          submitted: true,
+          correct: matched,
+          synced: false,
+          isPredictTest: true
+        };
+        lessonRecorded = false;
+        saveLessonProgress();
+        saveLessonMeta();
+        recordAnswerStreak(matched);
+      }
+
       SoundFX.runLab();
       setTimeout(function() {
         if (matched) SoundFX.correct();
         awardXpOnce("pt_" + slideIdx, matched ? 25 : 15, matched ? "Spot-On Prediction!" : "Lab Tested");
       }, 220);
       renderCurrentSlide();
+
+      if (slide.checkpoint) return;
+      const syncEl = document.getElementById("ptSync_" + slideNum);
+      if (isTeacherPreview) {
+        if (syncEl) syncEl.textContent = "👁️ Preview Mode — not sent to Google Sheets";
+        return;
+      }
+      if (sessionMode === "CLOSED") {
+        if (syncEl) syncEl.textContent = "🔒 Submissions closed by teacher.";
+        return;
+      }
+      if (syncEl) syncEl.textContent = "⏳ Recording prediction on teacher board...";
+      const res = await postWithRetry({
+        action: "submitLiveCheckpoint",
+        studentId: identity.studentId,
+        studentName: identity.studentName,
+        className: identity.className,
+        labCode: LAB_CODE,
+        slide: String(slideNum),
+        status: matched ? "CORRECT" : "INCORRECT",
+        answer: ("Predict: " + chosenText).slice(0, 120)
+      });
+      if (res && res.ok) {
+        cpState[String(slideNum)].synced = true;
+        saveLessonProgress();
+        if (syncEl) syncEl.textContent = (res.timingStatus === "OUTSIDE_CLASS") ? "✅ Recorded (Outside Class / Make-Up)" : "✅ Recorded live on teacher board";
+      } else {
+        const msg = (res && res.error) ? res.error : "Network error";
+        if (msg.indexOf("ALREADY_SUBMITTED") !== -1) {
+          cpState[String(slideNum)].submitted = true;
+          cpState[String(slideNum)].synced = true;
+          saveLessonProgress();
+          if (syncEl) syncEl.textContent = "🔒 Already recorded earlier (first prediction kept)";
+        } else if (syncEl) {
+          syncEl.textContent = "⚠️ " + msg;
+        }
+      }
     }
 
     // Compare Lab handlers
@@ -2049,7 +2116,17 @@
     }
 
     function renderPredictTestHtml(pt, slideIdx) {
-      const st = labInteracted["pt_" + slideIdx] || {};
+      const slideNum = slideIdx + 1;
+      const savedCp = cpState[String(slideNum)];
+      let st = labInteracted["pt_" + slideIdx] || {};
+      if (!st.ran && savedCp && savedCp.submitted && !isTeacherPreview) {
+        const parsedChoice = Number(savedCp.answer);
+        st = {
+          choice: Number.isFinite(parsedChoice) ? parsedChoice : (savedCp.correct ? Number(pt.correctIndex) : -1),
+          ran: true,
+          matched: !!savedCp.correct
+        };
+      }
       const letters = ["A", "B", "C", "D"];
       const optsHtml = (pt.predictions || []).map(function(p, pi) {
         let cls = "opt-btn";
@@ -2060,16 +2137,18 @@
           cls += " selected";
         }
         return '<button class="' + cls + '" onclick="selectPrediction(' + slideIdx + ', ' + pi + ')">' +
-          '<span class="opt-letter">' + (letters[pi] || (pi + 1)) + '</span><span>' + p + '</span></button>';
+          '<span class="opt-letter">' + (letters[pi] || (pi + 1)) + '</span><span>' + formatPhysicsMathHtml(p) + '</span></button>';
       }).join("");
 
       let resHtml = "";
       if (st.ran) {
+        const syncNote = (savedCp && savedCp.synced) ? "✅ Recorded live on teacher board" : "";
         resHtml = '<div class="pt-result-panel' + (st.matched ? "" : " mismatch") + '">' +
           '<div style="font-weight:900; font-size:0.98rem; margin-bottom:4px;">' +
-          (st.matched ? "✅ Prediction Matched! " : "🔬 Discovery Result: ") + (pt.outcomeTitle || "") + '</div>' +
+          (st.matched ? "✅ Prediction Matched! " : "🔬 Discovery Result: ") + formatPhysicsMathHtml(pt.outcomeTitle || "") + '</div>' +
           (pt.resultSvg ? ('<div class="svg-box">' + pt.resultSvg + '</div>') : "") +
-          '<div style="font-size:0.92rem; font-weight:600;">' + (pt.takeaway || "") + '</div>' +
+          '<div style="font-size:0.92rem; font-weight:600;">' + formatPhysicsMathHtml(pt.takeaway || "") + '</div>' +
+          '<div id="ptSync_' + slideNum + '" style="margin-top:8px; font-size:0.82rem; font-weight:800; opacity:0.92;">' + syncNote + '</div>' +
           '</div>';
       }
 
@@ -2267,7 +2346,7 @@
       const clamped = Math.max(1, Math.min(total, Number(targetSlide) || 1));
       const cpSlides = [];
       (LAB_DATA && LAB_DATA.slides ? LAB_DATA.slides : []).forEach(function(s, i) {
-        if (s.checkpoint && (i + 1) > 1 && (i + 1) <= clamped) cpSlides.push(i + 1);
+        if ((s.checkpoint || s.predictTest) && (i + 1) > 1 && (i + 1) <= clamped) cpSlides.push(i + 1);
       });
 
       previewBusy = true;
@@ -2361,7 +2440,7 @@
             ((currentSlideIdx < total - 1)
               ? (function() {
                   const tAt = previewActiveTimers[previewTargetClass + "__" + curNum];
-                  const isCp = Boolean(LAB_DATA && LAB_DATA.slides && LAB_DATA.slides[currentSlideIdx] && LAB_DATA.slides[currentSlideIdx].checkpoint);
+                  const isCp = Boolean(LAB_DATA && LAB_DATA.slides && LAB_DATA.slides[currentSlideIdx] && (LAB_DATA.slides[currentSlideIdx].checkpoint || LAB_DATA.slides[currentSlideIdx].predictTest));
                   const cls = tAt ? "btn-green" : (isCp ? "btn-portal" : "btn-outline");
                   const lbl = tAt ? ("⏱️ Timer Active (S" + curNum + " • " + tAt + ")") : ("⏱️ Start Question Timer (S" + curNum + ")");
                   return '<button class="btn ' + cls + ' btn-sm" onclick="previewStartQuestionTimer()" title="Start or reset question response timer for Slide ' + curNum + ' after explaining">' + lbl + '</button>';
@@ -2943,9 +3022,10 @@
         let s = part;
         // Convert raw ^2, ^3, ^-1, ^-2 into proper superscripts
         s = s.replace(/\^(-?\d+)/g, "<sup>$1</sup>");
-        // Format common physics symbols with attached subscripts (ωf, ωi, ω0, vf, vi, v0, vx, vy, ax, ay, ac, Fnet, Fg, Fn, Fk, Fs)
-        s = s.replace(/\b(ω|v|a|x|y|θ)(i|f|0|x|y|c)\b/g, "$1<sub>$2</sub>");
-        s = s.replace(/\bF(net|g|n|k|s)\b/g, "F<sub>$1</sub>");
+        // Unicode-safe subscript formatting for Greek & Latin physics variables (ωf, ωi, ω1, θi, vf, vi, ac, Fnet, Krot, I1, m1, μs, μk)
+        s = s.replace(/(^|[^A-Za-z0-9_ωθαμΔτ])(ω|θ)(i|f|0|1|2)(?![A-Za-z0-9_])/g, "$1$2<sub>$3</sub>");
+        s = s.replace(/(^|[^A-Za-z0-9_ωθαμΔτ])(v|a|x|y|m|r|I|L|p)(i|f|0|x|y|c|1|2|1i|1f|2i|2f)(?![A-Za-z0-9_])/g, "$1$2<sub>$3</sub>");
+        s = s.replace(/(^|[^A-Za-z0-9_ωθαμΔτ])(F|f|K|τ|μ)(net|g|n|k|s|c|rot|app|max|total|avg|opp|lost)(?![A-Za-z0-9_])/g, "$1$2<sub>$3</sub>");
         // Clean spacing around '=' when cramped like t=0 -> t = 0
         s = s.replace(/([A-Za-zωθαΔ0-9])=([A-Za-zωθαΔ0-9\-])/g, "$1 = $2");
         return s;
@@ -3525,7 +3605,7 @@
       let totalCp = 0, answered = 0, correct = 0;
       const parts = [];
       slides.forEach(function(s, i) {
-        if (!s.checkpoint) return;
+        if (!s.checkpoint && !s.predictTest) return;
         totalCp++;
         const st = cpState[String(i + 1)];
         if (st && st.submitted) {
@@ -3820,7 +3900,7 @@
               } else if (Number(st.answer) === oi) {
                 cls += " selected";
               }
-              return '<button class="' + cls + '" onclick="selectLessonOption(' + slideNum + ', ' + oi + ')"><span class="opt-letter">' + (letters[oi] || (oi + 1)) + '</span><span>' + opt + '</span></button>';
+              return '<button class="' + cls + '" onclick="selectLessonOption(' + slideNum + ', ' + oi + ')"><span class="opt-letter">' + (letters[oi] || (oi + 1)) + '</span><span>' + formatPhysicsMathHtml(opt) + '</span></button>';
             }).join("") + '</div>';
           } else if (cp.type === "tf") {
             inputHtml = '<div class="opt-list">' + [["true", "True"], ["false", "False"]].map(function(pair) {
@@ -3856,7 +3936,7 @@
               : (cp.unit ? ('<span class="math-token">' + escapeHtml(formatUnitWithParens(cp.unit)) + '</span>') : '');
             inputHtml =
               '<div class="math-line" style="margin-top:10px;">' +
-              '<span class="math-token">' + (cp.prefix || "Answer =") + '</span>' +
+              '<span class="math-token">' + formatPhysicsMathHtml(cp.prefix || "Answer =") + '</span>' +
               signBtnHtml +
               '<input type="text" inputmode="text" id="cpNum_' + slideNum + '" class="' + nCls + '" value="' + escapeHtml(st.answer || "") + '" placeholder="?" ' + (st.submitted && !isTeacherPreview ? "readonly" : "") + ' onkeydown="if(event.key===\'Enter\'){event.preventDefault();submitCheckpoint(' + currentSlideIdx + ');}" />' +
               unitDropHtml +
@@ -3889,12 +3969,34 @@
             ? ('<button type="button" class="btn ' + (cpTimerAt ? "btn-green" : "btn-portal") + ' btn-sm" onclick="previewStartQuestionTimer()" title="Start or reset question timer after explaining this question">' + (cpTimerAt ? ("⏱️ Timer Active (" + cpTimerAt + ")") : "⏱️ Start Question Timer") + '</button>')
             : '';
 
+          let cpTitleLabel = "⚡ Live Checkpoint — Slide " + slideNum;
+          let labInteractPill = "";
+          if (s.liveSim) {
+            cpTitleLabel = "🧪 Lab Mission Check — Slide " + slideNum;
+            const moved = !!labInteracted["simMoved_" + currentSlideIdx];
+            labInteractPill = '<div id="labTaskStatus_' + slideNum + '" style="margin-bottom:8px; padding:6px 10px; border-radius:8px; font-size:0.8rem; font-weight:800; border:1px solid ' +
+              (moved ? '#a7f3d0; background:#ecfdf5; color:#065f46;' : '#bfdbfe; background:#eff6ff; color:#1e40af;') + '">' +
+              (moved ? "🎚️ Lab controls adjusted — ready to submit your observation!" : "💡 Adjust the sliders in the virtual lab on the left to observe the target value.") +
+              '</div>';
+          } else if (s.compareLab) {
+            cpTitleLabel = "⚖️ Compare &amp; Confirm — Slide " + slideNum;
+            const cSt = labInteracted["cmp_" + currentSlideIdx] || { seen: { 0: true } };
+            const totalCases = (s.compareLab.cases || []).length || 2;
+            const seenCnt = Object.keys(cSt.seen || {}).length;
+            const allSeen = seenCnt >= totalCases;
+            labInteractPill = '<div style="margin-bottom:8px; padding:6px 10px; border-radius:8px; font-size:0.8rem; font-weight:800; border:1px solid ' +
+              (allSeen ? '#a7f3d0; background:#ecfdf5; color:#065f46;' : '#fde68a; background:#fffbeb; color:#92400e;') + '">' +
+              (allSeen ? ("✅ Explored " + seenCnt + "/" + totalCases + " comparison cases — ready to confirm!") : ("👆 Compare all " + totalCases + " tabs on the left (" + seenCnt + "/" + totalCases + " explored)")) +
+              '</div>';
+          }
+
           cpHtml =
             '<div class="cp-box">' +
             '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">' +
-            '<div class="cp-title" style="margin-bottom:0;">⚡ Live Checkpoint — Slide ' + slideNum + '</div>' +
+            '<div class="cp-title" style="margin-bottom:0;">' + cpTitleLabel + '</div>' +
             cpTimerBtnHtml +
             '</div>' +
+            labInteractPill +
             (s.pacingCue ? ('<div class="pacing-cue">⏱️ ' + s.pacingCue + '</div>') : "") +
             '<div style="font-weight:700; font-size:1rem; line-height:1.6;">' + formatPhysicsMathHtml(cp.prompt) + '</div>' +
             inputHtml +

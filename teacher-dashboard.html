@@ -662,10 +662,10 @@ ZEYAD ELSAYED
           checkpointSlidesInLab = [];
           slides.forEach(function(s, idx) {
             const num = idx + 1;
-            if (s.checkpoint) checkpointSlidesInLab.push(num);
+            if (s.checkpoint || s.predictTest) checkpointSlidesInLab.push(num);
             const opt = document.createElement("option");
             opt.value = String(num);
-            const mark = s.checkpoint ? " ⚡" : "";
+            const mark = (s.checkpoint || s.predictTest) ? " ⚡" : "";
             const title = s.title ? (" — " + String(s.title).slice(0, 34)) : "";
             opt.textContent = "Slide " + num + title + mark;
             slideSel.appendChild(opt);
