@@ -1422,14 +1422,21 @@
 
       if (scene === "freefall") {
         drawChamberGrid(ctx, W, H, "FREE FALL CHAMBER");
-        const hVal = Math.max(5, pick(["h", "d", "height", "y"], 40));
         const gVal = Math.max(0.5, pick(["g", "a", "gravity"], 10));
-        const tFall = Math.sqrt((2 * hVal) / gVal);
+        const viVal = Math.max(0, pick(["vi", "v0"], 0));
+        const hasH = (vars.h !== undefined || vars.d !== undefined || vars.height !== undefined || vars.y !== undefined);
+        const tSlider = pick(["t", "time"], 0);
+        const tFall = hasH
+          ? (viVal > 0 ? ((-viVal + Math.sqrt(viVal * viVal + 2 * gVal * Math.max(5, pick(["h", "d", "height", "y"], 40)))) / gVal) : Math.sqrt((2 * Math.max(5, pick(["h", "d", "height", "y"], 40))) / gVal))
+          : Math.max(1, tSlider || 3);
+        const hVal = hasH
+          ? Math.max(5, pick(["h", "d", "height", "y"], 40))
+          : Math.max(5, viVal * tFall + 0.5 * gVal * tFall * tFall);
         const cycle = tFall + 1.1;
         const lt = t % cycle;
         const curT = Math.min(lt, tFall);
-        const yMeters = 0.5 * gVal * curT * curT;
-        const vNow = gVal * curT;
+        const yMeters = viVal * curT + 0.5 * gVal * curT * curT;
+        const vNow = viVal + gVal * curT;
 
         const topY = 38, floorY = H - 24, spanY = floorY - topY;
         // Chamber floor & elevation ruler
@@ -1485,7 +1492,7 @@
 
       } else if (
         scene === "coupled" || scene === "train" || scene === "twocarts" ||
-        (scene === "motion1d" && vars.m1 !== undefined && vars.m2 !== undefined)
+        (scene === "motion1d" && vars.m1 !== undefined && vars.m2 !== undefined && (vars.f !== undefined || vars.F !== undefined))
       ) {
         drawChamberGrid(ctx, W, H, "COUPLED CARTS & TENSION LAB");
         const m1 = Math.max(0.5, pick(["m1", "front", "mEngine"], 4));
@@ -1640,9 +1647,25 @@
 
       } else if (scene === "motion1d") {
         drawChamberGrid(ctx, W, H, "1D KINEMATICS TRACK");
-        const vi = pick(["vi", "v0", "v"], 4);
-        const a = pick(["a", "acc"], 2);
-        const tMax = Math.max(2, pick(["t", "time"], 5));
+        const mVal = Math.max(0.5, pick(["m", "mass", "m1"], 4));
+        let vi = pick(["vi", "v0", "v", "v1"], 0);
+        let a = pick(["a", "acc"], 0);
+        const tMax = Math.max(2, pick(["t", "time"], 4));
+        if (vars.f1 !== undefined && vars.f2 !== undefined) {
+          a = (Number(vars.f1) - Number(vars.f2)) / mVal;
+        } else if (vars.fa !== undefined && (vars.fr !== undefined || vars.fk !== undefined)) {
+          const fOpp = vars.fr !== undefined ? Number(vars.fr) : Number(vars.fk);
+          a = (Number(vars.fa) - fOpp) / mVal;
+        } else if (vars.fapp !== undefined && vars.mu !== undefined) {
+          a = Math.max(0, (Number(vars.fapp) - Number(vars.mu) * mVal * 10) / mVal);
+        } else if (vars.f !== undefined || vars.F !== undefined) {
+          a = pick(["f", "F"], 0) / mVal;
+        } else if (vars.dv !== undefined) {
+          a = Number(vars.dv) / tMax;
+        } else if (vars.m1 !== undefined && vars.m2 !== undefined && vars.v1 !== undefined) {
+          vi = (Number(vars.m1) * Number(vars.v1)) / (Number(vars.m1) + Number(vars.m2));
+          a = 0;
+        }
         const curT = t % (tMax + 1.0);
         const clT = Math.min(curT, tMax);
         const vNow = vi + a * clT;
@@ -1793,7 +1816,8 @@
         } else {
           const k = Math.max(1, pick(["k", "stiffness"], 20));
           const m = Math.max(0.5, pick(["m", "mass"], 2));
-          const A = Math.min(75, pick(["A", "x", "amp"], 45));
+          const xRaw = pick(["x", "A", "amp"], 1.5);
+          const A = xRaw <= 5 ? Math.min(78, Math.max(10, xRaw * 25)) : Math.min(78, xRaw);
           const omega = Math.sqrt(k / m);
           const disp = A * Math.cos(omega * t);
           const eqX = W / 2 + 20, midY = H / 2 + 10;
@@ -1819,17 +1843,35 @@
 
           ctx.fillStyle = "#f97316"; ctx.fillRect(bx - 20, midY - 20, 40, 40);
           ctx.strokeStyle = "#ffedd5"; ctx.lineWidth = 2; ctx.strokeRect(bx - 20, midY - 20, 40, 40);
-          drawLabArrow(ctx, bx, midY - 30, bx - disp * 0.7, midY - 30, "#10b981", "Fs");
+          drawLabArrow(ctx, bx, midY - 30, bx - disp * 0.7, midY - 30, "#10b981", "Fs=" + (k * xRaw).toFixed(0) + "N");
         }
 
       } else if (scene === "circular") {
         drawChamberGrid(ctx, W, H, "CIRCULAR MOTION LAB");
-        const r = Math.max(1, pick(["r", "radius"], 5));
-        const v = Math.max(1, pick(["v", "speed"], 6));
+        const r = Math.max(1, pick(["r", "r2", "radius"], 4));
+        let omega = 2.0;
+        let vDisp = 0;
+        if (vars.w !== undefined) {
+          omega = Number(vars.w);
+          vDisp = r * omega;
+        } else if (vars.wi !== undefined && vars.a !== undefined) {
+          const tDur = Math.max(1, pick(["t"], 5));
+          const lt = t % (tDur + 0.8);
+          omega = Math.max(0.2, Number(vars.wi) + Number(vars.a) * Math.min(lt, tDur));
+          vDisp = r * omega;
+        } else if (vars.i1 !== undefined && vars.w1 !== undefined && vars.i2 !== undefined) {
+          omega = (Number(vars.i1) * Number(vars.w1)) / Math.max(1, Number(vars.i1) + Number(vars.i2));
+          vDisp = r * omega;
+        } else if (vars.r1 !== undefined && vars.v1 !== undefined && vars.r2 !== undefined) {
+          vDisp = (Number(vars.v1) * Number(vars.r1)) / Math.max(0.5, Number(vars.r2));
+          omega = vDisp / Math.max(0.5, Number(vars.r2));
+        } else {
+          vDisp = Math.max(1, pick(["v", "speed"], 6));
+          omega = vDisp / r;
+        }
         const cx = W / 2, cy = H / 2 + 12;
-        const pxR = Math.min(72, 26 + r * 6);
-        const omega = (v / r) * 0.9;
-        const ang = t * omega;
+        const pxR = Math.min(74, 24 + r * 7);
+        const ang = t * Math.min(8, Math.max(0.4, omega * 0.45));
         const bx = cx + pxR * Math.cos(ang);
         const by = cy + pxR * Math.sin(ang);
 
@@ -1904,50 +1946,106 @@
         ctx.fillText("Current I = " + I.toFixed(2) + " A", bx + bw / 2 - 58, by + bh / 2 + 6);
 
       } else if (scene === "energy") {
-        drawChamberGrid(ctx, W, H, "ENERGY CONSERVATION LAB");
-        const m = Math.max(1, pick(["m", "mass"], 2));
-        const h = Math.max(2, pick(["h", "height"], 10));
-        const g = pick(["g"], 10);
-        const totE = m * g * h;
-        const frac = 0.5 * (1 + Math.cos(t * 2.2)); // height fraction 1 -> 0 -> 1
-        const pe = totE * frac;
-        const ke = totE - pe;
-
-        // Track curve on left
-        ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(35, 58); ctx.quadraticCurveTo(115, H - 15, 195, 58);
-        ctx.stroke();
-        const u = 0.5 * (1 + Math.sin(t * 1.1));
-        const bx = 35 + u * 160;
-        const by = 58 + (1 - Math.pow(2 * u - 1, 2)) * (H - 96);
-        ctx.fillStyle = "#f97316"; ctx.beginPath(); ctx.arc(bx, by, 10, 0, 6.28); ctx.fill();
-
-        // Live PE / KE / Total Energy Bars on right
-        const bars = [
-          { lbl: "PE", val: pe, col: "#38bdf8" },
-          { lbl: "KE", val: ke, col: "#10b981" },
-          { lbl: "Total", val: totE, col: "#facc15" }
-        ];
-        bars.forEach(function(b, idx) {
-          const x = 240 + idx * 62;
-          const bh = Math.max(6, (b.val / Math.max(1, totE)) * 115);
-          ctx.fillStyle = b.col;
-          ctx.fillRect(x, H - 34 - bh, 36, bh);
-          ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 11px monospace";
-          ctx.fillText(b.lbl, x + 4, H - 16);
-          ctx.fillText(Math.round(b.val) + "J", x, H - 40 - bh);
-        });
+        drawChamberGrid(ctx, W, H, "ENERGY AUDIT LAB");
+        if (vars.h !== undefined || vars.height !== undefined) {
+          const m = Math.max(1, pick(["m", "mass"], 2));
+          const h = Math.max(2, pick(["h", "height"], 10));
+          const g = pick(["g"], 10);
+          const totE = m * g * h;
+          const frac = 0.5 * (1 + Math.cos(t * 2.2));
+          const pe = totE * frac;
+          const ke = totE - pe;
+          ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(35, 58); ctx.quadraticCurveTo(115, H - 15, 195, 58);
+          ctx.stroke();
+          const u = 0.5 * (1 + Math.sin(t * 1.1));
+          const bx = 35 + u * 160;
+          const by = 58 + (1 - Math.pow(2 * u - 1, 2)) * (H - 96);
+          ctx.fillStyle = "#f97316"; ctx.beginPath(); ctx.arc(bx, by, 10, 0, 6.28); ctx.fill();
+          const bars = [
+            { lbl: "PE", val: pe, col: "#38bdf8" },
+            { lbl: "KE", val: ke, col: "#10b981" },
+            { lbl: "Total", val: totE, col: "#facc15" }
+          ];
+          bars.forEach(function(b, idx) {
+            const x = 240 + idx * 62;
+            const bh = Math.max(6, (b.val / Math.max(1, totE)) * 115);
+            ctx.fillStyle = b.col;
+            ctx.fillRect(x, H - 34 - bh, 36, bh);
+            ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 11px monospace";
+            ctx.fillText(b.lbl, x + 4, H - 16);
+            ctx.fillText(Math.round(b.val) + "J", x, H - 40 - bh);
+          });
+        } else {
+          // Dynamic live energy bars driven directly by slider outputs (e.g. Collision KE or Rotational KE)
+          const list = (outVals && outVals.length) ? outVals : [{ label: "Energy", val: 50, unit: "J" }];
+          const maxV = Math.max(1, ...list.map(function(o) { return Math.abs(o.val); }));
+          const palette = ["#38bdf8", "#10b981", "#f97316", "#facc15"];
+          const barW = Math.min(78, Math.floor((W - 80) / list.length) - 24);
+          const startX = (W - (list.length * (barW + 24) - 24)) / 2;
+          list.forEach(function(o, i) {
+            const bh = Math.max(8, (Math.abs(o.val) / maxV) * 124);
+            const x = startX + i * (barW + 24);
+            const y = H - 38 - bh;
+            ctx.fillStyle = palette[i % palette.length];
+            ctx.fillRect(x, y, barW, bh);
+            ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.5;
+            ctx.strokeRect(x, y, barW, bh);
+            ctx.fillStyle = "#f8fafc"; ctx.font = "bold 11px monospace";
+            ctx.fillText(Number(o.val).toFixed(1) + (o.unit ? (" " + o.unit) : ""), x, y - 7);
+            ctx.fillStyle = "#cbd5e1"; ctx.font = "11px Segoe UI, sans-serif";
+            ctx.fillText(String(o.label).slice(0, 14), x, H - 16);
+          });
+        }
 
       } else if (scene === "vector") {
-        drawChamberGrid(ctx, W, H, "VECTOR RESOLVER LAB");
-        const ax = pick(["ax", "fx", "vx", "a"], 6);
-        const ay = pick(["ay", "fy", "vy", "b"], 8);
-        const ox = W / 2 - 40, oy = H - 40;
-        const sc = Math.min(12, 95 / Math.max(5, Math.hypot(ax, ay)));
-        drawLabArrow(ctx, ox, oy, ox + ax * sc, oy, "#38bdf8", "X=" + ax);
-        drawLabArrow(ctx, ox + ax * sc, oy, ox + ax * sc, oy - ay * sc, "#10b981", "Y=" + ay);
-        drawLabArrow(ctx, ox, oy, ox + ax * sc, oy - ay * sc, "#f97316", "R=" + Math.hypot(ax, ay).toFixed(1));
+        drawChamberGrid(ctx, W, H, "FORCE VECTOR LAB");
+        if (vars.fapp !== undefined) {
+          const fApp = Number(vars.fapp);
+          const fOpp = vars.fopp !== undefined ? Number(vars.fopp) : Number(vars.f || 0);
+          const m = Math.max(1, Number(vars.m || 10));
+          const fNet = fApp - fOpp;
+          const a = fNet / m;
+          const cx = W / 2, cy = H / 2 + 12;
+          ctx.fillStyle = "#0ea5e9"; ctx.fillRect(cx - 24, cy - 20, 48, 40);
+          ctx.strokeStyle = "#e0f2fe"; ctx.lineWidth = 2; ctx.strokeRect(cx - 24, cy - 20, 48, 40);
+          ctx.fillStyle = "#ffffff"; ctx.font = "bold 11px monospace"; ctx.fillText(m + "kg", cx - 14, cy + 4);
+          drawLabArrow(ctx, cx + 24, cy, cx + 24 + Math.min(120, fApp * 1.1), cy, "#10b981", "Fapp=" + fApp + "N");
+          if (fOpp > 0) drawLabArrow(ctx, cx - 24, cy, cx - 24 - Math.min(120, fOpp * 1.1), cy, "#ef4444", "f=" + fOpp + "N");
+          if (Math.abs(fNet) > 0.1) {
+            const dir = fNet >= 0 ? 1 : -1;
+            drawLabArrow(ctx, cx, cy - 34, cx + dir * Math.min(110, Math.abs(fNet) * 1.1), cy - 34, "#facc15", "Fnet=" + fNet + "N");
+          }
+          ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 11px monospace";
+          ctx.fillText("Fnet = " + fNet.toFixed(0) + " N  |  a = " + a.toFixed(2) + " m/s²", W - 235, 22);
+        } else if (vars.F !== undefined && vars.m1 !== undefined && vars.m2 !== undefined) {
+          const F = Number(vars.F);
+          const m1 = Math.max(1, Number(vars.m1));
+          const m2 = Math.max(1, Number(vars.m2));
+          const a1 = F / m1, a2 = F / m2;
+          const sep = Math.min(75, (t % 3.0) * 26);
+          const cy = H / 2 + 14;
+          const x1 = W / 2 - 42 - sep * Math.min(1.5, a1 / 3);
+          const x2 = W / 2 + 42 + sep * Math.min(1.5, a2 / 3);
+          ctx.fillStyle = "#38bdf8"; ctx.fillRect(x1 - 22, cy - 20, 44, 40);
+          ctx.fillStyle = "#f97316"; ctx.fillRect(x2 - 22, cy - 20, 44, 40);
+          ctx.fillStyle = "#ffffff"; ctx.font = "bold 11px monospace";
+          ctx.fillText(m1 + "kg", x1 - 14, cy + 4);
+          ctx.fillText(m2 + "kg", x2 - 14, cy + 4);
+          drawLabArrow(ctx, x1 - 22, cy - 26, x1 - 22 - Math.min(70, F * 0.4), cy - 26, "#38bdf8", "−F=" + F + "N");
+          drawLabArrow(ctx, x2 + 22, cy - 26, x2 + 22 + Math.min(70, F * 0.4), cy - 26, "#f97316", "+F=" + F + "N");
+          ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 11px monospace";
+          ctx.fillText("a1 = " + a1.toFixed(2) + " m/s²  |  a2 = " + a2.toFixed(2) + " m/s²", W - 255, 22);
+        } else {
+          const ax = pick(["ax", "fx", "vx", "a"], 6);
+          const ay = pick(["ay", "fy", "vy", "b"], 8);
+          const ox = W / 2 - 40, oy = H - 40;
+          const sc = Math.min(12, 95 / Math.max(5, Math.hypot(ax, ay)));
+          drawLabArrow(ctx, ox, oy, ox + ax * sc, oy, "#38bdf8", "X=" + ax);
+          drawLabArrow(ctx, ox + ax * sc, oy, ox + ax * sc, oy - ay * sc, "#10b981", "Y=" + ay);
+          drawLabArrow(ctx, ox, oy, ox + ax * sc, oy - ay * sc, "#f97316", "R=" + Math.hypot(ax, ay).toFixed(1));
+        }
 
       } else {
         // Generic live animated telemetry bars + pulse wave for ANY physics topic
