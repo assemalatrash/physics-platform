@@ -1721,26 +1721,36 @@
 
       } else if (scene === "ramp") {
         drawChamberGrid(ctx, W, H, "FORCES & INCLINED PLANE");
-        const deg = Math.max(0, Math.min(55, pick(["theta", "angle", "ang"], 30)));
-        const m = Math.max(1, pick(["m", "mass"], 5));
-        const mu = Math.max(0, pick(["mu", "f", "friction"], 0.1));
+        const deg = Math.max(0, Math.min(60, pick(["deg", "theta", "angle", "ang"], 30)));
         const g = pick(["g"], 10);
+        const wSlider = pick(["w", "W", "weight"], -1);
+        const m = wSlider > 0 ? (wSlider / g) : Math.max(1, pick(["m", "mass"], 5));
+        const mg = wSlider > 0 ? wSlider : (m * g);
+        const mu = Math.max(0, pick(["muk", "mus", "mu", "f", "friction"], 0));
         const rad = (deg * Math.PI) / 180;
-        const aNet = Math.max(0, g * (Math.sin(rad) - mu * Math.cos(rad)));
+        const aNet = deg === 0 ? 0 : Math.max(0, g * (Math.sin(rad) - mu * Math.cos(rad)));
 
-        const baseX = 70, baseY = H - 28, rampL = 260;
+        const baseX = 70, baseY = H - 36, rampL = 260;
         const topX = baseX + rampL * Math.cos(rad);
         const topY = baseY - rampL * Math.sin(rad);
 
-        ctx.fillStyle = "#1e293b";
-        ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(baseX, baseY); ctx.lineTo(topX, baseY); ctx.lineTo(topX, topY); ctx.closePath();
-        ctx.fill(); ctx.stroke();
+        if (deg < 0.5) {
+          // Flat Floor (0°)
+          ctx.fillStyle = "#334155";
+          ctx.fillRect(baseX - 20, baseY, rampL + 40, 10);
+          ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(baseX - 20, baseY); ctx.lineTo(baseX + rampL + 20, baseY); ctx.stroke();
+        } else {
+          ctx.fillStyle = "#1e293b";
+          ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(baseX, baseY); ctx.lineTo(topX, baseY); ctx.lineTo(topX, topY); ctx.closePath();
+          ctx.fill(); ctx.stroke();
+        }
 
-        const slideFrac = aNet > 0.05 ? ((0.5 * aNet * ((t % 3.2) ** 2)) % 18) / 18 : 0.35;
-        const bx = topX - (topX - baseX) * (0.18 + slideFrac * 0.65);
-        const by = topY + (baseY - topY) * (0.18 + slideFrac * 0.65);
+        const slideFrac = aNet > 0.05 ? ((0.5 * aNet * ((t % 3.2) ** 2)) % 18) / 18 : 0.45;
+        const bx = deg < 0.5 ? (baseX + rampL * 0.5) : (topX - (topX - baseX) * (0.18 + slideFrac * 0.65));
+        const by = deg < 0.5 ? baseY : (topY + (baseY - topY) * (0.18 + slideFrac * 0.65));
 
         ctx.save();
         ctx.translate(bx, by);
@@ -1749,13 +1759,15 @@
         ctx.fillRect(-16, -24, 32, 24);
         ctx.strokeStyle = "#ffedd5"; ctx.lineWidth = 2;
         ctx.strokeRect(-16, -24, 32, 24);
-        drawLabArrow(ctx, 0, -24, 0, -60, "#38bdf8", "N");
-        if (mu > 0.01) drawLabArrow(ctx, 16, -12, 48, -12, "#eab308", "f");
+        const nLen = Math.max(20, Math.round(42 * Math.cos(rad)));
+        drawLabArrow(ctx, 0, -24, 0, -24 - nLen, "#38bdf8", "N=" + (mg * Math.cos(rad)).toFixed(0) + "N");
+        if (mu > 0.01) drawLabArrow(ctx, 16, -12, 50, -12, "#eab308", "fk=" + (mu * mg * Math.cos(rad)).toFixed(0) + "N");
         ctx.restore();
-        drawLabArrow(ctx, bx, by - 10, bx, by + 34, "#ef4444", "mg=" + (m * g).toFixed(0) + "N");
+        drawLabArrow(ctx, bx, by - 10, bx, by + 30, "#ef4444", "W=" + mg.toFixed(0) + "N");
 
         ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 11px monospace";
-        ctx.fillText("a_net = " + aNet.toFixed(2) + " m/s²  |  θ = " + deg + "°", W - 220, 22);
+        const angleTxt = deg < 0.5 ? "0° (Flat)" : (deg + "°");
+        ctx.fillText("a_net = " + aNet.toFixed(2) + " m/s²  |  θ = " + angleTxt, W - 235, 22);
 
       } else if (scene === "pendulum" || scene === "spring") {
         drawChamberGrid(ctx, W, H, scene === "pendulum" ? "PENDULUM LAB" : "SPRING OSCILLATOR");
