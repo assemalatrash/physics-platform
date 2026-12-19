@@ -1,0 +1,146 @@
+You are an expert Physics Educator and JSON Content Architect. Based on the attached lesson material, output ONLY a single, strictly valid raw JSON object (NO markdown code fences, NO intro/outro text) to power our v9 `homework.html` Lab-Themed Guided Homework engine.
+
+### 1. Metadata
+- Topic: [LESSON_TOPIC]
+- Lab Code: [LAB_CODE] (e.g., Q2-G9-L2-HW)
+- Teacher: Assem Alatrash
+
+### 2. Required JSON Schema & Exact Integer Point Totals (TOTAL = 100 pts)
+{
+  "meta": {
+    "labCode": "[LAB_CODE]",
+    "topic": "[LESSON_TOPIC]",
+    "teacher": "Assem Alatrash"
+  },
+  "cheatSheet": {
+    "title": "[LESSON_TOPIC] — Complete Quick Cheat Sheet",
+    "formulas": [
+      {
+        "name": "Formula Name",
+        "html": "<div class=\"math-line\" style=\"margin:2px 0; font-size:0.95rem;\"><span class=\"math-token\">d =</span><span class=\"frac\"><span class=\"frac-num\"><span class=\"math-token\">1</span></span><span class=\"frac-den\"><span class=\"math-token\">2</span></span></span><span class=\"math-token\">· g · <span>t<sup>2</sup></span></span></div>"
+      }
+    ],
+    "constants": [
+      "<strong>Gravity:</strong> <span>g = 10 m/s<sup>2</sup></span> or <span>9.8 m/s<sup>2</sup></span> downward"
+    ],
+    "units": [
+      "<strong>Distance (d):</strong> m • <strong>Time (t):</strong> s • <strong>Speed (v):</strong> m/s"
+    ],
+    "tips": [
+      "3-Line Method: Line 1 Formula → Line 2 Substitution → Line 3 Value + Unit."
+    ]
+  },
+  "parts": [
+    {
+      "title": "Part 1 — Lab Mission: Conceptual Foundations",
+      "items": [
+        {
+          "type": "mcq | tf",
+          "points": 5,
+          "prompt": "Concise, scenario-driven lab challenge (avoid dry textbook repetition)...",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\">...</svg>",
+          "options": ["Option A", "Option B", "Option C", "Option D"],
+          "answer": 1,
+          "hint": "Scaffolded hint that guides reasoning without giving away the answer.",
+          "explanation": "Clear step-by-step explanation shown after Finish."
+        }
+      ]
+    },
+    {
+      "title": "Part 2 — Lab Chamber: Visual & Graph Analysis",
+      "items": [
+        {
+          "type": "mcq | numeric",
+          "points": 10,
+          "prompt": "Diagram-anchored analysis challenge...",
+          "svg": "<svg viewBox=\"0 0 420 155\" xmlns=\"http://www.w3.org/2000/svg\">...</svg>",
+          "options": ["..."],
+          "prefix": "d =",
+          "unit": "(m)",
+          "units": ["(m)", "(m/s)", "(m/s²)", "(s)"],
+          "answer": 1,
+          "hint": "Helpful visual reading hint.",
+          "explanation": "Clear explanation."
+        }
+      ]
+    },
+    {
+      "title": "Part 3 — Engineering Bench: Guided 3-Line Problem Solving",
+      "items": [
+        {
+          "type": "problem3line",
+          "points": 10,
+          "stepPoints": [3, 3, 3, 1],
+          "prompt": "Applied physics engineering/lab word problem...",
+          "svg": "<svg viewBox=\"0 0 420 135\" xmlns=\"http://www.w3.org/2000/svg\">...</svg>",
+          "tiles": ["d", "1/2", "g", "t", "v", "·"],
+          "line1": [
+            { "t": "text", "v": "<span>d =</span>" },
+            { "t": "slot", "id": "s1", "ans": "1/2" },
+            { "t": "slot", "id": "s2", "ans": "·" },
+            { "t": "slot", "id": "s3", "ans": "g" },
+            { "t": "slot", "id": "s4", "ans": "·" },
+            { "t": "text", "v": "<span>t<sup>2</sup></span>" }
+          ],
+          "line2": [
+            { "t": "text", "v": "<span>d =</span>" },
+            { "t": "frac", "num": [{ "t": "text", "v": "1" }], "den": [{ "t": "text", "v": "2" }] },
+            { "t": "text", "v": "<span>·</span>" },
+            { "t": "input", "id": "n1", "ans": [10, 9.8] },
+            { "t": "text", "v": "<span>·</span>" },
+            { "t": "input", "id": "n2", "ans": [4], "sup": "2" }
+          ],
+          "line3": {
+            "label": "d =",
+            "ans": [80, 78.4],
+            "unit": "(m)",
+            "units": ["(m)", "(s)", "(m/s)", "(m/s²)"]
+          },
+          "hint": "Guide the formula and substitution without giving the final number.",
+          "explanation": "Full 3-line worked solution."
+        }
+      ]
+    }
+  ]
+}
+
+### 3. Exact Scoring, Visual Density & Physics Rules
+1. **Exact Integer Point Totals (TOTAL = 100 pts, ZERO fractional points):**
+   - **Part 1:** Exactly **6 items × 5 pts = 30 pts** (mix `mcq` and `tf`, all with `hint` and `explanation`).
+   - **Part 2:** Exactly **3 items × 10 pts = 30 pts** (all anchored on crisp inline SVG diagrams/graphs).
+   - **Part 3:** Exactly **4 `problem3line` items × 10 pts = 40 pts**, each with `"stepPoints": [3, 3, 3, 1]` (3 pts Formula, 3 pts Substitution, 3 pts Numeric Answer, 1 pt Unit Dropdown).
+2. **Concise Scenario Framing & Compact SVGs (Never Truncate):**
+   - Frame questions as real-world / physics-lab missions rather than dry definitions.
+   - Include clean, lightweight inline SVG diagrams on **at least 60%–75% of questions** (3–4 SVGs in Part 1, all 3 in Part 2, all 4 in Part 3) so the file stays well within length limits and NEVER cuts off mid-JSON.
+   - Draw arrowheads as **explicit symmetric `<polygon>` triangles** centered strictly on the line endpoint. Zero overlapping text/arrows. Close every `<text>` and `</svg>` tag.
+3. **Concise & Comprehensive Cheat Sheet:** Include top-level `"cheatSheet"` covering all lesson formulas, constants, SI units, and practical solving strategies.
+4. **Gravity Tolerance & Unit Dropdown Hygiene:**
+   - Whenever gravity `g` applies, include BOTH `g = 10` and `g = 9.8` values in `"ans"` arrays (e.g., `[80, 78.4]`, and `[10, 9.8]` for the `g` box).
+   - Provide exactly 4 plausible parenthesized units in `units` / `line3.units` (e.g., `["(m)", "(s)", "(m/s)", "(m/s²)"]`) with ZERO physically equivalent units together, for BOTH standalone `numeric` and `problem3line` items.
+5. **3-Line Formula Tokens & Strict Physics Math:**
+   - Use explicit fractions (`1/2`, NEVER `0.5`) and centered dot (`·`, NEVER `*`).
+   - Wrap every `<sup>`/`<sub>` inside `<span>` (e.g., `<span>v<sub>f</sub></span>`, `<span>t<sup>2</sup></span>`).
+   - Use `{"t":"frac","num":[...],"den":[...]}` for stacked fractions, and `"sup": "2"` on squared substitution inputs.
+   - Include 2–3 distractor tiles in `"tiles"`, and verify EVERY `"slot"."ans"` matches an exact entry in `"tiles"`.
+   - **BOTH SIDES OF EQUATION REQUIRED IN `problem3line` (Exam Standard):**
+     - `line1` MUST include BOTH sides of the formula AND the `=` sign (e.g., `ωf = ωi + α · t` or `d = v · t`, NEVER just the right-hand side `ωi + α · t`), and EVERY token in `line1` (`ωf`, `=`, `ωi`, `+`, `α`, `·`, `t`) MUST appear in `tiles` along with 2–3 distractors.
+     - `line2` MUST be non-empty and include BOTH sides of the substitution equation AND the `=` sign (e.g., `ωf = 6 + 3 · 5`).
+     - `line3.label` MUST be the target variable symbol with `=` (e.g., `"ωf ="`), NEVER `"Answer ="`.
+   - **STRICT TOKEN SCHEMA:** In `problem3line`, ALWAYS use `"t": "text"` (NEVER `"txt"`), `"t": "input"` (NEVER `"num"`), unique `"id"` on every `slot` (`"s1"`, `"s2"`, ...) and `input` (`"n1"`, `"n2"`, ...), and `"label"` (NEVER `"prefix"`) in `line3`.
+
+### 4. Strict JSON Syntax Guardrails (MANDATORY SELF-CHECK)
+- 100% strict valid JSON (starts with `{`, ends with `}`, NO markdown fences).
+- Every `"` inside HTML/SVG strings is escaped as `\"`.
+- Every SVG uses plain `xmlns=\"http://www.w3.org/2000/svg\"`.
+- Exact totals: `6×5 (30) + 3×10 (30) + 4×10 (40) = 100`.
+
+### 6. CRITICAL ANTI-CORRUPTION & EXAM-STANDARD QUALITY GUARDRAILS (MANDATORY!)
+1. **ZERO Placeholder Dots or Missing Givens:** NEVER output `· = ·`, `if · wheel`, or missing numbers in any prompt, option, or explanation. Every numerical given in a physics problem MUST be explicitly stated with its SI unit (e.g., `ωi = 0 rad/s`, `α = 2 rad/s²`, `θ = 9 rad`).
+2. **NEVER Replace Normal Digits with Superscripts:** NEVER write `³ rad/s` or `³6 rad/s` for `3` or `36`. Superscripts (`<sup>2</sup>`, `<sup>3</sup>`) are strictly for units (`m/s<sup>2</sup>`, `rad/s<sup>2</sup>`, `m<sup>3</sup>`) and exponents (`t<sup>2</sup>`, `ω<sub>f</sub><sup>2</sup>`). NEVER leave raw `^2` or `^3` in text.
+3. **Complete Units on ALL SVG Labels & Exam-Grade Graphs:**
+   - Every numerical given shown inside an `<svg>` diagram MUST include its SI unit (e.g., `ωi = 6 rad/s`, `α = 3 rad/s²`, `t = 5 s` — NEVER `ωi = 6` without a unit).
+   - Every coordinate graph in `<svg>` MUST display numeric tick marks on both axes and labeled coordinate points, without dumping raw data strings in the graph title.
+4. **Scannable, Student-Friendly Layout (NO Wall-of-Text):**
+   - Separate the scenario/givens from the final question sentence so the question stands out clearly.
+   - Whenever 3 or more sequential measurements are given (e.g., `t = 0, 1, 2, 3 s`), ALWAYS place them in a structured HTML `<table class="data-table">` rather than a single run-on line.
+Output ONLY the raw JSON object.
