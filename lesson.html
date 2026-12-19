@@ -4152,12 +4152,12 @@
           leftCol = cardsHtml + rawBodyHtml + formulaHtml + svgHtml + interactiveHtml;
           rightCol = cpHtml;
         } else if (interactiveHtml || svgHtml) {
-          const leftContent = cardsHtml + rawBodyHtml + formulaHtml;
-          if (leftContent) {
-            leftCol = leftContent;
+          const hasSubstantialText = Boolean(rawBodyHtml || formulaHtml);
+          if (hasSubstantialText) {
+            leftCol = cardsHtml + rawBodyHtml + formulaHtml;
             rightCol = interactiveHtml + svgHtml;
           } else {
-            leftCol = interactiveHtml + svgHtml;
+            leftCol = cardsHtml + interactiveHtml + svgHtml;
             rightCol = "";
           }
         } else {
