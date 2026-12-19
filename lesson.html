@@ -1453,7 +1453,7 @@
 
         // Strobe trail dots (every 0.3s)
         for (let st = 0; st < curT; st += Math.max(0.2, tFall / 6)) {
-          const sy = topY + (0.5 * gVal * st * st / hVal) * (spanY - 18);
+          const sy = topY + ((viVal * st + 0.5 * gVal * st * st) / hVal) * (spanY - 18);
           ctx.fillStyle = "rgba(56, 189, 248, 0.35)";
           ctx.beginPath(); ctx.arc(165, sy, 6, 0, 6.28); ctx.fill();
         }
@@ -2230,7 +2230,16 @@
       const savedCp = cpState[String(slideNum)];
       let st = labInteracted["pt_" + slideIdx] || {};
       if (!st.ran && savedCp && savedCp.submitted && !isTeacherPreview) {
-        const parsedChoice = Number(savedCp.answer);
+        const rawAns = String(savedCp.answer || "").trim();
+        let parsedChoice = Number(rawAns);
+        if (!Number.isFinite(parsedChoice) && /^Predict:\s*/i.test(rawAns)) {
+          const cleanTxt = rawAns.replace(/^Predict:\s*/i, "").trim().toLowerCase();
+          const idx = (pt.predictions || []).findIndex(function(p) {
+            return String(p || "").replace(/<[^>]*>/g, "").trim().toLowerCase() === cleanTxt ||
+                   String(p || "").trim().toLowerCase() === cleanTxt;
+          });
+          if (idx >= 0) parsedChoice = idx;
+        }
         st = {
           choice: Number.isFinite(parsedChoice) ? parsedChoice : (savedCp.correct ? Number(pt.correctIndex) : -1),
           ran: true,

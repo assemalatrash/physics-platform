@@ -1550,7 +1550,15 @@
     let currentSubId = "";
     let submitSucceeded = false;
 
-    function storeKey() { return "phys_quiz_" + LAB_CODE; }
+    function storeKey() {
+      if (typeof isTeacherPreview !== "undefined" && isTeacherPreview) {
+        return "phys_quiz_preview_" + LAB_CODE;
+      }
+      const sid = (typeof identity !== "undefined" && identity && identity.studentId)
+        ? String(identity.studentId).trim().toUpperCase().replace(/\s+/g, "")
+        : "ANON";
+      return "phys_quiz_" + LAB_CODE + "_" + sid;
+    }
 
     function loadProgress() {
       try { quizState = JSON.parse(localStorage.getItem(storeKey()) || "{}"); } catch (e) { quizState = {}; }
@@ -1573,7 +1581,10 @@
           const chip = document.getElementById("sessionChip");
           if (sessionMode === "REVIEW") {
             chip.className = "status-chip review";
-            chip.textContent = "📖 Closed";
+            chip.textContent = "📖 REVIEW";
+          } else if (sessionMode === "CLOSED") {
+            chip.className = "status-chip locked";
+            chip.textContent = "🔒 Closed";
           } else {
             chip.className = "status-chip";
             chip.textContent = "🎯 Open";
@@ -2031,7 +2042,8 @@
         return;
       }
       if (chip) {
-        if (sessionMode === "REVIEW") { chip.className = "status-chip review"; chip.textContent = "📖 Closed"; }
+        if (sessionMode === "REVIEW") { chip.className = "status-chip review"; chip.textContent = "📖 REVIEW"; }
+        else if (sessionMode === "CLOSED") { chip.className = "status-chip locked"; chip.textContent = "🔒 Closed"; }
         else { chip.className = "status-chip"; chip.textContent = "🎯 Open"; }
       }
       updateCheatSheetVisibility(true);
@@ -2048,13 +2060,14 @@
     (async function boot() {
       const data = await loadJsonPayload("QUIZ");
       if (!data) return;
-      loadProgress();
       const handledPreview = await tryStartTeacherPreview(function() {
         sessionMode = "LIVE";
+        loadProgress();
         renderQuiz();
       });
       if (handledPreview) return;
       initIdentityUI(function(sess) {
+        loadProgress();
         sessionMode = (sess && sess.mode) ? String(sess.mode).toUpperCase() : "LOCKED";
         applyQuizSessionState();
       });

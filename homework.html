@@ -2195,7 +2195,15 @@
     let currentSubId = "";
     let submitSucceeded = false;
 
-    function storeKey() { return "phys_hw_" + LAB_CODE; }
+    function storeKey() {
+      if (typeof isTeacherPreview !== "undefined" && isTeacherPreview) {
+        return "phys_hw_preview_" + LAB_CODE;
+      }
+      const sid = (typeof identity !== "undefined" && identity && identity.studentId)
+        ? String(identity.studentId).trim().toUpperCase().replace(/\s+/g, "")
+        : "ANON";
+      return "phys_hw_" + LAB_CODE + "_" + sid;
+    }
 
     function loadProgress() {
       try { hwState = JSON.parse(localStorage.getItem(storeKey()) || "{}"); } catch (e) { hwState = {}; }
@@ -2219,6 +2227,9 @@
           if (sessionMode === "REVIEW") {
             chip.className = "status-chip review";
             chip.textContent = "📖 REVIEW";
+          } else if (sessionMode === "CLOSED") {
+            chip.className = "status-chip locked";
+            chip.textContent = "🔒 Closed";
           } else {
             chip.className = "status-chip";
             chip.textContent = "📝 Open";
@@ -2690,6 +2701,7 @@
       }
       if (chip) {
         if (sessionMode === "REVIEW") { chip.className = "status-chip review"; chip.textContent = "📖 REVIEW"; }
+        else if (sessionMode === "CLOSED") { chip.className = "status-chip locked"; chip.textContent = "🔒 Closed"; }
         else { chip.className = "status-chip"; chip.textContent = "📝 Open"; }
       }
       updateCheatSheetVisibility(true);
@@ -2707,14 +2719,15 @@
       initThemeAndSfx();
       const data = await loadJsonPayload("HW");
       if (!data) return;
-      loadProgress();
       loadGamifyState();
       const handledPreview = await tryStartTeacherPreview(function() {
         sessionMode = "LIVE";
+        loadProgress();
         renderHomework();
       });
       if (handledPreview) return;
       initIdentityUI(function(sess) {
+        loadProgress();
         sessionMode = (sess && sess.mode) ? String(sess.mode).toUpperCase() : "LOCKED";
         applyHWSessionState();
       });
