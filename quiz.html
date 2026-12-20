@@ -918,6 +918,36 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
 
+    /* Subtle Elastic, Ripple & Glow Micro-Interactions (Non-Distracting) */
+    .btn, .opt-btn, .tile-chip, .av-card, .hud-toggle-btn {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn:hover:not(:disabled),
+    .opt-btn:hover:not(:disabled),
+    .tile-chip:hover,
+    .av-card:hover {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease, filter 0.16s ease, border-color 0.16s ease;
+    }
+    .btn:active:not(:disabled),
+    .opt-btn:active:not(:disabled),
+    .tile-chip:active,
+    .av-card:active {
+      transform: translateY(3px) scale(0.97) !important;
+    }
+    .ui-ripple {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      background: rgba(255, 255, 255, 0.42);
+      transform: scale(0);
+      animation: uiRippleAnim 0.46s ease-out forwards;
+      z-index: 3;
+    }
+    @keyframes uiRippleAnim {
+      to { transform: scale(2.8); opacity: 0; }
+    }
+
   </style>
 </head>
 <body>
@@ -959,7 +989,7 @@
     </div>
   </div>
 
-  <section class="id-drawer" id="idDrawer">
+  <section class="id-drawer collapsed" id="idDrawer">
     <div class="id-drawer-inner">
       <h2>🎓 Student Sign-In (Teacher Assem Alatrash)</h2>
       <div class="id-grid">
@@ -1236,6 +1266,21 @@
       SoundFX.syncBtn();
     }
 
+    document.addEventListener("pointerdown", function(ev) {
+      const target = ev.target && ev.target.closest ? ev.target.closest(".btn, .opt-btn, .av-card, .hud-toggle-btn") : null;
+      if (!target || target.disabled) return;
+      const r = target.getBoundingClientRect();
+      const size = Math.max(r.width, r.height) * 0.6;
+      const rip = document.createElement("span");
+      rip.className = "ui-ripple";
+      rip.style.width = size + "px";
+      rip.style.height = size + "px";
+      rip.style.left = (ev.clientX - r.left - size / 2) + "px";
+      rip.style.top = (ev.clientY - r.top - size / 2) + "px";
+      target.appendChild(rip);
+      setTimeout(function() { rip.remove(); }, 480);
+    }, { passive: true });
+
     function launchConfetti() {
       const old = document.getElementById("confettiCanvas");
       if (old) old.remove();
@@ -1396,7 +1441,10 @@
           identity = { className: "TEACHER PREVIEW", studentName: TEACHER_NAME + " (Preview)", studentId: "TEACHER", isNew: false };
           toggleDrawer(false);
           const stuChip = document.getElementById("studentChip");
-          if (stuChip) stuChip.textContent = "👨‍🏫 " + TEACHER_NAME + " (Preview)";
+          if (stuChip) {
+            const av = getCurrentAvatar();
+            stuChip.innerHTML = '<span class="stu-av-icon">' + av.svg + '</span><span>👨‍🏫 ' + escapeHtml(TEACHER_NAME) + ' (Preview)</span>';
+          }
           const editBtn = document.getElementById("editIdBtn");
           if (editBtn) editBtn.style.display = "none";
           const sessChip = document.getElementById("sessionChip");

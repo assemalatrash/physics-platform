@@ -1177,65 +1177,236 @@
       box-shadow: 0 3px 0 #090e1a;
     }
 
-    /* 3D Stage Checkpoint Track & Perched Avatar Runner */
+    /* 3D Game Adventure Progress Road & Full-Body Expressive Avatar Runner */
     .pill-strip {
-      padding: 58px 6px 12px;
-      gap: 9px;
-      align-items: flex-end;
+      position: relative;
+      padding: 68px 18px 22px;
+      gap: 0;
+      align-items: center;
+      justify-content: flex-start;
+      background: linear-gradient(180deg, rgba(224, 242, 254, 0.35) 0%, rgba(241, 245, 249, 0.55) 100%);
+      border: 2px dashed rgba(148, 163, 184, 0.45);
+      border-radius: 18px;
+      overflow-x: auto;
+      overflow-y: visible;
+    }
+    body[data-theme="space"] .pill-strip {
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.08) 0%, rgba(30, 41, 66, 0.55) 100%);
+      border-color: rgba(56, 189, 248, 0.25);
+    }
+    .road-node-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      flex: 0 0 auto;
+    }
+    .road-link {
+      width: 22px;
+      height: 8px;
+      margin: 0 -2px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      box-shadow: inset 0 2px 3px rgba(15, 23, 42, 0.14);
+      position: relative;
+      z-index: 1;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+    .road-link.done {
+      background: linear-gradient(90deg, #10b981 0%, #38bdf8 100%);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.45);
+    }
+    .road-link.active {
+      background: linear-gradient(90deg, #38bdf8 0%, #818cf8 100%);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+    }
+    body[data-theme="space"] .road-link {
+      background: #273554;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45);
     }
     .slide-pill {
       position: relative;
-      width: 38px; height: 34px; min-width: 38px; flex: 0 0 38px;
-      border-radius: 11px;
-      border: 2.5px solid #cbd5e1;
-      box-shadow: 0 4px 0 #cbd5e1;
-      font-size: 0.84rem;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      width: 42px; height: 42px; min-width: 42px; flex: 0 0 42px;
+      border-radius: 50%;
+      border: 3px solid #cbd5e1;
+      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+      color: #334155;
+      box-shadow: 0 5px 0 #cbd5e1, 0 8px 14px rgba(15, 23, 42, 0.10);
+      font-size: 0.9rem;
+      font-weight: 800;
+      z-index: 2;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease;
       overflow: visible;
     }
-    .slide-pill:hover { transform: translateY(-2px); }
+    .road-node-wrap.wave-up .slide-pill { margin-top: -12px; }
+    .road-node-wrap.wave-down .slide-pill { margin-top: 10px; }
+    .slide-pill:hover {
+      transform: translateY(-4px) scale(1.09);
+      box-shadow: 0 8px 0 #94a3b8, 0 0 16px rgba(56, 189, 248, 0.35);
+    }
+    .slide-pill:active {
+      transform: translateY(2px) scale(0.94);
+    }
+    .slide-pill.finish-node {
+      border-color: #f59e0b;
+      background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+      color: #92400e;
+      box-shadow: 0 5px 0 #d97706;
+    }
     .slide-pill.done {
       background: linear-gradient(180deg, #34d399 0%, #10b981 100%);
       color: #052e16;
       border-color: #059669;
-      box-shadow: 0 4px 0 #047857;
+      box-shadow: 0 5px 0 #047857, 0 0 12px rgba(16, 185, 129, 0.28);
     }
     .slide-pill.current {
       background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
       color: #ffffff;
-      border-color: #0369a1;
-      box-shadow: 0 4px 0 #1e3a8a, 0 0 14px rgba(56, 189, 248, 0.65);
-      transform: scale(1.08);
+      border-color: #e0f2fe;
+      box-shadow: 0 5px 0 #1e3a8a, 0 0 0 5px rgba(56, 189, 248, 0.28), 0 0 20px rgba(56, 189, 248, 0.65);
+      transform: scale(1.13);
+      z-index: 4;
     }
     body[data-theme="space"] .slide-pill {
-      background: #1e2942;
-      border-color: #3e5485;
-      box-shadow: 0 4px 0 #090e1a;
+      background: linear-gradient(180deg, #273554 0%, #1a243b 100%);
+      border-color: #475d8c;
+      box-shadow: 0 5px 0 #090e1a;
       color: #cbd5e1;
     }
     body[data-theme="space"] .slide-pill.done {
       background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
       color: #052e16;
       border-color: #86efac;
-      box-shadow: 0 4px 0 #14532d;
+      box-shadow: 0 5px 0 #14532d, 0 0 14px rgba(34, 197, 94, 0.35);
     }
     body[data-theme="space"] .slide-pill.current {
       background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
       color: #ffffff;
       border-color: #bae6fd;
-      box-shadow: 0 4px 0 #0c4a6e, 0 0 16px rgba(56, 189, 248, 0.75);
+      box-shadow: 0 5px 0 #0c4a6e, 0 0 0 5px rgba(56, 189, 248, 0.26), 0 0 22px rgba(56, 189, 248, 0.72);
     }
+
+    /* Full-Body Expressive Runner Character */
     .track-runner {
       position: absolute;
       left: 50%;
-      top: -33px;
+      top: -49px;
       transform: translateX(-50%);
+      width: 36px;
+      height: 46px;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 5px rgba(15, 23, 42, 0.32));
+      will-change: transform;
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .runner-mood {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      font-size: 0.85rem;
+      line-height: 1;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 1px 3px;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.18);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    body[data-theme="space"] .runner-mood {
+      background: #0f172a;
+      border-color: #38bdf8;
+    }
+    .runner-body {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .runner-head {
       width: 30px;
       height: 30px;
-      pointer-events: none;
-      filter: drop-shadow(0 3px 4px rgba(15, 23, 42, 0.35));
-      will-change: transform;
-      z-index: 5;
+      position: relative;
+      z-index: 2;
+    }
+    .runner-arm, .runner-leg {
+      position: absolute;
+      background: #334155;
+      border-radius: 999px;
+      z-index: 1;
+      transform-origin: top center;
+    }
+    body[data-theme="space"] .runner-arm,
+    body[data-theme="space"] .runner-leg {
+      background: #bae6fd;
+    }
+    .runner-arm {
+      width: 5px;
+      height: 13px;
+      top: 18px;
+    }
+    .runner-arm.left { left: 1px; transform: rotate(24deg); }
+    .runner-arm.right { right: 1px; transform: rotate(-24deg); }
+    .runner-leg {
+      width: 5.5px;
+      height: 12px;
+      top: 30px;
+    }
+    .runner-leg.left { left: 11px; transform: rotate(8deg); }
+    .runner-leg.right { right: 11px; transform: rotate(-8deg); }
+
+    /* Varied Body Poses for Normal Steps */
+    .track-runner.pose-stride .runner-arm.left { animation: armSwingL 0.42s ease-in-out; }
+    .track-runner.pose-stride .runner-arm.right { animation: armSwingR 0.42s ease-in-out; }
+    .track-runner.pose-stride .runner-leg.left { animation: legSwingL 0.42s ease-in-out; }
+    .track-runner.pose-stride .runner-leg.right { animation: legSwingR 0.42s ease-in-out; }
+
+    .track-runner.pose-wave .runner-arm.right {
+      transform: rotate(-145deg);
+      animation: armWave 0.48s ease-in-out 1;
+    }
+    .track-runner.pose-cheer .runner-arm.left { transform: rotate(148deg); }
+    .track-runner.pose-cheer .runner-arm.right { transform: rotate(-148deg); }
+    .track-runner.pose-rocket .runner-arm.left { transform: rotate(55deg); }
+    .track-runner.pose-rocket .runner-arm.right { transform: rotate(-55deg); }
+    .track-runner.pose-rocket .runner-leg.left { transform: rotate(22deg); }
+    .track-runner.pose-rocket .runner-leg.right { transform: rotate(22deg); }
+    .track-runner.pose-skip .runner-leg.left { transform: rotate(-32deg); }
+    .track-runner.pose-skip .runner-leg.right { transform: rotate(36deg); }
+    .track-runner.pose-chaos .runner-arm.left { transform: rotate(160deg); }
+    .track-runner.pose-chaos .runner-arm.right { transform: rotate(-160deg); }
+    .track-runner.pose-chaos .runner-leg.left { transform: rotate(-42deg); }
+    .track-runner.pose-chaos .runner-leg.right { transform: rotate(42deg); }
+
+    @keyframes armSwingL {
+      0%, 100% { transform: rotate(24deg); }
+      35% { transform: rotate(-48deg); }
+      70% { transform: rotate(44deg); }
+    }
+    @keyframes armSwingR {
+      0%, 100% { transform: rotate(-24deg); }
+      35% { transform: rotate(48deg); }
+      70% { transform: rotate(-44deg); }
+    }
+    @keyframes legSwingL {
+      0%, 100% { transform: rotate(8deg); }
+      35% { transform: rotate(-38deg); }
+      70% { transform: rotate(34deg); }
+    }
+    @keyframes legSwingR {
+      0%, 100% { transform: rotate(-8deg); }
+      35% { transform: rotate(38deg); }
+      70% { transform: rotate(-34deg); }
+    }
+    @keyframes armWave {
+      0% { transform: rotate(-110deg); }
+      30% { transform: rotate(-158deg); }
+      60% { transform: rotate(-122deg); }
+      100% { transform: rotate(-145deg); }
     }
     .track-runner.pop-in {
       animation: runnerHop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -1244,6 +1415,52 @@
       0% { transform: translateX(-50%) translateY(6px) scale(0.85); }
       45% { transform: translateX(-50%) translateY(-12px) scale(1.14) rotate(-5deg); }
       100% { transform: translateX(-50%) translateY(0) scale(1) rotate(0deg); }
+    }
+
+    /* Subtle Playful Spark Puffs for Big Jumps */
+    .jump-spark {
+      position: fixed;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 210;
+      animation: sparkBurst 0.52s ease-out forwards;
+    }
+    @keyframes sparkBurst {
+      0% { opacity: 0.95; transform: translate(0, 0) scale(1); }
+      100% { opacity: 0; transform: translate(var(--sx, 0px), var(--sy, -18px)) scale(0.15); }
+    }
+
+    /* Subtle Elastic, Ripple & Glow Micro-Interactions (Non-Distracting) */
+    .btn, .opt-btn, .tile-chip, .av-card, .slide-pill, .hud-toggle-btn {
+      position: relative;
+      overflow: hidden;
+    }
+    .slide-pill { overflow: visible; }
+    .btn:hover:not(:disabled),
+    .opt-btn:hover:not(:disabled),
+    .tile-chip:hover,
+    .av-card:hover {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease, filter 0.16s ease, border-color 0.16s ease;
+    }
+    .btn:active:not(:disabled),
+    .opt-btn:active:not(:disabled),
+    .tile-chip:active,
+    .av-card:active {
+      transform: translateY(3px) scale(0.97) !important;
+    }
+    .ui-ripple {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      background: rgba(255, 255, 255, 0.42);
+      transform: scale(0);
+      animation: uiRippleAnim 0.46s ease-out forwards;
+      z-index: 3;
+    }
+    @keyframes uiRippleAnim {
+      to { transform: scale(2.8); opacity: 0; }
     }
 
     /* Shake, Streak Pulse & Floating Reward Popups */
@@ -4180,22 +4397,87 @@
       } catch (e) {}
     }
 
+    const RUNNER_STEP_MODES = [
+      { pose: "pose-stride", mood: "😄", label: "stride" },
+      { pose: "pose-wave",   mood: "😉", label: "wave"   },
+      { pose: "pose-flip",   mood: "🤩", label: "flip"   },
+      { pose: "pose-rocket", mood: "😎", label: "rocket" },
+      { pose: "pose-skip",   mood: "🥳", label: "skip"   },
+      { pose: "pose-cheer",  mood: "😊", label: "cheer"  }
+    ];
+    let runnerStepSeq = 0;
+
+    function buildRunnerHtml(poseCls, moodEmoji) {
+      const avSvg = getCurrentAvatar().svg;
+      return '<span class="track-runner ' + (poseCls || "pose-stride") + '">' +
+        '<span class="runner-mood">' + (moodEmoji || "😄") + '</span>' +
+        '<span class="runner-body">' +
+          '<span class="runner-arm left"></span>' +
+          '<span class="runner-arm right"></span>' +
+          '<span class="runner-leg left"></span>' +
+          '<span class="runner-leg right"></span>' +
+          '<span class="runner-head">' + avSvg + '</span>' +
+        '</span>' +
+      '</span>';
+    }
+
+    function spawnJumpSparks(x, y, count) {
+      const colors = ["#38bdf8", "#facc15", "#34d399", "#a78bfa", "#fb7185"];
+      const n = count || 5;
+      for (let i = 0; i < n; i++) {
+        const sp = document.createElement("span");
+        sp.className = "jump-spark";
+        sp.style.left = (x + (Math.random() - 0.5) * 18) + "px";
+        sp.style.top = (y + (Math.random() - 0.5) * 12) + "px";
+        sp.style.background = colors[i % colors.length];
+        sp.style.setProperty("--sx", ((Math.random() - 0.5) * 44).toFixed(1) + "px");
+        sp.style.setProperty("--sy", (-14 - Math.random() * 26).toFixed(1) + "px");
+        document.body.appendChild(sp);
+        setTimeout(function() { sp.remove(); }, 560);
+      }
+    }
+
+    // Subtle non-distracting click ripple on tactile buttons/cards
+    document.addEventListener("pointerdown", function(ev) {
+      const target = ev.target && ev.target.closest ? ev.target.closest(".btn, .opt-btn, .av-card, .hud-toggle-btn") : null;
+      if (!target || target.disabled) return;
+      const r = target.getBoundingClientRect();
+      const size = Math.max(r.width, r.height) * 0.6;
+      const rip = document.createElement("span");
+      rip.className = "ui-ripple";
+      rip.style.width = size + "px";
+      rip.style.height = size + "px";
+      rip.style.left = (ev.clientX - r.left - size / 2) + "px";
+      rip.style.top = (ev.clientY - r.top - size / 2) + "px";
+      target.appendChild(rip);
+      setTimeout(function() { rip.remove(); }, 480);
+    }, { passive: true });
+
     function updateNavPillsInPlace() {
       const strip = document.querySelector(".pill-strip");
       if (!strip || !LAB_DATA) return;
       const total = totalSlidesCount();
-      const curAvSvg = getCurrentAvatar().svg;
+      const mode = RUNNER_STEP_MODES[runnerStepSeq % RUNNER_STEP_MODES.length];
       strip.innerHTML = Array.from({ length: total }, function(_, i) {
         const isLock = isSlideLocked(i);
         const st = cpState[String(i + 1)];
         const isDone = st && st.submitted;
+        const isFinish = i === total - 1;
         let cls = "slide-pill";
         if (i === currentSlideIdx) cls += " current";
         if (isLock) cls += " locked";
         else if (isDone) cls += " done";
-        const runnerHtml = (i === currentSlideIdx) ? ('<span class="track-runner">' + curAvSvg + '</span>') : "";
-        const label = isLock ? "🔒" : (isDone ? "✓" : (i === total - 1 ? "★" : String(i + 1)));
-        return '<button class="' + cls + '" data-pill-idx="' + i + '" title="Slide ' + (i + 1) + '" onclick="goSlide(' + i + ')">' + runnerHtml + label + '</button>';
+        else if (isFinish) cls += " finish-node";
+        const waveCls = i % 2 === 1 ? " wave-up" : " wave-down";
+        const runnerHtml = (i === currentSlideIdx) ? buildRunnerHtml(mode.pose, mode.mood) : "";
+        const label = isLock ? "🔒" : (isDone ? "✓" : (isFinish ? "★" : String(i + 1)));
+        const linkHtml = i < total - 1
+          ? ('<span class="road-link' + (isDone ? " done" : (i < currentSlideIdx ? " active" : "")) + '"></span>')
+          : "";
+        return '<div class="road-node-wrap' + waveCls + '">' +
+          '<button class="' + cls + '" data-pill-idx="' + i + '" title="Slide ' + (i + 1) + '" onclick="goSlide(' + i + ')">' + runnerHtml + label + '</button>' +
+          linkHtml +
+        '</div>';
       }).join("");
     }
 
@@ -4204,6 +4486,8 @@
       if (!strip) return;
       const runner = strip.querySelector(".track-runner");
       if (!runner) return;
+      const moodEl = runner.querySelector(".runner-mood");
+
       if (fromIdx === null || fromIdx === undefined || fromIdx === toIdx) {
         runner.classList.add("pop-in");
         return;
@@ -4214,31 +4498,78 @@
         runner.classList.add("pop-in");
         return;
       }
-      // Keep the target pill visible inside horizontally scrollable strips
+
       const stripRect = strip.getBoundingClientRect();
       const fromRect = fromPill.getBoundingClientRect();
       const toRect = toPill.getBoundingClientRect();
       const dx = (fromRect.left + fromRect.width / 2) - (toRect.left + toRect.width / 2);
       const dist = Math.abs(toIdx - fromIdx);
-      const arcH = Math.min(24, 15 + dist * 2.5);
       const dir = toIdx > fromIdx ? 1 : -1;
-      const dur = Math.min(620, 390 + dist * 32);
 
-      // Build smooth parabolic flight keyframes from old pill -> peak -> new pill + landing squash
-      runner.animate([
-        { transform: "translate(calc(-50% + " + dx.toFixed(1) + "px), 0px) scale(1.06, 0.90) rotate(" + (dir * -10) + "deg)", offset: 0 },
-        { transform: "translate(calc(-50% + " + (dx * 0.72).toFixed(1) + "px), -" + (arcH * 0.82).toFixed(1) + "px) scale(0.95, 1.12) rotate(" + (dir * 8) + "deg)", offset: 0.28 },
-        { transform: "translate(calc(-50% + " + (dx * 0.45).toFixed(1) + "px), -" + arcH.toFixed(1) + "px) scale(1.14, 1.14) rotate(" + (dir * 4) + "deg)", offset: 0.52 },
-        { transform: "translate(calc(-50% + " + (dx * 0.14).toFixed(1) + "px), -" + (arcH * 0.48).toFixed(1) + "px) scale(0.96, 1.08) rotate(" + (dir * -4) + "deg)", offset: 0.80 },
-        { transform: "translate(-50%, 3px) scale(1.14, 0.86) rotate(0deg)", offset: 0.92 },
-        { transform: "translate(-50%, 0px) scale(1, 1) rotate(0deg)", offset: 1 }
-      ], {
-        duration: dur,
-        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-        fill: "none"
-      });
+      if (dist >= 2) {
+        // Playful chaotic multi-bounce / spin jump for skipping 2+ slides!
+        runner.classList.remove("pose-stride", "pose-wave", "pose-flip", "pose-rocket", "pose-skip", "pose-cheer");
+        runner.classList.add("pose-chaos");
+        const finalMood = moodEl ? moodEl.textContent : "😄";
+        if (moodEl) moodEl.textContent = "😮";
+        setTimeout(function() { if (moodEl) moodEl.textContent = "😵"; }, 220);
+        setTimeout(function() {
+          if (moodEl) moodEl.textContent = finalMood;
+          runner.classList.remove("pose-chaos");
+        }, 700);
 
-      // Ensure target pill stays in view if strip scrolls on narrow screens
+        const midY = -30 - Math.min(18, dist * 3);
+        const spins = dir * (Math.random() > 0.45 ? 360 : -360);
+        const wob = (Math.random() > 0.5 ? 1 : -1) * 14;
+        runner.animate([
+          { transform: "translate(calc(-50% + " + dx.toFixed(1) + "px), 0px) scale(1.15, 0.80) rotate(" + (dir * -16) + "deg)", offset: 0 },
+          { transform: "translate(calc(-50% + " + (dx * 0.72).toFixed(1) + "px), " + (midY * 0.9).toFixed(1) + "px) scale(0.90, 1.18) rotate(" + (spins * 0.45).toFixed(0) + "deg)", offset: 0.24 },
+          { transform: "translate(calc(-50% + " + (dx * 0.48).toFixed(1) + "px), " + (midY * 0.42).toFixed(1) + "px) scale(1.14, 0.88) rotate(" + (spins * 0.75 + wob).toFixed(0) + "deg)", offset: 0.48 },
+          { transform: "translate(calc(-50% + " + (dx * 0.22).toFixed(1) + "px), " + (midY * 1.05).toFixed(1) + "px) scale(0.92, 1.15) rotate(" + (spins + wob * -0.5).toFixed(0) + "deg)", offset: 0.72 },
+          { transform: "translate(-50%, 5px) scale(1.22, 0.78) rotate(" + spins + "deg)", offset: 0.88 },
+          { transform: "translate(-50%, 0px) scale(1, 1) rotate(" + spins + "deg)", offset: 1 }
+        ], {
+          duration: Math.min(780, 620 + dist * 20),
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          fill: "none"
+        });
+        spawnJumpSparks(fromRect.left + fromRect.width / 2, fromRect.top, 4);
+        setTimeout(function() {
+          spawnJumpSparks(toRect.left + toRect.width / 2, toRect.top - 10, 5);
+        }, 560);
+      } else {
+        // Normal step (1 slide): varied expressive character move!
+        const mode = RUNNER_STEP_MODES[runnerStepSeq % RUNNER_STEP_MODES.length];
+        const arcH = mode.label === "flip" ? 30 : (mode.label === "rocket" ? 26 : 20);
+        if (mode.label === "flip") {
+          runner.animate([
+            { transform: "translate(calc(-50% + " + dx.toFixed(1) + "px), 0px) scale(1.08, 0.86) rotate(0deg)", offset: 0 },
+            { transform: "translate(calc(-50% + " + (dx * 0.5).toFixed(1) + "px), -" + arcH + "px) scale(1.12, 1.12) rotate(" + (dir * 180) + "deg)", offset: 0.5 },
+            { transform: "translate(-50%, 3px) scale(1.15, 0.85) rotate(" + (dir * 360) + "deg)", offset: 0.89 },
+            { transform: "translate(-50%, 0px) scale(1, 1) rotate(" + (dir * 360) + "deg)", offset: 1 }
+          ], { duration: 520, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "none" });
+        } else if (mode.label === "skip") {
+          runner.animate([
+            { transform: "translate(calc(-50% + " + dx.toFixed(1) + "px), 0px) scale(1.06, 0.90)", offset: 0 },
+            { transform: "translate(calc(-50% + " + (dx * 0.72).toFixed(1) + "px), -17px) scale(0.96, 1.10)", offset: 0.28 },
+            { transform: "translate(calc(-50% + " + (dx * 0.45).toFixed(1) + "px), -4px) scale(1.10, 0.90)", offset: 0.5 },
+            { transform: "translate(calc(-50% + " + (dx * 0.2).toFixed(1) + "px), -20px) scale(0.96, 1.12)", offset: 0.76 },
+            { transform: "translate(-50%, 3px) scale(1.12, 0.88)", offset: 0.92 },
+            { transform: "translate(-50%, 0px) scale(1, 1)", offset: 1 }
+          ], { duration: 540, easing: "cubic-bezier(0.25, 1, 0.5, 1)", fill: "none" });
+        } else {
+          runner.animate([
+            { transform: "translate(calc(-50% + " + dx.toFixed(1) + "px), 0px) scale(1.06, 0.90) rotate(" + (dir * -10) + "deg)", offset: 0 },
+            { transform: "translate(calc(-50% + " + (dx * 0.5).toFixed(1) + "px), -" + arcH + "px) scale(1.12, 1.12) rotate(" + (dir * 8) + "deg)", offset: 0.5 },
+            { transform: "translate(-50%, 3px) scale(1.13, 0.87) rotate(0deg)", offset: 0.90 },
+            { transform: "translate(-50%, 0px) scale(1, 1) rotate(0deg)", offset: 1 }
+          ], { duration: 430, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "none" });
+        }
+        if (mode.label === "rocket") {
+          spawnJumpSparks(fromRect.left + fromRect.width / 2, fromRect.top + 4, 3);
+        }
+      }
+
       if (toRect.right > stripRect.right || toRect.left < stripRect.left) {
         try { toPill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); } catch (e) {}
       }
@@ -4844,17 +5175,26 @@
           '</article>';
       }
 
-      const curAvSvg = getCurrentAvatar().svg;
+      const curMode = RUNNER_STEP_MODES[runnerStepSeq % RUNNER_STEP_MODES.length];
       const pillsHtml = Array.from({ length: total }, function(_, i) {
-        const runnerHtml = (i === currentSlideIdx) ? ('<span class="track-runner">' + curAvSvg + '</span>') : "";
+        const isFinish = i === total - 1;
+        const waveCls = i % 2 === 1 ? " wave-up" : " wave-down";
+        const runnerHtml = (i === currentSlideIdx) ? buildRunnerHtml(curMode.pose, curMode.mood) : "";
         if (isTeacherPreview) {
           const openForStu = isSlideOpenForStudentsInPreview(i);
           let cls = "slide-pill " + (openForStu ? "preview-open" : "preview-locked");
           if (i === currentSlideIdx) cls += " current";
-          const baseLbl = i === total - 1 ? "★" : String(i + 1);
+          else if (isFinish && openForStu) cls += " finish-node";
+          const baseLbl = isFinish ? "★" : String(i + 1);
           const label = openForStu ? baseLbl : (baseLbl + "🔒");
           const tip = "Slide " + (i + 1) + (openForStu ? (" — Open for " + previewTargetClass) : (" — Locked for " + previewTargetClass + " (Teacher can preview)"));
-          return '<button class="' + cls + '" data-pill-idx="' + i + '" title="' + escapeHtml(tip) + '" onclick="goSlide(' + i + ')">' + runnerHtml + label + '</button>';
+          const linkHtml = i < total - 1
+            ? ('<span class="road-link' + (openForStu ? (i < currentSlideIdx ? " done" : " active") : "") + '"></span>')
+            : "";
+          return '<div class="road-node-wrap' + waveCls + '">' +
+            '<button class="' + cls + '" data-pill-idx="' + i + '" title="' + escapeHtml(tip) + '" onclick="goSlide(' + i + ')">' + runnerHtml + label + '</button>' +
+            linkHtml +
+          '</div>';
         }
         const isLock = isSlideLocked(i);
         const st = cpState[String(i + 1)];
@@ -4863,8 +5203,15 @@
         if (i === currentSlideIdx) cls += " current";
         if (isLock) cls += " locked";
         else if (isDone) cls += " done";
-        const label = isLock ? "🔒" : (isDone ? "✓" : (i === total - 1 ? "★" : String(i + 1)));
-        return '<button class="' + cls + '" data-pill-idx="' + i + '" title="Slide ' + (i + 1) + '" onclick="goSlide(' + i + ')">' + runnerHtml + label + '</button>';
+        else if (isFinish) cls += " finish-node";
+        const label = isLock ? "🔒" : (isDone ? "✓" : (isFinish ? "★" : String(i + 1)));
+        const linkHtml = i < total - 1
+          ? ('<span class="road-link' + (isDone ? " done" : (i < currentSlideIdx ? " active" : "")) + '"></span>')
+          : "";
+        return '<div class="road-node-wrap' + waveCls + '">' +
+          '<button class="' + cls + '" data-pill-idx="' + i + '" title="Slide ' + (i + 1) + '" onclick="goSlide(' + i + ')">' + runnerHtml + label + '</button>' +
+          linkHtml +
+        '</div>';
       }).join("");
 
       const previewLegendHtml = isTeacherPreview
@@ -4908,6 +5255,7 @@
     function goSlide(idx) {
       const total = totalSlidesCount();
       if (idx < 0 || idx >= total) return;
+      if (idx !== currentSlideIdx) runnerStepSeq++;
       currentSlideIdx = idx;
       SoundFX.click();
       renderCurrentSlide(true);
