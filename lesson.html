@@ -1179,7 +1179,7 @@
 
     /* 3D Stage Checkpoint Track & Perched Avatar Runner */
     .pill-strip {
-      padding: 36px 6px 12px;
+      padding: 58px 6px 12px;
       gap: 9px;
       align-items: flex-end;
     }
@@ -1234,7 +1234,11 @@
       height: 30px;
       pointer-events: none;
       filter: drop-shadow(0 3px 4px rgba(15, 23, 42, 0.35));
-      animation: runnerHop 0.52s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform;
+      z-index: 5;
+    }
+    .track-runner.pop-in {
+      animation: runnerHop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     @keyframes runnerHop {
       0% { transform: translateX(-50%) translateY(6px) scale(0.85); }
@@ -1379,7 +1383,7 @@
     </div>
   </div>
 
-  <section class="id-drawer" id="idDrawer">
+  <section class="id-drawer collapsed" id="idDrawer">
     <div class="id-drawer-inner">
       <h2>🎓 Student Sign-In (Teacher Assem Alatrash)</h2>
       <div class="id-grid">
@@ -3245,7 +3249,10 @@
           identity = { className: "TEACHER PREVIEW", studentName: TEACHER_NAME + " (Preview)", studentId: "TEACHER", isNew: false };
           toggleDrawer(false);
           const stuChip = document.getElementById("studentChip");
-          if (stuChip) stuChip.textContent = "👨‍🏫 " + TEACHER_NAME + " (Preview)";
+          if (stuChip) {
+            const av = getCurrentAvatar();
+            stuChip.innerHTML = '<span class="stu-av-icon">' + av.svg + '</span><span>👨‍🏫 ' + escapeHtml(TEACHER_NAME) + ' (Preview)</span>';
+          }
           const editBtn = document.getElementById("editIdBtn");
           if (editBtn) editBtn.style.display = "none";
           const sessChip = document.getElementById("sessionChip");
@@ -4120,6 +4127,7 @@
     }
 
     let currentSlideIdx = 0;
+    let lastAvatarSlideIdx = null;
     let sessionMode = "LIVE";
     let maxOpenSlide = 1;
     let pollTimeout = null;
@@ -4176,6 +4184,7 @@
       const strip = document.querySelector(".pill-strip");
       if (!strip || !LAB_DATA) return;
       const total = totalSlidesCount();
+      const curAvSvg = getCurrentAvatar().svg;
       strip.innerHTML = Array.from({ length: total }, function(_, i) {
         const isLock = isSlideLocked(i);
         const st = cpState[String(i + 1)];
@@ -4184,9 +4193,55 @@
         if (i === currentSlideIdx) cls += " current";
         if (isLock) cls += " locked";
         else if (isDone) cls += " done";
+        const runnerHtml = (i === currentSlideIdx) ? ('<span class="track-runner">' + curAvSvg + '</span>') : "";
         const label = isLock ? "🔒" : (isDone ? "✓" : (i === total - 1 ? "★" : String(i + 1)));
-        return '<button class="' + cls + '" title="Slide ' + (i + 1) + '" onclick="goSlide(' + i + ')">' + label + '</button>';
+        return '<button class="' + cls + '" data-pill-idx="' + i + '" title="Slide ' + (i + 1) + '" onclick="goSlide(' + i + ')">' + runnerHtml + label + '</button>';
       }).join("");
+    }
+
+    function animateAvatarJump(fromIdx, toIdx) {
+      const strip = document.querySelector(".pill-strip");
+      if (!strip) return;
+      const runner = strip.querySelector(".track-runner");
+      if (!runner) return;
+      if (fromIdx === null || fromIdx === undefined || fromIdx === toIdx) {
+        runner.classList.add("pop-in");
+        return;
+      }
+      const fromPill = strip.querySelector('[data-pill-idx="' + fromIdx + '"]');
+      const toPill = strip.querySelector('[data-pill-idx="' + toIdx + '"]');
+      if (!fromPill || !toPill || typeof runner.animate !== "function") {
+        runner.classList.add("pop-in");
+        return;
+      }
+      // Keep the target pill visible inside horizontally scrollable strips
+      const stripRect = strip.getBoundingClientRect();
+      const fromRect = fromPill.getBoundingClientRect();
+      const toRect = toPill.getBoundingClientRect();
+      const dx = (fromRect.left + fromRect.width / 2) - (toRect.left + toRect.width / 2);
+      const dist = Math.abs(toIdx - fromIdx);
+      const arcH = Math.min(24, 15 + dist * 2.5);
+      const dir = toIdx > fromIdx ? 1 : -1;
+      const dur = Math.min(620, 390 + dist * 32);
+
+      // Build smooth parabolic flight keyframes from old pill -> peak -> new pill + landing squash
+      runner.animate([
+        { transform: "translate(calc(-50% + " + dx.toFixed(1) + "px), 0px) scale(1.06, 0.90) rotate(" + (dir * -10) + "deg)", offset: 0 },
+        { transform: "translate(calc(-50% + " + (dx * 0.72).toFixed(1) + "px), -" + (arcH * 0.82).toFixed(1) + "px) scale(0.95, 1.12) rotate(" + (dir * 8) + "deg)", offset: 0.28 },
+        { transform: "translate(calc(-50% + " + (dx * 0.45).toFixed(1) + "px), -" + arcH.toFixed(1) + "px) scale(1.14, 1.14) rotate(" + (dir * 4) + "deg)", offset: 0.52 },
+        { transform: "translate(calc(-50% + " + (dx * 0.14).toFixed(1) + "px), -" + (arcH * 0.48).toFixed(1) + "px) scale(0.96, 1.08) rotate(" + (dir * -4) + "deg)", offset: 0.80 },
+        { transform: "translate(-50%, 3px) scale(1.14, 0.86) rotate(0deg)", offset: 0.92 },
+        { transform: "translate(-50%, 0px) scale(1, 1) rotate(0deg)", offset: 1 }
+      ], {
+        duration: dur,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        fill: "none"
+      });
+
+      // Ensure target pill stays in view if strip scrolls on narrow screens
+      if (toRect.right > stripRect.right || toRect.left < stripRect.left) {
+        try { toPill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); } catch (e) {}
+      }
     }
 
     async function pollSessionOnce() {
@@ -4799,7 +4854,7 @@
           const baseLbl = i === total - 1 ? "★" : String(i + 1);
           const label = openForStu ? baseLbl : (baseLbl + "🔒");
           const tip = "Slide " + (i + 1) + (openForStu ? (" — Open for " + previewTargetClass) : (" — Locked for " + previewTargetClass + " (Teacher can preview)"));
-          return '<button class="' + cls + '" title="' + escapeHtml(tip) + '" onclick="goSlide(' + i + ')">' + runnerHtml + label + '</button>';
+          return '<button class="' + cls + '" data-pill-idx="' + i + '" title="' + escapeHtml(tip) + '" onclick="goSlide(' + i + ')">' + runnerHtml + label + '</button>';
         }
         const isLock = isSlideLocked(i);
         const st = cpState[String(i + 1)];
@@ -4809,7 +4864,7 @@
         if (isLock) cls += " locked";
         else if (isDone) cls += " done";
         const label = isLock ? "🔒" : (isDone ? "✓" : (i === total - 1 ? "★" : String(i + 1)));
-        return '<button class="' + cls + '" title="Slide ' + (i + 1) + '" onclick="goSlide(' + i + ')">' + runnerHtml + label + '</button>';
+        return '<button class="' + cls + '" data-pill-idx="' + i + '" title="Slide ' + (i + 1) + '" onclick="goSlide(' + i + ')">' + runnerHtml + label + '</button>';
       }).join("");
 
       const previewLegendHtml = isTeacherPreview
@@ -4827,7 +4882,12 @@
         '</div></nav>';
 
       stopLabAnimation();
+      const prevRunnerIdx = lastAvatarSlideIdx;
+      lastAvatarSlideIdx = currentSlideIdx;
       document.getElementById("appRoot").innerHTML = bannerHtml + bodyHtml + navHtml;
+      if (animateSlide) {
+        animateAvatarJump(prevRunnerIdx, currentSlideIdx);
+      }
       if (!locked && !isSummary) {
         if (LAB_DATA.slides[currentSlideIdx].liveSim) {
           startLiveSimLoop(currentSlideIdx);
