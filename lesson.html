@@ -1463,6 +1463,159 @@
       to { transform: scale(2.8); opacity: 0; }
     }
 
+    /* =========================================================================
+       v12 TACTILE JUICE POLISH: Elastic Sliders, Sheen Check Buttons, Glows
+       (Calm when idle; joyful & responsive ONLY on hover, focus, or press)
+       ========================================================================= */
+    /* Glossy one-shot light sheen sweep on primary/check buttons on hover */
+    .btn-primary::after,
+    .btn-green::after,
+    .btn-portal::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -110%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.36) 50%, transparent 100%);
+      transform: skewX(-22deg);
+      pointer-events: none;
+    }
+    .btn-primary:hover:not(:disabled)::after,
+    .btn-green:hover:not(:disabled)::after,
+    .btn-portal:hover:not(:disabled)::after {
+      left: 140%;
+      transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: 0 7px 0 #1e3a8a, 0 0 18px rgba(56, 189, 248, 0.45);
+    }
+    .btn-green:hover:not(:disabled) {
+      box-shadow: 0 7px 0 #064e3b, 0 0 18px rgba(52, 211, 153, 0.48);
+    }
+    .btn-portal:hover:not(:disabled) {
+      box-shadow: 0 7px 0 #9a3412, 0 0 18px rgba(251, 146, 60, 0.48);
+    }
+
+    /* Elastic, glowing virtual-lab range sliders */
+    .sim-slider-row input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #bae6fd 0%, #a7f3d0 100%);
+      border: 2px solid #94a3b8;
+      box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.12);
+      outline: none;
+      cursor: pointer;
+      margin: 6px 0;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    body[data-theme="space"] .sim-slider-row input[type="range"] {
+      background: linear-gradient(90deg, #1e3a5f 0%, #064e3b 100%);
+      border-color: #475569;
+    }
+    .sim-slider-row input[type="range"]:hover,
+    .sim-slider-row input[type="range"]:focus {
+      border-color: #0ea5e9;
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.18), inset 0 2px 4px rgba(15, 23, 42, 0.10);
+    }
+    .sim-slider-row input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #7dd3fc 0%, #0284c7 68%, #0369a1 100%);
+      border: 3px solid #ffffff;
+      box-shadow: 0 3px 0 #0c4a6e, 0 5px 12px rgba(2, 132, 199, 0.35);
+      cursor: grab;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+    }
+    .sim-slider-row input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+      box-shadow: 0 4px 0 #0c4a6e, 0 0 0 6px rgba(56, 189, 248, 0.26);
+    }
+    .sim-slider-row input[type="range"]:active::-webkit-slider-thumb {
+      cursor: grabbing;
+      transform: scale(1.32);
+      box-shadow: 0 2px 0 #0c4a6e, 0 0 0 9px rgba(56, 189, 248, 0.32);
+    }
+    .sim-slider-row input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #7dd3fc 0%, #0284c7 68%, #0369a1 100%);
+      border: 3px solid #ffffff;
+      box-shadow: 0 3px 0 #0c4a6e, 0 5px 12px rgba(2, 132, 199, 0.35);
+      cursor: grab;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+    }
+    .sim-slider-row input[type="range"]::-moz-range-thumb:hover {
+      transform: scale(1.2);
+      box-shadow: 0 4px 0 #0c4a6e, 0 0 0 6px rgba(56, 189, 248, 0.26);
+    }
+    .sim-slider-row input[type="range"]:active::-moz-range-thumb {
+      cursor: grabbing;
+      transform: scale(1.32);
+      box-shadow: 0 2px 0 #0c4a6e, 0 0 0 9px rgba(56, 189, 248, 0.32);
+    }
+
+    /* Tactile Output Cards, Presets, Compare Tabs & Inputs */
+    .sim-out-card {
+      border-radius: 13px;
+      border-width: 2px;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .sim-out-card:hover {
+      transform: translateY(-2px) scale(1.025);
+      border-color: #10b981;
+      box-shadow: 0 6px 14px rgba(16, 185, 129, 0.18);
+    }
+    .sim-out-card.pulse-bump {
+      animation: simCardPop 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes simCardPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.055); }
+      100% { transform: scale(1); }
+    }
+    .preset-chip, .cmp-tab {
+      position: relative;
+      overflow: hidden;
+      border-radius: 11px;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .preset-chip:hover, .cmp-tab:hover {
+      transform: translateY(-2px) scale(1.03);
+      border-color: #0ea5e9;
+      box-shadow: 0 5px 12px rgba(14, 165, 233, 0.20);
+    }
+    .preset-chip:active, .cmp-tab:active {
+      transform: translateY(2px) scale(0.96);
+    }
+    .num-input, .unit-select {
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .num-input:focus, .unit-select:focus {
+      transform: scale(1.035);
+      border-color: #0ea5e9;
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.24);
+    }
+    .sign-toggle-btn:hover {
+      transform: translateY(-1px) scale(1.06);
+      border-color: #0ea5e9;
+      box-shadow: 0 4px 0 #0ea5e9, 0 0 10px rgba(14, 165, 233, 0.22);
+    }
+    .sign-toggle-btn:active {
+      transform: translateY(2px) scale(0.94);
+    }
+    .drop-slot:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.20);
+    }
+
     /* Shake, Streak Pulse & Floating Reward Popups */
     @keyframes arcadeShake {
       0%, 100% { transform: translateX(0); }
@@ -4439,7 +4592,7 @@
 
     // Subtle non-distracting click ripple on tactile buttons/cards
     document.addEventListener("pointerdown", function(ev) {
-      const target = ev.target && ev.target.closest ? ev.target.closest(".btn, .opt-btn, .av-card, .hud-toggle-btn") : null;
+      const target = ev.target && ev.target.closest ? ev.target.closest(".btn, .opt-btn, .av-card, .hud-toggle-btn, .preset-chip, .cmp-tab") : null;
       if (!target || target.disabled) return;
       const r = target.getBoundingClientRect();
       const size = Math.max(r.width, r.height) * 0.6;
@@ -4451,6 +4604,20 @@
       rip.style.top = (ev.clientY - r.top - size / 2) + "px";
       target.appendChild(rip);
       setTimeout(function() { rip.remove(); }, 480);
+    }, { passive: true });
+
+    // Gentle elastic bump on sim readout cards when the student adjusts a slider
+    let _lastSimBumpMs = 0;
+    document.addEventListener("input", function(ev) {
+      if (!ev.target || ev.target.type !== "range") return;
+      const now = Date.now();
+      if (now - _lastSimBumpMs < 130) return;
+      _lastSimBumpMs = now;
+      document.querySelectorAll(".sim-out-card").forEach(function(card) {
+        card.classList.remove("pulse-bump");
+        void card.offsetWidth;
+        card.classList.add("pulse-bump");
+      });
     }, { passive: true });
 
     function updateNavPillsInPlace() {

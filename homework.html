@@ -1225,6 +1225,48 @@
       to { transform: scale(2.8); opacity: 0; }
     }
 
+    /* v12 Tactile Juice Polish: Sheen Check Buttons & Elastic Controls */
+    .btn-primary::after,
+    .btn-green::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -110%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.36) 50%, transparent 100%);
+      transform: skewX(-22deg);
+      pointer-events: none;
+    }
+    .btn-primary:hover:not(:disabled)::after,
+    .btn-green:hover:not(:disabled)::after {
+      left: 140%;
+      transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: 0 7px 0 #1e3a8a, 0 0 18px rgba(56, 189, 248, 0.45);
+    }
+    .btn-green:hover:not(:disabled) {
+      box-shadow: 0 7px 0 #064e3b, 0 0 18px rgba(52, 211, 153, 0.48);
+    }
+    .num-input, .unit-select {
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .num-input:focus, .unit-select:focus {
+      transform: scale(1.035);
+      border-color: #0ea5e9;
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.24);
+    }
+    .sign-toggle-btn:hover {
+      transform: translateY(-1px) scale(1.06);
+      border-color: #0ea5e9;
+      box-shadow: 0 4px 0 #0ea5e9, 0 0 10px rgba(14, 165, 233, 0.22);
+    }
+    .drop-slot:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.20);
+    }
+
   </style>
 </head>
 <body>
