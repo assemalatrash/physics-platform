@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Physics Mastery Quiz — Assem Alatrash</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -457,22 +460,493 @@
       background: #0c4a6e; border-color: #38bdf8;
     }
 
+    /* =========================================================================
+       v11 SCI-FI ARCADE LAB UI (Daylight Studio + Cosmic Arena + 3D Controls)
+       ========================================================================= */
+    :root {
+      --bg: #f4f7fe;
+      --bevel-border: #cbd5e1;
+      --bevel-shadow: #94a3b8;
+      --surface-alt: #f1f5f9;
+      --header-bg: #ffffff;
+      --font-display: 'Fredoka', 'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-body: 'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      font-family: var(--font-body);
+      background-color: #f4f7fe;
+      background-image:
+        radial-gradient(rgba(79, 70, 229, 0.11) 1.6px, transparent 1.6px),
+        radial-gradient(rgba(14, 165, 233, 0.10) 1.6px, #f4f7fe 1.6px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    body[data-theme="space"] {
+      --bg: #0d1425;
+      --card: #182238;
+      --border: #33466e;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #0ea5e9;
+      --primary-hover: #0284c7;
+      --green: #10b981;
+      --green-bg: #064e3b;
+      --green-border: #059669;
+      --amber: #f59e0b;
+      --amber-bg: #451a03;
+      --amber-border: #b45309;
+      --red: #f87171;
+      --red-bg: #450a0a;
+      --red-border: #b91c1c;
+      --purple: #a78bfa;
+      --purple-bg: #2e1065;
+      --purple-border: #6d28d9;
+      --bevel-border: #334155;
+      --bevel-shadow: #020617;
+      --surface-alt: #1f2d4a;
+      --header-bg: #11192e;
+      background-color: #0d1425;
+      background-image:
+        radial-gradient(circle at 18px 18px, rgba(56, 189, 248, 0.11) 2px, transparent 2.5px),
+        radial-gradient(circle at 36px 36px, rgba(167, 139, 250, 0.09) 2px, transparent 2.5px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+
+    h1, h2, h3, h4, .code-pill, .status-chip, .q-num, .pts-badge,
+    .btn, .hud-toggle-btn, .edit-btn, .cs-open-btn, .opt-letter {
+      font-family: var(--font-display);
+      letter-spacing: 0.015em;
+    }
+    .math-line, .math-token, .frac, .num-input, .unit-select {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .slim-header {
+      background: var(--header-bg);
+      border-bottom: 3px solid var(--bevel-border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+    .code-pill {
+      background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%);
+      border-bottom: 3px solid #1e3a8a;
+      border-radius: 7px;
+      letter-spacing: 0.04em;
+    }
+    .hud-toggle-btn {
+      min-height: 32px; padding: 3px 9px; border-radius: 11px;
+      border: 2px solid var(--bevel-border);
+      background: var(--card); color: var(--text);
+      font-size: 0.77rem; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px;
+      box-shadow: 0 3px 0 rgba(15, 23, 42, 0.16);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.12s ease;
+    }
+    .edit-btn, .cs-open-btn {
+      border-radius: 11px;
+      border-width: 2px;
+      box-shadow: 0 3px 0 rgba(15, 23, 42, 0.16);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.12s ease;
+    }
+    .hud-toggle-btn:hover, .edit-btn:hover, .cs-open-btn:hover {
+      background: var(--surface-alt);
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+    }
+    .hud-toggle-btn:active, .edit-btn:active, .cs-open-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.16);
+    }
+
+    /* Space Mode High-Contrast Overrides */
+    body[data-theme="space"] .id-drawer { background: #111827; border-bottom-color: #334155; }
+    body[data-theme="space"] .id-drawer h2 { color: #38bdf8; }
+    body[data-theme="space"] .id-drawer select,
+    body[data-theme="space"] .id-drawer input,
+    body[data-theme="space"] .num-input,
+    body[data-theme="space"] .unit-select {
+      background: #1e293b; color: #f8fafc; border-color: #475569;
+    }
+    body[data-theme="space"] .stu-chip { background: #1e293b; color: #e2e8f0; }
+    body[data-theme="space"] .edit-btn { background: #1e293b; color: #e2e8f0; border-color: #475569; }
+    body[data-theme="space"] .cs-open-btn { background: #1e1b4b; color: #c7d2fe; border-color: #6366f1; }
+    body[data-theme="space"] .cs-modal { background: #0f172a; border-color: #334155; }
+    body[data-theme="space"] .cs-box { background: #1e293b; border-color: #334155; }
+    body[data-theme="space"] .cs-box h4 { color: #38bdf8; border-bottom-color: #334155; }
+    body[data-theme="space"] .cs-list li { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+    body[data-theme="space"] .frac-num { border-bottom-color: #f1f5f9; }
+    body[data-theme="space"] .banner-info { background: #0c4a6e; color: #e0f2fe; border-color: #0284c7; }
+    body[data-theme="space"] .banner-review { background: #451a03; color: #fde68a; border-color: #b45309; }
+    body[data-theme="space"] .banner-preview { background: #2e1065; color: #ede9fe; border-color: #7c3aed; }
+    body[data-theme="space"] .idea-card { background: #1e293b; border-color: #334155; }
+    body[data-theme="space"] .idea-card-head { color: #38bdf8; }
+    body[data-theme="space"] .idea-card-body { color: #e2e8f0; }
+    body[data-theme="space"] .idea-card.tone-green { background: #064e3b; border-color: #059669; }
+    body[data-theme="space"] .idea-card.tone-green .idea-card-head { color: #6ee7b7; }
+    body[data-theme="space"] .idea-card.tone-amber { background: #451a03; border-color: #b45309; }
+    body[data-theme="space"] .idea-card.tone-amber .idea-card-head { color: #fcd34d; }
+    body[data-theme="space"] .idea-card.tone-purple { background: #2e1065; border-color: #7c3aed; }
+    body[data-theme="space"] .idea-card.tone-purple .idea-card-head { color: #ddd6fe; }
+    body[data-theme="space"] .idea-card.tone-red { background: #450a0a; border-color: #b91c1c; }
+    body[data-theme="space"] .idea-card.tone-red .idea-card-head { color: #fca5a5; }
+    body[data-theme="space"] .opt-letter { background: #334155; color: #f1f5f9; }
+    body[data-theme="space"] .step-box { background: #1e293b; border-color: #334155; }
+    body[data-theme="space"] .tile-bank { background: #0f172a; border-color: #475569; }
+    body[data-theme="space"] .drop-slot { background: #0f172a; color: #c4b5fd; border-color: #a78bfa; }
+    body[data-theme="space"] .drop-slot.filled { background: #2e1065; }
+    body[data-theme="space"] .drop-slot.ok { background: #064e3b; color: #a7f3d0; border-color: #10b981; }
+    body[data-theme="space"] .drop-slot.bad { background: #450a0a; color: #fecaca; border-color: #f87171; }
+    body[data-theme="space"] .num-input.ok,
+    body[data-theme="space"] .unit-select.ok { background: #064e3b; color: #ecfdf5; border-color: #10b981; }
+    body[data-theme="space"] .num-input.bad,
+    body[data-theme="space"] .unit-select.bad { background: #450a0a; color: #fef2f2; border-color: #f87171; }
+    body[data-theme="space"] .fb-ok { color: #a7f3d0; }
+    body[data-theme="space"] .fb-try { color: #fde68a; }
+    body[data-theme="space"] .fb-bad { color: #fecaca; }
+    body[data-theme="space"] .summary-card { background: linear-gradient(135deg, #064e3b 0%, #0c4a6e 100%); border-color: #38bdf8; }
+    body[data-theme="space"] .score-big { color: #f8fafc; }
+    body[data-theme="space"] .cert-meta { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+    body[data-theme="space"] .part-header,
+    body[data-theme="space"] .sec-header { border-bottom-color: #33466e; }
+    body[data-theme="space"] .part-header h2,
+    body[data-theme="space"] .sec-header h2 { color: #38bdf8; }
+    body[data-theme="space"] .pts-badge { background: #1e293b; color: #cbd5e1; }
+    body[data-theme="space"] .hint-box { background: #451a03; border-color: #b45309; color: #fde68a; }
+    body[data-theme="space"] .ans-key-box { background: #2e1065; border-color: #a78bfa; color: #ede9fe; }
+    body[data-theme="space"] .data-table th { background: #1e293b; color: #f8fafc; }
+    body[data-theme="space"] .data-table td { border-color: #334155; }
+    body[data-theme="space"] .svg-box {
+      background: #f8fafc; border: 2px solid #38bdf8;
+      box-shadow: inset 0 0 0 2px rgba(2, 132, 199, 0.15);
+    }
+
+    @keyframes slideInLab {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card {
+      border-radius: 20px;
+      border: 2.5px solid #dbe4f3;
+      box-shadow: 0 7px 0 #dbe4f3, 0 14px 28px rgba(30, 27, 75, 0.07);
+      animation: slideInLab 0.22s ease-out;
+    }
+    body[data-theme="space"] .card {
+      background: linear-gradient(180deg, #1e2942 0%, #151e32 100%);
+      border: 3px solid #33466e;
+      box-shadow: 0 8px 0 #090e1a, 0 18px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Glossy 3D Push-Buttons */
+    .btn {
+      border-radius: 14px;
+      padding: 11px 20px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      border: 2.5px solid rgba(15, 23, 42, 0.18);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.14s ease;
+      user-select: none;
+    }
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(4px) !important;
+    }
+    .btn-primary {
+      background: linear-gradient(180deg, #38bdf8 0%, #2563eb 100%);
+      color: #ffffff;
+      border-color: #1e40af;
+      text-shadow: 0 1.5px 0 rgba(15, 23, 42, 0.28);
+      box-shadow: 0 5px 0 #1e3a8a, 0 10px 18px rgba(37, 99, 235, 0.26);
+    }
+    .btn-primary:active:not(:disabled) { box-shadow: 0 1px 0 #1e3a8a !important; }
+
+    .btn-green {
+      background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+      color: #ffffff;
+      border-color: #065f46;
+      text-shadow: 0 1.5px 0 rgba(6, 78, 59, 0.35);
+      box-shadow: 0 5px 0 #064e3b, 0 10px 18px rgba(16, 185, 129, 0.26);
+    }
+    .btn-green:active:not(:disabled) { box-shadow: 0 1px 0 #064e3b !important; }
+
+    .btn-outline {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      color: #1e293b;
+      border: 2.5px solid #cbd5e1;
+      box-shadow: 0 5px 0 #cbd5e1;
+    }
+    .btn-outline:active:not(:disabled) { box-shadow: 0 1px 0 #cbd5e1 !important; }
+    body[data-theme="space"] .btn-outline {
+      background: linear-gradient(180deg, #283756 0%, #1e2942 100%);
+      color: #f1f5f9;
+      border-color: #475d8c;
+      box-shadow: 0 5px 0 #0b1120;
+    }
+    body[data-theme="space"] .btn-outline:active:not(:disabled) { box-shadow: 0 1px 0 #0b1120 !important; }
+
+    /* 3D Arcade Option Tiles (.opt-btn) */
+    .opt-list { gap: 11px; }
+    .opt-btn {
+      border-radius: 15px;
+      border: 2.5px solid #cbd5e1;
+      padding: 12px 16px;
+      font-weight: 700;
+      box-shadow: 0 4px 0 #cbd5e1;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: #38bdf8;
+      box-shadow: 0 6px 0 #bae6fd;
+    }
+    .opt-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #cbd5e1;
+    }
+    .opt-letter {
+      width: 30px; height: 30px; flex: 0 0 30px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      box-shadow: inset 0 -2px 0 rgba(15, 23, 42, 0.15);
+    }
+    .opt-btn.selected {
+      border-color: #0284c7;
+      background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
+      color: #0c4a6e;
+      box-shadow: 0 4px 0 #0284c7, 0 0 14px rgba(56, 189, 248, 0.35);
+      transform: translateY(-1px);
+    }
+    .opt-btn.selected .opt-letter { background: #0284c7; color: #ffffff; }
+    .opt-btn.correct {
+      border-color: #059669 !important;
+      background: linear-gradient(180deg, #d1fae5 0%, #a7f3d0 100%) !important;
+      color: #064e3b !important;
+      box-shadow: 0 4px 0 #059669 !important;
+    }
+    .opt-btn.correct .opt-letter { background: #059669 !important; color: #ffffff !important; }
+    .opt-btn.wrong {
+      border-color: #e11d48 !important;
+      background: linear-gradient(180deg, #ffe4e6 0%, #fecdd3 100%) !important;
+      color: #881337 !important;
+      box-shadow: 0 4px 0 #be123c !important;
+    }
+    .opt-btn.wrong .opt-letter { background: #e11d48 !important; color: #ffffff !important; }
+
+    body[data-theme="space"] .opt-btn {
+      background: linear-gradient(180deg, #243352 0%, #1b2740 100%);
+      border-color: #3e5485;
+      box-shadow: 0 5px 0 #0d1425;
+      color: #f8fafc;
+    }
+    body[data-theme="space"] .opt-btn:hover:not(:disabled) {
+      border-color: #38bdf8;
+      background: linear-gradient(180deg, #2c3f66 0%, #213050 100%);
+      box-shadow: 0 6px 0 #0d1425, 0 0 12px rgba(56, 189, 248, 0.25);
+    }
+    body[data-theme="space"] .opt-btn.selected {
+      background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
+      border-color: #7dd3fc;
+      color: #ffffff;
+      box-shadow: 0 5px 0 #0c4a6e, 0 0 16px rgba(56, 189, 248, 0.45);
+    }
+    body[data-theme="space"] .opt-btn.correct {
+      background: linear-gradient(180deg, #16a34a 0%, #15803d 100%) !important;
+      border-color: #86efac !important;
+      color: #ffffff !important;
+      box-shadow: 0 5px 0 #052e16 !important;
+    }
+    body[data-theme="space"] .opt-btn.wrong {
+      background: linear-gradient(180deg, #e11d48 0%, #be123c 100%) !important;
+      border-color: #fda4af !important;
+      color: #ffffff !important;
+      box-shadow: 0 5px 0 #4c0519 !important;
+    }
+
+    /* Magnetic 3-Line Formula Tiles & Inputs */
+    .tile-chip {
+      border-radius: 12px;
+      border: 2.5px solid #94a3b8;
+      box-shadow: 0 4px 0 #94a3b8;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+    .tile-chip:hover {
+      transform: translateY(-2px);
+      border-color: #6366f1;
+      box-shadow: 0 6px 0 #818cf8;
+    }
+    .tile-chip:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #64748b;
+    }
+    .tile-chip.selected-tile {
+      border-color: #7c3aed;
+      background: linear-gradient(180deg, #f3e8ff 0%, #e9d5ff 100%);
+      box-shadow: 0 4px 0 #7c3aed, 0 0 14px rgba(139, 92, 246, 0.45);
+      transform: translateY(-2px) scale(1.04);
+    }
+    body[data-theme="space"] .tile-chip {
+      background: linear-gradient(180deg, #283756 0%, #1e2942 100%);
+      border-color: #4b6394;
+      box-shadow: 0 4px 0 #0b1120;
+      color: #f8fafc;
+    }
+    body[data-theme="space"] .tile-chip.selected-tile {
+      background: linear-gradient(180deg, #7c3aed 0%, #5b21b6 100%);
+      border-color: #ddd6fe;
+      color: #ffffff;
+    }
+    .drop-slot {
+      border-radius: 11px;
+      border-width: 2.5px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    @keyframes slotTargetPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.45); }
+      50% { box-shadow: 0 0 0 7px rgba(139, 92, 246, 0); }
+    }
+    .drop-slot.active-target {
+      animation: slotTargetPulse 1.1s infinite;
+      border-color: #8b5cf6;
+    }
+    @keyframes slotSnapPop {
+      0% { transform: scale(0.84); }
+      60% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    .drop-slot.slot-pop {
+      animation: slotSnapPop 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .num-input, .unit-select {
+      border-radius: 12px;
+      border-width: 2.5px;
+      box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.05);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .num-input:focus, .unit-select:focus {
+      outline: none;
+      border-color: #0ea5e9;
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.22);
+    }
+    .sign-toggle-btn {
+      border-radius: 12px;
+      border-width: 2.5px;
+      box-shadow: 0 3px 0 #94a3b8;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .sign-toggle-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #94a3b8;
+    }
+    body[data-theme="space"] .sign-toggle-btn {
+      box-shadow: 0 3px 0 #090e1a;
+    }
+
+    @keyframes floatUpReward {
+      0% { opacity: 0; transform: translate(-50%, 8px) scale(0.8); }
+      22% { opacity: 1; transform: translate(-50%, -16px) scale(1.15); }
+      100% { opacity: 0; transform: translate(-50%, -78px) scale(1); }
+    }
+    .floating-reward-pop {
+      position: fixed;
+      left: 50%;
+      top: 40%;
+      z-index: 220;
+      pointer-events: none;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.75rem;
+      text-shadow: 0 3px 0 rgba(15, 23, 42, 0.35);
+      animation: floatUpReward 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Sci-Fi Physics Avatar Chip & Picker */
+    .stu-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 3px 11px 3px 5px;
+      border-radius: 999px;
+      border: 2px solid var(--bevel-border);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .stu-chip:hover { border-color: #38bdf8; transform: translateY(-1px); }
+    .stu-av-icon {
+      width: 24px; height: 24px; flex: 0 0 24px;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .av-picker-wrap { margin: 10px 0 14px; }
+    .av-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .av-card {
+      background: var(--surface-alt);
+      border: 2.5px solid var(--bevel-border);
+      border-radius: 14px;
+      padding: 8px 6px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--bevel-shadow);
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+    }
+    .av-card:hover { transform: translateY(-3px); border-color: #38bdf8; }
+    .av-card.selected {
+      border-color: #10b981;
+      background: var(--green-bg);
+      box-shadow: 0 4px 0 #059669, 0 0 14px rgba(16, 185, 129, 0.35);
+      transform: translateY(-2px);
+    }
+    .av-card-svg { width: 42px; height: 42px; }
+    .av-card-name { font-family: var(--font-display); font-size: 0.76rem; font-weight: 700; color: var(--text); }
+    .av-pop-backdrop {
+      position: fixed; inset: 0; z-index: 150;
+      background: rgba(15, 23, 42, 0.52);
+      display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .av-pop-backdrop.open { display: flex; }
+    .av-pop-modal {
+      background: var(--card); color: var(--text);
+      border: 3px solid var(--border);
+      border-radius: 20px; padding: 18px;
+      width: 100%; max-width: 480px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
   </style>
 </head>
 <body>
   <header class="slim-header">
     <div class="slim-left">
-      <a class="edit-btn" id="backNavBtn" href="index.html" style="text-decoration:none; display:inline-flex; align-items:center;" title="Return to Platform Home">← Home</a>
+      <a class="hud-toggle-btn" id="backNavBtn" href="index.html" style="text-decoration:none;" title="Return to Platform Home">← Home</a>
       <span class="code-pill" id="labCodePill">QUIZ</span>
       <span class="status-chip" id="sessionChip">🎯 Open</span>
       <span class="status-chip" id="progressChip" style="display:none; background:#eff6ff; color:#1e40af; border-color:#bfdbfe;">✅ Answered: 0 / 0</span>
       <button class="cs-open-btn" id="csOpenBtn" onclick="toggleCheatSheet(true)">📋 Cheat Sheet</button>
     </div>
     <div class="slim-right">
-      <span class="stu-chip" id="studentChip">👤 Not Signed In</span>
+      <button class="hud-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Switch Bright Lab / Cosmic Arena Mode">☀️ Lab</button>
+      <button class="hud-toggle-btn" id="sfxToggleBtn" onclick="SoundFX.toggle()" title="Toggle Sound Effects">🔊</button>
+      <span class="stu-chip" id="studentChip" onclick="toggleAvatarModal(true)" title="Click to choose your Sci-Fi Physics Avatar">👤 Not Signed In</span>
       <button class="edit-btn" id="editIdBtn">✏️ Edit</button>
     </div>
   </header>
+
+  <!-- Sci-Fi Physics Avatar Quick-Picker Modal -->
+  <div class="av-pop-backdrop" id="avModalBackdrop" onclick="if(event.target===this) toggleAvatarModal(false)">
+    <div class="av-pop-modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="font-size:1.08rem;">🧑‍🚀 Choose Your Physics Lab Avatar</h3>
+        <button class="btn btn-outline btn-sm" type="button" onclick="toggleAvatarModal(false)">✕ Done</button>
+      </div>
+      <div class="av-grid" id="avModalGrid"></div>
+    </div>
+  </div>
 
   <!-- Concise & Comprehensive Cheat Sheet Modal -->
   <div class="cs-backdrop" id="csBackdrop" onclick="if(event.target===this) toggleCheatSheet(false)">
@@ -494,7 +968,11 @@
         <div id="newNameWrap" style="display:none;"><label class="field-lbl" for="idNewName">Full Name (New Student)</label><input type="text" id="idNewName" placeholder="Type full name" /></div>
         <div><label class="field-lbl" for="idStudentId">Classera Student ID</label><input type="text" id="idStudentId" placeholder="e.g. SG27010649" /></div>
       </div>
-      <button class="btn btn-primary" id="saveIdBtn">✅ Save &amp; Start Quiz</button>
+      <div class="av-picker-wrap">
+        <span class="field-lbl">Choose Your Sci-Fi Physics Avatar</span>
+        <div class="av-grid" id="drawerAvatarGrid"></div>
+      </div>
+      <button class="btn btn-primary" id="saveIdBtn">🚀 Save &amp; Start Quiz</button>
       <div class="id-err" id="idErr"></div>
     </div>
   </section>
@@ -568,6 +1046,247 @@
     const TEACHER_NAME = "Assem Alatrash";
     const CLASSES = ["G9A", "G9B", "G10A", "G10B", "G11A", "G11B", "G12 Advanced Physics"];
     const ID_STORE_KEY = "phys_identity_v3";
+
+    // =========================================================================
+    // v11 ENGINE: Arcade Web Audio SoundFX + Dual Theme + Original Sci-Fi Avatars
+    // =========================================================================
+    const SFX_KEY = "phys_sfx_v1";
+    const THEME_KEY = "phys_theme_v1";
+    const AVATAR_KEY = "phys_avatar_v1";
+
+    // 100% Original Vector Sci-Fi Physics Avatars (Copyright-Safe)
+    const PHYS_AVATARS = [
+      {
+        id: "astro",
+        name: "Orbital Astro",
+        svg: '<svg viewBox="0 0 64 64" width="100%" height="100%"><circle cx="32" cy="32" r="28" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/><rect x="16" y="43" width="32" height="16" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2.5"/><circle cx="32" cy="50" r="4" fill="#38bdf8"/><rect x="14" y="12" width="36" height="32" rx="15" fill="#ffffff" stroke="#334155" stroke-width="2.8"/><rect x="19" y="18" width="26" height="18" rx="9" fill="#0f172a" stroke="#0284c7" stroke-width="2"/><path d="M23 22 Q32 19 40 23" stroke="#facc15" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="26" cy="27" r="2.2" fill="#38bdf8"/><circle cx="38" cy="27" r="2.2" fill="#38bdf8"/></svg>'
+      },
+      {
+        id: "qbot",
+        name: "Quantum Bot",
+        svg: '<svg viewBox="0 0 64 64" width="100%" height="100%"><circle cx="32" cy="32" r="28" fill="#eef2ff" stroke="#6366f1" stroke-width="3"/><line x1="32" y1="6" x2="32" y2="15" stroke="#4f46e5" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="6" r="4" fill="#f43f5e"/><rect x="15" y="15" width="34" height="28" rx="10" fill="#4f46e5" stroke="#1e1b4b" stroke-width="2.6"/><rect x="20" y="20" width="24" height="17" rx="6" fill="#0f172a"/><circle cx="27" cy="28" r="3" fill="#4ade80"/><circle cx="37" cy="28" r="3" fill="#4ade80"/><path d="M27 33 Q32 37 37 33" stroke="#38bdf8" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="20" y="44" width="24" height="14" rx="6" fill="#6366f1" stroke="#1e1b4b" stroke-width="2.4"/></svg>'
+      },
+      {
+        id: "photon",
+        name: "Photon Ranger",
+        svg: '<svg viewBox="0 0 64 64" width="100%" height="100%"><circle cx="32" cy="32" r="28" fill="#fae8ff" stroke="#a855f7" stroke-width="3"/><path d="M16 45 Q32 39 48 45 L46 58 L18 58 Z" fill="#3b0764" stroke="#1e1b4b" stroke-width="2.4"/><path d="M16 18 Q32 8 48 18 L46 42 Q32 46 18 42 Z" fill="#581c87" stroke="#1e1b4b" stroke-width="2.6"/><rect x="19" y="23" width="26" height="10" rx="5" fill="#22d3ee" stroke="#083344" stroke-width="2"/><line x1="23" y1="27" x2="34" y2="27" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></svg>'
+      },
+      {
+        id: "tesla",
+        name: "Lab Inventor",
+        svg: '<svg viewBox="0 0 64 64" width="100%" height="100%"><circle cx="32" cy="32" r="28" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/><rect x="17" y="43" width="30" height="16" rx="7" fill="#ffffff" stroke="#334155" stroke-width="2.4"/><polygon points="33,45 28,52 33,52 30,58 37,50 32,50" fill="#f59e0b"/><path d="M18 22 Q22 9 33 12 Q44 9 46 22 Z" fill="#78350f"/><rect x="19" y="20" width="26" height="22" rx="10" fill="#fde68a" stroke="#78350f" stroke-width="2.4"/><circle cx="26" cy="18" r="5" fill="#38bdf8" stroke="#92400e" stroke-width="2.2"/><circle cx="38" cy="18" r="5" fill="#38bdf8" stroke="#92400e" stroke-width="2.2"/><circle cx="27" cy="30" r="2.3" fill="#1e293b"/><circle cx="37" cy="30" r="2.3" fill="#1e293b"/><path d="M28 36 Q32 39 36 36" stroke="#1e293b" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>'
+      },
+      {
+        id: "pilot",
+        name: "Mach Pilot",
+        svg: '<svg viewBox="0 0 64 64" width="100%" height="100%"><circle cx="32" cy="32" r="28" fill="#ffe4e6" stroke="#e11d48" stroke-width="3"/><rect x="17" y="43" width="30" height="15" rx="7" fill="#334155" stroke="#0f172a" stroke-width="2.4"/><path d="M15 26 C15 12 49 12 49 26 L47 41 C47 44 17 44 17 41 Z" fill="#e11d48" stroke="#881337" stroke-width="2.6"/><path d="M29 13 L35 13 L34 23 L30 23 Z" fill="#facc15"/><rect x="19" y="23" width="26" height="12" rx="6" fill="#f59e0b" stroke="#78350f" stroke-width="2"/><path d="M23 26 L36 26" stroke="#fef08a" stroke-width="2.4" stroke-linecap="round"/></svg>'
+      },
+      {
+        id: "exo",
+        name: "Gravity Mech",
+        svg: '<svg viewBox="0 0 64 64" width="100%" height="100%"><circle cx="32" cy="32" r="28" fill="#d1fae5" stroke="#10b981" stroke-width="3"/><rect x="16" y="43" width="32" height="15" rx="6" fill="#475569" stroke="#1e293b" stroke-width="2.5"/><circle cx="32" cy="50" r="4" fill="#10b981"/><polygon points="20,14 44,14 50,25 46,41 18,41 14,25" fill="#64748b" stroke="#1e293b" stroke-width="2.6"/><polygon points="21,23 43,23 40,33 24,33" fill="#064e3b" stroke="#10b981" stroke-width="2"/><circle cx="27" cy="28" r="2.4" fill="#34d399"/><circle cx="37" cy="28" r="2.4" fill="#34d399"/></svg>'
+      }
+    ];
+
+    let selectedAvatarId = "astro";
+    try {
+      const savedAv = localStorage.getItem(AVATAR_KEY);
+      if (savedAv && PHYS_AVATARS.some(function(a) { return a.id === savedAv; })) {
+        selectedAvatarId = savedAv;
+      }
+    } catch (e) {}
+
+    function getCurrentAvatar() {
+      return PHYS_AVATARS.find(function(a) { return a.id === selectedAvatarId; }) || PHYS_AVATARS[0];
+    }
+
+    function selectPhysicsAvatar(id) {
+      if (!PHYS_AVATARS.some(function(a) { return a.id === id; })) return;
+      selectedAvatarId = id;
+      try { localStorage.setItem(AVATAR_KEY, id); } catch (e) {}
+      SoundFX.avatar();
+      renderAvatarPickers();
+      updateSlimIdentityChip();
+    }
+
+    function renderAvatarPickers() {
+      ["drawerAvatarGrid", "avModalGrid"].forEach(function(gid) {
+        const grid = document.getElementById(gid);
+        if (!grid) return;
+        grid.innerHTML = PHYS_AVATARS.map(function(av) {
+          const sel = av.id === selectedAvatarId ? " selected" : "";
+          return '<button type="button" class="av-card' + sel + '" onclick="selectPhysicsAvatar(\'' + av.id + '\')">' +
+            '<div class="av-card-svg">' + av.svg + '</div>' +
+            '<div class="av-card-name">' + av.name + '</div>' +
+            '</button>';
+        }).join("");
+      });
+    }
+
+    function toggleAvatarModal(open) {
+      const bd = document.getElementById("avModalBackdrop");
+      if (!bd) return;
+      if (open) {
+        SoundFX.click();
+        renderAvatarPickers();
+      }
+      bd.classList.toggle("open", !!open);
+    }
+
+    function spawnFloatingReward(text, color) {
+      const el = document.createElement("div");
+      el.className = "floating-reward-pop";
+      el.style.color = color || "#10b981";
+      el.textContent = text;
+      document.body.appendChild(el);
+      setTimeout(function() { el.remove(); }, 1200);
+    }
+
+    const SoundFX = (function() {
+      let ctx = null;
+      let enabled = true;
+      try {
+        const saved = localStorage.getItem(SFX_KEY);
+        if (saved === "0") enabled = false;
+      } catch (e) {}
+
+      function getCtx() {
+        if (!enabled) return null;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!ctx) ctx = new AC();
+        if (ctx.state === "suspended") {
+          try { ctx.resume(); } catch (e) {}
+        }
+        return ctx;
+      }
+
+      function tone(freq, dur, type, vol, delay, endFreq) {
+        const c = getCtx();
+        if (!c) return;
+        const now = c.currentTime + (delay || 0);
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type || "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + dur);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(vol || 0.11, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      }
+
+      return {
+        isEnabled: function() { return enabled; },
+        toggle: function() {
+          enabled = !enabled;
+          try { localStorage.setItem(SFX_KEY, enabled ? "1" : "0"); } catch (e) {}
+          const btn = document.getElementById("sfxToggleBtn");
+          if (btn) btn.textContent = enabled ? "🔊" : "🔇";
+          if (enabled) this.click();
+        },
+        syncBtn: function() {
+          const btn = document.getElementById("sfxToggleBtn");
+          if (btn) btn.textContent = enabled ? "🔊" : "🔇";
+        },
+        click: function() { tone(520, 0.065, "triangle", 0.11, 0, 760); },
+        snap: function() {
+          tone(640, 0.055, "sine", 0.11, 0, 820);
+          tone(960, 0.075, "triangle", 0.11, 0.045, 1120);
+        },
+        avatar: function() {
+          tone(480, 0.08, "sine", 0.12, 0);
+          tone(720, 0.13, "triangle", 0.13, 0.065);
+        },
+        tryAgain: function() {
+          tone(300, 0.16, "sawtooth", 0.09, 0, 180);
+          tone(220, 0.22, "triangle", 0.10, 0.13, 130);
+        },
+        celebrate: function() {
+          const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+          const times = [0, 0.11, 0.22, 0.34, 0.49, 0.61];
+          notes.forEach(function(n, idx) {
+            tone(n, 0.24, "triangle", 0.16, times[idx]);
+          });
+        }
+      };
+    })();
+
+    function applyTheme(mode) {
+      const m = mode === "space" ? "space" : "day";
+      document.body.setAttribute("data-theme", m);
+      try { localStorage.setItem(THEME_KEY, m); } catch (e) {}
+      const btn = document.getElementById("themeToggleBtn");
+      if (btn) btn.textContent = m === "space" ? "🚀 Arena" : "☀️ Lab";
+    }
+
+    function toggleTheme() {
+      const cur = document.body.getAttribute("data-theme") === "space" ? "space" : "day";
+      applyTheme(cur === "space" ? "day" : "space");
+      SoundFX.click();
+    }
+
+    function initThemeAndSfx() {
+      let saved = "day";
+      try { saved = localStorage.getItem(THEME_KEY) || "day"; } catch (e) {}
+      applyTheme(saved);
+      SoundFX.syncBtn();
+    }
+
+    function launchConfetti() {
+      const old = document.getElementById("confettiCanvas");
+      if (old) old.remove();
+      const c = document.createElement("canvas");
+      c.id = "confettiCanvas";
+      c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:200;";
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+      document.body.appendChild(c);
+      const ctx = c.getContext("2d");
+      const colors = ["#0ea5e9", "#10b981", "#f97316", "#facc15", "#a78bfa", "#38bdf8"];
+      const parts = [];
+      for (let i = 0; i < 85; i++) {
+        parts.push({
+          x: Math.random() * c.width,
+          y: -20 - Math.random() * 160,
+          w: 7 + Math.random() * 6,
+          h: 6 + Math.random() * 6,
+          vx: (Math.random() - 0.5) * 3.5,
+          vy: 2.8 + Math.random() * 4.2,
+          rot: Math.random() * 6.28,
+          vr: (Math.random() - 0.5) * 0.2,
+          col: colors[i % colors.length]
+        });
+      }
+      const start = performance.now();
+      function step(now) {
+        const elapsed = now - start;
+        ctx.clearRect(0, 0, c.width, c.height);
+        const alpha = elapsed > 1900 ? Math.max(0, 1 - (elapsed - 1900) / 700) : 1;
+        ctx.globalAlpha = alpha;
+        parts.forEach(function(p) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.06;
+          p.rot += p.vr;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.col;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        if (elapsed < 2600) {
+          requestAnimationFrame(step);
+        } else {
+          c.remove();
+        }
+      }
+      requestAnimationFrame(step);
+    }
 
     let LAB_DATA = null;
     let LAB_CODE = "";
@@ -969,10 +1688,12 @@
 
     function updateSlimIdentityChip() {
       const chip = document.getElementById("studentChip");
+      if (!chip) return;
+      const av = getCurrentAvatar();
       if (identity.studentName && identity.className) {
-        chip.textContent = "👤 " + identity.studentName + " • " + identity.className;
+        chip.innerHTML = '<span class="stu-av-icon">' + av.svg + '</span><span>' + escapeHtml(identity.studentName) + ' • ' + escapeHtml(identity.className) + '</span>';
       } else {
-        chip.textContent = "👤 Not Signed In";
+        chip.innerHTML = '<span class="stu-av-icon">' + av.svg + '</span><span>Choose Avatar</span>';
       }
     }
 
@@ -1061,6 +1782,7 @@
     function toggleNumSign(btn) {
       const inp = btn && btn.nextElementSibling;
       if (!inp || inp.disabled || inp.readOnly) return;
+      SoundFX.snap();
       const v = normalizeNumericText(inp.value);
       if (v.charAt(0) === "-") {
         inp.value = v.slice(1);
@@ -1433,6 +2155,7 @@
     }
 
     function selectTile(el, encodedVal) {
+      SoundFX.click();
       const val = decodeURIComponent(encodedVal);
       if (selectedTileEl) selectedTileEl.classList.remove("selected-tile");
       if (selectedTileEl === el) {
@@ -1455,15 +2178,23 @@
       ev.preventDefault();
       const val = ev.dataTransfer.getData("text/plain");
       if (!val) return;
-      slotEl.innerHTML = val;
+      slotEl.innerHTML = formatPhysicsMathHtml(val);
       slotEl.classList.add("filled");
+      slotEl.classList.remove("slot-pop");
+      void slotEl.offsetWidth;
+      slotEl.classList.add("slot-pop");
+      SoundFX.snap();
       if (saveFn) saveFn(key, val);
     }
 
     function handleSlotClick(slotEl, key, saveFn) {
       if (selectedTileValue !== null) {
-        slotEl.innerHTML = selectedTileValue;
+        slotEl.innerHTML = formatPhysicsMathHtml(selectedTileValue);
         slotEl.classList.add("filled");
+        slotEl.classList.remove("slot-pop");
+        void slotEl.offsetWidth;
+        slotEl.classList.add("slot-pop");
+        SoundFX.snap();
         if (saveFn) saveFn(key, selectedTileValue);
         if (selectedTileEl) selectedTileEl.classList.remove("selected-tile");
         selectedTileEl = null;
@@ -1471,7 +2202,8 @@
         document.querySelectorAll(".drop-slot").forEach(function(s) { s.classList.remove("active-target"); });
       } else if (slotEl.classList.contains("filled")) {
         slotEl.innerHTML = "?";
-        slotEl.classList.remove("filled");
+        slotEl.classList.remove("filled", "slot-pop");
+        SoundFX.click();
         if (saveFn) saveFn(key, "");
       }
     }
@@ -1596,6 +2328,7 @@
     }
 
     function selectChoice(qKey, val, btnEl) {
+      SoundFX.click();
       saveField(qKey, val);
       const wrap = btnEl.parentElement;
       wrap.querySelectorAll(".opt-btn").forEach(function(b) { b.classList.remove("selected"); });
@@ -1787,7 +2520,7 @@
         const secPts = (sec.items || []).reduce(function(acc, it) { return acc + Number(it.points || 0); }, 0);
         html += '<div class="sec-header"><h2>' + sec.title + '</h2><span class="pts-badge">' + secPts + ' pts</span></div>';
         if (sec.subtitle) {
-          html += '<p style="font-size:0.88rem; color:#475569; margin:-6px 0 12px;">' + sec.subtitle + '</p>';
+          html += '<p style="font-size:0.88rem; color:var(--muted); margin:-6px 0 12px;">' + sec.subtitle + '</p>';
         }
         html += '<div class="q-grid">';
         (sec.items || []).forEach(function(item, qIdx) {
@@ -1965,6 +2698,15 @@
       const tier = pct >= 90 ? "Mastery" : pct >= 75 ? "Proficient" : pct >= 60 ? "Developing" : "Needs Review";
       const breakdown = secSummaries.join(" | ");
 
+      if (pct >= 60) {
+        SoundFX.celebrate();
+        launchConfetti();
+        spawnFloatingReward("🎯 Quiz Complete! " + pct + "%", "#10b981");
+      } else {
+        SoundFX.tryAgain();
+        spawnFloatingReward("📝 Submitted: " + pct + "%", "#f59e0b");
+      }
+
       lastPayload = {
         action: "submitResult",
         submissionId: currentSubId,
@@ -1982,9 +2724,9 @@
         '<div class="summary-card">' +
         '<h3>🎯 Quiz Score Summary</h3>' +
         '<div class="score-big">' + totalEarned + ' / ' + totalPossible + ' (' + pct + '%) — ' + tier + '</div>' +
-        '<div style="font-weight:700; color:#334155;">' + escapeHtml(breakdown) + '</div>' +
+        '<div style="font-weight:700; color:var(--text);">' + escapeHtml(breakdown) + '</div>' +
         '<div class="cert-meta" id="verifyCodeBox">Server Verification Code: Pending...</div>' +
-        '<div id="submitStatus" style="font-weight:700; color:#1e40af; margin:10px 0;">⏳ Recording official score on server...</div>' +
+        '<div id="submitStatus" style="font-weight:700; color:var(--primary); margin:10px 0;">⏳ Recording official score on server...</div>' +
         '<div style="display:flex; gap:10px; flex-wrap:wrap;">' +
         '<button class="btn btn-outline" id="retryBtn" onclick="retrySubmitQuiz()">🚀 Retry / Submit Score</button>' +
         '<button class="btn btn-green" id="certBtn" disabled onclick="downloadCertificatePNG(\'Official Quiz\', \'' + totalEarned + '/' + totalPossible + ' (' + pct + '%)\', \'' + escapeHtml(breakdown) + '\', \'' + tier + '\')">🏅 Download Certificate (PNG)</button>' +
@@ -2058,6 +2800,9 @@
     }
 
     (async function boot() {
+      initThemeAndSfx();
+      renderAvatarPickers();
+      updateSlimIdentityChip();
       const data = await loadJsonPayload("QUIZ");
       if (!data) return;
       const handledPreview = await tryStartTeacherPreview(function() {
