@@ -1616,6 +1616,52 @@
       box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.20);
     }
 
+    /* =========================================================================
+       v13 CAUSE-AND-EFFECT REACTIVE FX (Wave/Glow/Micro-Bounce on Change)
+       ========================================================================= */
+    @keyframes chamberWaveGlow {
+      0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.45); }
+      55% { box-shadow: 0 0 0 7px rgba(14, 165, 233, 0.14); }
+      100% { box-shadow: 0 0 0 12px rgba(14, 165, 233, 0); }
+    }
+    .lab-chamber.reactive-wave,
+    .sim-box.reactive-wave,
+    .cmp-box.reactive-wave {
+      animation: chamberWaveGlow 0.48s ease-out;
+    }
+    @keyframes controlFlashGlow {
+      0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55); transform: scale(1.03); }
+      100% { box-shadow: 0 0 0 10px rgba(56, 189, 248, 0); transform: scale(1); }
+    }
+    .select-flash {
+      animation: controlFlashGlow 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      border-color: #0ea5e9 !important;
+    }
+    @keyframes boxRebound {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.012); }
+      100% { transform: scale(1); }
+    }
+    .box-rebound {
+      animation: boxRebound 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes valBadgePop {
+      0% { transform: scale(1); color: inherit; }
+      45% { transform: scale(1.18); color: #0284c7; }
+      100% { transform: scale(1); color: inherit; }
+    }
+    .val-pop {
+      display: inline-block;
+      animation: valBadgePop 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes canvasShockRing {
+      0% { box-shadow: inset 0 0 0 0 rgba(56, 189, 248, 0.55); }
+      100% { box-shadow: inset 0 0 0 14px rgba(56, 189, 248, 0); }
+    }
+    .lab-canvas-wrap.shock-ring {
+      animation: canvasShockRing 0.42s ease-out;
+    }
+
     /* Shake, Streak Pulse & Floating Reward Popups */
     @keyframes arcadeShake {
       0%, 100% { transform: translateX(0); }
@@ -4606,18 +4652,95 @@
       setTimeout(function() { rip.remove(); }, 480);
     }, { passive: true });
 
-    // Gentle elastic bump on sim readout cards when the student adjusts a slider
+    // Gentle elastic bump, canvas wave glow & pitch-scaled sound when adjusting sliders
     let _lastSimBumpMs = 0;
+    let _lastRangeSfxMs = 0;
     document.addEventListener("input", function(ev) {
-      if (!ev.target || ev.target.type !== "range") return;
-      const now = Date.now();
-      if (now - _lastSimBumpMs < 130) return;
-      _lastSimBumpMs = now;
-      document.querySelectorAll(".sim-out-card").forEach(function(card) {
-        card.classList.remove("pulse-bump");
-        void card.offsetWidth;
-        card.classList.add("pulse-bump");
-      });
+      const el = ev.target;
+      if (!el) return;
+
+      if (el.type === "range") {
+        const now = Date.now();
+        // Pitch-scaled gentle feedback tone (low value = lower tone, high value = brighter tone)
+        if (now - _lastRangeSfxMs > 68 && typeof SoundFX !== "undefined" && SoundFX.isEnabled && SoundFX.isEnabled()) {
+          _lastRangeSfxMs = now;
+          const minV = Number(el.min || 0);
+          const maxV = Number(el.max || 100);
+          const curV = Number(el.value || 0);
+          const ratio = maxV > minV ? Math.max(0, Math.min(1, (curV - minV) / (maxV - minV))) : 0.5;
+          try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) {
+              if (!window._rangeAudioCtx) window._rangeAudioCtx = new AC();
+              if (window._rangeAudioCtx.state === "suspended") window._rangeAudioCtx.resume();
+              const ac = window._rangeAudioCtx;
+              const o = ac.createOscillator();
+              const g = ac.createGain();
+              o.type = "sine";
+              o.frequency.setValueAtTime(340 + ratio * 520, ac.currentTime);
+              g.gain.setValueAtTime(0.0001, ac.currentTime);
+              g.gain.linearRampToValueAtTime(0.045, ac.currentTime + 0.008);
+              g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.045);
+              o.connect(g); g.connect(ac.destination);
+              o.start(ac.currentTime); o.stop(ac.currentTime + 0.055);
+            }
+          } catch (e) {}
+        }
+
+        if (now - _lastSimBumpMs < 130) return;
+        _lastSimBumpMs = now;
+        const row = el.closest ? el.closest(".sim-slider-row") : null;
+        const valSpan = row ? row.querySelector("label span:last-child") : null;
+        if (valSpan) {
+          valSpan.classList.remove("val-pop");
+          void valSpan.offsetWidth;
+          valSpan.classList.add("val-pop");
+        }
+        const chamber = el.closest ? el.closest(".lab-chamber, .sim-box") : null;
+        if (chamber) {
+          chamber.classList.remove("reactive-wave");
+          void chamber.offsetWidth;
+          chamber.classList.add("reactive-wave");
+          const cw = chamber.querySelector(".lab-canvas-wrap");
+          if (cw) {
+            cw.classList.remove("shock-ring");
+            void cw.offsetWidth;
+            cw.classList.add("shock-ring");
+          }
+        }
+        document.querySelectorAll(".sim-out-card").forEach(function(card) {
+          card.classList.remove("pulse-bump");
+          void card.offsetWidth;
+          card.classList.add("pulse-bump");
+        });
+      } else if (el.classList && el.classList.contains("num-input")) {
+        el.classList.remove("select-flash");
+        void el.offsetWidth;
+        el.classList.add("select-flash");
+        if (typeof SoundFX !== "undefined" && SoundFX.tick) SoundFX.tick();
+      }
+    }, { passive: true });
+
+    // Cause-and-effect ripple glow + sound on dropdowns & preset/tab switches
+    document.addEventListener("change", function(ev) {
+      const el = ev.target;
+      if (!el || el.tagName !== "SELECT") return;
+      el.classList.remove("select-flash");
+      void el.offsetWidth;
+      el.classList.add("select-flash");
+      if (typeof SoundFX !== "undefined" && SoundFX.snap) SoundFX.snap();
+    }, { passive: true });
+
+    document.addEventListener("click", function(ev) {
+      const chip = ev.target && ev.target.closest ? ev.target.closest(".preset-chip, .cmp-tab") : null;
+      if (!chip) return;
+      const box = chip.closest(".lab-chamber, .cmp-box, .sim-box");
+      if (box) {
+        box.classList.remove("reactive-wave", "box-rebound");
+        void box.offsetWidth;
+        box.classList.add("reactive-wave", "box-rebound");
+      }
+      if (typeof SoundFX !== "undefined" && SoundFX.snap) SoundFX.snap();
     }, { passive: true });
 
     function updateNavPillsInPlace() {
